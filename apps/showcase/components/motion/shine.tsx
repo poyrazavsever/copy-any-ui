@@ -17,9 +17,11 @@ const css = `
   display: inline-block;
   background-image: linear-gradient(
     var(--shine-angle, 100deg),
-    currentColor 0 40%,
-    var(--shine-color, color-mix(in oklab, var(--primary, currentColor) 65%, white)) 50%,
-    currentColor 60% 100%
+    currentColor 0 36%,
+    color-mix(in oklab, var(--shine-color, white) 55%, currentColor) 44%,
+    var(--shine-color, color-mix(in oklab, currentColor 18%, white)) 50%,
+    color-mix(in oklab, var(--shine-color, white) 55%, currentColor) 56%,
+    currentColor 64% 100%
   );
   background-size: 300% 100%;
   background-position: 100% 0;
@@ -46,7 +48,7 @@ interface ShineProps {
   children: ReactNode;
   /** Sweep again every few seconds instead of once. */
   loop?: boolean;
-  /** Colour of the band. Defaults to a light tint of the theme's primary. */
+  /** Colour of the band. Defaults to a near-white tint of the text colour, which shows on any dark text. */
   color?: string;
   /** Time between sweeps when looping, e.g. "6s". */
   period?: string;
