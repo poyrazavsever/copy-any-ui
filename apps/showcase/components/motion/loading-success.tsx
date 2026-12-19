@@ -13,8 +13,8 @@ import { Button } from "@/components/ui/button";
 
 /**
  * A submit button that shows its work: the label gives way to a spinner while `action` runs,
- * then a check mark pops in, then the label comes back. All three share one grid cell,
- * so the button never changes width.
+ * then a check mark rises in with a small pop, then the label comes back. Each state rolls
+ * up into the next. All three share one grid cell, so the button never changes width.
  */
 const css = `
 @keyframes drape-loading-success-spin { to { transform: rotate(1turn); } }
@@ -23,19 +23,22 @@ const css = `
   60% { transform: scale(var(--pop-scale, 1.25)); }
   100% { transform: scale(1); }
 }
-.drape-loading-success { display: inline-grid; place-items: center; }
+.drape-loading-success { display: inline-grid; place-items: center; overflow: clip; }
 .drape-loading-success > * {
   grid-area: 1 / 1;
   display: inline-flex;
   align-items: center;
-  gap: inherit;
+  gap: var(--loading-success-gap, 0.5em);
   transition:
     opacity var(--dui-duration-base, 200ms) var(--dui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform var(--dui-duration-base, 200ms) var(--dui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--dui-duration-slow, 320ms) var(--dui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
     filter var(--dui-duration-base, 200ms) var(--dui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
-.drape-loading-success > :not([data-on]) { opacity: 0; transform: scale(0.8); filter: blur(2px); }
-.drape-loading-success > [data-phase="done"][data-on] svg { animation: drape-loading-success-pop var(--dui-duration-slow, 400ms) var(--dui-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)); }
+.drape-loading-success svg { width: 0.95em; height: 0.95em; }
+/* A roll: what's next waits below and rises in; what's done leaves upward. */
+.drape-loading-success > :not([data-on]) { opacity: 0; transform: translateY(80%); filter: blur(2px); }
+.drape-loading-success > :has(~ [data-on]) { transform: translateY(-80%); }
+.drape-loading-success > [data-phase="done"][data-on] svg { animation: drape-loading-success-pop var(--dui-duration-slow, 400ms) var(--dui-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) calc(var(--dui-duration-fast, 120ms) * 0.5) both; }
 .drape-loading-success > [data-on] .drape-loading-success-spin { animation: drape-loading-success-spin 0.8s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .drape-loading-success > * { transition: opacity var(--dui-duration-fast, 120ms) linear; }

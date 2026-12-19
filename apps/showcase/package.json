@@ -9,7 +9,8 @@
     "sync-recipes": "node scripts/sync-recipes.mjs",
     "test-scroll": "node scripts/test-scroll.mjs",
     "test-entrance": "node scripts/test-entrance.mjs",
-    "test-hover": "node scripts/test-hover.mjs"
+    "test-hover": "node scripts/test-hover.mjs",
+    "test-button": "node scripts/test-button.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

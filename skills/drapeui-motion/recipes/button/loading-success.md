@@ -2,7 +2,7 @@
 name: loading-success
 title: Loading to success
 category: button
-summary: A submit button that swaps its label for a spinner while it works, then a check mark, then the label again.
+summary: A submit button whose label rolls up into a spinner while it works, then a check mark rises in, then the label returns.
 ---
 
 # Loading to success
@@ -17,7 +17,7 @@ When pressed, the label fades and shrinks away and a spinner takes its place. Wh
 
 ## Build it
 
-It renders the project's own `Button`. Pass the work as `action`, a function that returns a promise. The label, spinner and check mark sit in one grid cell, so the widest one sets the width and nothing shifts. If `action` throws, the label comes back without a check mark; show the error near the form.
+It renders the project's own `Button`. Pass the work as `action`, a function that returns a promise. The label, spinner and check mark sit in one grid cell, so the widest one sets the width and nothing shifts. Each state waits below and leaves upward, so the change reads as one roll; the icon and the text keep `--loading-success-gap` (0.5em) between them. If `action` throws, the label comes back without a check mark; show the error near the form.
 
 <!-- source: components/motion/loading-success.tsx -->
 ```tsx
@@ -36,8 +36,8 @@ import { Button } from "@/components/ui/button";
 
 /**
  * A submit button that shows its work: the label gives way to a spinner while `action` runs,
- * then a check mark pops in, then the label comes back. All three share one grid cell,
- * so the button never changes width.
+ * then a check mark rises in with a small pop, then the label comes back. Each state rolls
+ * up into the next. All three share one grid cell, so the button never changes width.
  */
 const css = `
 @keyframes drape-loading-success-spin { to { transform: rotate(1turn); } }
@@ -46,19 +46,22 @@ const css = `
   60% { transform: scale(var(--pop-scale, 1.25)); }
   100% { transform: scale(1); }
 }
-.drape-loading-success { display: inline-grid; place-items: center; }
+.drape-loading-success { display: inline-grid; place-items: center; overflow: clip; }
 .drape-loading-success > * {
   grid-area: 1 / 1;
   display: inline-flex;
   align-items: center;
-  gap: inherit;
+  gap: var(--loading-success-gap, 0.5em);
   transition:
     opacity var(--dui-duration-base, 200ms) var(--dui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform var(--dui-duration-base, 200ms) var(--dui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--dui-duration-slow, 320ms) var(--dui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
     filter var(--dui-duration-base, 200ms) var(--dui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
-.drape-loading-success > :not([data-on]) { opacity: 0; transform: scale(0.8); filter: blur(2px); }
-.drape-loading-success > [data-phase="done"][data-on] svg { animation: drape-loading-success-pop var(--dui-duration-slow, 400ms) var(--dui-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)); }
+.drape-loading-success svg { width: 0.95em; height: 0.95em; }
+/* A roll: what's next waits below and rises in; what's done leaves upward. */
+.drape-loading-success > :not([data-on]) { opacity: 0; transform: translateY(80%); filter: blur(2px); }
+.drape-loading-success > :has(~ [data-on]) { transform: translateY(-80%); }
+.drape-loading-success > [data-phase="done"][data-on] svg { animation: drape-loading-success-pop var(--dui-duration-slow, 400ms) var(--dui-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) calc(var(--dui-duration-fast, 120ms) * 0.5) both; }
 .drape-loading-success > [data-on] .drape-loading-success-spin { animation: drape-loading-success-spin 0.8s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .drape-loading-success > * { transition: opacity var(--dui-duration-fast, 120ms) linear; }
@@ -155,7 +158,7 @@ The component is a client component. If the page is a server component, pass a s
 | `--pop-scale` | `1` | `1.25` | `1.4` |
 | `hold` (ms) | `1800` | `1400` | `1100` |
 
-- **Timing:** the swaps use `--dui-duration-base`, and the check mark pop uses `--dui-duration-slow` with `--dui-ease-spring`, so springy designs bounce and calm ones just appear.
+- **Timing:** the roll uses `--dui-duration-slow`, and the check mark pop uses `--dui-duration-slow` with `--dui-ease-spring`, so springy designs bounce and calm ones just appear.
 - **Minimal designs:** set `doneLabel` to `null` for a check mark alone.
 - **Make it match the outcome:** for a destructive action, swap `Check` for `Trash2` and use the destructive variant.
 

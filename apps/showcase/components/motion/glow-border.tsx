@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 
 /**
- * A thin border with a bright arc of the primary colour that travels slowly around it,
- * plus a soft glow behind. Wrap a button, an input group or a card whose background is opaque.
+ * A thin ring with a bright arc of the primary colour that travels slowly around it, plus a
+ * soft glow behind. Wrap a button, an input group or a card whose background is opaque. The
+ * ring is the same thickness all the way round, and the child's corners are set to match.
  */
 const css = `
 @property --drape-glow-angle {
@@ -11,35 +12,49 @@ const css = `
   initial-value: 0deg;
 }
 @keyframes drape-glow-border { to { --drape-glow-angle: 360deg; } }
+/* The ring is drawn outside the child, as a mask cut-out of exactly --glow-width, so it is
+   the same thickness on every side and corner. The child's own corners are set to match. */
 .drape-glow-border {
-  --glow-color: var(--primary, #6366f1);
+  --glow-color: var(--glow, var(--primary, #6366f1));
+  --gw: var(--glow-width, 1.5px);
+  --gr: var(--glow-radius, 0.75rem);
   position: relative;
   isolation: isolate;
-  display: inline-flex;
-  padding: var(--glow-width, 1.5px);
-  border-radius: calc(var(--glow-radius, var(--radius, 0.625rem)) + var(--glow-width, 1.5px));
+  display: inline-grid;
+  border-radius: var(--gr);
 }
+.drape-glow-border > * { border-radius: var(--gr); }
 .drape-glow-border::before,
 .drape-glow-border::after {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
+  inset: calc(var(--gw) * -1);
+  border-radius: calc(var(--gr) + var(--gw));
+  pointer-events: none;
   background:
     conic-gradient(
-      from var(--drape-glow-angle, 120deg),
-      transparent 0 55%,
-      color-mix(in oklab, var(--glow-color) 60%, transparent) 75%,
-      var(--glow-color) 88%,
+      from var(--drape-glow-angle),
+      transparent 0%,
+      color-mix(in oklab, var(--glow-color) 35%, transparent) 12%,
+      var(--glow-color) 22%,
+      color-mix(in oklab, var(--glow-color) 35%, transparent) 32%,
+      transparent 45%,
       transparent 100%
     ),
-    color-mix(in oklab, var(--glow-color) 22%, transparent);
-  animation: drape-glow-border var(--glow-turn, 4s) linear infinite;
+    color-mix(in oklab, var(--glow-color) 18%, var(--border, transparent));
+  animation: drape-glow-border var(--glow-turn, 5s) linear infinite;
+}
+.drape-glow-border::before {
+  z-index: 1;
+  padding: var(--gw);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 .drape-glow-border::after {
-  filter: blur(var(--glow-blur, 10px));
-  opacity: var(--glow-strength, 0.55);
+  z-index: -1;
+  filter: blur(var(--glow-blur, 12px));
+  opacity: var(--glow-strength, 0.45);
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-glow-border::before,
@@ -56,8 +71,10 @@ interface GlowBorderProps {
   turn?: string;
   /** Border thickness, e.g. "1.5px". */
   width?: string;
-  /** Corner radius of the child, so the border hugs it. Defaults to the theme's --radius. */
+  /** Corner radius, set on both the child and the ring so they match, e.g. "9999px" for a pill. */
   radius?: string;
+  /** The arc's colour. Defaults to the theme's primary; on a black or white primary, pick a hue. */
+  color?: string;
   /** Opacity of the soft glow behind, from 0 to 1. Use 0 for a border only. */
   strength?: number;
   className?: string;
@@ -66,6 +83,7 @@ interface GlowBorderProps {
 export function GlowBorder({
   children,
   turn,
+  color,
   width,
   radius,
   strength,
@@ -73,6 +91,7 @@ export function GlowBorder({
 }: GlowBorderProps) {
   const style = {
     ...(turn ? { "--glow-turn": turn } : {}),
+    ...(color ? { "--glow": color } : {}),
     ...(width ? { "--glow-width": width } : {}),
     ...(radius ? { "--glow-radius": radius } : {}),
     ...(strength !== undefined ? { "--glow-strength": strength } : {}),

@@ -97,7 +97,7 @@ export function Shimmer({ every, strength, className = "", style, ...props }: Sh
 
 ```tsx
 <Shimmer size="lg">
-  <Sparkles /> Upgrade to Pro
+  Upgrade to Pro
 </Shimmer>
 ```
 
