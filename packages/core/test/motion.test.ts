@@ -56,13 +56,33 @@ describe("mapMotion", () => {
     duration: 600ms
   b:
     duration: 200ms
+    delay: 70ms
   move:
     timingFunction: ease-in-out`),
     );
     expect(m.values.durationFast).toBe(90);
     expect(m.values.durationBase).toBe(200);
     expect(m.values.durationSlow).toBe(600);
+    expect(m.values.delayBase).toBe(70);
     expect(m.values.easeInOut).toBe("ease-in-out");
+  });
+
+  it("uses the base token's delay without using faster tokens' delays", () => {
+    const theme = mapMotion(
+      design(`motion:
+  hover:
+    duration: 90ms
+    delay: 15ms
+  enter:
+    duration: 240ms
+    delay: 80ms`),
+    );
+    expect(theme.values.delayBase).toBe(80);
+    expect(theme.sources.delayBase).toEqual({ kind: "token", token: "motion.enter.delay" });
+    const css = renderMotionCss(theme);
+    expect(css).toContain("--dui-delay: 80ms;");
+    expect(css).toContain("calc(var(--dui-delay) + var(--drape-index, 0) * var(--dui-stagger))");
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*--dui-delay: 0ms;/);
   });
 
   it("reads the design's character when there are no tokens", () => {
@@ -81,6 +101,7 @@ describe("renderMotionCss", () => {
 
   it("retunes Tailwind's transition defaults", () => {
     expect(css).toContain("--default-transition-duration: 220ms;");
+    expect(css).toContain("--dui-delay: 0ms;");
     expect(css).toContain("--default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);");
   });
 
