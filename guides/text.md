@@ -165,7 +165,7 @@ Use [`NumberRoll`](../skills/drapeui-motion/recipes/text/number-roll.md).
 
 **Works.** The answer arrives a few words at a time, each word fading out of a blur, with a dot at the end while more is coming.
 
-- Readable in full in 2.9–3.1s, and screen readers wait for it: the paragraph is `aria-busy` while it streams and not after, in all three browsers.
+- Readable in full in 2.9–3.8s, and screen readers wait for it: the paragraph is `aria-busy` while it streams and not after, in all three browsers.
 - Words arrive whole, so lines only wrap at word boundaries.
 - Two layout lessons. Anything under the answer is pushed down with every new line, so the lab keeps Ask again above it. And an answer box only as wide as its text grows sideways with every word; the founder caught this in the first version. With a fixed width, layout shift fell from 0.046 to 0.0005.
 
