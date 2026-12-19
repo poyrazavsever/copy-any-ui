@@ -26,16 +26,26 @@ const css = `
   transform: translateX(-110%);
   opacity: 0;
 }
-:hover > .drape-arrow-nudge > .drape-arrow-out,
 :focus-visible > .drape-arrow-nudge > .drape-arrow-out {
   transform: translateX(110%);
   opacity: 0;
 }
-:hover > .drape-arrow-nudge > .drape-arrow-in,
 :focus-visible > .drape-arrow-nudge > .drape-arrow-in {
   transform: none;
   opacity: 1;
   transition-delay: var(--arrow-gap, 60ms);
+}
+/* Only where hover is real: on a phone a tap would leave the arrow swapped. */
+@media (hover: hover) {
+  :hover > .drape-arrow-nudge > .drape-arrow-out {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+  :hover > .drape-arrow-nudge > .drape-arrow-in {
+    transform: none;
+    opacity: 1;
+    transition-delay: var(--arrow-gap, 60ms);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-arrow-nudge > * {

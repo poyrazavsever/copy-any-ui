@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ArrowNudge } from "@/components/motion/arrow-nudge";
 import { GlowBorder } from "@/components/motion/glow-border";
 import { Magnetic } from "@/components/motion/magnetic";
@@ -32,7 +32,7 @@ export const buttonRecipes: Recipe[] = [
     demo: (
       <div className="flex justify-center">
         <Shimmer size="lg" every="2.4s" className="px-4">
-          <Sparkles /> Upgrade to Pro
+          Upgrade to Pro
         </Shimmer>
       </div>
     ),
@@ -93,7 +93,7 @@ export const buttonRecipes: Recipe[] = [
             variant="outline"
             className="border-transparent bg-background px-4 dark:bg-background"
           >
-            <Sparkles /> Try the new editor
+            Try the new editor
           </Button>
         </GlowBorder>
       </div>

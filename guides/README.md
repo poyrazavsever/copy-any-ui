@@ -15,8 +15,9 @@ Every pattern in a guide was **built and tested**, not just described. Each carr
 | [Scroll](scroll.md) | reveals, parallax, progress, sticky stories, horizontal sections, masks, text highlight, side-ins, mascots, headers, colour by section, stacking cards, drawn lines, rows, scale, numbers, snap, back to top |
 | [Entrance](entrance.md) | hero sequences, fades, blur, scale, lines from behind an edge, word and letter splits, curtain wipes, navigation, logo drawing, badges, cards, `@starting-style`, and two ways it goes wrong |
 | [Hover](hover.md) | link underlines, letters that roll, picture zoom and colour, captions, a pill that follows, dimming the others, row actions, a picture that follows the pointer, drawn borders, and three ways it goes wrong |
+| [Buttons](button.md) | press feedback, tilt, chunky keys, ripples, arrows and fills, sheen and glow, working states with spinners, dots, counts and rings, copy, hold to confirm, confirm in place, undo, icon buttons, likes, +1, scratch cards, glass and soft looks, and three ways it goes wrong |
 
-More are on the way, one topic at a time: buttons, text, cards, backgrounds, page transitions, cursors, loading states, and motion styles.
+More are on the way, one topic at a time: text, cards, backgrounds, page transitions, cursors, loading states, and motion styles.
 
 ## How patterns are tested
 
@@ -41,6 +42,7 @@ pnpm --filter @drapeui/showcase test-scroll            # every pattern, every br
 pnpm --filter @drapeui/showcase test-scroll mask        # one pattern
 pnpm --filter @drapeui/showcase test-entrance          # entrances: LCP, flashes, late or no JavaScript
 pnpm --filter @drapeui/showcase test-hover             # hovers: keyboard parity, touch, stuck taps, layout shift
+pnpm --filter @drapeui/showcase test-button            # buttons: press speed, Space, width, double press, hold, announcements
 ```
 
 Automated checks can't judge feel. Every guide is also looked at by a person in all three motion characters before its verdicts are written.

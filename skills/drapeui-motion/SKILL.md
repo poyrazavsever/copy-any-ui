@@ -65,11 +65,31 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 | [Split reveal](recipes/text/split-reveal.md) | text | A headline that rises into place word by word, or letter by letter, with a soft blur. |
 | [Typewriter](recipes/text/typewriter.md) | text | Text typed out character by character behind a blinking caret, optionally cycling through lines. |
 | [Arrow nudge](recipes/button/arrow-nudge.md) | button | A trailing arrow that slides out to the right on hover while a second arrow slides in from the left. |
+| [Confirm delete](recipes/button/confirm-delete.md) | button | A delete icon that widens into Delete? with Confirm and Cancel, in place, without a dialog. |
+| [Copy button](recipes/button/copy-button.md) | button | A copy button where Copied and a check mark rise in as the label leaves upward, and it keeps its width. |
+| [Fill sweep](recipes/button/fill-sweep.md) | button | An outline button whose colour fills in from the left on hover and focus, and drains out to the right. |
+| [Glass button](recipes/button/glass-button.md) | button | A glass button for pictures and colourful backgrounds: the backdrop blurs and brightens through it. |
 | [Glow border](recipes/button/glow-border.md) | button | A border with a bright arc of the primary colour that travels slowly around it, with a soft glow behind. |
-| [Loading to success](recipes/button/loading-success.md) | button | A submit button that swaps its label for a spinner while it works, then a check mark, then the label again. |
+| [Hold to confirm](recipes/button/hold-confirm.md) | button | A button for hard-to-undo actions that fills up like a glass of water while held; let go early and it drains. |
+| [Icon action](recipes/button/icon-action.md) | button | Icon buttons whose icon acts out what it does: a bell rings, refresh turns, a bin lifts its lid, a plane takes off. |
+| [Icon tabs](recipes/button/icon-tabs.md) | button | A row of icon buttons where the chosen one widens to show its name in its own colour. |
+| [Like burst](recipes/button/like-burst.md) | button | A like toggle: the heart fills with a pop and a ring of dots bursts out; turning it off just empties it. |
+| [Loading dots](recipes/button/loading-dots.md) | button | A button that says what it is doing, with three dots that rise one after another, and never changes width. |
+| [Loading to success](recipes/button/loading-success.md) | button | A submit button whose label rolls up into a spinner while it works, then a check mark rises in, then the label returns. |
 | [Magnetic](recipes/button/magnetic.md) | button | A button that leans toward the cursor as it comes near and springs back when it leaves. |
+| [Plus one](recipes/button/plus-one.md) | button | A button for repeated presses: each sends a +1 floating up and bumps the count. |
+| [Press](recipes/button/press.md) | button | A button that sinks slightly the instant it's pressed, by mouse, finger or keyboard, and eases back when let go. |
+| [Press print](recipes/button/press-print.md) | button | A button that keeps a faint fingerprint where it was pressed, fading over a second. |
+| [Print button](recipes/button/print-button.md) | button | A button that counts the steps of a job, rolling each number up, then says Printed. |
+| [Progress ring](recipes/button/progress-ring.md) | button | A round icon button for downloads and uploads: a ring draws around it, then the icon turns into a check. |
+| [Push button](recipes/button/push-button.md) | button | A chunky, game-like button with a visible bottom edge; pressing pushes the face down onto the edge. |
 | [Ripple](recipes/button/ripple.md) | button | A ripple that spreads from the exact point where the button was pressed, then fades. |
+| [Scratch reveal](recipes/button/scratch-reveal.md) | button | A scratch card: rub the foil and what's underneath shows through, with a button to reveal it at once. |
 | [Shimmer](recipes/button/shimmer.md) | button | A primary button with a diagonal sheen that sweeps across it every few seconds and on hover. |
+| [Soft button](recipes/button/soft-button.md) | button | A glossy, inflated pill that squashes a little under a press, like a rubber key. |
+| [Stretch button](recipes/button/stretch-button.md) | button | A button you can grab and pull: it stretches like rubber and snaps back with a wobble. |
+| [Tilt press](recipes/button/tilt-press.md) | button | A button that tips toward the spot where it's pressed, like a key on a hinge, and springs back flat. |
+| [Undo send](recipes/button/undo-send.md) | button | A send button with a grace period: it counts down with a ring and offers Undo before it sends. |
 | [Flip](recipes/card/flip.md) | card | A fixed-size card that turns over on click, Enter or Space to show its back. |
 | [Lift](recipes/card/lift.md) | card | A card that rises a little, grows a touch and casts a deeper shadow on hover or keyboard focus. |
 | [Spotlight](recipes/card/spotlight.md) | card | A soft light that follows the pointer inside a card, with a brighter edge where the pointer is closest. |
