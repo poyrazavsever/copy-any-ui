@@ -58,12 +58,22 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 | [Row actions](recipes/hover/row-actions.md) | hover | Secondary actions that fade in on a row on hover and focus, and are always shown on touch screens. |
 | [Hover preview](recipes/hover/hover-preview.md) | hover | A list of links where resting on one shows a picture of it beside the pointer, trailing it. |
 | [Border draw](recipes/hover/border-draw.md) | hover | A box whose border draws itself around the edge on hover and keyboard focus. |
+| [Annotate](recipes/text/annotate.md) | text | A hand-drawn underline, circle, box, strike or highlighter that draws itself on a phrase once it's on screen. |
 | [Count up](recipes/text/count-up.md) | text | A number that counts up to its value when it scrolls into view, without shifting the layout. |
+| [Gradient text](recipes/text/gradient-text.md) | text | Text painted with a gradient of the theme's colours that drifts slowly through the letters. |
+| [Marquee](recipes/text/marquee.md) | text | A row of words or logos that scrolls sideways forever, with a pause button, pausing on hover and focus. |
+| [Number roll](recipes/text/number-roll.md) | text | Digits that roll to their new values like an odometer when a number changes, such as a price switching to yearly. |
+| [Outline fill](recipes/text/outline-fill.md) | text | A big outlined word, as in agency footers and menus, that fills with colour from the left on hover and focus. |
+| [Placeholder cycle](recipes/text/placeholder-cycle.md) | text | A search field whose example hints roll through one after another until someone types. |
+| [Read more](recipes/text/read-more.md) | text | Long text shown as its first lines with a fade, opening smoothly to full height with Read more. |
 | [Rotating words](recipes/text/rotating-words.md) | text | One word in a sentence cycles through alternatives, each sliding up into place. |
 | [Scramble](recipes/text/scramble.md) | text | Text that resolves from random glyphs into the real words, left to right, on mount or on hover. |
 | [Shine](recipes/text/shine.md) | text | A soft band of light that sweeps across a headline's letters, once or on a slow loop. |
 | [Split reveal](recipes/text/split-reveal.md) | text | A headline that rises into place word by word, or letter by letter, with a soft blur. |
+| [Stream text](recipes/text/stream-text.md) | text | Text that arrives like a streamed AI answer: a few words at a time, each fading out of a blur, with a caret while it comes. |
+| [Text morph](recipes/text/text-morph.md) | text | A short label that morphs to the next: shared letters glide to their new places and the rest fade. |
 | [Typewriter](recipes/text/typewriter.md) | text | Text typed out character by character behind a blinking caret, optionally cycling through lines. |
+| [Weight wave](recipes/text/weight-wave.md) | text | A variable-font headline whose letters swell heavier toward the pointer and fall off smoothly to either side. |
 | [Arrow nudge](recipes/button/arrow-nudge.md) | button | A trailing arrow that slides out to the right on hover while a second arrow slides in from the left. |
 | [Confirm delete](recipes/button/confirm-delete.md) | button | A delete icon that widens into Delete? with Confirm and Cancel, in place, without a dialog. |
 | [Copy button](recipes/button/copy-button.md) | button | A copy button where Copied and a check mark rise in as the label leaves upward, and it keeps its width. |

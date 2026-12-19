@@ -10,7 +10,8 @@
     "test-scroll": "node scripts/test-scroll.mjs",
     "test-entrance": "node scripts/test-entrance.mjs",
     "test-hover": "node scripts/test-hover.mjs",
-    "test-button": "node scripts/test-button.mjs"
+    "test-button": "node scripts/test-button.mjs",
+    "test-text": "node scripts/test-text.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
