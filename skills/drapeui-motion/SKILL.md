@@ -100,9 +100,15 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 | [Stretch button](recipes/button/stretch-button.md) | button | A button you can grab and pull: it stretches like rubber and snaps back with a wobble. |
 | [Tilt press](recipes/button/tilt-press.md) | button | A button that tips toward the spot where it's pressed, like a key on a hinge, and springs back flat. |
 | [Undo send](recipes/button/undo-send.md) | button | A send button with a grace period: it counts down with a ring and offers Undo before it sends. |
+| [Dismiss list](recipes/card/dismiss-list.md) | card | Cards that can be dismissed one at a time; the rest glide up to close the gap. |
+| [Expand card](recipes/card/expand-card.md) | card | A card that grows from its place on the page into a larger view, and shrinks back when closed. |
+| [Expand row](recipes/card/expand-row.md) | card | A row of tall panels where the one under the pointer or focus widens and shows its words. |
+| [Fan cards](recipes/card/fan-cards.md) | card | A small pile of cards that fans out like a hand when the pointer rests on it or focus moves in. |
 | [Flip](recipes/card/flip.md) | card | A fixed-size card that turns over on click, Enter or Space to show its back. |
 | [Lift](recipes/card/lift.md) | card | A card that rises a little, grows a touch and casts a deeper shadow on hover or keyboard focus. |
+| [Select cards](recipes/card/select-cards.md) | card | Cards you choose one of, built on real radio buttons, with a check that springs in. |
 | [Spotlight](recipes/card/spotlight.md) | card | A soft light that follows the pointer inside a card, with a brighter edge where the pointer is closest. |
+| [Swipe deck](recipes/card/swipe-deck.md) | card | A stack of cards sorted one at a time by dragging, with buttons and arrow keys that do the same. |
 | [Tilt](recipes/card/tilt.md) | card | A card that tilts in 3D toward the pointer, with a soft glare, and eases back to flat when it leaves. |
 | [Parallax](recipes/scroll/parallax.md) | scroll | A layer that drifts slower or faster than the page as it scrolls past, with pure CSS. |
 | [Reveal on scroll](recipes/scroll/reveal-on-scroll.md) | scroll | Content that fades and rises into place the first time it scrolls into view. |
