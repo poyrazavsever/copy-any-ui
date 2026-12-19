@@ -24,7 +24,7 @@ import type { ReactNode } from "react";
 
 /**
  * An image that slowly pushes in inside its frame when the pointer rests on it, or when
- * the link around it has keyboard focus. Optionally it starts in black and white and
+ * the link around it, or any link in its card, has keyboard focus. Optionally it starts in black and white and
  * colours in. The frame clips, so the layout never moves. Pure CSS; only on devices that
  * can hover, so touch screens show the image as it is.
  */
@@ -40,13 +40,14 @@ const css = `
 @media (hover: hover) {
   :hover > .drape-hover-zoom > *, .drape-hover-zoom:hover > * { transform: scale(var(--zoom, 1.06)); filter: none; }
 }
-:focus-visible > .drape-hover-zoom > * { transform: scale(var(--zoom, 1.06)); filter: none; }
+/* Keyboard focus on the link around it, or on a link elsewhere in the same card. */
+:focus-visible > .drape-hover-zoom > *, :has(:focus-visible) > .drape-hover-zoom > * { transform: scale(var(--zoom, 1.06)); filter: none; }
 @media (hover: none) {
   .drape-hover-zoom[data-mono] > * { filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-hover-zoom > * { transition: filter var(--dui-duration-base, 200ms); }
-  :hover > .drape-hover-zoom > *, .drape-hover-zoom:hover > *, :focus-visible > .drape-hover-zoom > * { transform: none; }
+  :hover > .drape-hover-zoom > *, .drape-hover-zoom:hover > *, :focus-visible > .drape-hover-zoom > *, :has(:focus-visible) > .drape-hover-zoom > * { transform: none; }
 }
 `;
 
