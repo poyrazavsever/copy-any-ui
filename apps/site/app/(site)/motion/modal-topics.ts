@@ -8,4 +8,10 @@ export const MODAL_TOPICS = new Set([
   "background",
   "cursor",
   "styles",
+  "scroll",
+  "entrance",
+  "transition",
 ]);
+
+/** Demos that need a window of their own: the modal shows their page in a frame. */
+export const FRAMED_TOPICS = new Set(["scroll", "entrance", "transition"]);

@@ -234,3 +234,4 @@
 @media (prefers-reduced-motion: reduce) {
   [class*="animate-[doc-"] { animation: none !important; }
 }
+

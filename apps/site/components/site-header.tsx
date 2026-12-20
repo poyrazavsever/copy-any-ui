@@ -13,7 +13,10 @@ const links = [
 /** Dark glass over every page: the marketing pages open on an ink hero. */
 export function SiteHeader() {
   return (
-    <header className="dark sticky top-0 z-40 border-b border-white/[0.06] bg-[var(--ink)]/70 text-white backdrop-blur-xl">
+    <header
+      data-site-chrome
+      className="dark sticky top-0 z-40 border-b border-white/[0.06] bg-[var(--ink)]/70 text-white backdrop-blur-xl"
+    >
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-6 px-5 md:grid md:grid-cols-[1fr_auto_1fr]">
         <Link href="/" className="flex items-center gap-2 text-[15px] font-medium tracking-tight">
           {/* biome-ignore lint/performance/noImgElement: a small static SVG */}

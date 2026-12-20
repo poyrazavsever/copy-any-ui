@@ -35,7 +35,10 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="dark overflow-hidden border-t border-white/10 bg-[var(--ink)] text-white">
+    <footer
+      data-site-chrome
+      className="dark overflow-hidden border-t border-white/10 bg-[var(--ink)] text-white"
+    >
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-10 px-5 pt-16 sm:grid-cols-[1fr_auto_auto_auto] sm:gap-16">
         <div className="col-span-2 max-w-xs space-y-3 sm:col-span-1">
           <p className="flex items-center gap-2 font-medium tracking-tight">
@@ -71,11 +74,15 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="group mx-auto flex max-w-7xl items-center gap-[0.12em] px-5 pt-16 pb-[0.18em] text-[clamp(3.5rem,16vw,14rem)] leading-[0.9] font-medium tracking-[-0.06em] [--outline-color:rgb(255_255_255/0.3)] [--outline-fill:var(--brand)]">
-        <OutlineMark className="size-[0.82em] shrink-0" />
-        <OutlineFill href={REPO} className="[--outline-fill:#fff]">
-          drapeui
-        </OutlineFill>
+      {/* The mark and the wordmark together are about 4.05em wide: the type is sized from the
+          footer's own width so the pair runs edge to edge at every screen size. */}
+      <div className="px-3 pt-16 [container-type:inline-size] sm:px-5">
+        <div className="group flex items-center justify-between pb-[0.26em] text-[calc(100cqw/4.12)] leading-[0.9] font-medium tracking-[-0.06em] [--outline-color:rgb(255_255_255/0.3)] [--outline-fill:var(--brand)]">
+          <OutlineMark className="size-[0.82em] shrink-0" />
+          <OutlineFill href={REPO} className="[--outline-fill:#fff]">
+            drapeui
+          </OutlineFill>
+        </div>
       </div>
       <style href="drapeui-site-footer" precedence="drapeui">{`
         @media (hover: hover) { .group:hover .drape-outline::after { clip-path: inset(0 0 0 0); } }

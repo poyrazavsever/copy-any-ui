@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { themeScript } from "@/components/theme-toggle";
+import { embedScript, themeScript } from "@/lib/head-scripts";
+
 import "./globals.css";
 import "./designs.generated.css";
 
@@ -59,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed theme script, no user input */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + embedScript }} />
       </head>
       <body className="min-h-svh">{children}</body>
     </html>

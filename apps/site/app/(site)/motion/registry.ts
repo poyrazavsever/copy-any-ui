@@ -3,10 +3,13 @@ import { BACKGROUNDS } from "./background/patterns";
 import { BUTTONS } from "./button/patterns";
 import { CARDS } from "./card/patterns";
 import { CURSORS } from "./cursor/patterns";
+import { ENTRANCES } from "./entrance/patterns";
 import { HOVERS } from "./hover/patterns";
 import { LOADING } from "./loading/patterns";
+import { PATTERNS as SCROLLS } from "./scroll/patterns";
 import { STYLES } from "./styles/patterns";
 import { TEXTS } from "./text/patterns";
+import { TRANSITIONS } from "./transition/patterns";
 
 interface Pattern {
   slug: string;
@@ -16,8 +19,8 @@ interface Pattern {
 }
 
 /**
- * The topics whose demos work in a modal. Scroll, entrance and page-transition demos need the
- * page itself (its scroll, its first paint, its navigation), so they always open as a page.
+ * Every demo opens in the modal. Most render straight into it; the topics in FRAMED_TOPICS need
+ * a window of their own (its scroll, its first paint, a reload), so the modal frames their page.
  */
 export const MODAL_PATTERNS: Record<string, Pattern[]> = {
   button: BUTTONS,
@@ -28,4 +31,7 @@ export const MODAL_PATTERNS: Record<string, Pattern[]> = {
   background: BACKGROUNDS,
   cursor: CURSORS,
   styles: STYLES,
+  scroll: SCROLLS,
+  entrance: ENTRANCES,
+  transition: TRANSITIONS,
 };

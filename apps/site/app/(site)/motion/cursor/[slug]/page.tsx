@@ -27,7 +27,11 @@ async function CursorLabContent({ params }: Pick<PageProps<"/motion/cursor/[slug
   return (
     <div data-lab={slug} className="min-h-screen bg-background text-foreground">
       <header className="mx-auto max-w-4xl px-6 pt-16">
-        <a href="/motion" className="label text-muted-foreground hover:text-foreground">
+        <a
+          href="/motion"
+          data-lab-back
+          className="label text-muted-foreground hover:text-foreground"
+        >
           ← All motion
         </a>
         <h1 className="mt-2 font-heading text-4xl font-bold">{pattern.title}</h1>

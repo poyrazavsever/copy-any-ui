@@ -16,12 +16,15 @@ export function DemoModal({
   title,
   hint,
   href,
+  framed = false,
   children,
 }: {
   topic: string;
   title: string;
   hint: string;
   href: string;
+  /** The demo is its own page in a frame, with its own motion switcher. */
+  framed?: boolean;
   children: ReactNode;
 }) {
   const router = useRouter();
@@ -78,30 +81,32 @@ export function DemoModal({
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <fieldset
-              aria-label="Motion character"
-              className="flex gap-0.5 rounded-lg border border-white/10 bg-white/[0.03] p-0.5"
-            >
-              {(Object.keys(LAB_PRESETS) as LabPresetName[]).map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  aria-pressed={n === preset}
-                  onClick={() => {
-                    setPreset(n);
-                    setRun((r) => r + 1);
-                  }}
-                  className={cn(
-                    "label rounded-md px-2.5 py-1 transition-colors",
-                    n === preset
-                      ? "bg-white/10 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18)]"
-                      : "text-white/55 hover:text-white",
-                  )}
-                >
-                  {n}
-                </button>
-              ))}
-            </fieldset>
+            {!framed && (
+              <fieldset
+                aria-label="Motion character"
+                className="flex gap-0.5 rounded-lg border border-white/10 bg-white/[0.03] p-0.5"
+              >
+                {(Object.keys(LAB_PRESETS) as LabPresetName[]).map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    aria-pressed={n === preset}
+                    onClick={() => {
+                      setPreset(n);
+                      setRun((r) => r + 1);
+                    }}
+                    className={cn(
+                      "label rounded-md px-2.5 py-1 transition-colors",
+                      n === preset
+                        ? "bg-white/10 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18)]"
+                        : "text-white/55 hover:text-white",
+                    )}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </fieldset>
+            )}
             <a
               href={href}
               className="ml-auto grid size-8 place-items-center rounded-md border border-white/10 text-white/60 transition-colors hover:text-white"
@@ -122,7 +127,12 @@ export function DemoModal({
         </header>
         <div
           key={run}
-          className="relative min-h-0 flex-1 overflow-auto bg-background bg-[radial-gradient(circle,rgb(255_255_255/0.07)_1px,transparent_1.5px)] bg-[size:22px_22px]"
+          className={cn(
+            "relative min-h-0 flex-1 bg-background",
+            framed
+              ? "overflow-hidden"
+              : "overflow-auto bg-[radial-gradient(circle,rgb(255_255_255/0.07)_1px,transparent_1.5px)] bg-[size:22px_22px]",
+          )}
         >
           {children}
         </div>

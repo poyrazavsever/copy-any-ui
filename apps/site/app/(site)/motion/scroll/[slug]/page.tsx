@@ -35,7 +35,11 @@ async function LabPatternContent({ params }: Pick<PageProps<"/motion/scroll/[slu
   return (
     <div data-lab={slug} className="min-h-screen bg-background text-foreground">
       <header className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 break-words">
-        <a href="/motion" className="label text-muted-foreground hover:text-foreground">
+        <a
+          href="/motion"
+          data-lab-back
+          className="label text-muted-foreground hover:text-foreground"
+        >
           ← All motion
         </a>
         <h1 className="mt-2 font-heading text-5xl font-bold">{pattern.title}</h1>
