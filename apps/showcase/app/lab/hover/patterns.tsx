@@ -148,7 +148,7 @@ export const HOVERS: HoverPattern[] = [
           {PROJECTS.slice(0, 2).map((t, i) => (
             <a key={t} href={`#${t}`} data-probe={i === 0 ? "" : undefined} className="block">
               <HoverCaption
-                className="rounded-2xl"
+                radius="var(--radius-2xl)"
                 caption={
                   <span className="block bg-background/90 p-4 backdrop-blur">
                     <span className="block font-semibold">{t}</span>

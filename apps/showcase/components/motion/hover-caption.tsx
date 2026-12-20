@@ -1,12 +1,19 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /**
  * A picture whose caption slides up over its lower edge on hover, or while anything inside
  * has keyboard focus (or the link around it does). On touch screens, where nothing can hover, the caption is always
  * shown, so the words are never out of reach. Pure CSS.
+ *
+ * The corners are cut with clip-path, not overflow and border-radius: those clip the picture and the
+ * caption one at a time, and the picture then shows as a thin dark line around the caption's rounded
+ * corners. clip-path cuts the figure as one piece.
  */
 const css = `
-.drape-hover-caption { position: relative; overflow: clip; display: block; }
+.drape-hover-caption {
+  position: relative; display: block;
+  clip-path: inset(0 round var(--drape-hover-caption-radius, 0px));
+}
 .drape-hover-caption__text {
   position: absolute; inset: auto 0 0 0;
   transform: translateY(100%);
@@ -32,15 +39,21 @@ const css = `
 export function HoverCaption({
   children,
   caption,
+  radius = "0px",
   className = "",
 }: {
   children: ReactNode;
   /** The caption. Keep it short: a title and a line. */
   caption: ReactNode;
+  /** How round the corners are, as a CSS length, e.g. `var(--radius-2xl)`. */
+  radius?: string;
   className?: string;
 }) {
   return (
-    <figure className={`drape-hover-caption ${className}`}>
+    <figure
+      className={`drape-hover-caption ${className}`}
+      style={{ "--drape-hover-caption-radius": radius } as CSSProperties}
+    >
       <style href="drapeui-hover-caption" precedence="drapeui">
         {css}
       </style>
