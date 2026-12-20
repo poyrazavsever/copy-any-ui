@@ -14,7 +14,8 @@
     "test-text": "node scripts/test-text.mjs",
     "test-card": "node scripts/test-card.mjs",
     "test-background": "node scripts/test-background.mjs",
-    "test-transition": "node scripts/test-transition.mjs"
+    "test-transition": "node scripts/test-transition.mjs",
+    "test-cursor": "node scripts/test-cursor.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
