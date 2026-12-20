@@ -73,6 +73,103 @@ importers:
         specifier: ^5
         version: 5.9.3
 
+  apps/site:
+    dependencies:
+      '@base-ui/react':
+        specifier: ^1.10.0
+        version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@drapeui/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@fontsource-variable/figtree':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/fraunces':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource-variable/inter':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource-variable/jetbrains-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/manrope':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource-variable/nunito':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/nunito-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/outfit':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/quicksand':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/sora':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/source-code-pro':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource-variable/source-serif-4':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource-variable/space-grotesk':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/ibm-plex-mono':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource/space-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      class-variance-authority:
+        specifier: ^0.7.1
+        version: 0.7.1
+      cn:
+        specifier: ^0.5.2
+        version: 0.5.2
+      lucide-react:
+        specifier: ^1.94.0
+        version: 1.94.0(@types/react@19.3.4)(react@19.3.1)
+      next:
+        specifier: 16.5.3
+        version: 16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+      shadcn:
+        specifier: ^4.24.1
+        version: 4.24.1
+      tw-animate-css:
+        specifier: ^1.5.0
+        version: 1.5.0
+    devDependencies:
+      '@tailwindcss/turbopack':
+        specifier: 4.3.3
+        version: 4.3.3
+      '@types/node':
+        specifier: ^20.19.43
+        version: 20.19.43
+      '@types/react':
+        specifier: ^19.3.4
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.4)
+      tailwindcss:
+        specifier: 4.3.3
+        version: 4.3.3
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/cli:
     dependencies:
       '@drapeui/core':
@@ -431,6 +528,51 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
+
+  '@fontsource-variable/figtree@5.3.1':
+    resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
+
+  '@fontsource-variable/fraunces@5.3.2':
+    resolution: {integrity: sha512-OGyiJOTaae2Wf6PO26LGuXTAgZTV11gb0vqs+F6xpmk5OkUvnCArlIT//2yV78XgYGvrgDPUJzC4Gq9jdso7DQ==}
+
+  '@fontsource-variable/inter@5.3.2':
+    resolution: {integrity: sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==}
+
+  '@fontsource-variable/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
+
+  '@fontsource-variable/manrope@5.3.2':
+    resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
+
+  '@fontsource-variable/nunito-sans@5.3.1':
+    resolution: {integrity: sha512-5J/sDtwpJ9AnX70ztj6ZhzG+AI6rzjrLqBjGYp/A4qxrCbJiU93+J5I6piwvrD6q/lAc9x7aRUaLtJ4hlniDag==}
+
+  '@fontsource-variable/nunito@5.3.1':
+    resolution: {integrity: sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ==}
+
+  '@fontsource-variable/outfit@5.3.1':
+    resolution: {integrity: sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg==}
+
+  '@fontsource-variable/quicksand@5.3.1':
+    resolution: {integrity: sha512-R4VuDKT7ALVqiCb9NdKYklLvJMm/WKwYJSOOAvY4TC7N5cMLXUbV1JVdqLVsMg9dP/qW5J3HvvMYJbTEsHV2ng==}
+
+  '@fontsource-variable/sora@5.3.1':
+    resolution: {integrity: sha512-51uJPQjPEb8Laes5+iVksx/Zv4sLPbhkF+/d6W8AlD+bsdsEQIROdCd6o9Blt3RVxwtiUup3BdoJjjVips5LGA==}
+
+  '@fontsource-variable/source-code-pro@5.3.2':
+    resolution: {integrity: sha512-d5aBcYiBCGDznB0+IHHCr21nhSBNM21BlhP4oD4Bu1h9TotB2Cwma4YYC3kKp8tAZXh/siMZ/sseOBvTOGMBAQ==}
+
+  '@fontsource-variable/source-serif-4@5.3.2':
+    resolution: {integrity: sha512-Ln8jJcT7PsLnzDs2t3VdebJxi6VLGaRdHSpeuKq5rAj3i4hBLloJtC66t087eMi3SolETmmXKEh8XsmdmLopAg==}
+
+  '@fontsource-variable/space-grotesk@5.3.1':
+    resolution: {integrity: sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==}
+
+  '@fontsource/ibm-plex-mono@5.3.2':
+    resolution: {integrity: sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==}
+
+  '@fontsource/space-mono@5.3.1':
+    resolution: {integrity: sha512-9GvOsaKXmry6gyltiNRn9fziPrYSHnAL6icqdl5KSujwjFFLaaaBjjSpZHg93LLYeoO9CQTTGpq+BH/bTmifDw==}
 
   '@google/design.md@0.5.0':
     resolution: {integrity: sha512-h3cDO8dwNDVOV77lS9yV2MdQZhih42wR/u6w++ZztVuiSlRpFQUKdwamSbIfT2OldoimO+IyMxVKcDeEba5K0g==}
@@ -3212,6 +3354,36 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.13': {}
+
+  '@fontsource-variable/figtree@5.3.1': {}
+
+  '@fontsource-variable/fraunces@5.3.2': {}
+
+  '@fontsource-variable/inter@5.3.2': {}
+
+  '@fontsource-variable/jetbrains-mono@5.3.1': {}
+
+  '@fontsource-variable/manrope@5.3.2': {}
+
+  '@fontsource-variable/nunito-sans@5.3.1': {}
+
+  '@fontsource-variable/nunito@5.3.1': {}
+
+  '@fontsource-variable/outfit@5.3.1': {}
+
+  '@fontsource-variable/quicksand@5.3.1': {}
+
+  '@fontsource-variable/sora@5.3.1': {}
+
+  '@fontsource-variable/source-code-pro@5.3.2': {}
+
+  '@fontsource-variable/source-serif-4@5.3.2': {}
+
+  '@fontsource-variable/space-grotesk@5.3.1': {}
+
+  '@fontsource/ibm-plex-mono@5.3.2': {}
+
+  '@fontsource/space-mono@5.3.1': {}
 
   '@google/design.md@0.5.0':
     dependencies:

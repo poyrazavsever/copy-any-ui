@@ -1,0 +1,8 @@
+app/designs.generated.css
+lib/designs.generated.json
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+AGENTS.md
+CLAUDE.md

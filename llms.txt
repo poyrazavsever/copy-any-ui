@@ -36,5 +36,6 @@ Designs in `designs/<name>/DESIGN.md`: `citrus`, `dusk`, `harbor`, `ledger`, `me
 
 ## Optional
 
+- [drapeui.com](https://drapeui.com): the website, with every gallery design live in light and dark mode ([source](https://github.com/poyrazavsever/drapeui/blob/main/apps/site))
 - [Showcase app](https://github.com/poyrazavsever/drapeui/blob/main/apps/showcase): a shadcn/ui app CI builds with every design, plus the `/motion` recipe gallery
 - [Roadmap](https://github.com/poyrazavsever/drapeui/issues/36)

@@ -11,7 +11,12 @@
       "!**/test/fixtures",
       "!apps/showcase/components/ui",
       "!apps/showcase/lib",
-      "!apps/showcase/app/globals.css"
+      "!apps/showcase/app/globals.css",
+      "!apps/site/components/ui",
+      "!apps/site/public",
+      "!apps/site/lib/utils.ts",
+      "!apps/site/app/globals.css",
+      "!apps/site/app/designs.generated.css"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
