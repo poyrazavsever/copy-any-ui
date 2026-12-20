@@ -187,7 +187,218 @@
   animation-delay: calc(var(--drape-index, 0) * var(--dui-stagger));
 }
 
+/*
+ * The demo app's motion. A design's preset decides how far things travel and how hard a button
+ * squashes; its durations and easings come from the design itself. Each layout changes pages
+ * its own way.
+ */
+[data-motion="calm"] {
+  --dui-press-scale: 0.98;
+  --dui-enter-distance: 6px;
+  --dui-stagger: 35ms;
+  --dui-hover-lift: -1px;
+}
+[data-motion="lively"] {
+  --dui-press-scale: 0.95;
+  --dui-enter-distance: 12px;
+  --dui-stagger: 55ms;
+  --dui-hover-lift: -2px;
+}
+[data-motion="springy"] {
+  --dui-press-scale: 0.9;
+  --dui-enter-distance: 20px;
+  --dui-stagger: 75ms;
+  --dui-hover-lift: -4px;
+}
+
+[data-layout] .drape-page {
+  animation: drape-page-rise var(--dui-duration-slow) var(--dui-ease-out) both;
+}
+[data-layout="sidebar"] .drape-page {
+  animation-name: drape-page-slide;
+}
+[data-layout="bento"] .drape-page {
+  animation-name: drape-page-scale;
+  animation-timing-function: var(--dui-ease-spring);
+}
+[data-layout="editorial"] .drape-page {
+  animation-name: drape-page-fade;
+  animation-duration: calc(var(--dui-duration-slow) * 1.6);
+}
+[data-layout="terminal"] .drape-page {
+  animation: drape-page-wipe calc(var(--dui-duration-slow) * 1.2) steps(10, end) both;
+}
+@keyframes drape-page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--dui-enter-distance) * 1.5));
+  }
+}
+@keyframes drape-page-slide {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--dui-enter-distance) * 2));
+  }
+}
+@keyframes drape-page-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes drape-page-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drape-page-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* The sliding nav indicator, the swapped label and the toast ride the design's spring. */
+.drape-indicator {
+  transition-property: left, top, width, height;
+  transition-duration: var(--dui-duration-base);
+  transition-timing-function: var(--dui-ease-spring);
+}
+.drape-swap {
+  animation: drape-swap var(--dui-duration-base) var(--dui-ease-spring) both;
+}
+@keyframes drape-swap {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}
+.drape-toast {
+  animation: drape-toast var(--dui-duration-slow) var(--dui-ease-spring) both;
+}
+@keyframes drape-toast {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--dui-enter-distance) * 2)) scale(0.94);
+  }
+}
+
+/* Charts that build themselves when the page appears. */
+.drape-grow {
+  transform-origin: bottom;
+  animation: drape-grow var(--dui-duration-slow) var(--dui-ease-spring) both;
+  animation-delay: calc(var(--drape-index, 0) * var(--dui-stagger));
+}
+@keyframes drape-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+/* Drawn in screen pixels (the stroke doesn't scale), so the dash is longer than any chart. */
+.drape-draw {
+  stroke-dasharray: 4000;
+  animation: drape-draw calc(var(--dui-duration-slow) * 3) var(--dui-ease-in-out) both;
+}
+@keyframes drape-draw {
+  from {
+    stroke-dashoffset: 4000;
+  }
+}
+.drape-fade {
+  animation: drape-page-fade calc(var(--dui-duration-slow) * 3) ease-out both;
+}
+.drape-ring {
+  stroke-dasharray: var(--ring-value) 100;
+  animation: drape-ring calc(var(--dui-duration-slow) * 2.5) var(--dui-ease-out) both;
+}
+@keyframes drape-ring {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+.drape-blink {
+  animation: drape-blink 1.2s steps(2, jump-none) infinite;
+}
+@keyframes drape-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* A gallery thumbnail is a still picture of the app. */
+[data-still] *,
+[data-still] *::before,
+[data-still] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* A small panel opening in place: command palettes, popovers. */
+.drape-pop {
+  animation: drape-pop var(--dui-duration-base, 160ms) var(--dui-ease-base, ease-out) both;
+}
+@keyframes drape-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+/* Sorbet: things spring in and overshoot a little. */
+.sorbet-bounce {
+  animation: sorbet-bounce 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes sorbet-bounce {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* Dusk's player: the progress bar runs the length of the song, the equalizer bounces. */
+.dusk-progress {
+  width: 0;
+  animation: dusk-progress linear forwards;
+}
+@keyframes dusk-progress {
+  to {
+    width: 100%;
+  }
+}
+.dusk-eq {
+  height: 30%;
+  animation: dusk-eq 0.9s ease-in-out infinite alternate;
+}
+@keyframes dusk-eq {
+  0% {
+    height: 25%;
+  }
+  50% {
+    height: 100%;
+  }
+  100% {
+    height: 45%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-layout] .drape-page,
+  .drape-swap,
+  .drape-toast,
+  .drape-grow,
+  .drape-draw,
+  .drape-ring,
+  .drape-blink,
+  .drape-pop,
+  .sorbet-bounce {
+    animation: none;
+  }
+  .drape-indicator {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion],
   :root,
   [data-design] {
     --dui-enter-distance: 0px;

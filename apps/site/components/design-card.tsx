@@ -1,25 +1,21 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { DemoApp } from "@/components/demo-app";
+import { previewLabel } from "@/lib/design-layouts";
 import type { Design } from "@/lib/designs";
 
-/** A small sample of real components wearing one design, for the gallery grid. */
-export function DesignSample({ design, mode }: { design: Design; mode: "light" | "dark" }) {
+/**
+ * A still picture of the demo app wearing one design, in its own layout and its own mode. The app
+ * is laid out at desktop width and zoomed down, so the thumbnail shows what a visitor gets.
+ */
+export function DesignThumb({ design }: { design: Design }) {
   return (
-    <div data-design={design.name} className={`${mode} bg-background p-5 text-foreground`}>
-      <div className="flex items-center gap-2">
-        <Badge>New</Badge>
-        <Badge variant="secondary">{design.motion.preset}</Badge>
-      </div>
-      <p className="mt-3 font-heading text-xl font-semibold">{design.title}</p>
-      <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{design.description}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Button size="sm" tabIndex={-1}>
-          Get started
-        </Button>
-        <Button size="sm" variant="outline" tabIndex={-1}>
-          Docs
-        </Button>
+    <div className="relative aspect-[16/10] overflow-hidden rounded-lg" inert>
+      <div
+        data-design={design.name}
+        className={`${design.base} absolute inset-0 bg-background`}
+        style={{ zoom: 0.4 }}
+      >
+        <DemoApp design={design.name} static />
       </div>
     </div>
   );
@@ -32,14 +28,12 @@ export function DesignCard({ design }: { design: Design }) {
       href={`/designs/${design.name}`}
       className="group block overflow-hidden rounded-xl border border-white/10 bg-white/[0.025] p-1.5 transition-[border-color,background-color] hover:border-white/25 hover:bg-white/[0.04] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
     >
-      <div className="pointer-events-none grid grid-cols-2 overflow-hidden rounded-lg" aria-hidden>
-        <DesignSample design={design} mode="light" />
-        <DesignSample design={design} mode="dark" />
-      </div>
+      <DesignThumb design={design} />
       <div className="flex items-center gap-3 px-3 pt-3 pb-2">
         <div className="min-w-0 flex-1">
           <p className="text-[15px] text-white">{design.title}</p>
           <p className="label truncate text-white/45">
+            {previewLabel(design.name)} ·{" "}
             {[design.fonts.heading ?? design.fonts.sans, design.fonts.sans]
               .filter((f, i, a) => f && a.indexOf(f) === i)
               .join(" + ")}

@@ -1,4 +1,3 @@
-import { DemoApp } from "@/components/demo-app";
 import { DesignSwitcher } from "@/components/design-switcher";
 import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { ScrollScale } from "@/components/motion/scroll-scale";
@@ -54,9 +53,7 @@ export function Showcase() {
               description,
               swatches,
             }))}
-          >
-            <DemoApp />
-          </DesignSwitcher>
+          />
         </ScrollScale>
       </div>
       <style href="drapeui-site-signal" precedence="drapeui">{`

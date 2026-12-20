@@ -83,7 +83,7 @@ async function DesignContent({ params }: Pick<PageProps<"/designs/[name]">, "par
               {design.base === mode ? " · as designed" : " · derived"}
             </figcaption>
             <div data-design={design.name} className={`${mode} overflow-hidden rounded-lg`}>
-              <DemoApp />
+              <DemoApp design={design.name} />
             </div>
           </figure>
         ))}

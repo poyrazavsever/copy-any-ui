@@ -2,9 +2,11 @@
 
 import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
+import { previewLabel } from "@/lib/design-layouts";
 import type { Design } from "@/lib/designs";
 import { cn } from "@/lib/utils";
+import { DemoApp } from "./demo-app";
 import { CommandButton } from "./landing/command-button";
 import { NavPill } from "./motion/nav-pill";
 
@@ -12,16 +14,15 @@ type Choice = Pick<Design, "name" | "title" | "description" | "swatches">;
 
 /**
  * The same app, wearing whichever design is picked. Every design's theme is already on the
- * page, scoped to `[data-design]`, so switching is only an attribute change.
+ * page, scoped to `[data-design]`, so switching is only an attribute change; the preview also
+ * changes layout to suit the design.
  */
 export function DesignSwitcher({
   designs,
   initial = "harbor",
-  children,
 }: {
   designs: Choice[];
   initial?: string;
-  children: ReactNode;
 }) {
   const [name, setName] = useState(initial);
   const [dark, setDark] = useState(false);
@@ -81,11 +82,11 @@ export function DesignSwitcher({
             <span className="size-2.5 rounded-full bg-white/15" />
             <span className="size-2.5 rounded-full bg-white/15" />
             <span className="label ml-3 truncate text-white/40 normal-case tracking-normal">
-              localhost:3000 · wearing {current.title}
+              localhost:3000 · wearing {current.title} · {previewLabel(name).toLowerCase()}
             </span>
           </div>
           <div key={name} data-design={name} className={dark ? "dark" : "light"}>
-            {children}
+            <DemoApp design={name} />
           </div>
         </div>
       </div>
