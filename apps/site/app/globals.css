@@ -343,6 +343,27 @@
   }
 }
 
+/* The motion page's dock: its topic list rises out of the bar, the topic name swaps in. */
+.dock-open {
+  transform-origin: bottom center;
+  animation: dock-open 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes dock-open {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+.dock-swap {
+  animation: dock-swap 260ms ease-out both;
+}
+@keyframes dock-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
 /* Sorbet: things spring in and overshoot a little. */
 .sorbet-bounce {
   animation: sorbet-bounce 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -389,7 +410,9 @@
   .drape-ring,
   .drape-blink,
   .drape-pop,
-  .sorbet-bounce {
+  .sorbet-bounce,
+  .dock-open,
+  .dock-swap {
     animation: none;
   }
   .drape-indicator {

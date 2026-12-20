@@ -72,6 +72,6 @@ on Dribbble (2026-12-20); take the style, never copy the shot.
 
 ## 4. Motion pages
 
-- [ ] A floating bottom bar on the recipes pages, like a phone's tab bar: jump to a category,
-      back to the top.
+- [x] A floating bottom bar on the recipes pages, like a phone's tab bar: jump to a category,
+      back to the top. (`app/(site)/motion/motion-dock.tsx`; done)
 - [ ] More recipes and live demos, a few at a time.

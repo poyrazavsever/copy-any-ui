@@ -4,6 +4,7 @@ import { PixelField } from "@/components/landing/pixel-field";
 import { ArrowNudge } from "@/components/motion/arrow-nudge";
 import { EnterLines } from "@/components/motion/enter-lines";
 import { RecipeLink } from "@/components/recipe-link";
+import { MotionDock } from "./motion-dock";
 import { TOPICS } from "./topics";
 
 export const metadata: Metadata = {
@@ -103,6 +104,9 @@ export default function MotionIndex() {
           </section>
         ))}
       </div>
+      <MotionDock
+        topics={topics.map((t) => ({ key: t.key, name: t.name, count: t.items.length }))}
+      />
     </div>
   );
 }
