@@ -1,12 +1,20 @@
 import type { ReactNode } from "react";
 import { Aurora } from "@/components/motion/aurora";
 import { Beams } from "@/components/motion/beams";
+import { Blueprint } from "@/components/motion/blueprint";
+import { CheckerWave } from "@/components/motion/checker-wave";
+import { Constellation } from "@/components/motion/constellation";
+import { Contours } from "@/components/motion/contours";
+import { DitherGradient } from "@/components/motion/dither-gradient";
 import { DotGlow } from "@/components/motion/dot-glow";
+import { DotRipple } from "@/components/motion/dot-ripple";
 import { Grain } from "@/components/motion/grain";
 import { GridPattern } from "@/components/motion/grid-pattern";
+import { Halftone } from "@/components/motion/halftone";
 import { MeshGradient } from "@/components/motion/mesh-gradient";
 import { Particles } from "@/components/motion/particles";
 import { PerspectiveGrid } from "@/components/motion/perspective-grid";
+import { Stripes } from "@/components/motion/stripes";
 import { Waves } from "@/components/motion/waves";
 
 export interface BackgroundPattern {
@@ -173,5 +181,58 @@ export const BACKGROUNDS: BackgroundPattern[] = [
         `}</style>
       </>
     ),
+  },
+  {
+    slug: "dot-ripple",
+    title: "Dots that ripple from the pointer",
+    hint: "Move the mouse across the section, or tap it: rings run outward through the dot grid, swelling and tinting the dots they pass. Left alone, a ring starts by itself now and then.",
+    render: () => hero(<DotRipple accent={VIVID[0]} />),
+  },
+  {
+    slug: "stripes",
+    title: "Diagonal stripes sliding by",
+    hint: "Thin diagonal lines slide slowly sideways around the edges, like a work-in-progress sign. The middle is cleared, so the paragraph sits on a calm patch.",
+    render: () => hero(<Stripes gap={12} speed="3s" />),
+  },
+  {
+    slug: "contours",
+    title: "Contour lines that drift",
+    hint: "Rings of a hiking map sit around the corners, every fifth one heavier. Each hill drifts and turns very slowly on its own loop, so the map seems to shift under the page.",
+    render: () => hero(<Contours />),
+  },
+  {
+    slug: "blueprint",
+    title: "A blueprint with a scanning line",
+    hint: "Drafting paper with a fine and a coarse grid and two drawn parts in the corners. A scanner line sweeps slowly from top to bottom, leaving a short wash behind it. Switch the theme: the paper turns navy.",
+    render: () => hero(<Blueprint />),
+  },
+  {
+    slug: "halftone",
+    title: "A halftone print that breathes",
+    hint: "Dots, large where the colour is strong and shrinking to nothing where it fades, like a printed poster. The light that sizes them circles slowly round the corners; the middle stays clear.",
+    render: () => hero(<Halftone color="oklch(0.62 0.2 285 / 0.5)" />),
+  },
+  {
+    slug: "checker-wave",
+    title: "A wave through a checkerboard",
+    hint: "Each square shrinks, turns and grows a moment after its neighbour, so a diagonal swell crosses the board corner to corner, again and again.",
+    render: () => hero(<CheckerWave />),
+  },
+  {
+    slug: "constellation",
+    title: "Constellations that redraw themselves",
+    hint: "Points sway around their homes, each joined to its two nearest. As they sway, links fade out and new ones fade in. Scroll it out of view: it stops drawing.",
+    render: () => (
+      <>
+        {hero(<Constellation />)}
+        <div className="h-[140vh]" aria-hidden />
+      </>
+    ),
+  },
+  {
+    slug: "dither",
+    title: "A dithered gradient",
+    hint: "Two colours spread from slowly drifting pools, drawn with an ordered dither instead of smooth blending, so the fade is a fine even texture with no banding, like an early computer screen.",
+    render: () => hero(<DitherGradient colors={[VIVID[0], VIVID[3]]} opacity={0.5} />),
   },
 ];

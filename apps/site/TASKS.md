@@ -137,14 +137,14 @@ infographics, accordions, icons, many more loaders, more text effects and backgr
 
 | Topic key | Name | Demos | Status |
 |---|---|---|---|
-| loaders | Loaders | ~14 | in progress |
-| popup | Popups and popovers | ~12 | in progress |
-| dropdown | Dropdowns and menus | ~10 | in progress |
-| slider | Sliders and carousels | ~12 | in progress |
-| progress | Progress | ~10 | in progress |
-| table | Tables | ~8 | todo |
-| infographic | Infographics | ~10 | todo |
-| accordion | Accordions | ~8 | todo |
-| icon | Animated icons | ~12 | todo |
-| text, background | More text effects and patterns | ~16 | todo |
+| loaders | Loaders | 14 | in review |
+| popup | Popups and popovers | 12 | in review |
+| dropdown | Dropdowns and menus | 10 | in review |
+| slider | Sliders and carousels | 12 | in review |
+| progress | Progress | 10 | in review |
+| table | Tables | 9 | in review |
+| infographic | Infographics | 10 | in review |
+| accordion | Accordions | 9 | in review |
+| icon | Animated icons | 13 | in review |
+| text, background | More text effects and patterns | 17 | in review |
 

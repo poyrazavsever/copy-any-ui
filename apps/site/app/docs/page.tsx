@@ -121,7 +121,7 @@ export default function DocsHome() {
         <Card
           href="/designs"
           title="Designs"
-          text="Eleven ready designs, live in light and dark."
+          text="Fifty ready designs, live in light and dark."
           art={<IconGrid />}
         />
         <Card

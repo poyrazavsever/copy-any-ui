@@ -5,14 +5,30 @@ import { GradientText } from "@/components/motion/gradient-text";
 import { Marquee } from "@/components/motion/marquee";
 import { OutlineFill } from "@/components/motion/outline-fill";
 import { PlaceholderCycle } from "@/components/motion/placeholder-cycle";
+import { PressStretch } from "@/components/motion/press-stretch";
 import { ReadMore } from "@/components/motion/read-more";
 import { RotatingWords } from "@/components/motion/rotating-words";
 import { Scramble } from "@/components/motion/scramble";
+import { ScrollRead } from "@/components/motion/scroll-read";
 import { Shine } from "@/components/motion/shine";
 import { SplitReveal } from "@/components/motion/split-reveal";
 import { Typewriter } from "@/components/motion/typewriter";
+import { WaveLetters } from "@/components/motion/wave-letters";
 import { WeightWave } from "@/components/motion/weight-wave";
-import { ANSWER, CounterDemo, MorphDemo, PriceDemo, ShiftingWordsBad, StreamDemo } from "./demos";
+import { WordTicker } from "@/components/motion/word-ticker";
+import {
+  ANSWER,
+  BendWordDemo,
+  CounterDemo,
+  FlapBoardDemo,
+  HighlightLinesDemo,
+  MorphDemo,
+  PriceDemo,
+  ScatterDemo,
+  ShiftingWordsBad,
+  StreamDemo,
+  TypeChipsDemo,
+} from "./demos";
 
 export interface TextPattern {
   slug: string;
@@ -33,6 +49,19 @@ const stage = (children: ReactNode, align = "content-center") => (
 
 const h = "font-heading text-5xl font-bold tracking-tight";
 const LOGOS = ["Northwind", "Acme", "Globex", "Initech", "Umbrella", "Hooli", "Stark", "Wayne"];
+
+const TEAM = [
+  { name: "Selin Aydın", role: "Type and layout" },
+  { name: "Mateo Ruiz", role: "Motion" },
+  { name: "Ines Kowal", role: "Research" },
+];
+
+const ESSAY = [
+  "The studio is quietest at eight in the morning, before the kettle and the first call. That is when most of the real decisions get made: which screen to cut, which word to keep, which animation is doing a job and which one is only showing off.",
+  "We used to argue about motion as if it were decoration. A fade here, a bounce there, added at the end when the build was nearly done. It always felt bolted on, because it was. Nobody could say why a panel took four hundred milliseconds instead of two hundred.",
+  "Now we start with timing the way we start with type. Three durations, three curves, written down before the first component exists. A calm product gets slow, soft easing. A playful one gets a little overshoot. The rest follows.",
+  "The surprising part is how much less motion we ship. When every movement has to answer for itself, most of them quietly leave. What remains is small: a menu that grows from its button, a list that settles, a number that rolls. You notice it only when it is gone.",
+];
 
 export const TEXTS: TextPattern[] = [
   {
@@ -337,5 +366,115 @@ export const TEXTS: TextPattern[] = [
           ))}
         </h2>,
       ),
+  },
+  {
+    slug: "split-flap",
+    title: "Board that flips to new words",
+    hint: "Watch the departures board, or press Next departures: every cell flips through a few letters before landing, the top half falling over the bottom, and the change ripples across each row from the left.",
+    render: () => stage(<FlapBoardDemo />),
+  },
+  {
+    slug: "highlight-lines",
+    title: "Highlighter blocks behind each line",
+    hint: "Press Replay: a solid block wipes in from the left behind each line, one after another, and the words settle onto it just behind the wipe. The line breaks are set by hand, not by the browser.",
+    render: () => stage(<HighlightLinesDemo />),
+  },
+  {
+    slug: "wave-letters",
+    title: "Letters ride a wave on hover",
+    hint: "Rest on a name, or Tab to it: its letters bob on a wave that runs through the word. Leave and the wave calms down instead of snapping flat.",
+    render: () =>
+      stage(
+        <div
+          data-probe
+          data-text="Selin Aydın"
+          className="grid w-full max-w-xl gap-1 overflow-hidden rounded-3xl bg-[oklch(0.6_0.19_25)] p-4 text-[oklch(0.98_0.01_25)] sm:p-8"
+        >
+          {TEAM.map((m) => (
+            <a
+              key={m.name}
+              href={`#${m.name.split(" ")[0].toLowerCase()}`}
+              className="flex flex-wrap items-baseline justify-between gap-x-4 rounded-xl px-3 py-3 outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+            >
+              <WaveLetters text={m.name} className="font-serif text-4xl sm:text-5xl" />
+              <span className="text-sm opacity-80">{m.role}</span>
+            </a>
+          ))}
+        </div>,
+      ),
+  },
+  {
+    slug: "read-fade",
+    title: "Words brighten as you read",
+    hint: "Scroll inside the box: words below the reading line are faint and brighten as they rise to it, and lines that scroll past the top dim again, so your eye stays on the band you're reading.",
+    render: () =>
+      stage(
+        <div data-probe className="w-full max-w-xl">
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Notes from the studio · 3 min read
+          </p>
+          <ScrollRead
+            label="Notes from the studio"
+            paragraphs={ESSAY}
+            className="h-80 rounded-2xl border bg-card px-6 pb-40 text-lg leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-xl [&_p+p]:mt-5 [&_p:first-child]:pt-6"
+          />
+        </div>,
+        "content-start",
+      ),
+  },
+  {
+    slug: "bend",
+    title: "A word that bends in 3D",
+    hint: "Move the mouse over the word: the letters away from the pointer curl back like a strip of paper, one way above the middle and the other below. On a phone, press Curl it.",
+    render: () => stage(<BendWordDemo />),
+  },
+  {
+    slug: "press-stretch",
+    title: "Squashes while you hold it",
+    hint: "Press and hold the button, or hold Space on it: the letters turn heavy and squat, starting under your finger and spreading out. Let go and they spring back past their shape and settle. The button never changes size.",
+    render: () =>
+      stage(
+        <div className="grid justify-items-center gap-4 text-center">
+          <PressStretch
+            data-probe
+            text="Hold me"
+            className="rounded-full bg-primary px-10 py-5 font-heading text-5xl tracking-tight text-primary-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring/50 sm:px-14 sm:text-7xl"
+          />
+          <p className="text-sm text-muted-foreground">
+            Press and hold. Let go to watch it spring.
+          </p>
+        </div>,
+      ),
+  },
+  {
+    slug: "scatter",
+    title: "Letters scatter and come back",
+    hint: "Rest on the big word, or press Scatter: each letter flies off on its own path, spinning a little, and drops back into place a beat later.",
+    render: () => stage(<ScatterDemo />),
+  },
+  {
+    slug: "word-ticker",
+    title: "A tape of words that ticks along",
+    hint: "Watch the words on the right: they tick up one at a time like a reel, with the one before and after showing faintly and the edges fading out. Rest on it and it holds.",
+    render: () =>
+      stage(
+        <p
+          data-probe
+          data-text="Send invoices to clients"
+          className="flex flex-wrap items-center justify-center gap-x-4 font-heading text-3xl font-bold tracking-tight sm:text-5xl"
+        >
+          <span>Send invoices to</span>
+          <WordTicker
+            words={["clients", "tenants", "suppliers", "your accountant", "the studio"]}
+            className="text-primary"
+          />
+        </p>,
+      ),
+  },
+  {
+    slug: "type-chips",
+    title: "Chips pop into a typed sentence",
+    hint: "Watch the bio type itself out: when the typing reaches a company, a person, a file or a date, a chip pops in whole with a small spring. Type again replays it; the lines never reflow.",
+    render: () => stage(<TypeChipsDemo />),
   },
 ];
