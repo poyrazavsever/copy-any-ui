@@ -142,3 +142,7 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 | [Route progress](recipes/transition/route-progress.md) | transition | A thin bar across the top while the next page loads, that never flashes for fast pages. |
 | [Slide tabs](recipes/transition/slide-tabs.md) | transition | Tabs whose panel slides in from the side of the tab you picked, with an underline that glides along. |
 | [View transition](recipes/transition/view-transition.md) | transition | Page changes that crossfade, slide the way you're going, grow a picture into the next page, or open from the click. |
+| [Click spark](recipes/cursor/click-spark.md) | cursor | A small burst of lines from the point you click, cleaned up as soon as it has played. |
+| [Cursor follower](recipes/cursor/cursor-follower.md) | cursor | A soft ring that trails the pointer, grows over what you can click, and can say "View"; the real cursor stays. |
+| [Image trail](recipes/cursor/image-trail.md) | cursor | Pictures drop along the pointer's path across a hero and fade a moment later. |
+| [Reveal lens](recipes/cursor/reveal-lens.md) | cursor | A circle around the pointer shows a second layer underneath, with a button that shows all of it. |
