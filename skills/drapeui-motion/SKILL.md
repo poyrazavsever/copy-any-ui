@@ -146,3 +146,8 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 | [Cursor follower](recipes/cursor/cursor-follower.md) | cursor | A soft ring that trails the pointer, grows over what you can click, and can say "View"; the real cursor stays. |
 | [Image trail](recipes/cursor/image-trail.md) | cursor | Pictures drop along the pointer's path across a hero and fade a moment later. |
 | [Reveal lens](recipes/cursor/reveal-lens.md) | cursor | A circle around the pointer shows a second layer underneath, with a button that shows all of it. |
+| [Delayed spinner](recipes/loading/delayed-spinner.md) | loading | A spinner that shows only when a wait is long enough to need one, and then stays long enough to be seen. |
+| [Field error](recipes/loading/field-error.md) | loading | A field that gives one short shake and slides its message open underneath, tied to the input for screen readers. |
+| [Progress bar](recipes/loading/progress-bar.md) | loading | A bar that glides between uneven progress reports, and turns indeterminate when the amount isn't known. |
+| [State swap](recipes/loading/state-swap.md) | loading | Content that changes between loading, done, empty and failed without anything jumping. |
+| [Toaster](recipes/loading/toaster.md) | loading | Short messages that slide up in the corner, wait while you read them, and leave on their own. |

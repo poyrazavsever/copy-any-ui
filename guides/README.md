@@ -21,8 +21,9 @@ Every pattern in a guide was **built and tested**, not just described. Each carr
 | [Backgrounds](background.md) | drifting colour, a colour mesh, grain, fading grids, dots that light up around the pointer, light along lines, drifting particles, waves, a perspective floor, and two ways it goes wrong |
 | [Page transitions](transition.md) | crossfades, pages that slide the way you go, a picture that grows into the next page, a circle from the click, a wipe, a loading bar, sliding tab panels, and two ways it goes wrong |
 | [Cursors](cursor.md) | a ring that follows the pointer, cursor labels, click sparks, a picture trail, a reveal lens, and two ways it goes wrong |
+| [Loading and state](loading.md) | spinners that wait, skeletons, progress, state changes, optimistic updates, toasts, field errors, and two ways it goes wrong |
 
-More are on the way, one topic at a time: loading states, and motion styles.
+More are on the way, one topic at a time: motion styles.
 
 ## How patterns are tested
 
@@ -53,6 +54,7 @@ pnpm --filter @drapeui/showcase test-text              # text: time to readable,
 pnpm --filter @drapeui/showcase test-background        # backgrounds: text contrast over motion, reduced motion, off-screen work
 pnpm --filter @drapeui/showcase test-transition        # page transitions: duration, morphs, lost clicks, focus, direction, loading bar
 pnpm --filter @drapeui/showcase test-cursor            # cursors: lag, clicks through, touch, clean-up, reduced motion
+pnpm --filter @drapeui/showcase test-loading           # loading and state: spinner time, steadiness, jumps, toasts, errors
 ```
 
 Automated checks can't judge feel. Every guide is also looked at by a person in all three motion characters before its verdicts are written.
