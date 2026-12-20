@@ -42,6 +42,8 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 | Blur and scale | subtle or none | moderate | playful |
 | Good recipes | split reveal (words), reveal on scroll, spotlight card, noise | counters, shimmer, tilt, stagger | magnetic, ripple, letters, float |
 
+The exact values, and the three playing the same screen side by side, are in the [motion styles guide](../../guides/styles.md).
+
 ## Recipes
 
 | Recipe | Category | What it does |
