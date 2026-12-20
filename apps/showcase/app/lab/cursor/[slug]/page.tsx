@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LabFallback } from "../../fallback";
 import { MotionSwitcher } from "../../motion-switcher";
 import { CURSORS } from "../patterns";
 
@@ -7,7 +9,15 @@ export function generateStaticParams() {
 }
 
 /** One cursor pattern on its own page. */
-export default async function CursorLab({ params }: PageProps<"/lab/cursor/[slug]">) {
+export default function CursorLab({ params }: PageProps<"/lab/cursor/[slug]">) {
+  return (
+    <Suspense fallback={<LabFallback />}>
+      <CursorLabContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CursorLabContent({ params }: Pick<PageProps<"/lab/cursor/[slug]">, "params">) {
   const { slug } = await params;
   const pattern = CURSORS.find((p) => p.slug === slug);
   if (!pattern) notFound();

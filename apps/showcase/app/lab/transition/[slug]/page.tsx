@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LabFallback } from "../../fallback";
 import { MotionSwitcher } from "../../motion-switcher";
 import { TRANSITIONS } from "../patterns";
 
@@ -7,7 +9,17 @@ export function generateStaticParams() {
 }
 
 /** One page transition pattern on its own page. */
-export default async function TransitionLab({ params }: PageProps<"/lab/transition/[slug]">) {
+export default function TransitionLab({ params }: PageProps<"/lab/transition/[slug]">) {
+  return (
+    <Suspense fallback={<LabFallback />}>
+      <TransitionLabContent params={params} />
+    </Suspense>
+  );
+}
+
+async function TransitionLabContent({
+  params,
+}: Pick<PageProps<"/lab/transition/[slug]">, "params">) {
   const { slug } = await params;
   const pattern = TRANSITIONS.find((p) => p.slug === slug);
   if (!pattern) notFound();

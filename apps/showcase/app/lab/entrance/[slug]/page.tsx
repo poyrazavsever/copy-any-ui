@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LabFallback } from "../../fallback";
 import { LAB_PRESETS, type LabPresetName, presetCss } from "../../motion-presets";
 import { ENTRANCES } from "../patterns";
 import { Replay } from "../replay";
@@ -22,7 +24,15 @@ const switchCss = (Object.keys(LAB_PRESETS) as LabPresetName[])
   .join("");
 
 /** One entrance on its own page. */
-export default async function EntranceLab({ params }: PageProps<"/lab/entrance/[slug]">) {
+export default function EntranceLab({ params }: PageProps<"/lab/entrance/[slug]">) {
+  return (
+    <Suspense fallback={<LabFallback />}>
+      <EntranceLabContent params={params} />
+    </Suspense>
+  );
+}
+
+async function EntranceLabContent({ params }: Pick<PageProps<"/lab/entrance/[slug]">, "params">) {
   const { slug } = await params;
   const pattern = ENTRANCES.find((p) => p.slug === slug);
   if (!pattern) notFound();

@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LabFallback } from "../../fallback";
 import { MotionSwitcher } from "../../motion-switcher";
 import { HOVERS } from "../patterns";
 
@@ -7,7 +9,15 @@ export function generateStaticParams() {
 }
 
 /** One hover pattern on its own page. */
-export default async function HoverLab({ params }: PageProps<"/lab/hover/[slug]">) {
+export default function HoverLab({ params }: PageProps<"/lab/hover/[slug]">) {
+  return (
+    <Suspense fallback={<LabFallback />}>
+      <HoverLabContent params={params} />
+    </Suspense>
+  );
+}
+
+async function HoverLabContent({ params }: Pick<PageProps<"/lab/hover/[slug]">, "params">) {
   const { slug } = await params;
   const pattern = HOVERS.find((p) => p.slug === slug);
   if (!pattern) notFound();

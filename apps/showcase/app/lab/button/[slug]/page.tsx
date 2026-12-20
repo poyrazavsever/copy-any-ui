@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LabFallback } from "../../fallback";
 import { MotionSwitcher } from "../../motion-switcher";
 import { BUTTONS } from "../patterns";
 
@@ -7,7 +9,15 @@ export function generateStaticParams() {
 }
 
 /** One button pattern on its own page. */
-export default async function ButtonLab({ params }: PageProps<"/lab/button/[slug]">) {
+export default function ButtonLab({ params }: PageProps<"/lab/button/[slug]">) {
+  return (
+    <Suspense fallback={<LabFallback />}>
+      <ButtonLabContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ButtonLabContent({ params }: Pick<PageProps<"/lab/button/[slug]">, "params">) {
   const { slug } = await params;
   const pattern = BUTTONS.find((p) => p.slug === slug);
   if (!pattern) notFound();

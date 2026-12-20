@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LabFallback } from "../../fallback";
 import { MotionSwitcher } from "../../motion-switcher";
 import { LOADING } from "../patterns";
 
@@ -7,7 +9,15 @@ export function generateStaticParams() {
 }
 
 /** One loading or state pattern on its own page. */
-export default async function LoadingLab({ params }: PageProps<"/lab/loading/[slug]">) {
+export default function LoadingLab({ params }: PageProps<"/lab/loading/[slug]">) {
+  return (
+    <Suspense fallback={<LabFallback />}>
+      <LoadingLabContent params={params} />
+    </Suspense>
+  );
+}
+
+async function LoadingLabContent({ params }: Pick<PageProps<"/lab/loading/[slug]">, "params">) {
   const { slug } = await params;
   const pattern = LOADING.find((p) => p.slug === slug);
   if (!pattern) notFound();
