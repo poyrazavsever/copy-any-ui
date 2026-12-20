@@ -60,3 +60,5 @@ pnpm --filter @drapeui/showcase test-styles            # motion styles: overshoo
 ```
 
 Automated checks can't judge feel. Every guide is also looked at by a person in all three motion characters before its verdicts are written.
+
+Every lab page is listed at `/lab`, and `/lab/review` steps through all of them in one frame, with a way to mark the ones that look wrong.
