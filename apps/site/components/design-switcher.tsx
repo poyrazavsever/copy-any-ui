@@ -19,7 +19,7 @@ type Choice = Pick<Design, "name" | "title" | "description" | "swatches">;
  */
 export function DesignSwitcher({
   designs,
-  initial = "harbor",
+  initial = "kern",
 }: {
   designs: Choice[];
   initial?: string;
