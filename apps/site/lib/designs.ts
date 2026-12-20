@@ -11,8 +11,36 @@ export interface Design {
   swatches: Array<{ key: string; light: string | null; dark: string | null }>;
 }
 
+/** The owner's picks, shown first everywhere in this order; the rest follow alphabetically. */
+const FEATURED = [
+  "kern",
+  "bezier",
+  "cassette",
+  "chime",
+  "chorus",
+  "dispatch",
+  "fernleaf",
+  "gouache",
+  "joinery",
+  "parcel",
+  "orbit",
+  "ribbon",
+  "splitflap",
+  "strata",
+  "tally",
+  "voltage",
+  "viaduct",
+];
+
+const rank = (name: string) => {
+  const i = FEATURED.indexOf(name);
+  return i === -1 ? FEATURED.length : i;
+};
+
 /** Every design in `designs/`, read from the file scripts/build-designs.mjs writes. */
-export const designs = data as Design[];
+export const designs = (data as Design[])
+  .slice()
+  .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
 
 export function getDesign(name: string): Design | undefined {
   return designs.find((d) => d.name === name);
