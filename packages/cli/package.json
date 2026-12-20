@@ -1,6 +1,6 @@
 {
   "name": "drapeui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Drape any design over your app. Apply a DESIGN.md to a shadcn/ui project in one command.",
   "license": "MIT",
   "type": "module",
