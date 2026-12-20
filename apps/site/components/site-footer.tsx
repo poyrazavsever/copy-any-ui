@@ -79,13 +79,13 @@ export function SiteFooter() {
       <div className="px-3 pt-16 [container-type:inline-size] sm:px-5">
         <div className="group flex items-center justify-between pb-[0.26em] text-[calc(100cqw/4.12)] leading-[0.9] font-medium tracking-[-0.06em] [--outline-color:rgb(255_255_255/0.3)] [--outline-fill:var(--brand)]">
           <OutlineMark className="size-[0.82em] shrink-0" />
-          <OutlineFill href={REPO} className="[--outline-fill:#fff]">
+          <OutlineFill href={REPO} className="[--outline-bg:var(--ink)] [--outline-fill:#fff]">
             drapeui
           </OutlineFill>
         </div>
       </div>
       <style href="drapeui-site-footer" precedence="drapeui">{`
-        @media (hover: hover) { .group:hover .drape-outline::after { clip-path: inset(0 0 0 0); } }
+        @media (hover: hover) { .group:hover .drape-outline::after { clip-path: inset(-0.4em -0.1em); } }
       `}</style>
     </footer>
   );
