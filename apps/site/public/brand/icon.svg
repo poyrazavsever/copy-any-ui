@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>drapeui icon</title>
+  <defs>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="230"/></clipPath>
+
+    <radialGradient id="bg" cx="45%" cy="18%" r="95%">
+      <stop offset="0" stop-color="#4FA8FF"/>
+      <stop offset=".5" stop-color="#1E6BF0"/>
+      <stop offset="1" stop-color="#1340C4"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="body" cx="36%" cy="26%" r="85%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#FBFDFF"/>
+      <stop offset=".85" stop-color="#E4F1FF"/>
+      <stop offset="1" stop-color="#C6DFFF"/>
+    </radialGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".5" stop-color="#3B7BE8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3B7BE8" stop-opacity=".30"/>
+    </linearGradient>
+    <linearGradient id="rightShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset=".6" stop-color="#3B7BE8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3B7BE8" stop-opacity=".16"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+
+    <!-- Drape: a sheet held up at the top, tip curling right like a flame; three even hem waves -->
+    <path id="drape" d="M500 188
+      C592 184 652 142 716 86
+      C702 164 726 216 756 266
+      C808 350 828 446 828 548
+      V760
+      C828 806 790 830 752 806
+      C716 784 684 786 662 818
+      C634 858 584 858 556 818
+      C534 788 490 788 468 818
+      C440 858 390 858 362 818
+      C340 786 308 784 272 806
+      C234 830 196 806 196 760
+      V548
+      C196 348 314 198 500 188Z"/>
+    <clipPath id="clipDrape"><use href="#drape"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+
+    <!-- soft shadow cast on the tile -->
+    <use href="#drape" fill="#06123F" opacity=".42" filter="url(#shadow)" transform="translate(0 36)"/>
+
+    <!-- body -->
+    <use href="#drape" fill="url(#body)"/>
+    <g clip-path="url(#clipDrape)">
+      <rect width="1024" height="1024" fill="url(#belly)"/>
+      <rect width="1024" height="1024" fill="url(#rightShade)"/>
+      <!-- main highlight -->
+      <ellipse cx="372" cy="322" rx="150" ry="88" fill="#fff" opacity=".95" filter="url(#soft)" transform="rotate(-28 372 322)"/>
+      <!-- highlight running up the curl -->
+      <path d="M560 210C620 196 668 166 704 128" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".9" filter="url(#soft2)"/>
+      <!-- inner rim light on the left edge -->
+      <path d="M232 760V560C232 420 300 300 420 248" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".7" filter="url(#soft2)"/>
+    </g>
+
+    <!-- eyes: a little larger, glancing up toward the curl -->
+    <g>
+      <ellipse cx="430" cy="566" rx="54" ry="82" fill="#0B1640"/>
+      <ellipse cx="614" cy="566" rx="54" ry="82" fill="#0B1640"/>
+      <ellipse cx="450" cy="528" rx="17" ry="22" fill="#fff"/>
+      <ellipse cx="634" cy="528" rx="17" ry="22" fill="#fff"/>
+      <circle cx="414" cy="600" r="7" fill="#fff" opacity=".55"/>
+      <circle cx="598" cy="600" r="7" fill="#fff" opacity=".55"/>
+    </g>
+
+    <rect width="1024" height="1024" fill="url(#sheen)"/>
+  </g>
+  <!-- hairline so the tile holds its edge on white and on blue -->
+  <rect x="3" y="3" width="1018" height="1018" rx="228" fill="none" stroke="#0B1640" stroke-opacity=".08" stroke-width="6"/>
+</svg>

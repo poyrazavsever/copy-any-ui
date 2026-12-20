@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+import { designs } from "@/lib/designs";
+import { DOC_PAGES } from "@/lib/docs-nav";
+import { TOPICS } from "./(site)/motion/topics";
+
+const base = "https://drapeui.com";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: base, priority: 1 },
+    { url: `${base}/designs`, priority: 0.9 },
+    { url: `${base}/motion`, priority: 0.9 },
+    { url: `${base}/docs`, priority: 0.8 },
+    ...DOC_PAGES.map((p) => ({ url: `${base}${p.href}`, priority: 0.7 })),
+    ...designs.map((d) => ({ url: `${base}/designs/${d.name}`, priority: 0.7 })),
+    ...TOPICS.flatMap((t) =>
+      t.items
+        .filter((i) => !i.anti)
+        .map((i) => ({ url: `${base}/motion/${t.key}/${i.slug}`, priority: 0.5 })),
+    ),
+  ];
+}

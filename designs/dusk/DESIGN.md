@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Dusk
-description: A dark interface in deep violet, lit by warm amber buttons and a lavender glow.
+description: A dark interface in deep violet, with warm amber buttons and lavender highlights.
 colors:
   canvas: "#17131F"
   surface: "#211B2C"
@@ -61,7 +61,7 @@ components:
     height: 40px
     padding: 0 18px
     typography: "{typography.label}"
-    shadow: 0 6px 20px rgba(242, 165, 65, 0.25)
+    shadow: 0 1px 2px rgba(8, 4, 16, 0.4)
   button-secondary:
     backgroundColor: "{colors.surface-soft}"
     textColor: "{colors.ink}"
@@ -106,7 +106,7 @@ Spacious, with content on raised violet cards.
 
 ## Elevation & Depth
 
-Glowing. Cards sit on deep shadows; the amber button gives off a warm glow.
+Deep. Cards sit on soft, dark shadows; buttons stay flat, with no glow.
 
 ## Shapes
 

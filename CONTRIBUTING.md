@@ -36,7 +36,7 @@ pnpm install
 
 ```
 packages/   libraries and the CLI
-apps/       the showcase app designs are tried on
+apps/       the showcase app designs are tried on, and the drapeui.com site
 designs/    community design gallery
 assets/     brand files
 ```

@@ -1,0 +1,94 @@
+"use client";
+
+import { type CSSProperties, useEffect, useRef } from "react";
+
+/**
+ * A line that draws itself as the reader scrolls, its tip staying level with the middle of
+ * the screen: a route between milestones, an underline, a signature. CSS scroll-driven
+ * animation of `stroke-dashoffset`. Without support, without JavaScript, or with reduced
+ * motion, the whole line is shown.
+ *
+ * The SVG stretches to fill its box and keeps an even stroke (`non-scaling-stroke`). That
+ * combination breaks `pathLength`: dashes are measured on screen, so a dash "the length
+ * of the path" draws as a few broken pieces. So the line's on-screen length is measured
+ * once, and again whenever the box resizes.
+ */
+const css = `
+.drape-draw-path path { fill: none; stroke: currentColor; stroke-linecap: round; }
+.drape-draw-path[data-measured] path { stroke-dasharray: var(--draw-len) var(--draw-len); }
+@keyframes drape-draw-path {
+  from { stroke-dashoffset: var(--draw-len); }
+  to { stroke-dashoffset: 0; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drape-draw-path[data-measured] path {
+      animation: drape-draw-path auto linear both;
+      animation-timeline: --drape-draw;
+      animation-range: var(--draw-range, cover 50vh cover calc(100% - 50vh));
+    }
+    .drape-draw-path { view-timeline-name: --drape-draw; }
+  }
+}
+`;
+
+interface DrawPathProps {
+  /** The SVG path data. */
+  d: string;
+  /** The SVG viewBox the path is drawn in. */
+  viewBox: string;
+  /** Stroke width in screen pixels, whatever the SVG's size. */
+  width?: number;
+  className?: string;
+  /**
+   * When to draw. The default keeps the tip level with the middle of the screen; for a
+   * short underline try "entry 100% cover 50%".
+   */
+  range?: string;
+  style?: CSSProperties;
+}
+
+export function DrawPath({ d, viewBox, width = 3, className = "", range, style }: DrawPathProps) {
+  const svg = useRef<SVGSVGElement>(null);
+  const path = useRef<SVGPathElement>(null);
+
+  useEffect(() => {
+    const box = svg.current;
+    const line = path.current;
+    if (!box || !line) return;
+    const measure = () => {
+      const m = line.getScreenCTM();
+      if (!m) return;
+      const total = line.getTotalLength();
+      let length = 0;
+      let prev: DOMPoint | null = null;
+      for (let i = 0; i <= 200; i++) {
+        const p = line.getPointAtLength((total * i) / 200).matrixTransform(m);
+        if (prev) length += Math.hypot(p.x - prev.x, p.y - prev.y);
+        prev = p;
+      }
+      box.style.setProperty("--draw-len", `${Math.ceil(length) + 2}px`);
+      box.setAttribute("data-measured", "");
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <svg
+      ref={svg}
+      aria-hidden
+      viewBox={viewBox}
+      preserveAspectRatio="none"
+      className={`drape-draw-path ${className}`}
+      style={{ ...(range ? { "--draw-range": range } : {}), ...style } as CSSProperties}
+    >
+      <style href="drapeui-draw-path" precedence="drapeui">
+        {css}
+      </style>
+      <path ref={path} d={d} strokeWidth={width} vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}

@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/poyrazavsever/drapeui/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/poyrazavsever/drapeui/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://www.npmjs.com/package/drapeui"><img alt="npm" src="https://img.shields.io/npm/v/drapeui?color=1E6BF0"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1E6BF0"></a>
   <a href="https://github.com/poyrazavsever/drapeui/labels/good%20first%20issue"><img alt="Good first issues" src="https://img.shields.io/github/issues/poyrazavsever/drapeui/good%20first%20issue?label=good%20first%20issues&color=5CDFD5"></a>
 </p>
@@ -19,14 +20,11 @@
   <sub>Same app, same components, one command each. <a href="assets/demo/before-after.mp4">Watch in full quality</a></sub>
 </p>
 
-Found a design you love? drapeui reads its `DESIGN.md` and dresses your shadcn/ui app in it: colours for light and dark mode, corner radius, motion and fonts. One command, and your app looks the part.
+Found a design you love? drapeui reads its `DESIGN.md` and dresses your shadcn/ui app in it: colours for light and dark mode, corner radius, motion and fonts. One command, and your app looks the part. Try every design live at **[drapeui.com](https://drapeui.com)**.
 
 ```sh
 npx drapeui apply harbor
 ```
-
-> [!NOTE]
-> drapeui is heading for its first release, and the `drapeui` package isn't on npm yet. Until it is, run the CLI from a clone: `pnpm install && pnpm build`, then `node packages/cli/dist/cli.mjs apply harbor`. Follow [the v0.1 roadmap](https://github.com/poyrazavsever/drapeui/issues/36) to see what's left, or pick something up.
 
 ## Apply a design
 

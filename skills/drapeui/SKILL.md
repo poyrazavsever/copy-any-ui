@@ -1,6 +1,6 @@
 ---
 name: drapeui
-description: Restyle a shadcn/ui + Tailwind CSS v4 app from a DESIGN.md with the drapeui CLI, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a drapeui gallery design (citrus, dusk, harbor, ledger, meadow, nightshift, notebook, paper, slate, sorbet, terminal), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine").
+description: Restyle a shadcn/ui + Tailwind CSS v4 app from a DESIGN.md with the drapeui CLI, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a drapeui gallery design (bezier, blockprint, brass, broadsheet, cassette, chime, chorus, citrus, dewpoint, dispatch, docket, dusk, fernleaf, fieldbook, folio, frost, gauge, gouache, harbor, joinery, kern, larch, lattice, ledger, marginalia, meadow, murmur, nightshift, notebook, orbit, paper, parcel, potluck, ribbon, rolodex, roster, rsvp, scatter, slate, sorbet, splitflap, sprout, strata, sundown, tally, terminal, tidepool, tumbler, viaduct, voltage), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine").
 ---
 
 # drapeui
@@ -95,15 +95,55 @@ Would drape Terminal over app/globals.css
 
 | Name | Look |
 | --- | --- |
+| `bezier` | Vector-tool 404: white paper, pale grey fills, anchors and handles left showing, one selection blue |
+| `blockprint` | Neobrutalist warm grey paper, thick black outlines, hard shadows, flat colour blocks, serif numbers |
+| `brass` | Dark checkout windows in charcoal and pale gold, wide-tracked mono labels, hairline rules |
+| `broadsheet` | Newspaper front page: newsprint, huge serif masthead, justified columns, drop cap |
+| `cassette` | Warm cream-and-orange music section, drawn cassette with spinning reels, soft serif |
+| `chime` | Calm light-grey dev-tool notices: compact white toasts, dot-matrix progress glyphs, blue pills |
+| `chorus` | Customer stories on pale stone: greyscale portrait tiles, one tangerine highlight, white quote card |
 | `citrus` | Bold black and electric lime, thick outlines, hard offset shadows, pill buttons |
+| `dewpoint` | Warm habit-coach hero on oat paper: chunky grotesque, lilac and chocolate stripes, springy |
+| `dispatch` | Editorial journal in black and white: heavy condensed caps, square corners, tall cover cards |
+| `docket` | Lavender-white week calendar: pastel event blocks with thick colour bars, red now-line |
 | `dusk` | Dark deep violet with warm amber buttons and deep shadows |
+| `fernleaf` | Plain desktop settings window over fern fronds: white panel, grey controls, coral touches |
+| `fieldbook` | Botanist's survey ledger on parchment: typewriter labels, copperplate script, faded maps |
+| `folio` | Small-press showcase: condensed italic serif titles, mono labels, painted landscape |
+| `frost` | Dark glassmorphism in graphite, frosted panels with light edges, periwinkle accent |
+| `gauge` | Pixel-retro instruments: grey modules, dot-matrix numerals, hairline dials, one red pip |
+| `gouache` | Painted seaside behind frosted paper: cream and deep sea blue, soft serif, ochre details |
+| `harbor` | Calm and sea-washed, deep navy ink, a single coral accent |
+| `joinery` | Gallery-white furniture store: geometric sans wordmark, pale spec sheet, one black button |
+| `kern` | Dark type-tool hero: near-black grid, white grotesk, thin red guide lines, mono readouts |
+| `larch` | Airy pricing over a drawn landscape: grey two-tone headlines, hairline plan columns |
+| `lattice` | Quiet dark personal page: dim headings, hairline rows, violet activity grid |
 | `ledger` | Bright and polished for finance; navy type, violet-blue actions, soft wide shadows. Inspired by Stripe |
+| `marginalia` | Dark grained notes-agent hero: bookish serif, one ember word, source nodes wired to text |
 | `meadow` | Warm oat paper, sage green actions, gentle shadows |
+| `murmur` | FAQ as a chat thread: dark grey question bubbles, answers typing out in deep orange |
 | `nightshift` | Focused dark UI for product teams, graphite and soft indigo, compact. Inspired by Linear |
 | `notebook` | Quiet and document-first, warm greys, flat. Inspired by Notion |
+| `orbit` | White studio hero: restrained grotesk, tiny black pill, spiral of photo thumbnails |
 | `paper` | Editorial serif on cream, oxblood accent, square corners, flat |
+| `parcel` | Warm off-white waitlist page: tight grotesk, kraft cardboard boxes, springy |
+| `potluck` | Cream page in a sunflower frame: warm serif headline with round mascots, chunky pills |
+| `ribbon` | Hushed writing app: warm white, light serif headline, black pills, typewriter |
+| `rolodex` | Paper-white onboarding: literary serif, plain grotesk, one ember line carrying data |
+| `roster` | Dark team section: a column of large names, the one you point at lights up with a portrait |
+| `rsvp` | White events panel on a motion-blurred backdrop: calendar-tile dates, soft blue pills |
+| `scatter` | Photo-print wall in near-black and bone: white-bordered squares on a curved wall |
 | `slate` | Neutral business UI, cool greys and a confident blue |
 | `sorbet` | Playful pastels, raspberry buttons, big friendly curves |
+| `splitflap` | Departure board at midnight: black, white dot-matrix characters, one amber row |
+| `sprout` | Bright savings app: bold geometric sans, leaf-green panel, dot patterns, springy |
+| `strata` | Infrastructure story wall: square solid-colour cards, letters drawn in thin lines |
+| `sundown` | 80s automotive: warm near-black and sand, burnt orange, wide geometric type, pinstripes |
+| `tally` | Invoice in cool paper greys: chunky white date block, sharp mono numerals, red stamp |
 | `terminal` | Crisp dark monospace, phosphor green, dense |
+| `tidepool` | Dark bento of teal tiles, one big number and a cyan or green chart per tile |
+| `tumbler` | Charcoal timer widget on pale grey: blurred number wheel, round humanist digits, green pill |
+| `viaduct` | Engraved footer: warm paper, sepia ink, old-style serif, stone viaduct |
+| `voltage` | Near-black chart showcase with one electric lime: bars, funnels and radars that draw in |
 
 Each one is at `https://github.com/poyrazavsever/drapeui/tree/main/designs/<name>`. They make good starting points for a custom DESIGN.md.
