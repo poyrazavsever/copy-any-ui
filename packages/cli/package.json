@@ -2,13 +2,6 @@
   "name": "drapeui",
   "version": "0.1.0",
   "description": "Drape any design over your app. Apply a DESIGN.md to a shadcn/ui project in one command.",
-  "license": "MIT",
-  "type": "module",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/poyrazavsever/drapeui.git",
-    "directory": "packages/cli"
-  },
   "keywords": [
     "design-md",
     "shadcn",
@@ -17,6 +10,15 @@
     "design-tokens",
     "cli"
   ],
+  "homepage": "https://github.com/poyrazavsever/drapeui#readme",
+  "bugs": "https://github.com/poyrazavsever/drapeui/issues",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/poyrazavsever/drapeui.git",
+    "directory": "packages/cli"
+  },
   "files": [
     "dist"
   ],
