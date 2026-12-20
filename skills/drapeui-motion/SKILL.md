@@ -139,3 +139,6 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 | [Particles](recipes/background/particles.md) | background | Small dots drifting slowly behind a section, with faint lines between close ones; it stops when out of view. |
 | [Perspective grid](recipes/background/perspective-grid.md) | background | A floor of grid lines stretching to the horizon and gliding slowly toward you. |
 | [Waves](recipes/background/waves.md) | background | Three layers of waves rolling slowly along the bottom of a section, each at its own speed. |
+| [Route progress](recipes/transition/route-progress.md) | transition | A thin bar across the top while the next page loads, that never flashes for fast pages. |
+| [Slide tabs](recipes/transition/slide-tabs.md) | transition | Tabs whose panel slides in from the side of the tab you picked, with an underline that glides along. |
+| [View transition](recipes/transition/view-transition.md) | transition | Page changes that crossfade, slide the way you're going, grow a picture into the next page, or open from the click. |
