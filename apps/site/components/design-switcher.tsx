@@ -5,7 +5,8 @@ import Link from "next/link";
 import { type ReactNode, useState } from "react";
 import type { Design } from "@/lib/designs";
 import { cn } from "@/lib/utils";
-import { CopyCommand } from "./copy-command";
+import { CommandButton } from "./landing/command-button";
+import { NavPill } from "./motion/nav-pill";
 
 type Choice = Pick<Design, "name" | "title" | "description" | "swatches">;
 
@@ -27,68 +28,73 @@ export function DesignSwitcher({
   const current = designs.find((d) => d.name === name) ?? designs[0];
 
   return (
-    <div className="grid grid-cols-1 gap-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <div role="radiogroup" aria-label="Design" className="flex flex-wrap gap-1.5">
+    <div className="grid grid-cols-1 gap-4">
+      <div className="mx-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-white/10 bg-white/[0.03] p-1 [scrollbar-width:none]">
+        <NavPill className="flex shrink-0 gap-0.5">
           {designs.map((d) => {
             const on = d.name === name;
             const bg = d.swatches.find((s) => s.key === "background")?.light;
             const primary = d.swatches.find((s) => s.key === "primary")?.light;
             return (
-              // biome-ignore lint/a11y/useSemanticElements: a styled radio group of buttons
               <button
                 key={d.name}
                 type="button"
-                role="radio"
-                aria-checked={on}
+                aria-pressed={on}
                 onClick={() => setName(d.name)}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors",
+                  "label relative inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 whitespace-nowrap transition-colors",
                   on
-                    ? "border-foreground bg-foreground text-background"
-                    : "bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground",
+                    ? "bg-white/10 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18)]"
+                    : "text-white/55 hover:text-white",
                 )}
               >
                 <span
                   aria-hidden
-                  className="size-3.5 rounded-full ring-1 ring-black/10"
+                  className={cn(
+                    "size-2.5 rounded-full ring-1 ring-black/20 transition-shadow",
+                    on && "shadow-[0_0_0_3px_rgb(255_255_255/0.12)]",
+                  )}
                   style={{ background: `linear-gradient(135deg, ${bg} 50%, ${primary} 50%)` }}
                 />
                 {d.title}
               </button>
             );
           })}
-        </div>
+        </NavPill>
+        <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-white/10" />
         <button
           type="button"
           onClick={() => setDark((v) => !v)}
           aria-pressed={dark}
-          className="ml-auto inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          aria-label={dark ? "Showing dark mode" : "Showing light mode"}
+          className="label inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-white/60 transition-colors hover:text-white"
         >
           {dark ? <Moon className="size-3.5" /> : <Sun className="size-3.5" />}
           {dark ? "Dark" : "Light"}
         </button>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border bg-card shadow-[0_30px_80px_-30px_rgb(11_22_64/0.35)]">
-        <div className="flex items-center gap-2 border-b bg-muted/60 px-4 py-2.5">
-          <span className="size-2.5 rounded-full bg-foreground/15" />
-          <span className="size-2.5 rounded-full bg-foreground/15" />
-          <span className="size-2.5 rounded-full bg-foreground/15" />
-          <span className="ml-3 truncate font-mono text-xs text-muted-foreground">
-            localhost:3000 · {current.title}
-          </span>
-        </div>
-        <div key={name} data-design={name} className={dark ? "dark" : "light"}>
-          {children}
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-1.5 shadow-[0_40px_120px_-40px_rgb(86_175_248/0.45)]">
+        <div className="overflow-hidden rounded-xl">
+          <div className="flex items-center gap-2 bg-[#0b1020] px-4 py-2.5">
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="label ml-3 truncate text-white/40 normal-case tracking-normal">
+              localhost:3000 · wearing {current.title}
+            </span>
+          </div>
+          <div key={name} data-design={name} className={dark ? "dark" : "light"}>
+            {children}
+          </div>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <CopyCommand command={`npx drapeui apply ${name}`} className="min-w-0 flex-1 sm:max-w-md" />
-        <p className="text-sm text-muted-foreground">
+      <div className="flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:text-left">
+        <CommandButton command={`npx drapeui apply ${name}`} />
+        <p className="max-w-md text-sm text-white/50">
           {current.description}{" "}
-          <Link href={`/designs/${name}`} className="text-foreground underline underline-offset-4">
+          <Link href={`/designs/${name}`} className="text-white underline underline-offset-4">
             See {current.title}
           </Link>
         </p>

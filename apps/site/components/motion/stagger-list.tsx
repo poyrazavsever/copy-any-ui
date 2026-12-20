@@ -1,0 +1,105 @@
+"use client";
+
+import {
+  Children,
+  type CSSProperties,
+  isValidElement,
+  type ReactNode,
+  useEffect,
+  useRef,
+} from "react";
+
+/**
+ * A list or grid whose items enter one after another when it scrolls into view.
+ * Each child is wrapped in an item (`li` for lists, `div` otherwise) that carries its index.
+ */
+const css = `
+.drape-stagger-list > .drape-stagger-item {
+  transition:
+    opacity var(--dui-duration-slow, 420ms) var(--dui-ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform var(--dui-duration-slow, 420ms) var(--dui-ease-spring, cubic-bezier(0.2, 0.8, 0.2, 1));
+  transition-delay: calc(min(var(--i), var(--stagger-cap, 12)) * var(--stagger-step, var(--dui-stagger, 40ms)));
+}
+.drape-stagger-list[data-pending]:not([data-shown]) > .drape-stagger-item {
+  opacity: 0;
+  transform: translateY(var(--stagger-distance, 12px)) scale(var(--stagger-scale, 0.96));
+}
+@media (prefers-reduced-motion: reduce) {
+  .drape-stagger-list[data-pending]:not([data-shown]) > .drape-stagger-item {
+    opacity: 1;
+    transform: none;
+  }
+}
+`;
+
+interface StaggerListProps {
+  children: ReactNode;
+  as?: "ul" | "ol" | "div";
+  className?: string;
+  itemClassName?: string;
+  /** Time between items. Defaults to `--dui-stagger`. */
+  stagger?: string;
+  /** How far below its place each item starts, e.g. "12px". */
+  distance?: string;
+  /** Scale each item starts at. 1 for none. */
+  scale?: number;
+}
+
+export function StaggerList({
+  children,
+  as: Tag = "div",
+  className = "",
+  itemClassName = "",
+  stagger,
+  distance,
+  scale,
+}: StaggerListProps) {
+  // One ref type that fits whichever list tag is chosen.
+  const ref = useRef<HTMLDivElement & HTMLUListElement & HTMLOListElement>(null);
+  const Item = Tag === "div" ? "div" : "li";
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const show = () => el.setAttribute("data-shown", "");
+    if (typeof IntersectionObserver === "undefined") return show();
+    // Hidden only once the script runs, and never when already on screen: the list stays
+    // readable if JavaScript is slow, fails or is off.
+    if (el.getBoundingClientRect().top < window.innerHeight) return show();
+    el.setAttribute("data-pending", "");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          show();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const style = {
+    ...(stagger ? { "--stagger-step": stagger } : {}),
+    ...(distance ? { "--stagger-distance": distance } : {}),
+    ...(scale !== undefined ? { "--stagger-scale": scale } : {}),
+  } as CSSProperties;
+
+  return (
+    <Tag ref={ref} className={`drape-stagger-list ${className}`} style={style}>
+      <style href="drapeui-stagger-list" precedence="drapeui">
+        {css}
+      </style>
+      {Children.toArray(children).map((child, i) => (
+        <Item
+          key={isValidElement(child) ? child.key : i}
+          className={`drape-stagger-item ${itemClassName}`}
+          style={{ "--i": i } as CSSProperties}
+        >
+          {child}
+        </Item>
+      ))}
+    </Tag>
+  );
+}

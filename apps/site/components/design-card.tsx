@@ -30,16 +30,16 @@ export function DesignCard({ design }: { design: Design }) {
   return (
     <Link
       href={`/designs/${design.name}`}
-      className="group block overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-lg focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+      className="group block overflow-hidden rounded-xl border border-white/10 bg-white/[0.025] p-1.5 transition-[border-color,background-color] hover:border-white/25 hover:bg-white/[0.04] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
     >
-      <div className="pointer-events-none grid grid-cols-2 border-b" aria-hidden>
+      <div className="pointer-events-none grid grid-cols-2 overflow-hidden rounded-lg" aria-hidden>
         <DesignSample design={design} mode="light" />
         <DesignSample design={design} mode="dark" />
       </div>
-      <div className="flex items-center gap-3 px-4 py-3">
+      <div className="flex items-center gap-3 px-3 pt-3 pb-2">
         <div className="min-w-0 flex-1">
-          <p className="font-medium">{design.title}</p>
-          <p className="truncate text-xs text-muted-foreground">
+          <p className="text-[15px] text-white">{design.title}</p>
+          <p className="label truncate text-white/45">
             {[design.fonts.heading ?? design.fonts.sans, design.fonts.sans]
               .filter((f, i, a) => f && a.indexOf(f) === i)
               .join(" + ")}
@@ -49,7 +49,7 @@ export function DesignCard({ design }: { design: Design }) {
           {swatches.map((c) => (
             <span
               key={c.token}
-              className="size-4 rounded-full ring-2 ring-card"
+              className="size-4 rounded-full ring-2 ring-[var(--ink)]"
               style={{ background: c.hex }}
             />
           ))}

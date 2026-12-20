@@ -1,0 +1,50 @@
+import type { ReactNode } from "react";
+
+/**
+ * An image that slowly pushes in inside its frame when the pointer rests on it, or when
+ * the link around it, or any link in its card, has keyboard focus. Optionally it starts in black and white and
+ * colours in. The frame clips, so the layout never moves. Pure CSS; only on devices that
+ * can hover, so touch screens show the image as it is.
+ */
+const css = `
+.drape-hover-zoom { overflow: clip; display: block; border-radius: inherit; }
+.drape-hover-zoom > * {
+  display: block;
+  transition:
+    transform calc(var(--dui-duration-slow, 320ms) * 2) var(--dui-ease-out, ease-out),
+    filter calc(var(--dui-duration-slow, 320ms) * 2) var(--dui-ease-out, ease-out);
+}
+.drape-hover-zoom[data-mono] > * { filter: grayscale(1); }
+@media (hover: hover) {
+  :hover > .drape-hover-zoom > *, .drape-hover-zoom:hover > * { transform: scale(var(--zoom, 1.06)); filter: none; }
+}
+/* Keyboard focus on the link around it, or on a link elsewhere in the same card. */
+:focus-visible > .drape-hover-zoom > *, :has(:focus-visible) > .drape-hover-zoom > * { transform: scale(var(--zoom, 1.06)); filter: none; }
+@media (hover: none) {
+  .drape-hover-zoom[data-mono] > * { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drape-hover-zoom > * { transition: filter var(--dui-duration-base, 200ms); }
+  :hover > .drape-hover-zoom > *, .drape-hover-zoom:hover > *, :focus-visible > .drape-hover-zoom > *, :has(:focus-visible) > .drape-hover-zoom > * { transform: none; }
+}
+`;
+
+export function HoverZoom({
+  children,
+  mono = false,
+  className = "",
+}: {
+  children: ReactNode;
+  /** Start in black and white and colour in on hover. Always in colour on touch screens. */
+  mono?: boolean;
+  className?: string;
+}) {
+  return (
+    <span data-mono={mono || undefined} className={`drape-hover-zoom ${className}`}>
+      <style href="drapeui-hover-zoom" precedence="drapeui">
+        {css}
+      </style>
+      {children}
+    </span>
+  );
+}

@@ -1,282 +1,161 @@
+import {
+  Blend,
+  Box,
+  Braces,
+  Contrast,
+  FileCode2,
+  Layers,
+  type LucideIcon,
+  MousePointer2,
+  Palette,
+  Sparkles,
+  SquareTerminal,
+  Type,
+  Wand2,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CopyCommand } from "@/components/copy-command";
-import { REPO } from "@/lib/designs";
+import { Cube, Gauge, Globe, IconGrid, Spring, Terminal } from "@/components/docs/line-art";
+import { EnterLines } from "@/components/motion/enter-lines";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Get started",
+  title: "Docs",
   description:
-    "Apply a DESIGN.md to your shadcn/ui app: requirements, commands, where designs come from, how tokens map to variables, and how to set up your coding agent.",
+    "Apply a DESIGN.md to your shadcn/ui app: install, apply, preview and undo, every command, how tokens map, and how to set up your coding agent.",
 };
 
-const toc = [
-  { id: "requirements", label: "Requirements" },
-  { id: "apply", label: "Apply a design" },
-  { id: "check", label: "Look first, undo" },
-  { id: "commands", label: "Commands" },
-  { id: "mapping", label: "How tokens map" },
-  { id: "lint", label: "Check a DESIGN.md" },
-  { id: "agents", label: "With your agent" },
-  { id: "library", label: "Use the library" },
+// The faint icons behind the title, placed by hand on a loose grid.
+const pattern: Array<{ icon: LucideIcon; x: number; y: number }> = [
+  { icon: Palette, x: 5, y: 22 },
+  { icon: Layers, x: 16, y: 10 },
+  { icon: FileCode2, x: 28, y: 20 },
+  { icon: Contrast, x: 40, y: 8 },
+  { icon: Box, x: 52, y: 18 },
+  { icon: SquareTerminal, x: 64, y: 8 },
+  { icon: Type, x: 76, y: 20 },
+  { icon: Sparkles, x: 88, y: 9 },
+  { icon: Braces, x: 96, y: 26 },
+  { icon: Blend, x: 6, y: 62 },
+  { icon: MousePointer2, x: 94, y: 66 },
+  { icon: Wand2, x: 12, y: 96 },
 ];
 
-const commands = [
-  ["drapeui apply <design>", "Apply a gallery design, a file or a URL"],
-  ["--dry-run", "Show the change without writing it"],
-  ["--explain", "Say where every value came from and what was adjusted"],
-  ["--fonts <loader>", "fontsource (the default), google or none"],
-  ["--no-install", "Print the font install command instead of running it"],
-  ["drapeui undo", "Restore the stylesheet from before the last apply"],
-  ["drapeui undo --list", "Show what drapeui has changed"],
-  ["drapeui lint <design>", "Check a DESIGN.md and list its problems"],
-];
-
-const mapping = [
-  ["canvas, background", "--background"],
-  ["ink, foreground, text", "--foreground, --card-foreground, …"],
-  ["primary, on-primary", "--primary, --primary-foreground"],
-  ["surface-soft, canvas-soft", "--secondary, --muted, --accent"],
-  ["ink-muted, muted", "--muted-foreground"],
-  ["hairline, border", "--border, --input"],
-  ["error, danger", "--destructive"],
-  ["rounded.md, button-primary.rounded", "--radius"],
-  ["motion.*", "transition defaults, --dui-*, drape-* utilities"],
-  ["typography.*.fontFamily", "--font-sans, --font-heading, --font-mono"],
-];
-
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Card({
+  href,
+  title,
+  text,
+  art,
+  className,
+}: {
+  href: string;
+  title: string;
+  text: string;
+  art: ReactNode;
+  className?: string;
+}) {
   return (
-    <section id={id} className="scroll-mt-20 border-t pt-10 first:border-t-0 first:pt-0">
-      <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
-      <div className="mt-4 grid grid-cols-1 gap-4 text-muted-foreground [&_code]:font-mono [&_code]:text-[0.9em] [&_code]:text-foreground [&_strong]:text-foreground">
-        {children}
+    <Link
+      href={href}
+      className={cn(
+        "group relative flex min-h-64 flex-col overflow-hidden rounded-xl border bg-background p-5 transition-[border-color,box-shadow] hover:border-foreground/20 hover:shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] focus-visible:outline-2 focus-visible:outline-ring",
+        className,
+      )}
+    >
+      <p className="font-medium">{title}</p>
+      <p className="mt-0.5 max-w-sm text-sm text-muted-foreground">{text}</p>
+      <div className="mt-6 flex flex-1 items-end justify-center text-foreground/45 transition-colors group-hover:text-foreground/70">
+        <div className="h-36 w-full max-w-xs">{art}</div>
       </div>
-    </section>
+    </Link>
   );
 }
 
-function Table({ head, rows }: { head: [string, string]; rows: string[][] }) {
+export default function DocsHome() {
   return (
-    <div className="overflow-x-auto rounded-xl border">
-      <table className="w-full text-left text-sm">
-        <thead className="bg-muted/60 text-foreground">
-          <tr>
-            {head.map((h) => (
-              <th key={h} className="px-4 py-2.5 font-medium">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([a, b]) => (
-            <tr key={a} className="border-t">
-              <td className="px-4 py-2.5 font-mono text-[0.85em] whitespace-nowrap text-foreground">
-                {a}
-              </td>
-              <td className="px-4 py-2.5">{b}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-const libraryExample = `import { loadDesign, mapToShadcn, renderShadcnCss, resolveDesign } from "@drapeui/core";
-
-const { content } = await loadDesign("harbor");
-const design = resolveDesign(content);
-const css = renderShadcnCss(mapToShadcn(design.system));`;
-
-export default function DocsPage() {
-  return (
-    <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 grid-cols-1 lg:grid-cols-[12rem_minmax(0,1fr)]">
-      <aside className="hidden lg:block">
-        <nav aria-label="On this page" className="sticky top-24 grid gap-1 text-sm">
-          <p className="mb-2 font-medium">On this page</p>
-          {toc.map((t) => (
-            <a
-              key={t.id}
-              href={`#${t.id}`}
-              className="py-1 text-muted-foreground hover:text-foreground"
+    <div>
+      <section className="relative overflow-hidden border-b">
+        <div
+          aria-hidden
+          className="absolute inset-0 text-foreground/[0.13] [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)]"
+        >
+          {pattern.map(({ icon: Icon, x, y }) => (
+            <span
+              key={`${x}-${y}`}
+              className="absolute grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl border border-current"
+              style={{ left: `${x}%`, top: `${y}%` }}
             >
-              {t.label}
-            </a>
+              <Icon className="size-6" strokeWidth={1} />
+            </span>
           ))}
-        </nav>
-      </aside>
-
-      <article className="grid min-w-0 max-w-3xl grid-cols-1 gap-10">
-        <header>
-          <h1 className="text-4xl font-semibold tracking-tight">Get started</h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            drapeui applies a <code className="font-mono text-foreground">DESIGN.md</code> to a
-            shadcn/ui app. It writes the theme into one clearly marked block of your stylesheet, and
-            installs the fonts it needs. Your components stay as they are.
+        </div>
+        <div className="relative mx-auto flex max-w-2xl flex-col items-center px-6 pt-32 pb-20 text-center">
+          <EnterLines
+            className="text-5xl font-semibold tracking-[-0.04em]"
+            lines={[<>drapeui Docs</>]}
+          />
+          <p className="mt-5 text-muted-foreground">
+            drapeui dresses a shadcn/ui app in any DESIGN.md: colours for light and dark mode,
+            contrast, radius, motion and fonts. One command, one marked block, undo any time.
           </p>
-        </header>
-
-        <Section id="requirements" title="Requirements">
-          <ul className="list-disc space-y-1 pl-5">
-            <li>
-              A <strong>shadcn/ui</strong> project with a <code>components.json</code>.
-            </li>
-            <li>
-              <strong>Tailwind CSS v4</strong>.
-            </li>
-            <li>
-              <strong>Node.js 22</strong> or newer.
-            </li>
-          </ul>
-        </Section>
-
-        <Section id="apply" title="Apply a design">
-          <p>Run it in your project's folder. Point it at a gallery design, a file or a link:</p>
-          <div className="grid grid-cols-1 gap-2">
-            <CopyCommand command="npx drapeui apply harbor" />
-            <CopyCommand command="npx drapeui apply ./DESIGN.md" />
-            <CopyCommand command="npx drapeui apply https://example.com/brand/DESIGN.md" />
-            <CopyCommand command="npx drapeui apply awesome/stripe" />
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-2 rounded-full border bg-background/80 py-1 pr-1 pl-3 text-xs backdrop-blur">
+            <span className="text-muted-foreground">Teach your agent drapeui:</span>
+            <CopyCommand
+              command="npx skills add poyrazavsever/drapeui"
+              className="rounded-full border-0 bg-muted py-1 pl-3 text-xs shadow-none"
+            />
           </div>
-          <p>
-            Gallery names are listed on the{" "}
-            <Link href="/designs" className="text-foreground underline underline-offset-4">
-              designs page
-            </Link>
-            . The <code>awesome/</code> prefix reads{" "}
-            <a
-              href="https://github.com/VoltAgent/awesome-design-md"
-              className="text-foreground underline underline-offset-4"
-            >
-              awesome-design-md
-            </a>
-            : 130+ designs inspired by brands like Linear, Stripe, Vercel and Notion. drapeui
-            quietly fixes harmless slips, such as <code>letterSpacing: 0</code> without a unit, and
-            says what it fixed.
-          </p>
-          <p>
-            Run it again whenever the DESIGN.md changes: the marked block is replaced, and nothing
-            else in the file is touched.
-          </p>
-        </Section>
+        </div>
+      </section>
 
-        <Section id="check" title="Look first, undo any time">
-          <p>
-            <code>--dry-run</code> prints a coloured diff and the same report a real apply gives,
-            including the colours it adjusted for contrast. Nothing is written.
-          </p>
-          <CopyCommand command="npx drapeui apply harbor --dry-run" />
-          <p>
-            Every apply first backs the stylesheet up in <code>.drapeui/</code>. <code>undo</code>{" "}
-            puts it back; the first apply offers to add <code>.drapeui/</code> to your{" "}
-            <code>.gitignore</code>.
-          </p>
-          <CopyCommand command="npx drapeui undo" />
-        </Section>
-
-        <Section id="commands" title="Commands">
-          <Table head={["Command", "What it does"]} rows={commands} />
-        </Section>
-
-        <Section id="mapping" title="How tokens map">
-          <p>
-            Colours are set for light and dark mode. When the design names a colour for a role,
-            drapeui uses it; when it doesn't, it derives one from the design's own palette. Text
-            pairs meet WCAG AA (4.5:1), focus rings and charts 3:1: when a pair falls short, only
-            its lightness moves.
-          </p>
-          <Table head={["In your DESIGN.md", "In your app"]} rows={mapping} />
-          <p>
-            <strong>Motion.</strong> drapeui uses the design's motion tokens when it has them, and
-            otherwise picks a calm, lively or springy feel from how the design describes itself.
-            Tailwind's default transition timing is retuned, and three utilities,{" "}
-            <code>drape-hover</code>, <code>drape-press</code> and <code>drape-enter</code>, add
-            more where you want it. Reduced-motion settings are respected.
-          </p>
-          <p>
-            <strong>Fonts.</strong> Open fonts are used as they are; proprietary ones get a close
-            open stand-in, such as Söhne → Inter or Canela → Fraunces, chosen from 2,300 fonts on
-            Fontsource. They're self-hosted through npm by default, or loaded from Google Fonts with{" "}
-            <code>--fonts google</code>.
-          </p>
-        </Section>
-
-        <Section id="lint" title="Check a DESIGN.md">
-          <p>
-            <code>lint</code> lists errors, warnings and contrast problems, and exits with 1 when
-            the file can't be applied, so it works well in CI for teams that keep their own
-            DESIGN.md.
-          </p>
-          <CopyCommand command="npx drapeui lint ./DESIGN.md" />
-          <p>
-            drapeui reads the{" "}
-            <a
-              href="https://github.com/google-labs-code/design.md"
-              className="text-foreground underline underline-offset-4"
-            >
-              DESIGN.md format
-            </a>{" "}
-            from Google Labs and validates files with its reference linter, so any spec-compliant
-            file works.
-          </p>
-        </Section>
-
-        <Section id="agents" title="With your coding agent">
-          <p>
-            The drapeui Agent Skills teach your agent when to reach for drapeui, to start with a dry
-            run, how to read the report, and how to write a DESIGN.md from a description. Two more
-            come with them: <strong>drapeui-motion</strong>, a cookbook of 105 tested effects, and{" "}
-            <strong>drapeui-direct</strong>, an art director's judgement for “make this premium” or
-            “make it feel like Stripe”.
-          </p>
-          <p>
-            <strong>Claude Code</strong>
-          </p>
-          <CopyCommand command="/plugin install drapeui --marketplace poyrazavsever/drapeui" />
-          <p>
-            <strong>Codex, Cursor, Gemini CLI, GitHub Copilot</strong> and anything that reads{" "}
-            <a
-              href="https://agentskills.io"
-              className="text-foreground underline underline-offset-4"
-            >
-              Agent Skills
-            </a>
-          </p>
-          <CopyCommand command="npx skills add poyrazavsever/drapeui" />
-        </Section>
-
-        <Section id="library" title="Use the library">
-          <p>
-            Everything the CLI does is available from{" "}
-            <a
-              href="https://www.npmjs.com/package/@drapeui/core"
-              className="text-foreground underline underline-offset-4"
-            >
-              @drapeui/core
-            </a>
-            , for your own tool, build step or agent.
-          </p>
-          <pre className="overflow-x-auto rounded-xl border bg-muted/40 p-4 font-mono text-sm text-foreground">
-            <code>{libraryExample}</code>
-          </pre>
-          <p>
-            Questions, ideas or a design to share? Open a{" "}
-            <a
-              href={`${REPO}/discussions`}
-              className="text-foreground underline underline-offset-4"
-            >
-              discussion
-            </a>{" "}
-            or an{" "}
-            <a href={`${REPO}/issues`} className="text-foreground underline underline-offset-4">
-              issue
-            </a>
-            .
-          </p>
-        </Section>
-      </article>
+      <section className="mx-auto grid max-w-5xl grid-cols-1 gap-4 px-6 py-12 sm:px-10 md:grid-cols-3">
+        <Card
+          href="/docs/introduction"
+          title="Get started"
+          text="New to drapeui? Apply your first design in a minute, look at the diff first, and undo if you change your mind."
+          art={<Gauge />}
+          className="md:col-span-2"
+        />
+        <Card
+          href="/designs"
+          title="Designs"
+          text="Eleven ready designs, live in light and dark."
+          art={<IconGrid />}
+        />
+        <Card
+          href="/docs/mapping"
+          title="What gets mapped"
+          text="Tokens to variables, contrast, fonts and motion."
+          art={<Spring />}
+        />
+        <Card
+          href="/docs/agents"
+          title="Agent Skills"
+          text="Claude Code, Codex, Cursor and Copilot."
+          art={<Globe />}
+        />
+        <Card
+          href="/docs/commands"
+          title="Commands"
+          text="apply, undo and lint, with every option."
+          art={<Terminal />}
+        />
+        <Card
+          href="/docs/library"
+          title="Library"
+          text="Everything the CLI does, from @drapeui/core, for your own tools."
+          art={<Cube />}
+          className="md:col-span-2"
+        />
+        <Card
+          href="/motion"
+          title="Motion recipes"
+          text="105 recipes, each one live."
+          art={<Spring />}
+        />
+      </section>
     </div>
   );
 }
