@@ -1,5 +1,13 @@
 # drapeui
 
+## 0.1.1
+
+### Patch Changes
+
+- 14061e7: Add a README to `@drapeui/core` with an example of using it from code, and give both packages keywords, a homepage and an issues link so they show up properly on npm.
+- Updated dependencies [14061e7]
+  - @drapeui/core@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes
