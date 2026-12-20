@@ -1,0 +1,60 @@
+import { BACKGROUNDS } from "./background/patterns";
+import { BUTTONS } from "./button/patterns";
+import { CARDS } from "./card/patterns";
+import { CURSORS } from "./cursor/patterns";
+import { ENTRANCES } from "./entrance/patterns";
+import { HOVERS } from "./hover/patterns";
+import { LOADING } from "./loading/patterns";
+import { PATTERNS as SCROLLS } from "./scroll/patterns";
+import { STYLES } from "./styles/patterns";
+import { TEXTS } from "./text/patterns";
+import { TRANSITIONS } from "./transition/patterns";
+
+export interface ReviewItem {
+  topic: string;
+  slug: string;
+  title: string;
+  hint: string;
+  anti: boolean;
+}
+
+export interface Topic {
+  key: string;
+  name: string;
+  guide: string;
+  items: ReviewItem[];
+}
+
+const list = (key: string, patterns: { slug: string; title: string; hint: string }[]) =>
+  patterns.map((p) => ({
+    topic: key,
+    slug: p.slug,
+    title: p.title,
+    hint: p.hint,
+    anti: /anti-pattern/i.test(p.title),
+  }));
+
+/** Every lab in the order the guides were written. Server only: the patterns carry their demos. */
+export const TOPICS: Topic[] = [
+  { key: "scroll", name: "Scroll", guide: "scroll", items: list("scroll", SCROLLS) },
+  { key: "entrance", name: "Entrance", guide: "entrance", items: list("entrance", ENTRANCES) },
+  { key: "hover", name: "Hover", guide: "hover", items: list("hover", HOVERS) },
+  { key: "button", name: "Buttons", guide: "button", items: list("button", BUTTONS) },
+  { key: "text", name: "Text", guide: "text", items: list("text", TEXTS) },
+  { key: "card", name: "Cards", guide: "card", items: list("card", CARDS) },
+  {
+    key: "background",
+    name: "Backgrounds",
+    guide: "background",
+    items: list("background", BACKGROUNDS),
+  },
+  {
+    key: "transition",
+    name: "Page transitions",
+    guide: "transition",
+    items: list("transition", TRANSITIONS),
+  },
+  { key: "cursor", name: "Cursors", guide: "cursor", items: list("cursor", CURSORS) },
+  { key: "loading", name: "Loading and state", guide: "loading", items: list("loading", LOADING) },
+  { key: "styles", name: "Motion styles", guide: "styles", items: list("styles", STYLES) },
+];
