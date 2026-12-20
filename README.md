@@ -15,16 +15,28 @@
 </p>
 
 <p align="center">
-  <img alt="A stock shadcn/ui landing page on the left, the same page after npx drapeui apply citrus on the right, then wiping through Dusk, Paper, Terminal, Sorbet and Nightshift" src="assets/demo/before-after.gif" width="960">
+  <img alt="Previews from the drapeui gallery wiping one into the next: Kern, Cassette, Splitflap, Gouache, Voltage, Joinery, Dispatch and Tally, each with its npx drapeui apply command" src="assets/demo/gallery.gif" width="960">
   <br>
-  <sub>Same app, same components, one command each. <a href="assets/demo/before-after.mp4">Watch in full quality</a></sub>
+  <sub>Eight of the 50 gallery designs, each one command away. <a href="assets/demo/gallery.mp4">Watch in full quality</a></sub>
 </p>
 
-Found a design you love? drapeui reads its `DESIGN.md` and dresses your shadcn/ui app in it: colours for light and dark mode, corner radius, motion and fonts. One command, and your app looks the part. Try every design live at **[drapeui.com](https://drapeui.com)**.
+<p align="center">
+  <a href="https://drapeui.com/designs"><b>Gallery</b></a> ·
+  <a href="https://drapeui.com/motion"><b>Motion lab</b></a> ·
+  <a href="https://drapeui.com/docs"><b>Docs</b></a> ·
+  <a href="https://www.npmjs.com/package/drapeui"><b>npm</b></a>
+</p>
+
+Found a design you love? drapeui reads its `DESIGN.md` and dresses your shadcn/ui app in it: colours for light and dark mode, corner radius, motion and fonts. One command, and your app looks the part.
 
 ```sh
-npx drapeui apply harbor
+npx drapeui apply kern
 ```
+
+- **50 designs** to start from, each shown live in light and dark at [drapeui.com/designs](https://drapeui.com/designs).
+- **Any DESIGN.md** works too: your own file, a link, or one of 130+ from awesome-design-md.
+- **105 motion recipes** your coding agent can copy, tuned to the design, with over 250 live demos at [drapeui.com/motion](https://drapeui.com/motion).
+- **Contrast checked** in both modes, and **undo** is one command away.
 
 ## Apply a design
 
@@ -106,7 +118,40 @@ Over 9 in 10 of them apply as they are. drapeui quietly fixes harmless slips, su
 
 ## The gallery
 
-[`designs/`](designs) holds ready-to-use designs, one `DESIGN.md` each. Every one has motion tokens, passes contrast checks and is MIT licensed. Apply any of them by name, or add your own: see [Add a design](CONTRIBUTING.md).
+[`designs/`](designs) holds 50 ready-to-use designs, one `DESIGN.md` each. Every one has motion tokens, passes contrast checks and is MIT licensed. Each comes with a live preview of its own at [drapeui.com/designs](https://drapeui.com/designs), built like a real product: a hero, a pricing page, a checkout, a dashboard. A few to start with:
+
+| Design | Look |
+| --- | --- |
+| [`kern`](https://drapeui.com/designs/kern) | Type-tool hero: fine pixel grid, white grotesk, thin red guide lines, mono readouts |
+| [`bezier`](https://drapeui.com/designs/bezier) | Vector-tool 404: white paper, pale grey fills, anchors and handles left showing |
+| [`cassette`](https://drapeui.com/designs/cassette) | Warm cream-and-orange music section, a drawn cassette with spinning reels |
+| [`chime`](https://drapeui.com/designs/chime) | Calm dev-tool notices: compact white toasts, dot-matrix progress glyphs |
+| [`chorus`](https://drapeui.com/designs/chorus) | Customer stories on pale stone: greyscale portraits, one tangerine highlight |
+| [`dispatch`](https://drapeui.com/designs/dispatch) | Editorial journal in black and white: heavy condensed caps, tall cover cards |
+| [`fernleaf`](https://drapeui.com/designs/fernleaf) | A plain settings window over fern fronds, coral for the app's own touches |
+| [`gouache`](https://drapeui.com/designs/gouache) | A painted seaside behind frosted paper: cream, deep sea blue, soft serif |
+| [`joinery`](https://drapeui.com/designs/joinery) | Gallery-white furniture store: geometric sans, pale spec sheet, one black button |
+| [`parcel`](https://drapeui.com/designs/parcel) | Warm waitlist page: tight grotesk, kraft cardboard boxes, springy |
+| [`orbit`](https://drapeui.com/designs/orbit) | White studio hero: restrained grotesk, a spiral of photo thumbnails |
+| [`ribbon`](https://drapeui.com/designs/ribbon) | Hushed writing app: warm white, light serif headline, a typewriter |
+| [`splitflap`](https://drapeui.com/designs/splitflap) | Departure board at midnight: white dot-matrix characters, one amber row |
+| [`strata`](https://drapeui.com/designs/strata) | Infrastructure story wall: square solid-colour cards, letters drawn in thin lines |
+| [`tally`](https://drapeui.com/designs/tally) | Invoice in cool paper greys: chunky date block, sharp mono numerals, a red stamp |
+| [`voltage`](https://drapeui.com/designs/voltage) | Near-black chart showcase with one electric lime: bars, funnels and radars |
+| [`viaduct`](https://drapeui.com/designs/viaduct) | Engraved footer: warm paper, sepia ink, old-style serif, a stone viaduct |
+
+Apply any of them by name, or add your own: see [Add a design](CONTRIBUTING.md).
+
+## The motion lab
+
+[drapeui.com/motion](https://drapeui.com/motion) shows over 250 motion demos in 20 topics, each one opening in place so you can try it:
+
+- **Components:** buttons, cards, accordions, dropdowns and menus, popups and popovers, sliders and carousels, tables
+- **Feedback:** loaders, loading and empty states, progress, animated icons
+- **Content:** text effects, infographics, backgrounds, cursors
+- **Page:** scroll, entrance, hover, page transitions, and the same recipe in calm, lively and springy
+
+Every demo reads your design's motion tokens, respects reduced motion and stays inside its own box on a phone.
 
 ## With your coding agent
 
@@ -130,7 +175,7 @@ Or copy [`skills/drapeui`](skills/drapeui) into your project's `.agents/skills/`
 
 **Motion guides.** [`guides/`](guides) explains which motion patterns work, when, and what each costs, with every pattern tested in Chromium, Firefox and WebKit. So far: [scroll](guides/scroll.md), [entrance](guides/entrance.md) and [hover](guides/hover.md).
 
-**Motion recipes.** A second skill, [`skills/drapeui-motion`](skills/drapeui-motion), is a cookbook of 105 effects: text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax, aurora and grain backgrounds. Your agent copies the component and tunes it to your design, so it feels calm, lively or springy to match. See them live on the showcase app's `/motion` page. It installs with the plugin, or with `npx skills add poyrazavsever/drapeui`.
+**Motion recipes.** A second skill, [`skills/drapeui-motion`](skills/drapeui-motion), is a cookbook of 105 effects: text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax, aurora and grain backgrounds. Your agent copies the component and tunes it to your design, so it feels calm, lively or springy to match. See them live in the [motion lab](https://drapeui.com/motion). It installs with the plugin, or with `npx skills add poyrazavsever/drapeui`.
 
 **Art direction.** A third skill, [`skills/drapeui-direct`](skills/drapeui-direct), gives your agent an art director's judgement. Ask it to "make this premium", "make it less generic" or "make it feel like Stripe", and it reads your page, turns the request into a direction (which hero, which kind of proof, how features are shown, what moves and what doesn't) with a reason and a real-world reference for each choice, then builds it on your drapeui design. It's a catalogue of section variants, component treatments and reference sites, not a component library.
 
@@ -148,7 +193,7 @@ Or copy [`skills/drapeui`](skills/drapeui) into your project's `.agents/skills/`
 | `drapeui undo`             | Restore the stylesheet from before the last apply                   |
 | `drapeui lint <design>`    | Check a DESIGN.md                                                   |
 
-drapeui works with shadcn/ui projects on Tailwind CSS v4 and Node.js 22 or newer.
+drapeui works with shadcn/ui projects on Tailwind CSS v4 and Node.js 22 or newer. Every command and option is explained in the [docs](https://drapeui.com/docs).
 
 ## Use the library
 
