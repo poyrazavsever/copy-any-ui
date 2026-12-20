@@ -24,14 +24,18 @@ export function DesignThumb({ design }: { design: Design }) {
 export function DesignCard({ design }: { design: Design }) {
   const swatches = design.colors.slice(0, 8);
   return (
-    <Link
-      href={`/designs/${design.name}`}
-      className="group block overflow-hidden rounded-xl border border-white/10 bg-white/[0.025] p-1.5 transition-[border-color,background-color] hover:border-white/25 hover:bg-white/[0.04] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-    >
+    // The preview inside may hold links of its own, and a link can't sit inside a link: the card
+    // is a plain box and its link is stretched over it.
+    <div className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.025] p-1.5 transition-[border-color,background-color] focus-within:ring-3 focus-within:ring-ring/50 hover:border-white/25 hover:bg-white/[0.04]">
       <DesignThumb design={design} />
       <div className="flex items-center gap-3 px-3 pt-3 pb-2">
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] text-white">{design.title}</p>
+          <Link
+            href={`/designs/${design.name}`}
+            className="text-[15px] text-white outline-none after:absolute after:inset-0 after:z-10"
+          >
+            {design.title}
+          </Link>
           <p className="label truncate text-white/45">
             {previewLabel(design.name)} ·{" "}
             {[design.fonts.heading ?? design.fonts.sans, design.fonts.sans]
@@ -49,6 +53,6 @@ export function DesignCard({ design }: { design: Design }) {
           ))}
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

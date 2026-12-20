@@ -364,6 +364,40 @@
   }
 }
 
+/* Frost's sliders: a thin track that fills with the primary colour up to the thumb. */
+.frost-range {
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--primary) var(--fill), color-mix(in oklab, var(--foreground) 12%, transparent) var(--fill));
+}
+.frost-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+.frost-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+
+/* Sundown: the segment that's charging pulses like an old LCD. */
+.sundown-blink {
+  animation: sundown-blink 900ms steps(2, jump-none) infinite;
+}
+@keyframes sundown-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
 /* Sorbet: things spring in and overshoot a little. */
 .sorbet-bounce {
   animation: sorbet-bounce 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -412,7 +446,8 @@
   .drape-pop,
   .sorbet-bounce,
   .dock-open,
-  .dock-swap {
+  .dock-swap,
+  .sundown-blink {
     animation: none;
   }
   .drape-indicator {

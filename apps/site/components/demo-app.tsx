@@ -35,17 +35,56 @@ import { Progress } from "@/components/ui/progress";
 import { type DemoLayout, layoutOf } from "@/lib/design-layouts";
 import { getDesign } from "@/lib/designs";
 import { cn } from "@/lib/utils";
+import { BezierShell } from "./demo/bezier";
+import { BlockprintShell } from "./demo/blockprint";
+import { BrassShell } from "./demo/brass";
+import { BroadsheetShell } from "./demo/broadsheet";
+import { CassetteShell } from "./demo/cassette";
+import { ChimeShell } from "./demo/chime";
+import { ChorusShell } from "./demo/chorus";
 import { CitrusShell } from "./demo/citrus";
+import { DewpointShell } from "./demo/dewpoint";
+import { DispatchShell } from "./demo/dispatch";
+import { DocketShell } from "./demo/docket";
 import { DuskShell } from "./demo/dusk";
+import { FernleafShell } from "./demo/fernleaf";
+import { FieldbookShell } from "./demo/fieldbook";
+import { FolioShell } from "./demo/folio";
+import { FrostShell } from "./demo/frost";
+import { GaugeShell } from "./demo/gauge";
+import { GouacheShell } from "./demo/gouache";
 import { HarborShell } from "./demo/harbor";
+import { JoineryShell } from "./demo/joinery";
+import { KernShell } from "./demo/kern";
+import { LarchShell } from "./demo/larch";
+import { LatticeShell } from "./demo/lattice";
 import { LedgerShell } from "./demo/ledger";
+import { MarginaliaShell } from "./demo/marginalia";
 import { MeadowShell } from "./demo/meadow";
+import { MurmurShell } from "./demo/murmur";
 import { NightshiftShell } from "./demo/nightshift";
 import { NotebookSettings } from "./demo/notebook";
+import { OrbitShell } from "./demo/orbit";
 import { PaperSettings } from "./demo/paper";
+import { ParcelShell } from "./demo/parcel";
+import { PotluckShell } from "./demo/potluck";
+import { RibbonShell } from "./demo/ribbon";
+import { RolodexShell } from "./demo/rolodex";
+import { RosterShell } from "./demo/roster";
+import { RsvpShell } from "./demo/rsvp";
+import { ScatterShell } from "./demo/scatter";
 import { SlateShell } from "./demo/slate";
 import { SorbetShell } from "./demo/sorbet";
+import { SplitflapShell } from "./demo/splitflap";
+import { SproutShell } from "./demo/sprout";
+import { StrataShell } from "./demo/strata";
+import { SundownShell } from "./demo/sundown";
+import { TallyShell } from "./demo/tally";
 import { TerminalShell } from "./demo/terminal";
+import { TidepoolShell } from "./demo/tidepool";
+import { TumblerShell } from "./demo/tumbler";
+import { ViaductShell } from "./demo/viaduct";
+import { VoltageShell } from "./demo/voltage";
 
 type ShellProps = { page: Page; onPage: (p: Page) => void };
 
@@ -649,6 +688,45 @@ const OWN_SHELLS: Record<string, (p: ShellProps) => ReactNode> = {
   citrus: CitrusShell,
   meadow: MeadowShell,
   sorbet: SorbetShell,
+  blockprint: BlockprintShell,
+  frost: FrostShell,
+  tidepool: TidepoolShell,
+  sundown: SundownShell,
+  gauge: GaugeShell,
+  ribbon: RibbonShell,
+  broadsheet: BroadsheetShell,
+  sprout: SproutShell,
+  strata: StrataShell,
+  kern: KernShell,
+  lattice: LatticeShell,
+  orbit: OrbitShell,
+  parcel: ParcelShell,
+  viaduct: ViaductShell,
+  folio: FolioShell,
+  dewpoint: DewpointShell,
+  potluck: PotluckShell,
+  marginalia: MarginaliaShell,
+  splitflap: SplitflapShell,
+  larch: LarchShell,
+  chorus: ChorusShell,
+  murmur: MurmurShell,
+  gouache: GouacheShell,
+  bezier: BezierShell,
+  brass: BrassShell,
+  voltage: VoltageShell,
+  cassette: CassetteShell,
+  docket: DocketShell,
+  dispatch: DispatchShell,
+  rolodex: RolodexShell,
+  roster: RosterShell,
+  tumbler: TumblerShell,
+  scatter: ScatterShell,
+  joinery: JoineryShell,
+  tally: TallyShell,
+  rsvp: RsvpShell,
+  fernleaf: FernleafShell,
+  chime: ChimeShell,
+  fieldbook: FieldbookShell,
 };
 
 const SHELLS: Record<DemoLayout, (p: ShellProps) => ReactNode> = {

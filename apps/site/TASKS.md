@@ -43,11 +43,11 @@ on Dribbble (2026-12-20); take the style, never copy the shot.
 
 | # | Style | Reference | Status |
 |---|---|---|---|
-| 2.1 | Neobrutalism | https://dribbble.com/shots/26909451 | todo |
-| 2.2 | Glassmorphism | https://dribbble.com/shots/27072441 | todo |
-| 2.3 | Bento grid | https://dribbble.com/shots/25960339 | todo |
-| 2.4 | 80s retro | https://dribbble.com/shots/26822511 | todo |
-| 2.5 | Pixel / retro | https://dribbble.com/shots/26745998 | todo |
+| 2.1 | Neobrutalism | https://dribbble.com/shots/26909451 | done (blockprint) |
+| 2.2 | Glassmorphism | https://dribbble.com/shots/27072441 | done (frost) |
+| 2.3 | Bento grid | https://dribbble.com/shots/25960339 | done (tidepool) |
+| 2.4 | 80s retro | https://dribbble.com/shots/26822511 | done (sundown) |
+| 2.5 | Pixel / retro | https://dribbble.com/shots/26745998 | in review (gauge) |
 | 2.6 | Pastel neumorph | https://dribbble.com/shots/27274551 | todo |
 | 2.7 | Monochrome | https://dribbble.com/shots/26908029 | todo |
 | 2.8 | Botanical editorial | https://dribbble.com/shots/27958105 | todo |
@@ -64,6 +64,59 @@ on Dribbble (2026-12-20); take the style, never copy the shot.
 | 2.19 | Dark investment | https://dribbble.com/shots/27937629 | todo |
 | 2.20 | Clean payments | https://dribbble.com/shots/26446179 | todo |
 
+## 2b. Section previews (heroes and other sections, built as a batch)
+
+The owner asked (2026-12-21) for previews that are not dashboards: five heroes and five other
+landing sections, built closely after a reference with its motion, reviewed together. References
+from recent.design (Dribbble rate-limited us). Remaining 2.6-2.20 dashboard styles wait until
+this batch is reviewed.
+
+| # | Kind | Reference | Status |
+|---|---|---|---|
+| S1 | Hero: typewriter | recent.design/i/mjy0sgn-dreamvision-typing-app-website | done (ribbon) |
+| S2 | Hero: newspaper | recent.design/i/792e5r8-the-blue-hour-newspaper | done (broadsheet) |
+| S3 | Hero: spiral portfolio | recent.design/i/75d9sps-n233-agency-hero-exploration | done (orbit) |
+| S4 | Hero: waitlist | recent.design/i/4956kld-ship27-waitlist-page | done (parcel) |
+| S5 | Hero: type renderer | recent.design/i/kkq4tkf-webgpu-html-text-renderer | done (kern) |
+| S6 | Feature accordion | recent.design/i/iw18rhk-doze-feature-section | done (sprout) |
+| S7 | Customer stories | recent.design/i/q1jsa1k-cloudflare-customer-story-cards | done (strata) |
+| S8 | Footer | recent.design/i/yq2q9mt-meridian-animated-train-footer | done (viaduct) |
+| S9 | Product showcase | recent.design/i/0czighg-stripe-press-shelf | done (folio) |
+| S10 | Activity / about | recent.design/i/prks09l-contributions-graph-color-theme | done (lattice) |
+
+## 2c. Second section batch: 24 more, to reach 50
+
+The owner loved S1-S10 (2026-12-21) and asked for 24 more distinct sections (3-4 heroes), from
+Collect UI, Behance, recent.design and Dribbble, with real care for mobile. References came from
+Collect UI categories (collectui.com/designs/<category>-ui-design-inspiration).
+
+| # | Kind | Reference | Status |
+|---|---|---|---|
+| S11 | Hero: habit coach, striped app frame | collectui hero-section | in review (dewpoint) |
+| S12 | Hero: inline mascots in the headline | collectui hero-section | in review (potluck) |
+| S13 | Hero: notes agent, integration lines | collectui hero-section | in review (marginalia) |
+| S14 | Hero: dot-matrix world clock board | collectui text-effect | in review (splitflap) |
+| S15 | Pricing over a landscape | collectui pricing | in review (larch) |
+| S16 | Testimonials portrait grid | collectui testimonials | in review (chorus) |
+| S17 | FAQ as a chat | collectui faq | in review (murmur) |
+| S18 | Sign-up over a painting | collectui sign-up | in review (gouache) |
+| S19 | 404 with bezier construction | collectui 404-page | in review (bezier) |
+| S20 | Checkout, two panels | collectui checkout | in review (brass) |
+| S21 | Chart showcase | collectui statistics | in review (voltage) |
+| S22 | Music player: cassette | collectui music-player | in review (cassette) |
+| S23 | Week calendar | collectui calendar | in review (docket) |
+| S24 | Blog index | collectui blog | in review (dispatch) |
+| S25 | Onboarding: connect sources | collectui onboarding | in review (rolodex) |
+| S26 | Team list with portraits | collectui about-us | in review (roster) |
+| S27 | Focus timer wheel | collectui countdown-timer | in review (tumbler) |
+| S28 | Photo wall gallery | collectui gallery | in review (scatter) |
+| S29 | Product page | collectui single-product | in review (joinery) |
+| S30 | Invoice marked as paid | collectui invoice | in review (tally) |
+| S31 | Events list | collectui event-listing | in review (rsvp) |
+| S32 | Settings window | collectui settings-page | in review (fernleaf) |
+| S33 | Notification stack | collectui notification | in review (chime) |
+| S34 | Locations map, survey record | collectui map | in review (fieldbook) |
+
 ## 3. awesome-design-md in the gallery
 
 - [ ] Show the designs from awesome-design-md (`npx drapeui apply awesome/<folder>`) in the
@@ -75,3 +128,23 @@ on Dribbble (2026-12-20); take the style, never copy the shot.
 - [x] A floating bottom bar on the recipes pages, like a phone's tab bar: jump to a category,
       back to the top. (`app/(site)/motion/motion-dock.tsx`; done)
 - [ ] More recipes and live demos, a few at a time.
+
+## 4c. Motion page: new topics (built as a batch, 2026-12-21)
+
+The owner asked for many more motion demos of common components, from Collect UI and similar
+references, verified by me and reviewed in bulk: popups, dropdowns, sliders, progress, tables,
+infographics, accordions, icons, many more loaders, more text effects and background patterns.
+
+| Topic key | Name | Demos | Status |
+|---|---|---|---|
+| loaders | Loaders | ~14 | in progress |
+| popup | Popups and popovers | ~12 | in progress |
+| dropdown | Dropdowns and menus | ~10 | in progress |
+| slider | Sliders and carousels | ~12 | in progress |
+| progress | Progress | ~10 | in progress |
+| table | Tables | ~8 | todo |
+| infographic | Infographics | ~10 | todo |
+| accordion | Accordions | ~8 | todo |
+| icon | Animated icons | ~12 | todo |
+| text, background | More text effects and patterns | ~16 | todo |
+
