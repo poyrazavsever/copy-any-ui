@@ -16,7 +16,7 @@ Thin curves lead in from both sides of a section toward the middle. Now and then
 
 ## Build it
 
-CSS only, so it works in server components. Each curve is an SVG path drawn twice: once faint, once as a short dash (`pathLength="1"`, so the dash length is a share of the line) whose `stroke-dashoffset` is animated. The delays are spread so no two lights start together. The SVG is cropped to fit (`xMidYMid slice`), not stretched: a stretched viewBox thins and thickens the strokes unevenly, and a non-scaling stroke breaks the dash length.
+CSS only, so it works in server components. Each curve is an SVG path drawn twice: once faint, once as a short dash (`pathLength="1"`, so the dash length is a share of the line) whose `stroke-dashoffset` is animated. The delays are spread so no two lights start together. The lines meet in the middle, where the words usually are, so a mask fades them out there. The SVG is cropped to fit (`xMidYMid slice`), not stretched: a stretched viewBox thins and thickens the strokes unevenly, and a non-scaling stroke breaks the dash length.
 
 <!-- source: components/motion/beams.tsx -->
 ```tsx
@@ -30,7 +30,10 @@ import type { CSSProperties } from "react";
  */
 const css = `
 @keyframes drape-beam { from { stroke-dashoffset: 1; } to { stroke-dashoffset: -0.2; } }
-.drape-beams { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.drape-beams { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; overflow: visible;
+  /* The lines meet behind the middle, where the words usually are: fade them out there. */
+  -webkit-mask-image: radial-gradient(ellipse 34% 32% at 50% 50%, transparent 35%, #000 100%);
+  mask-image: radial-gradient(ellipse 34% 32% at 50% 50%, transparent 35%, #000 100%); }
 .drape-beams__line { stroke: color-mix(in oklab, var(--foreground, #000) 10%, transparent); stroke-width: 1; fill: none; }
 .drape-beams__light {
   stroke: var(--beam-color, var(--primary, currentColor)); stroke-width: 1.6; fill: none; stroke-linecap: round;

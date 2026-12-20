@@ -8,7 +8,10 @@ import type { CSSProperties } from "react";
  */
 const css = `
 @keyframes drape-beam { from { stroke-dashoffset: 1; } to { stroke-dashoffset: -0.2; } }
-.drape-beams { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.drape-beams { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; overflow: visible;
+  /* The lines meet behind the middle, where the words usually are: fade them out there. */
+  -webkit-mask-image: radial-gradient(ellipse 34% 32% at 50% 50%, transparent 35%, #000 100%);
+  mask-image: radial-gradient(ellipse 34% 32% at 50% 50%, transparent 35%, #000 100%); }
 .drape-beams__line { stroke: color-mix(in oklab, var(--foreground, #000) 10%, transparent); stroke-width: 1; fill: none; }
 .drape-beams__light {
   stroke: var(--beam-color, var(--primary, currentColor)); stroke-width: 1.6; fill: none; stroke-linecap: round;
