@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ENTRANCES } from "./patterns";
 
 export default function EntranceLabIndex() {
@@ -12,12 +11,14 @@ export default function EntranceLabIndex() {
       <ul className="mt-8 space-y-5">
         {ENTRANCES.map((p) => (
           <li key={p.slug}>
-            <Link
+            {/* A full page load, not a client navigation: the entrance is what plays as a page
+                first opens, and the page's motion script only runs from the server's HTML. */}
+            <a
               className="text-primary underline-offset-4 hover:underline"
               href={`/lab/entrance/${p.slug}`}
             >
               {p.title}
-            </Link>
+            </a>
             <p className="text-sm text-muted-foreground">{p.hint}</p>
           </li>
         ))}

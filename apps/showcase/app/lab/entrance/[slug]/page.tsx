@@ -26,9 +26,16 @@ const switchCss = (Object.keys(LAB_PRESETS) as LabPresetName[])
 /** One entrance on its own page. */
 export default function EntranceLab({ params }: PageProps<"/lab/entrance/[slug]">) {
   return (
-    <Suspense fallback={<LabFallback />}>
-      <EntranceLabContent params={params} />
-    </Suspense>
+    <>
+      {/* The motion script and switch styles don't depend on the slug, so they sit outside
+          Suspense: the script runs from the first HTML, before the pattern streams in. */}
+      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: fixed lab script, no user input */}
+      <script dangerouslySetInnerHTML={{ __html: applyMotion }} />
+      <style>{switchCss}</style>
+      <Suspense fallback={<LabFallback />}>
+        <EntranceLabContent params={params} />
+      </Suspense>
+    </>
   );
 }
 
@@ -38,9 +45,6 @@ async function EntranceLabContent({ params }: Pick<PageProps<"/lab/entrance/[slu
   if (!pattern) notFound();
   return (
     <div data-lab={slug} className="min-h-screen bg-background text-foreground">
-      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: fixed lab script, no user input */}
-      <script dangerouslySetInnerHTML={{ __html: applyMotion }} />
-      <style>{switchCss}</style>
       <main>{pattern.render()}</main>
       <aside className="fixed inset-x-4 bottom-4 z-50 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border bg-background/95 px-4 py-3 text-sm shadow-lg">
         <div className="min-w-0 flex-1">
