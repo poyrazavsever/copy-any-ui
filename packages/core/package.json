@@ -2,6 +2,23 @@
   "name": "@drapeui/core",
   "version": "0.1.0",
   "description": "Load, validate and map DESIGN.md files to working themes.",
+  "keywords": [
+    "design.md",
+    "design-tokens",
+    "design-system",
+    "theme",
+    "shadcn",
+    "shadcn-ui",
+    "tailwindcss",
+    "tailwind-v4",
+    "wcag",
+    "contrast",
+    "oklch",
+    "motion",
+    "fonts"
+  ],
+  "homepage": "https://github.com/poyrazavsever/drapeui#readme",
+  "bugs": "https://github.com/poyrazavsever/drapeui/issues",
   "license": "MIT",
   "type": "module",
   "repository": {
