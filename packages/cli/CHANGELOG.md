@@ -1,5 +1,13 @@
 # drapeui
 
+## 0.1.2
+
+### Patch Changes
+
+- 06a44cb: Refresh the npm pages: a new gallery reel, the 50 designs, the motion lab and the docs at drapeui.com.
+- Updated dependencies [06a44cb]
+  - @drapeui/core@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes
