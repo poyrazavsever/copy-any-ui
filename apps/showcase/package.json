@@ -12,7 +12,8 @@
     "test-hover": "node scripts/test-hover.mjs",
     "test-button": "node scripts/test-button.mjs",
     "test-text": "node scripts/test-text.mjs",
-    "test-card": "node scripts/test-card.mjs"
+    "test-card": "node scripts/test-card.mjs",
+    "test-background": "node scripts/test-background.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

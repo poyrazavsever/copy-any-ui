@@ -18,8 +18,9 @@ Every pattern in a guide was **built and tested**, not just described. Each carr
 | [Buttons](button.md) | press feedback, tilt, chunky keys, ripples, arrows and fills, sheen and glow, working states with spinners, dots, counts and rings, copy, hold to confirm, confirm in place, undo, icon buttons, likes, +1, scratch cards, glass and soft looks, and three ways it goes wrong |
 | [Text](text.md) | word and letter entrances, a word that changes, light and colour passes, typing, search hints, decoding, counting, rolling prices and live totals, streamed AI answers, morphing labels, hand-drawn marks, variable-font waves, big outlined links, marquees, read more, and three ways it goes wrong |
 | [Cards](card.md) | tilt, a following light, picture zoom, flip, a running border light, skeletons, a card that opens into a larger view, a swipe deck, a fanning pile, cards you choose, dismissed cards that close the gap, widening panels, and a card that opens more on hover |
+| [Backgrounds](background.md) | drifting colour, a colour mesh, grain, fading grids, dots that light up around the pointer, light along lines, drifting particles, waves, a perspective floor, and two ways it goes wrong |
 
-More are on the way, one topic at a time: backgrounds, page transitions, cursors, loading states, and motion styles.
+More are on the way, one topic at a time: page transitions, cursors, loading states, and motion styles.
 
 ## How patterns are tested
 
@@ -47,6 +48,7 @@ pnpm --filter @drapeui/showcase test-hover             # hovers: keyboard parity
 pnpm --filter @drapeui/showcase test-button            # buttons: press speed, Space, width, double press, hold, announcements
 pnpm --filter @drapeui/showcase test-card              # cards: neighbours, keyboard, touch, dialogs, swipe, dismissal
 pnpm --filter @drapeui/showcase test-text              # text: time to readable, what screen readers get, layout, pause
+pnpm --filter @drapeui/showcase test-background        # backgrounds: text contrast over motion, reduced motion, off-screen work
 ```
 
 Automated checks can't judge feel. Every guide is also looked at by a person in all three motion characters before its verdicts are written.

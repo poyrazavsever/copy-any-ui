@@ -131,5 +131,11 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 | [Scroll rows](recipes/scroll/scroll-rows.md) | scroll | Rows of big words that slide in opposite directions while scrolling. |
 | [Back to top](recipes/scroll/back-to-top.md) | scroll | A round button with a progress ring that appears after a screen of scrolling. |
 | [Aurora](recipes/background/aurora.md) | background | Soft blobs of the theme's colours drifting slowly behind a hero. |
+| [Beams](recipes/background/beams.md) | background | Faint curved lines across a section, with a short light running along each now and then. |
+| [Dot glow](recipes/background/dot-glow.md) | background | A quiet dot grid where the dots near the pointer light up in colour and fade as it moves on. |
 | [Grain](recipes/background/grain.md) | background | A fine film-grain texture over a surface, optionally flickering like film. |
 | [Grid pattern](recipes/background/grid-pattern.md) | background | A faint line or dot grid behind a section, fading out toward the edges. |
+| [Mesh gradient](recipes/background/mesh-gradient.md) | background | Four colours drifting slowly around each other behind a hero, on loops that never line up. |
+| [Particles](recipes/background/particles.md) | background | Small dots drifting slowly behind a section, with faint lines between close ones; it stops when out of view. |
+| [Perspective grid](recipes/background/perspective-grid.md) | background | A floor of grid lines stretching to the horizon and gliding slowly toward you. |
+| [Waves](recipes/background/waves.md) | background | Three layers of waves rolling slowly along the bottom of a section, each at its own speed. |
