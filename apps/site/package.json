@@ -9,7 +9,7 @@
     "prebuild": "node scripts/build-designs.mjs",
     "build": "next build",
     "start": "next start --port 3100",
-    "typecheck": "node scripts/build-designs.mjs && tsc --noEmit"
+    "typecheck": "node scripts/build-designs.mjs && next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
