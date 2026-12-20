@@ -11,6 +11,7 @@ export const MODAL_TOPICS = new Set([
   "scroll",
   "entrance",
   "transition",
+  "loaders",
 ]);
 
 /** Demos that need a window of their own: the modal shows their page in a frame. */

@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
+import { ACCORDIONS } from "./accordion/patterns";
 import { BACKGROUNDS } from "./background/patterns";
 import { BUTTONS } from "./button/patterns";
 import { CARDS } from "./card/patterns";
 import { CURSORS } from "./cursor/patterns";
 import { ENTRANCES } from "./entrance/patterns";
 import { HOVERS } from "./hover/patterns";
+import { LOADERS } from "./loaders/patterns";
 import { LOADING } from "./loading/patterns";
+import { PROGRESS_PATTERNS } from "./progress/patterns";
 import { PATTERNS as SCROLLS } from "./scroll/patterns";
 import { STYLES } from "./styles/patterns";
 import { TEXTS } from "./text/patterns";
@@ -34,4 +37,7 @@ export const MODAL_PATTERNS: Record<string, Pattern[]> = {
   scroll: SCROLLS,
   entrance: ENTRANCES,
   transition: TRANSITIONS,
+  loaders: LOADERS,
+  progress: PROGRESS_PATTERNS,
+  accordion: ACCORDIONS,
 };

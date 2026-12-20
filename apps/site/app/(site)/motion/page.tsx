@@ -25,6 +25,7 @@ const blurbs: Record<string, string> = {
   cursor: "The pointer, made part of the design.",
   loading: "Waiting, saving and failing, honestly.",
   styles: "The same recipe in calm, lively and springy.",
+  loaders: "Spinners that say what is happening, in a dozen shapes.",
 };
 
 export default function MotionIndex() {

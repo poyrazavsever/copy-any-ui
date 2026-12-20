@@ -1,10 +1,13 @@
+import { ACCORDIONS } from "./accordion/patterns";
 import { BACKGROUNDS } from "./background/patterns";
 import { BUTTONS } from "./button/patterns";
 import { CARDS } from "./card/patterns";
 import { CURSORS } from "./cursor/patterns";
 import { ENTRANCES } from "./entrance/patterns";
 import { HOVERS } from "./hover/patterns";
+import { LOADERS } from "./loaders/patterns";
 import { LOADING } from "./loading/patterns";
+import { PROGRESS_PATTERNS } from "./progress/patterns";
 import { PATTERNS as SCROLLS } from "./scroll/patterns";
 import { STYLES } from "./styles/patterns";
 import { TEXTS } from "./text/patterns";
@@ -57,4 +60,17 @@ export const TOPICS: Topic[] = [
   { key: "cursor", name: "Cursors", guide: "cursor", items: list("cursor", CURSORS) },
   { key: "loading", name: "Loading and state", guide: "loading", items: list("loading", LOADING) },
   { key: "styles", name: "Motion styles", guide: "styles", items: list("styles", STYLES) },
+  { key: "loaders", name: "Loaders", guide: "loaders", items: list("loaders", LOADERS) },
+  {
+    key: "progress",
+    name: "Progress",
+    guide: "progress",
+    items: list("progress", PROGRESS_PATTERNS),
+  },
+  {
+    key: "accordion",
+    name: "Accordions",
+    guide: "accordion",
+    items: list("accordion", ACCORDIONS),
+  },
 ];
