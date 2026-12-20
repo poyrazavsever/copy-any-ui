@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LabFallback } from "../../fallback";
 import { MotionSwitcher } from "../../motion-switcher";
 import { PATTERNS } from "../patterns";
 
@@ -7,7 +9,15 @@ export function generateStaticParams() {
 }
 
 /** One scroll pattern on its own page, so the lab's measurements don't mix. */
-export default async function LabPattern({ params }: PageProps<"/lab/scroll/[slug]">) {
+export default function LabPattern({ params }: PageProps<"/lab/scroll/[slug]">) {
+  return (
+    <Suspense fallback={<LabFallback />}>
+      <LabPatternContent params={params} />
+    </Suspense>
+  );
+}
+
+async function LabPatternContent({ params }: Pick<PageProps<"/lab/scroll/[slug]">, "params">) {
   const { slug } = await params;
   const pattern = PATTERNS.find((p) => p.slug === slug);
   if (!pattern) notFound();

@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LabFallback } from "../../fallback";
 import { MotionSwitcher } from "../../motion-switcher";
 import { BACKGROUNDS } from "../patterns";
 
@@ -7,7 +9,17 @@ export function generateStaticParams() {
 }
 
 /** One background pattern on its own page. */
-export default async function BackgroundLab({ params }: PageProps<"/lab/background/[slug]">) {
+export default function BackgroundLab({ params }: PageProps<"/lab/background/[slug]">) {
+  return (
+    <Suspense fallback={<LabFallback />}>
+      <BackgroundLabContent params={params} />
+    </Suspense>
+  );
+}
+
+async function BackgroundLabContent({
+  params,
+}: Pick<PageProps<"/lab/background/[slug]">, "params">) {
   const { slug } = await params;
   const pattern = BACKGROUNDS.find((p) => p.slug === slug);
   if (!pattern) notFound();

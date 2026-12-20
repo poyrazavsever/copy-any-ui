@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LabFallback } from "../../fallback";
 import { MotionSwitcher } from "../../motion-switcher";
 import { CARDS } from "../patterns";
 
@@ -7,7 +9,15 @@ export function generateStaticParams() {
 }
 
 /** One card pattern on its own page. */
-export default async function CardLab({ params }: PageProps<"/lab/card/[slug]">) {
+export default function CardLab({ params }: PageProps<"/lab/card/[slug]">) {
+  return (
+    <Suspense fallback={<LabFallback />}>
+      <CardLabContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CardLabContent({ params }: Pick<PageProps<"/lab/card/[slug]">, "params">) {
   const { slug } = await params;
   const pattern = CARDS.find((p) => p.slug === slug);
   if (!pattern) notFound();

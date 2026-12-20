@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LabFallback } from "../../fallback";
 import { STYLES } from "../patterns";
 
 export function generateStaticParams() {
@@ -6,7 +8,15 @@ export function generateStaticParams() {
 }
 
 /** One motion style pattern on its own page. */
-export default async function StylesLab({ params }: PageProps<"/lab/styles/[slug]">) {
+export default function StylesLab({ params }: PageProps<"/lab/styles/[slug]">) {
+  return (
+    <Suspense fallback={<LabFallback />}>
+      <StylesLabContent params={params} />
+    </Suspense>
+  );
+}
+
+async function StylesLabContent({ params }: Pick<PageProps<"/lab/styles/[slug]">, "params">) {
   const { slug } = await params;
   const pattern = STYLES.find((p) => p.slug === slug);
   if (!pattern) notFound();

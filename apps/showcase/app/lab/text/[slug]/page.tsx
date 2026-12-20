@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LabFallback } from "../../fallback";
 import { MotionSwitcher } from "../../motion-switcher";
 import { TEXTS } from "../patterns";
 
@@ -7,7 +9,15 @@ export function generateStaticParams() {
 }
 
 /** One text pattern on its own page. */
-export default async function TextLab({ params }: PageProps<"/lab/text/[slug]">) {
+export default function TextLab({ params }: PageProps<"/lab/text/[slug]">) {
+  return (
+    <Suspense fallback={<LabFallback />}>
+      <TextLabContent params={params} />
+    </Suspense>
+  );
+}
+
+async function TextLabContent({ params }: Pick<PageProps<"/lab/text/[slug]">, "params">) {
   const { slug } = await params;
   const pattern = TEXTS.find((p) => p.slug === slug);
   if (!pattern) notFound();
