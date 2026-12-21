@@ -81,6 +81,12 @@ importers:
       '@drapeui/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@fontsource-variable/albert-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/archivo':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/azeret-mono':
         specifier: ^5.3.1
         version: 5.3.1
@@ -88,6 +94,9 @@ importers:
         specifier: ^5.3.2
         version: 5.3.2
       '@fontsource-variable/doto':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/epilogue':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/familjen-grotesk':
@@ -132,6 +141,12 @@ importers:
       '@fontsource-variable/jost':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/karla':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/lora':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/manrope':
         specifier: ^5.3.2
         version: 5.3.2
@@ -165,10 +180,19 @@ importers:
       '@fontsource-variable/quicksand':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/red-hat-display':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/red-hat-mono':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/reddit-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/rethink-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/rubik':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/schibsted-grotesk':
@@ -187,6 +211,9 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/spline-sans-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/syne':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/urbanist':
@@ -220,6 +247,9 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/instrument-serif':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/libre-caslon-text':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/michroma':
@@ -643,6 +673,12 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
+  '@fontsource-variable/albert-sans@5.3.1':
+    resolution: {integrity: sha512-2uNQ86CXh13+dDtSZZKYHGSFhzU1LUXJ2NEHS3kvHB3+HTh2LtvK/cnF7wJuSFHqFrKN92kIb7t+hzlpIeTwPQ==}
+
+  '@fontsource-variable/archivo@5.3.1':
+    resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
+
   '@fontsource-variable/azeret-mono@5.3.1':
     resolution: {integrity: sha512-bbdlb633tMCa9UZsXZV0VORRUNxqq7PbTRYz3xz1xtNsbaUfE/WvioctqNuSeIaqMDVnK+Bj6T9M8VYh+N4wLQ==}
 
@@ -651,6 +687,9 @@ packages:
 
   '@fontsource-variable/doto@5.3.1':
     resolution: {integrity: sha512-fmmf2LUvvSi1iyvhQ0GLLj5JEiCcZj8A7DdSFKeLfpkYvMwaxATZP9hlQwhfgRet282l8wilLyoQO2QJf80hJw==}
+
+  '@fontsource-variable/epilogue@5.3.1':
+    resolution: {integrity: sha512-kVUh2RWAQafoVXi1lR0n75Qgxf48H2lL9SIP9GIJk1+gzluJXWTE4OBla8e6dvfSBLiNSbnCENI14gro6h+62g==}
 
   '@fontsource-variable/familjen-grotesk@5.3.1':
     resolution: {integrity: sha512-BePmNYuVVU2kAVccQLLwEFksm/yCPQr8AElWWJ8Jt/O7sU+tTLNFRBpru4wd5JzGTLvh3jULAQ6dCsY08+t+eA==}
@@ -694,6 +733,12 @@ packages:
   '@fontsource-variable/jost@5.3.1':
     resolution: {integrity: sha512-G0jKj36J7k8vSCp+akdgGceSJBe8bRifYdB620zScwvh9YU1hdlFa3CSRVQ8LmMhdsCy+MRZWB3X8eyf+wvCaw==}
 
+  '@fontsource-variable/karla@5.3.1':
+    resolution: {integrity: sha512-reS3z+36H38CD5XPT/n/KYe/M0Zp059q/3BQss81GTGsG0jT3ipM4+9DwjOiQyP9vCn4XklbPfHgco1DqHHk7w==}
+
+  '@fontsource-variable/lora@5.3.1':
+    resolution: {integrity: sha512-kXjw7bJFMe0PThUQpjXZM7L5kX032oawElrlALrzLUSae7nVD3h0UDxDPjJXU/Cq5ZllGt04lrlIuSLdwk+KfQ==}
+
   '@fontsource-variable/manrope@5.3.2':
     resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
 
@@ -727,11 +772,20 @@ packages:
   '@fontsource-variable/quicksand@5.3.1':
     resolution: {integrity: sha512-R4VuDKT7ALVqiCb9NdKYklLvJMm/WKwYJSOOAvY4TC7N5cMLXUbV1JVdqLVsMg9dP/qW5J3HvvMYJbTEsHV2ng==}
 
+  '@fontsource-variable/red-hat-display@5.3.1':
+    resolution: {integrity: sha512-2w7CPSrp5i+b2eNIJPuhrcsoIWw9HOF12OXxtPq9vru4HgpvwbVhIhvcUfrPF9BEtFyuxAVFWlQMbRUIF7ubOg==}
+
   '@fontsource-variable/red-hat-mono@5.3.1':
     resolution: {integrity: sha512-4JAvC9VG4dMC7gF35KzG6KMNIcKCEPNnQp2eKYcH/j/sXcODB09nsgr1c01wqLUbL1Muz4hPSEmVskjLsS47KQ==}
 
+  '@fontsource-variable/reddit-mono@5.3.1':
+    resolution: {integrity: sha512-PWFA+bbmUOwhdtDSK4yvLSmp0jZpvgKQZUZPf7nIUWg2lstFWjAf1oVIQp9H0cxdCB8NTjBuqE+GPDjhRdJZBQ==}
+
   '@fontsource-variable/rethink-sans@5.3.1':
     resolution: {integrity: sha512-LpDiLUYVVZwPa7mz0YJBKTbMPngYUwIAzjSGLZKlWJcyGq6CRff1tBAGmOAgqt3hsk3zR3E7Lg3oW6y3U9PA7g==}
+
+  '@fontsource-variable/rubik@5.3.1':
+    resolution: {integrity: sha512-PfzyMlMNqx6JblIFiSv8p3YqDWubKu3HlriB5fy9R+GxsOJw7hUkxoDXxvewPhPmHW6DhIEVLvP+tJyk+cvCIA==}
 
   '@fontsource-variable/schibsted-grotesk@5.3.1':
     resolution: {integrity: sha512-DGwLap+tg8ssTRMU7ih/qbg9HKKWTe9AXGTbrJS9ikk/6YWUpSSiWPhTK0DpaQoTAuMlPoJEmn9RKP7fioBgSQ==}
@@ -750,6 +804,9 @@ packages:
 
   '@fontsource-variable/spline-sans-mono@5.3.1':
     resolution: {integrity: sha512-MvYfJVplqIhi70lM5+B5YX7iMrZ72l0273LDaNrx2m04wtK8sVQDH5GiF/HrjCNNtHzM1pwI4N005p5tVGu2KQ==}
+
+  '@fontsource-variable/syne@5.3.1':
+    resolution: {integrity: sha512-vsLN6OSEUqKJ9xHf5SRUeD7Q+3GQGjxoQUFwX2s9ARtQe6yiCayfhITJVFJ+KAINdxcwM1SbFyMhyFTIPuGjmQ==}
 
   '@fontsource-variable/urbanist@5.3.1':
     resolution: {integrity: sha512-AFSOQIHZRTNhKOG1u8ci9E3aQW1kYQ7k7VaCU7zL4nLYL1wEB+LG6SYFpRFjmaBJjWS9pNNSzUrcUttRPG6MBA==}
@@ -783,6 +840,9 @@ packages:
 
   '@fontsource/instrument-serif@5.3.1':
     resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
+
+  '@fontsource/libre-caslon-text@5.3.1':
+    resolution: {integrity: sha512-avwhEHOaj5FuB4negxYOcmOKw9qehZw/KVqZKbxhT5cQEm7XRzttv3f5+eJKVPlxYvMcOW3pCDZPle9K69XzIw==}
 
   '@fontsource/michroma@5.3.1':
     resolution: {integrity: sha512-02TsooD/EBlsHUoYR2XUrr3oyAivHKzzOtf9oF1p6qAtjY6PbwlMzNZ1FysB6GO8Ze7DKu7UK4zrm+DUuLt3KQ==}
@@ -3583,11 +3643,17 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
+  '@fontsource-variable/albert-sans@5.3.1': {}
+
+  '@fontsource-variable/archivo@5.3.1': {}
+
   '@fontsource-variable/azeret-mono@5.3.1': {}
 
   '@fontsource-variable/bricolage-grotesque@5.3.2': {}
 
   '@fontsource-variable/doto@5.3.1': {}
+
+  '@fontsource-variable/epilogue@5.3.1': {}
 
   '@fontsource-variable/familjen-grotesk@5.3.1': {}
 
@@ -3617,6 +3683,10 @@ snapshots:
 
   '@fontsource-variable/jost@5.3.1': {}
 
+  '@fontsource-variable/karla@5.3.1': {}
+
+  '@fontsource-variable/lora@5.3.1': {}
+
   '@fontsource-variable/manrope@5.3.2': {}
 
   '@fontsource-variable/martian-mono@5.3.1': {}
@@ -3639,9 +3709,15 @@ snapshots:
 
   '@fontsource-variable/quicksand@5.3.1': {}
 
+  '@fontsource-variable/red-hat-display@5.3.1': {}
+
   '@fontsource-variable/red-hat-mono@5.3.1': {}
 
+  '@fontsource-variable/reddit-mono@5.3.1': {}
+
   '@fontsource-variable/rethink-sans@5.3.1': {}
+
+  '@fontsource-variable/rubik@5.3.1': {}
 
   '@fontsource-variable/schibsted-grotesk@5.3.1': {}
 
@@ -3654,6 +3730,8 @@ snapshots:
   '@fontsource-variable/space-grotesk@5.3.1': {}
 
   '@fontsource-variable/spline-sans-mono@5.3.1': {}
+
+  '@fontsource-variable/syne@5.3.1': {}
 
   '@fontsource-variable/urbanist@5.3.1': {}
 
@@ -3676,6 +3754,8 @@ snapshots:
   '@fontsource/im-fell-english@5.3.1': {}
 
   '@fontsource/instrument-serif@5.3.1': {}
+
+  '@fontsource/libre-caslon-text@5.3.1': {}
 
   '@fontsource/michroma@5.3.1': {}
 

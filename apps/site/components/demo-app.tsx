@@ -35,7 +35,10 @@ import { Progress } from "@/components/ui/progress";
 import { type DemoLayout, layoutOf } from "@/lib/design-layouts";
 import { getDesign } from "@/lib/designs";
 import { cn } from "@/lib/utils";
+import { AlmanacShell } from "./demo/almanac";
+import { AtlasShell } from "./demo/atlas";
 import { BezierShell } from "./demo/bezier";
+import { BillfoldShell } from "./demo/billfold";
 import { BlockprintShell } from "./demo/blockprint";
 import { BrassShell } from "./demo/brass";
 import { BroadsheetShell } from "./demo/broadsheet";
@@ -43,6 +46,8 @@ import { CassetteShell } from "./demo/cassette";
 import { ChimeShell } from "./demo/chime";
 import { ChorusShell } from "./demo/chorus";
 import { CitrusShell } from "./demo/citrus";
+import { CourierShell } from "./demo/courier";
+import { DarkroomShell } from "./demo/darkroom";
 import { DewpointShell } from "./demo/dewpoint";
 import { DispatchShell } from "./demo/dispatch";
 import { DocketShell } from "./demo/docket";
@@ -53,13 +58,20 @@ import { FolioShell } from "./demo/folio";
 import { FrostShell } from "./demo/frost";
 import { GaugeShell } from "./demo/gauge";
 import { GouacheShell } from "./demo/gouache";
+import { GuildShell } from "./demo/guild";
 import { HarborShell } from "./demo/harbor";
+import { HopperShell } from "./demo/hopper";
+import { IsleShell } from "./demo/isle";
 import { JoineryShell } from "./demo/joinery";
 import { KernShell } from "./demo/kern";
+import { LanyardShell } from "./demo/lanyard";
 import { LarchShell } from "./demo/larch";
+import { LatchShell } from "./demo/latch";
 import { LatticeShell } from "./demo/lattice";
 import { LedgerShell } from "./demo/ledger";
+import { LodgeShell } from "./demo/lodge";
 import { MarginaliaShell } from "./demo/marginalia";
+import { MarqueeShell } from "./demo/marquee";
 import { MeadowShell } from "./demo/meadow";
 import { MurmurShell } from "./demo/murmur";
 import { NightshiftShell } from "./demo/nightshift";
@@ -67,8 +79,14 @@ import { NotebookSettings } from "./demo/notebook";
 import { OrbitShell } from "./demo/orbit";
 import { PaperSettings } from "./demo/paper";
 import { ParcelShell } from "./demo/parcel";
+import { ParleyShell } from "./demo/parley";
+import { PocketShell } from "./demo/pocket";
+import { PostmarkShell } from "./demo/postmark";
 import { PotluckShell } from "./demo/potluck";
+import { PrismShell } from "./demo/prism";
+import { RemarkShell } from "./demo/remark";
 import { RibbonShell } from "./demo/ribbon";
+import { RiddleShell } from "./demo/riddle";
 import { RolodexShell } from "./demo/rolodex";
 import { RosterShell } from "./demo/roster";
 import { RsvpShell } from "./demo/rsvp";
@@ -83,8 +101,10 @@ import { TallyShell } from "./demo/tally";
 import { TerminalShell } from "./demo/terminal";
 import { TidepoolShell } from "./demo/tidepool";
 import { TumblerShell } from "./demo/tumbler";
+import { VersusShell } from "./demo/versus";
 import { ViaductShell } from "./demo/viaduct";
 import { VoltageShell } from "./demo/voltage";
+import { WaypointShell } from "./demo/waypoint";
 
 type ShellProps = { page: Page; onPage: (p: Page) => void };
 
@@ -727,6 +747,26 @@ const OWN_SHELLS: Record<string, (p: ShellProps) => ReactNode> = {
   fernleaf: FernleafShell,
   chime: ChimeShell,
   fieldbook: FieldbookShell,
+  atlas: AtlasShell,
+  pocket: PocketShell,
+  marquee: MarqueeShell,
+  isle: IsleShell,
+  latch: LatchShell,
+  parley: ParleyShell,
+  hopper: HopperShell,
+  waypoint: WaypointShell,
+  remark: RemarkShell,
+  courier: CourierShell,
+  darkroom: DarkroomShell,
+  almanac: AlmanacShell,
+  versus: VersusShell,
+  lanyard: LanyardShell,
+  billfold: BillfoldShell,
+  lodge: LodgeShell,
+  guild: GuildShell,
+  postmark: PostmarkShell,
+  riddle: RiddleShell,
+  prism: PrismShell,
 };
 
 const SHELLS: Record<DemoLayout, (p: ShellProps) => ReactNode> = {
