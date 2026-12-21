@@ -35,8 +35,11 @@ import { Progress } from "@/components/ui/progress";
 import { type DemoLayout, layoutOf } from "@/lib/design-layouts";
 import { getDesign } from "@/lib/designs";
 import { cn } from "@/lib/utils";
+import { AbodeShell } from "./demo/abode";
 import { AlmanacShell } from "./demo/almanac";
 import { AtlasShell } from "./demo/atlas";
+import { BasketShell } from "./demo/basket";
+import { BeaconShell } from "./demo/beacon";
 import { BezierShell } from "./demo/bezier";
 import { BillfoldShell } from "./demo/billfold";
 import { BlockprintShell } from "./demo/blockprint";
@@ -47,16 +50,20 @@ import { ChimeShell } from "./demo/chime";
 import { ChorusShell } from "./demo/chorus";
 import { CitrusShell } from "./demo/citrus";
 import { CourierShell } from "./demo/courier";
+import { CueShell } from "./demo/cue";
 import { DarkroomShell } from "./demo/darkroom";
 import { DewpointShell } from "./demo/dewpoint";
 import { DispatchShell } from "./demo/dispatch";
 import { DocketShell } from "./demo/docket";
 import { DuskShell } from "./demo/dusk";
+import { ExhaleShell } from "./demo/exhale";
 import { FernleafShell } from "./demo/fernleaf";
 import { FieldbookShell } from "./demo/fieldbook";
+import { FixtureShell } from "./demo/fixture";
 import { FolioShell } from "./demo/folio";
 import { FrostShell } from "./demo/frost";
 import { GaugeShell } from "./demo/gauge";
+import { GavelShell } from "./demo/gavel";
 import { GouacheShell } from "./demo/gouache";
 import { GuildShell } from "./demo/guild";
 import { HarborShell } from "./demo/harbor";
@@ -66,12 +73,15 @@ import { JoineryShell } from "./demo/joinery";
 import { KernShell } from "./demo/kern";
 import { LanyardShell } from "./demo/lanyard";
 import { LarchShell } from "./demo/larch";
+import { LarderShell } from "./demo/larder";
 import { LatchShell } from "./demo/latch";
 import { LatticeShell } from "./demo/lattice";
 import { LedgerShell } from "./demo/ledger";
+import { LineupShell } from "./demo/lineup";
 import { LodgeShell } from "./demo/lodge";
 import { MarginaliaShell } from "./demo/marginalia";
 import { MarqueeShell } from "./demo/marquee";
+import { MatineeShell } from "./demo/matinee";
 import { MeadowShell } from "./demo/meadow";
 import { MurmurShell } from "./demo/murmur";
 import { NightshiftShell } from "./demo/nightshift";
@@ -81,9 +91,12 @@ import { PaperSettings } from "./demo/paper";
 import { ParcelShell } from "./demo/parcel";
 import { ParleyShell } from "./demo/parley";
 import { PocketShell } from "./demo/pocket";
+import { PodiumShell } from "./demo/podium";
 import { PostmarkShell } from "./demo/postmark";
 import { PotluckShell } from "./demo/potluck";
 import { PrismShell } from "./demo/prism";
+import { QuireShell } from "./demo/quire";
+import { RelayShell } from "./demo/relay";
 import { RemarkShell } from "./demo/remark";
 import { RibbonShell } from "./demo/ribbon";
 import { RiddleShell } from "./demo/riddle";
@@ -93,17 +106,24 @@ import { RsvpShell } from "./demo/rsvp";
 import { ScatterShell } from "./demo/scatter";
 import { SlateShell } from "./demo/slate";
 import { SorbetShell } from "./demo/sorbet";
+import { SpliceShell } from "./demo/splice";
 import { SplitflapShell } from "./demo/splitflap";
 import { SproutShell } from "./demo/sprout";
 import { StrataShell } from "./demo/strata";
 import { SundownShell } from "./demo/sundown";
+import { SwatchShell } from "./demo/swatch";
+import { SwitchboardShell } from "./demo/switchboard";
 import { TallyShell } from "./demo/tally";
 import { TerminalShell } from "./demo/terminal";
+import { TerrariumShell } from "./demo/terrarium";
 import { TidepoolShell } from "./demo/tidepool";
+import { TrailheadShell } from "./demo/trailhead";
+import { TrellisShell } from "./demo/trellis";
 import { TumblerShell } from "./demo/tumbler";
 import { VersusShell } from "./demo/versus";
 import { ViaductShell } from "./demo/viaduct";
 import { VoltageShell } from "./demo/voltage";
+import { WavelengthShell } from "./demo/wavelength";
 import { WaypointShell } from "./demo/waypoint";
 
 type ShellProps = { page: Page; onPage: (p: Page) => void };
@@ -767,6 +787,26 @@ const OWN_SHELLS: Record<string, (p: ShellProps) => ReactNode> = {
   postmark: PostmarkShell,
   riddle: RiddleShell,
   prism: PrismShell,
+  matinee: MatineeShell,
+  abode: AbodeShell,
+  podium: PodiumShell,
+  trellis: TrellisShell,
+  beacon: BeaconShell,
+  basket: BasketShell,
+  larder: LarderShell,
+  quire: QuireShell,
+  exhale: ExhaleShell,
+  cue: CueShell,
+  terrarium: TerrariumShell,
+  trailhead: TrailheadShell,
+  switchboard: SwitchboardShell,
+  wavelength: WavelengthShell,
+  relay: RelayShell,
+  gavel: GavelShell,
+  swatch: SwatchShell,
+  fixture: FixtureShell,
+  splice: SpliceShell,
+  lineup: LineupShell,
 };
 
 const SHELLS: Record<DemoLayout, (p: ShellProps) => ReactNode> = {
