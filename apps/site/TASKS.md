@@ -146,6 +146,38 @@ with care for motion and quality. References came from Collect UI categories
 | S53 | Survey, one question at a time | collectui form | in review (riddle) |
 | S54 | Palette generator | collectui color-picker | in review (prism) |
 
+## 2e. Fourth section batch: 20 more, to reach 90
+
+The owner asked (2026-12-21) for 20 more, then stopped the first attempt: its specs were written
+from category names alone and looked generic. Rule from then on: **no design without a concrete
+reference shot.** Each row below names the one shot the design takes its style from (palette, type,
+layout, shapes, mood); never copy the shot, and draw our own art (no photos, logos, real brands,
+real clubs or artworks). A video-call section was dropped: every reference for it depends on photos
+of people.
+
+| # | Kind | Reference | Status |
+|---|---|---|---|
+| S55 | Leaderboard | https://dribbble.com/shots/27718857 | in review (podium) |
+| S56 | Cinema seat picker | https://dribbble.com/shots/26913481 | in review (matinee) |
+| S57 | Kanban board | https://dribbble.com/shots/26563282 | in review (trellis) |
+| S58 | Command palette | https://dribbble.com/shots/27739109 | in review (beacon) |
+| S59 | Grocery cart | https://dribbble.com/shots/27865122 | in review (basket) |
+| S60 | Recipe | https://dribbble.com/shots/26510669 | in review (larder) |
+| S61 | E-reader | https://dribbble.com/shots/25472131 | in review (quire) |
+| S62 | Breathing exercise | https://dribbble.com/shots/25514481 | in review (exhale) |
+| S63 | Flashcards | https://dribbble.com/shots/27503683 | in review (cue) |
+| S64 | Plant care | https://dribbble.com/shots/26811489 | in review (terrarium) |
+| S65 | Roadmap timeline | https://dribbble.com/shots/11958643 | in review (trailhead) |
+| S66 | Integrations | https://dribbble.com/shots/27461229 | in review (switchboard) |
+| S67 | Podcast episode | https://dribbble.com/shots/27956647 | in review (wavelength) |
+| S68 | API playground | https://dribbble.com/shots/23041429 | in review (relay) |
+| S69 | Live auction (UI only, our own art) | https://dribbble.com/shots/22775171 | in review (gavel) |
+| S70 | Product customizer hero | https://dribbble.com/shots/27526023 | in review (swatch) |
+| S71 | Match centre (invented clubs) | https://dribbble.com/shots/27462094 | in review (fixture) |
+| S72 | Video editor timeline | https://dribbble.com/shots/16932506 | in review (splice) |
+| S73 | Festival line-up hero | https://dribbble.com/shots/27913532 | in review (lineup) |
+| S74 | Mortgage calculator | https://dribbble.com/shots/27571815 | in review (abode) |
+
 ## 3. awesome-design-md in the gallery
 
 - [ ] Show the designs from awesome-design-md (`npx drapeui apply awesome/<folder>`) in the

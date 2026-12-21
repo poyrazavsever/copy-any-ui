@@ -17,7 +17,7 @@
 <p align="center">
   <img alt="Previews from the drapeui gallery wiping one into the next: Kern, Cassette, Splitflap, Gouache, Voltage, Joinery, Dispatch and Tally, each with its npx drapeui apply command" src="assets/demo/gallery.gif" width="960">
   <br>
-  <sub>Eight of the 70 gallery designs, each one command away. <a href="assets/demo/gallery.mp4">Watch in full quality</a></sub>
+  <sub>Eight of the 90 gallery designs, each one command away. <a href="assets/demo/gallery.mp4">Watch in full quality</a></sub>
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@ Found a design you love? drapeui reads its `DESIGN.md` and dresses your shadcn/u
 npx drapeui apply kern
 ```
 
-- **70 designs** to start from, each shown live in light and dark at [drapeui.com/designs](https://drapeui.com/designs).
+- **90 designs** to start from, each shown live in light and dark at [drapeui.com/designs](https://drapeui.com/designs).
 - **Any DESIGN.md** works too: your own file, a link, or one of 130+ from awesome-design-md.
 - **105 motion recipes** your coding agent can copy, tuned to the design, with over 250 live demos at [drapeui.com/motion](https://drapeui.com/motion).
 - **Contrast checked** in both modes, and **undo** is one command away.
@@ -118,7 +118,7 @@ Over 9 in 10 of them apply as they are. drapeui quietly fixes harmless slips, su
 
 ## The gallery
 
-[`designs/`](designs) holds 70 ready-to-use designs, one `DESIGN.md` each. Every one has motion tokens, passes contrast checks and is MIT licensed. Each comes with a live preview of its own at [drapeui.com/designs](https://drapeui.com/designs), built like a real product: a hero, a pricing page, a checkout, a dashboard. A few to start with:
+[`designs/`](designs) holds 90 ready-to-use designs, one `DESIGN.md` each. Every one has motion tokens, passes contrast checks and is MIT licensed. Each comes with a live preview of its own at [drapeui.com/designs](https://drapeui.com/designs), built like a real product: a hero, a pricing page, a checkout, a dashboard. A few to start with:
 
 | Design | Look |
 | --- | --- |

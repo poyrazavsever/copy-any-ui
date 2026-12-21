@@ -95,8 +95,11 @@ Would drape Terminal over app/globals.css
 
 | Name | Look |
 | --- | --- |
+| `abode` | Mortgage calculator on pale pistachio: off-white card, lavender result block, candy gradient slider, magenta pill |
 | `almanac` | Editorial changelog on paper white: serif headlines, sturdy grotesk facts, one signal red |
 | `atlas` | Warm grey flight search with a near-black boarding pass, airport codes that roll in, signal orange |
+| `basket` | Fresh grocery app on a mint-to-cream wash: deep green pills, drawn produce tiles, cart that fills |
+| `beacon` | Light command palette floating over misty olive hills: grey key caps, quiet olive focus |
 | `bezier` | Vector-tool 404: white paper, pale grey fills, anchors and handles left showing, one selection blue |
 | `billfold` | Dark wallet: warm off-white type, coral button, a fan of coloured cards that springs and tilts |
 | `blockprint` | Neobrutalist warm grey paper, thick black outlines, hard shadows, flat colour blocks, serif numbers |
@@ -107,16 +110,20 @@ Would drape Terminal over app/globals.css
 | `chorus` | Customer stories on pale stone: greyscale portrait tiles, one tangerine highlight, white quote card |
 | `citrus` | Bold black and electric lime, thick outlines, hard offset shadows, pill buttons |
 | `courier` | Neo-brutal delivery tracker: sunshine yellow, thick black outlines, hard shadows, tomato red |
+| `cue` | Flashcards in a drawn jungle: deep forest green, cream serif headline, white cards that flip |
 | `darkroom` | Charcoal photo editor: before/after split with amber handles, film presets, live histogram |
 | `dewpoint` | Warm habit-coach hero on oat paper: chunky grotesque, lilac and chocolate stripes, springy |
 | `dispatch` | Editorial journal in black and white: heavy condensed caps, square corners, tall cover cards |
 | `docket` | Lavender-white week calendar: pastel event blocks with thick colour bars, red now-line |
 | `dusk` | Dark deep violet with warm amber buttons and deep shadows |
+| `exhale` | Breathing exercise in full flat colour: sage, orange and off-white phases with concentric rings |
 | `fernleaf` | Plain desktop settings window over fern fronds: white panel, grey controls, coral touches |
 | `fieldbook` | Botanist's survey ledger on parchment: typewriter labels, copperplate script, faded maps |
+| `fixture` | Dark slate match centre: big white score, momentum chart, periwinkle and sky blue for each side |
 | `folio` | Small-press showcase: condensed italic serif titles, mono labels, painted landscape |
 | `frost` | Dark glassmorphism in graphite, frosted panels with light edges, periwinkle accent |
 | `gauge` | Pixel-retro instruments: grey modules, dot-matrix numerals, hairline dials, one red pip |
+| `gavel` | Gallery-white auction lot: heavy italic title, outlined icons, bold drawn art, black bid pill |
 | `gouache` | Painted seaside behind frosted paper: cream and deep sea blue, soft serif, ochre details |
 | `guild` | High-contrast black job board: rolling role count, electric blue, sage tags, mono salaries |
 | `harbor` | Calm and sea-washed, deep navy ink, a single coral accent |
@@ -126,12 +133,15 @@ Would drape Terminal over app/globals.css
 | `kern` | Dark type-tool hero: near-black grid, white grotesk, thin red guide lines, mono readouts |
 | `lanyard` | Conference badge on a swinging strap: wide display type, orange, pink and blue colour blooms |
 | `larch` | Airy pricing over a drawn landscape: grey two-tone headlines, hairline plan columns |
+| `larder` | Retro cookbook: bottle-green doodle panels, sunshine yellow, chunky serif with orange italics |
 | `latch` | Near-black sign-in on a dot grid: big white mono code cells, acid green only on success |
 | `lattice` | Quiet dark personal page: dim headings, hairline rows, violet activity grid |
 | `ledger` | Bright and polished for finance; navy type, violet-blue actions, soft wide shadows. Inspired by Stripe |
+| `lineup` | Festival poster hero on cream: giant cropped condensed wordmark, acid lime, hot magenta, black boxes |
 | `lodge` | Warm cabin booking in sand and terracotta: soft serif prices, painted cabin, two-month calendar |
 | `marginalia` | Dark grained notes-agent hero: bookish serif, one ember word, source nodes wired to text |
 | `marquee` | Studio reel in black and cream: giant italic serif headline, one tomato band of names |
+| `matinee` | Navy cinema booking: date tiles, drawn poster, blue seat grid under a curved screen line |
 | `meadow` | Warm oat paper, sage green actions, gentle shadows |
 | `murmur` | FAQ as a chat thread: dark grey question bubbles, answers typing out in deep orange |
 | `nightshift` | Focused dark UI for product teams, graphite and soft indigo, compact. Inspired by Linear |
@@ -141,9 +151,12 @@ Would drape Terminal over app/globals.css
 | `parcel` | Warm off-white waitlist page: tight grotesk, kraft cardboard boxes, springy |
 | `parley` | Friendly messenger over a dusk landscape: round pink and cyan bubbles, bouncy typing dots |
 | `pocket` | Pastel-lavender app launch: deep plum type, electric violet button, a bouncing phone |
+| `podium` | Quiz leaderboard in a flat illustrated landscape: chunky outlined wordmark, cream rows, your row in blue |
 | `postmark` | Moody dusk contact page: misty field, cream type with italic serif, a letter that folds and flies |
 | `potluck` | Cream page in a sunflower frame: warm serif headline with round mascots, chunky pills |
 | `prism` | Crisp palette generator: white chrome and black ink so the colours carry the page, 14px corners |
+| `quire` | Three-colour e-reader: greige paper, near-black and signal red, book serif, fanned page stack |
+| `relay` | Dark API playground: magenta-to-violet glow panel, teal action, green checks, monospace JSON |
 | `remark` | Lilac-grey comment thread: round white cards, violet accent, connector lines, bursting heart |
 | `ribbon` | Hushed writing app: warm white, light serif headline, black pills, typewriter |
 | `riddle` | Deep teal one-question survey: cream type, coral answers, lettered keyboard options |
@@ -153,17 +166,24 @@ Would drape Terminal over app/globals.css
 | `scatter` | Photo-print wall in near-black and bone: white-bordered squares on a curved wall |
 | `slate` | Neutral business UI, cool greys and a confident blue |
 | `sorbet` | Playful pastels, raspberry buttons, big friendly curves |
+| `splice` | Charcoal video editor timeline: tiny grey labels, salmon, violet, teal and sage clips, waveform |
 | `splitflap` | Departure board at midnight: black, white dot-matrix characters, one amber row |
 | `sprout` | Bright savings app: bold geometric sans, leaf-green panel, dot patterns, springy |
 | `strata` | Infrastructure story wall: square solid-colour cards, letters drawn in thin lines |
 | `sundown` | 80s automotive: warm near-black and sand, burnt orange, wide geometric type, pinstripes |
+| `swatch` | Sneaker customizer hero: huge black headline, mono labels, candy sky and coral high-top, green buy |
+| `switchboard` | Integrations section: book serif headline over a dotted cobalt and lilac band with two drawn tubes |
 | `tally` | Invoice in cool paper greys: chunky white date block, sharp mono numerals, red stamp |
 | `terminal` | Crisp dark monospace, phosphor green, dense |
+| `terrarium` | Airy aqua-to-mint plant care: orange selected day, drawn plants, a scanner with corner brackets |
 | `tidepool` | Dark bento of teal tiles, one big number and a cyan or green chart per tile |
+| `trailhead` | Dark roadmap gantt on apricot: violet, magenta and yellow bars, red today line |
+| `trellis` | Pastel kanban on mint grey: pink, peach, sky and lavender columns, yellow active pills |
 | `tumbler` | Charcoal timer widget on pale grey: blurred number wheel, round humanist digits, green pill |
 | `versus` | Dark navy plan comparison: slate surfaces, one mint signal, mono values, sliding highlight |
 | `viaduct` | Engraved footer: warm paper, sepia ink, old-style serif, stone viaduct |
 | `voltage` | Near-black chart showcase with one electric lime: bars, funnels and radars that draw in |
+| `wavelength` | Dark podcast player: lime controls, orange cover, colour-coded queue, cream chapters panel |
 | `waypoint` | Travel journal in cream and forest green: soft serif, mono times, hand-drawn coastline map |
 
 Each one is at `https://github.com/poyrazavsever/drapeui/tree/main/designs/<name>`. They make good starting points for a custom DESIGN.md.

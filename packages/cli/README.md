@@ -12,7 +12,7 @@ npx drapeui apply kern
 
 drapeui reads the design and dresses your app in it: colours for light and dark mode with contrast checked to WCAG AA, corner radius, motion and fonts. Your components stay as they are.
 
-- **70 designs** in the gallery, each with a live preview: [drapeui.com/designs](https://drapeui.com/designs)
+- **90 designs** in the gallery, each with a live preview: [drapeui.com/designs](https://drapeui.com/designs)
 - **Any DESIGN.md:** your own file, a link, or one of 130+ from awesome-design-md
 - **105 motion recipes** for your coding agent, with over 250 live demos: [drapeui.com/motion](https://drapeui.com/motion)
 
