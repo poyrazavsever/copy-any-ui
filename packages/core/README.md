@@ -2,7 +2,7 @@
 
 The engine behind [`drapeui`](https://www.npmjs.com/package/drapeui). It loads a `DESIGN.md`, checks it with [`@google/design.md`](https://www.npmjs.com/package/@google/design.md), and maps it to a working shadcn/ui + Tailwind v4 theme: colours for light and dark mode (repaired to meet WCAG contrast), corner radius, motion, fonts, a type scale and component sizes.
 
-Most people want the CLI instead. It applies any of the 50 designs at [drapeui.com/designs](https://drapeui.com/designs):
+Most people want the CLI instead. It applies any of the 70 designs at [drapeui.com/designs](https://drapeui.com/designs):
 
 ```sh
 npx drapeui apply harbor

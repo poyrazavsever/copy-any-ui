@@ -117,6 +117,35 @@ Collect UI categories (collectui.com/designs/<category>-ui-design-inspiration).
 | S33 | Notification stack | collectui notification | in review (chime) |
 | S34 | Locations map, survey record | collectui map | in review (fieldbook) |
 
+## 2d. Third section batch: 20 more, to reach 70
+
+The owner asked (2026-12-21) for 20 more distinct sections from Dribbble, Behance and Collect UI,
+with care for motion and quality. References came from Collect UI categories
+(collectui.com/designs/<category>-ui-design-inspiration); take the style, never copy the shot.
+
+| # | Kind | Reference | Status |
+|---|---|---|---|
+| S35 | Hero: flight search, boarding pass | collectui flight-search | in review (atlas) |
+| S36 | Hero: app launch, sliding phone | collectui mobile-app | in review (pocket) |
+| S37 | Hero: studio reel, kinetic type | collectui portfolio | in review (marquee) |
+| S38 | Live activities in a phone island | collectui dynamic-island | in review (isle) |
+| S39 | Verification code | collectui otp-code | in review (latch) |
+| S40 | Direct messages | collectui direct-messaging | in review (parley) |
+| S41 | File upload | collectui file-upload | in review (hopper) |
+| S42 | Trip itinerary with route map | collectui itinerary | in review (waypoint) |
+| S43 | Comment thread | collectui comments | in review (remark) |
+| S44 | Delivery tracking | collectui status-update | in review (courier) |
+| S45 | Before and after photo grade | collectui image-slider | in review (darkroom) |
+| S46 | Changelog | collectui activity-feed | in review (almanac) |
+| S47 | Plan comparison table | collectui table | in review (versus) |
+| S48 | Speaker badge on a lanyard | collectui user-profile | in review (lanyard) |
+| S49 | Wallet | collectui e-wallet | in review (billfold) |
+| S50 | Stay booking, date range | collectui date-picker | in review (lodge) |
+| S51 | Job board | collectui job-listing | in review (guild) |
+| S52 | Contact form | collectui contact-us | in review (postmark) |
+| S53 | Survey, one question at a time | collectui form | in review (riddle) |
+| S54 | Palette generator | collectui color-picker | in review (prism) |
+
 ## 3. awesome-design-md in the gallery
 
 - [ ] Show the designs from awesome-design-md (`npx drapeui apply awesome/<folder>`) in the
