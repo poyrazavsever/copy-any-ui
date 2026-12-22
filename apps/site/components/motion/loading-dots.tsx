@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
  * nothing and screen readers hear it's working. Pure CSS animation.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-dots { 0%, 60%, 100% { transform: translateY(0); opacity: 0.35; } 30% { transform: translateY(-0.28em); opacity: 1; } }
 .drape-dots-label { display: inline-grid; }
 .drape-dots-label > * { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: inherit;
@@ -28,6 +30,7 @@ const css = `
   .drape-dots > i { animation-duration: 2.4s; animation-name: drape-dots-fade; }
   .drape-dots-label > * { transform: none !important; }
   @keyframes drape-dots-fade { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+}
 }
 `;
 

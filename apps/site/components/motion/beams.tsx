@@ -7,6 +7,8 @@ import type { CSSProperties } from "react";
  * together. Works in server components.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-beam { from { stroke-dashoffset: 1; } to { stroke-dashoffset: -0.2; } }
 .drape-beams { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; overflow: visible;
   /* The lines meet behind the middle, where the words usually are: fade them out there. */
@@ -22,6 +24,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-beams__light { animation: none; stroke-dashoffset: 1; opacity: 0; }
+}
 }
 `;
 

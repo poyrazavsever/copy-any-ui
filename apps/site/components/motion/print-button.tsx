@@ -11,18 +11,24 @@ import { Button } from "@/components/ui/button";
  * label, so it never jumps. Screen readers hear the start and the end, not every step.
  */
 const css = `
-.drape-print-job { display: inline-grid; overflow: clip; }
+@layer theme, base, components, utilities;
+@layer components {
+  .drape-print-job { display: inline-grid; }
+  .drape-print-icon { display: inline-grid; }
+  .drape-print-icon { position: relative; }
+  .drape-print-num { display: inline-grid; }
+}
+.drape-print-job { overflow: clip; }
 .drape-print-job > * { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
   transition: opacity var(--dui-duration-base, 200ms) var(--dui-ease-out, ease-out), transform var(--dui-duration-slow, 320ms) var(--dui-ease-out, ease-out); }
 .drape-print-job > [data-off] { opacity: 0; transform: translateY(80%); }
 .drape-print-job > [data-off]:has(~ :not([data-off])) { transform: translateY(-80%); }
 .drape-print-job svg { width: 0.95em; height: 0.95em; }
-.drape-print-icon { position: relative; display: inline-grid; }
 @keyframes drape-print-sheet { 0% { transform: translateY(-30%); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(70%); opacity: 0; } }
 .drape-print-icon > i { position: absolute; left: 28%; right: 28%; top: 55%; height: 55%; border-radius: 1px; background: currentColor; opacity: 0;
   animation: drape-print-sheet var(--step-ms) var(--dui-ease-in-out, ease-in-out) infinite; }
 .drape-print-job > [data-off] .drape-print-icon > i { animation: none; }
-.drape-print-num { display: inline-grid; overflow: clip; height: 1.2em; line-height: 1.2em; font-variant-numeric: tabular-nums; }
+.drape-print-num { overflow: clip; height: 1.2em; line-height: 1.2em; font-variant-numeric: tabular-nums; }
 .drape-print-num > span { grid-area: 1 / 1; transition: transform var(--dui-duration-slow, 320ms) var(--dui-ease-out, ease-out); }
 @media (prefers-reduced-motion: reduce) {
   .drape-print-icon > i { animation: none; }

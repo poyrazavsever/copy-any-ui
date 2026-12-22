@@ -28,6 +28,8 @@ import type { ButtonHTMLAttributes } from "react";
  * way a rubber key gives under a thumb. Pure CSS.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-soft {
   --c: var(--soft-color, #17171a);
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
@@ -49,6 +51,7 @@ const css = `
 }
 .drape-soft:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .drape-soft { transition: box-shadow var(--dui-duration-base, 200ms); } .drape-soft:active { transform: none; } }
+}
 `;
 
 export function SoftButton({

@@ -10,6 +10,8 @@ import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "re
  * content swaps and the height changes at once.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-swap { position: relative; overflow: hidden; transition: height var(--dui-duration-slow, 300ms) var(--dui-ease-out, ease-out); }
 .drape-swap__item { animation: drape-swap-in var(--dui-duration-slow, 300ms) var(--dui-ease-out, ease-out) both; }
 .drape-swap__item[data-leaving] { position: absolute; inset: 0 0 auto 0; animation: drape-swap-out var(--dui-duration-base, 200ms) linear both; }
@@ -19,6 +21,7 @@ const css = `
   .drape-swap { transition: none; }
   .drape-swap__item, .drape-swap__item[data-leaving] { animation: none; }
   .drape-swap__item[data-leaving] { display: none; }
+}
 }
 `;
 

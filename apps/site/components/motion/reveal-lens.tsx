@@ -10,6 +10,9 @@ import { type ReactNode, useRef } from "react";
  * shows, and a keyboard user can press the button to see the whole second layer.
  */
 const css = `
+@property --lens-r { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@layer theme, base, components, utilities;
+@layer components {
 .drape-lens { position: relative; isolation: isolate; overflow: hidden; }
 .drape-lens__under {
   position: absolute; inset: 0;
@@ -17,13 +20,13 @@ const css = `
   mask-image: radial-gradient(circle var(--lens-r, 0px) at var(--lens-x, 50%) var(--lens-y, 50%), #000 92%, transparent);
   transition: --lens-r var(--dui-duration-slow, 300ms) var(--dui-ease-out, ease-out);
 }
-@property --lens-r { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @media (hover: hover) and (pointer: fine) {
   .drape-lens:hover { --lens-r: var(--lens-size, 90px); }
 }
 .drape-lens[data-whole] { --lens-r: 200vmax; }
 @media (prefers-reduced-motion: reduce) {
   .drape-lens__under { transition: none; }
+}
 }
 `;
 

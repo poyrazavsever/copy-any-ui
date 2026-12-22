@@ -31,6 +31,8 @@ import { type ReactNode, useRef } from "react";
  * they never take the pointer. Not shown with reduced motion.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-spark-area { position: relative; }
 /* A real size: browsers don't paint an SVG that is 0 × 0, even with overflow visible. */
 .drape-spark { position: absolute; width: 100px; height: 100px; margin: -50px 0 0 -50px; overflow: visible; pointer-events: none; z-index: 5; }
@@ -41,6 +43,7 @@ const css = `
   0% { stroke-dashoffset: 10; opacity: 1; }
   60% { opacity: 1; }
   100% { stroke-dashoffset: -26; opacity: 0; }
+}
 }
 `;
 

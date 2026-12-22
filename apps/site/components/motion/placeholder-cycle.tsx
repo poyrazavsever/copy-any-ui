@@ -10,6 +10,8 @@ import { type ComponentProps, useEffect, useState } from "react";
  * example stays put.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-ph { position: relative; display: block; }
 .drape-ph-hints { position: absolute; inset: 0; display: grid; align-items: center; pointer-events: none; overflow: clip;
   padding-inline: var(--ph-pad, 0.75rem); /* match the input's own padding */ color: var(--muted-foreground); }
@@ -19,6 +21,7 @@ const css = `
 .drape-ph-hints > [data-pos="past"] { transform: translateY(-100%); opacity: 0; }
 .drape-ph:has(input:not(:placeholder-shown)) .drape-ph-hints { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .drape-ph-hints > span { transition: none; } }
+}
 `;
 
 export function PlaceholderCycle({

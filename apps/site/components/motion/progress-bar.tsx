@@ -5,6 +5,8 @@
  * A real `progressbar` with a name and value. Works in server components.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-progress { position: relative; height: var(--progress-height, 6px); border-radius: 999px; overflow: hidden;
   background: color-mix(in oklab, var(--foreground, #000) 10%, transparent); }
 .drape-progress__fill { position: absolute; inset: 0; border-radius: inherit; transform-origin: 0 50%;
@@ -17,6 +19,7 @@ const css = `
   .drape-progress__fill { transition: none; }
   .drape-progress[data-indeterminate] .drape-progress__fill { width: 100%; animation: drape-progress-pulse 1.6s ease-in-out infinite; }
   @keyframes drape-progress-pulse { 50% { opacity: 0.45; } }
+}
 }
 `;
 

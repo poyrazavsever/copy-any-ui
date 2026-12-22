@@ -5,6 +5,8 @@ import type { CSSProperties, ReactNode } from "react";
  * deeper, softer shadow. Wrap a card with it. Works in server components.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-lift {
   position: relative;
   isolation: isolate;
@@ -43,6 +45,7 @@ const css = `
   .drape-lift:focus-within {
     transform: none;
   }
+}
 }
 `;
 

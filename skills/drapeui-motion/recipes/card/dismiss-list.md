@@ -31,6 +31,8 @@ import { type ReactNode, useRef, useState } from "react";
  * announced.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-dismiss { display: grid; }
 .drape-dismiss__item {
   display: grid; grid-template-rows: 1fr;
@@ -45,6 +47,7 @@ const css = `
 .drape-dismiss__item[data-leaving] .drape-dismiss__card { transform: translateX(var(--dismiss-distance, 2.5rem)); opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .drape-dismiss__item, .drape-dismiss__card { transition-duration: 1ms; transition-delay: 0ms; }
+}
 }
 `;
 

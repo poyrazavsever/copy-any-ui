@@ -9,6 +9,8 @@ import { type ReactNode, useEffect, useRef } from "react";
  * keyboard users it never appears, and nothing is lost.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-hover-preview { position: relative; }
 .drape-hover-preview__float {
   position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none;
@@ -22,6 +24,7 @@ const css = `
 .drape-hover-preview[data-active] .drape-hover-preview__float { opacity: 1; transform: translate(var(--x, 0px), var(--y, 0px)) scale(1); }
 @media (prefers-reduced-motion: reduce) {
   .drape-hover-preview__float { transition: none; }
+}
 }
 `;
 

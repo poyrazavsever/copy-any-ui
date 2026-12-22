@@ -35,7 +35,7 @@ npx drapeui apply kern
 
 - **90 designs** to start from, each shown live in light and dark at [drapeui.com/designs](https://drapeui.com/designs).
 - **Any DESIGN.md** works too: your own file, a link, or one of 130+ from awesome-design-md.
-- **105 motion recipes** your coding agent can copy, tuned to the design, with over 250 live demos at [drapeui.com/motion](https://drapeui.com/motion).
+- **110 motion recipes** your coding agent can copy, tuned to the design, with over 250 live demos at [drapeui.com/motion](https://drapeui.com/motion).
 - **Contrast checked** in both modes, and **undo** is one command away.
 
 ## Apply a design
@@ -175,9 +175,11 @@ Or copy [`skills/drapeui`](skills/drapeui) into your project's `.agents/skills/`
 
 **Motion guides.** [`guides/`](guides) explains which motion patterns work, when, and what each costs, with every pattern tested in Chromium, Firefox and WebKit. So far: [scroll](guides/scroll.md), [entrance](guides/entrance.md) and [hover](guides/hover.md).
 
-**Motion recipes.** A second skill, [`skills/drapeui-motion`](skills/drapeui-motion), is a cookbook of 105 effects: text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax, aurora and grain backgrounds. Your agent copies the component and tunes it to your design, so it feels calm, lively or springy to match. See them live in the [motion lab](https://drapeui.com/motion). It installs with the plugin, or with `npx skills add poyrazavsever/drapeui`.
+**Motion recipes.** A second skill, [`skills/drapeui-motion`](skills/drapeui-motion), is a cookbook of 110 effects: objects to turn and take apart, text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax, aurora and grain backgrounds. Your agent copies the component and tunes it to your design, so it feels calm, lively or springy to match. See them live in the [motion lab](https://drapeui.com/motion). It installs with the plugin, or with `npx skills add poyrazavsever/drapeui`.
 
-**Art direction.** A third skill, [`skills/drapeui-direct`](skills/drapeui-direct), gives your agent an art director's judgement. Ask it to "make this premium", "make it less generic" or "make it feel like Stripe", and it reads your page, turns the request into a direction (which hero, which kind of proof, how features are shown, what moves and what doesn't) with a reason and a real-world reference for each choice, then builds it on your drapeui design. It's a catalogue of section variants, component treatments and reference sites, not a component library.
+**Brand first.** [`skills/drapeui-brand`](skills/drapeui-brand) settles the brand with you before any page is designed: brief, references, character, colour, typography, wordmark and one interactive idea, one step at a time. It ends in a `BRAND.md` and a `DESIGN.md` that every later page follows.
+
+**Art direction.** Another skill, [`skills/drapeui-direct`](skills/drapeui-direct), gives your agent an art director's judgement. Ask it to "make this premium", "make it less generic" or "make it feel like Stripe", and it reads your page, turns the request into a direction (which hero, which kind of proof, how features are shown, what moves and what doesn't) with a reason and a real-world reference for each choice, then builds it on your drapeui design. It's a catalogue of section variants, component treatments and reference sites, not a component library.
 
 **[`llms.txt`](llms.txt).** A short, current map of the project for language models.
 

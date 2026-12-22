@@ -23,7 +23,7 @@ colors:
   error: "#C2352B"
   # The other mode. A light design lists -dark tokens; a dark design lists -light ones.
   canvas-dark: "#0B161C"
-  ink-dark: "#E4EEF2"
+  on-dark: "#E4EEF2"          # text; not ink-dark, which is ignored
   primary-dark: "#4FC3CF"
   on-primary-dark: "#062126"
   error-dark: "#F2766B"
@@ -132,7 +132,7 @@ Keep the sections in this order. Omit the ones you have nothing to say in.
 Anything missing is derived from the palette.
 
 **The other mode.**
-- **Suffixes.** Add `-dark` to the names (`canvas-dark`, `ink-dark`, `primary-dark`, `on-primary-dark`, `error-dark`) in a light design, or `-light` in a dark one.
+- **Suffixes.** In a light design, use `canvas-dark`, `card-dark`, `on-dark` (text), `muted-foreground-dark`, `hairline-dark`, `primary-dark`, `on-primary-dark` and `error-dark`. A dark design uses the same names with `-light`. Other names, such as `ink-dark` or `surface-soft-dark`, are ignored without a warning.
 - **What tells drapeui the base mode:** the lightness of the background.
 - **Without these tokens,** drapeui builds the other mode itself, which usually needs more contrast adjustments.
 

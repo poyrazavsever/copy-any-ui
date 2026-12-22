@@ -64,6 +64,8 @@ export function useDelayedFlag(pending: boolean, delay = 300, minimum = 500) {
  * spinning.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-spinner { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted-foreground, #666); font-size: 0.875rem;
   animation: drape-spinner-in var(--dui-duration-base, 200ms) var(--dui-ease-out, ease-out) both; }
 .drape-spinner__ring { width: var(--spinner-size, 1.1em); height: var(--spinner-size, 1.1em); border-radius: 999px;
@@ -74,6 +76,7 @@ const css = `
 @media (prefers-reduced-motion: reduce) {
   .drape-spinner__ring { animation: drape-spinner-pulse 1.6s ease-in-out infinite; border-top-color: color-mix(in oklab, currentColor 22%, transparent); }
   @keyframes drape-spinner-pulse { 50% { opacity: 0.4; } }
+}
 }
 `;
 

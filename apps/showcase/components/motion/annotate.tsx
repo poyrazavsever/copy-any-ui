@@ -10,6 +10,8 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
  * markup too, with `<del>` or `<strong>`. For short phrases on one line.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 /* Inline, not inline-block: an inline-block reads to screen readers as a separate word, so "why," became "why ,". */
 .drape-annotate { position: relative; white-space: nowrap; }
 .drape-annotate svg { position: absolute; pointer-events: none; overflow: visible; color: var(--annotate-color, var(--primary)); }
@@ -28,6 +30,7 @@ const css = `
   transition: background-size var(--annotate-duration, calc(var(--dui-duration-slow, 320ms) * 2.2)) var(--dui-ease-in-out, ease-in-out) var(--annotate-delay, 0ms); }
 .drape-annotate[data-type="highlight"][data-shown] { background-size: 100% 0.72em; }
 @media (prefers-reduced-motion: reduce) { .drape-annotate, .drape-annotate path { transition: none; } }
+}
 `;
 
 // Paths in a 100 × 10 (or 100 × 40) box, drawn the way a hand would: slightly off, overshooting.

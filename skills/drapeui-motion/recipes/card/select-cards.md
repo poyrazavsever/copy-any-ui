@@ -29,6 +29,8 @@ A `<fieldset>` of `<label>` cards, each with a real `<input type="radio">` hidde
  * others stay put, so nothing on the page moves.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-select { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 0.75rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
 .drape-select__card {
@@ -59,6 +61,7 @@ const css = `
 .drape-select__card:has(:checked) .drape-select__check svg { scale: 1; }
 @media (prefers-reduced-motion: reduce) {
   .drape-select__check svg { transition: none; }
+}
 }
 `;
 

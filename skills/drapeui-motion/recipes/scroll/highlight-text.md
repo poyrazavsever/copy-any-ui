@@ -33,6 +33,8 @@ import { type CSSProperties, Fragment } from "react";
  * the HTML, so the sentence is indexed and read out as written.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-highlight-text { view-timeline-name: --drape-highlight; }
 .drape-highlight-text > span { display: inline-block; }
 .drape-highlight-pin { view-timeline-name: --drape-highlight; }
@@ -66,6 +68,7 @@ const css = `
         contain calc(15% + var(--p) * 75%);
     }
   }
+}
 }
 `;
 

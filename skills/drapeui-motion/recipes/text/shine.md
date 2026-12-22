@@ -27,6 +27,8 @@ import type { CSSProperties, ElementType, ReactNode } from "react";
  * on a slow loop. Only the paint changes; the text never moves.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-shine {
   from { background-position: 100% 0; }
   to { background-position: 0 0; }
@@ -63,6 +65,7 @@ const css = `
   .drape-shine[data-loop] {
     animation: none;
   }
+}
 }
 `;
 

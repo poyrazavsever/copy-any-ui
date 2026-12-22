@@ -33,6 +33,8 @@ import type { CSSProperties } from "react";
  * SVGs with an even stroke need measuring; see draw-path.)
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-draw-on-load path {
   stroke: currentColor;
   stroke-linecap: round;
@@ -52,6 +54,7 @@ const css = `
 @keyframes drape-draw-on-load-fill { from { fill-opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .drape-draw-on-load path { animation: none; }
+}
 }
 `;
 

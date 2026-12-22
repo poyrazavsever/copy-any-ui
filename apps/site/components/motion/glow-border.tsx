@@ -6,6 +6,11 @@ import type { CSSProperties, ReactNode } from "react";
  * ring is the same thickness all the way round, and the child's corners are set to match.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
+  .drape-glow-border { display: inline-grid; }
+  .drape-glow-border { position: relative; }
+}
 @property --drape-glow-angle {
   syntax: "<angle>";
   inherits: false;
@@ -18,9 +23,7 @@ const css = `
   --glow-color: var(--glow, var(--primary, #6366f1));
   --gw: var(--glow-width, 1.5px);
   --gr: var(--glow-radius, 0.75rem);
-  position: relative;
   isolation: isolate;
-  display: inline-grid;
   border-radius: var(--gr);
 }
 .drape-glow-border > * { border-radius: var(--gr); }

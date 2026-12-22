@@ -7,6 +7,8 @@ import type { CSSProperties } from "react";
  * transforms move. Works in server components.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-wave { to { transform: translateX(-50%); } }
 .drape-waves { position: absolute; inset: auto 0 0 0; height: var(--wave-height, 9rem); z-index: -1; overflow: hidden; pointer-events: none; }
 .drape-waves svg { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%;
@@ -16,6 +18,7 @@ const css = `
 .drape-waves path { fill: var(--wave-color, var(--primary, currentColor)); }
 @media (prefers-reduced-motion: reduce) {
   .drape-waves svg { animation: none; }
+}
 }
 `;
 

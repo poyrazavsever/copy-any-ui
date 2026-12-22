@@ -30,6 +30,8 @@ import { type CSSProperties, type ReactNode, useState } from "react";
  * toggle button, so screen readers hear the face that is showing and whether it is pressed.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-flip-inner {
   position: relative;
   display: block;
@@ -68,6 +70,7 @@ const css = `
   .drape-flip[aria-pressed="true"] .drape-flip-back {
     opacity: 1;
   }
+}
 }
 `;
 

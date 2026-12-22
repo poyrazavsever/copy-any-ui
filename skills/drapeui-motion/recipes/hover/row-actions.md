@@ -29,6 +29,8 @@ import type { ReactNode } from "react";
  * nothing shifts when they appear. Pure CSS.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-row-actions__actions {
   opacity: 0;
   transition: opacity var(--dui-duration-base, 200ms) var(--dui-ease-out, ease-out);
@@ -42,6 +44,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-row-actions__actions { transition: none; }
+}
 }
 `;
 

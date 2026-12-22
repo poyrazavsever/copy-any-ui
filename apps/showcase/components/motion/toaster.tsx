@@ -10,6 +10,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * an action (Undo) is a real button. With reduced motion they fade in and out in place.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-toaster { position: fixed; right: 1rem; bottom: 1rem; z-index: 80; display: grid; gap: 0; width: min(22rem, calc(100vw - 2rem));
   pointer-events: none; }
 .drape-toast-slot { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dui-duration-base, 200ms) var(--dui-ease-out, ease-out); }
@@ -30,6 +32,7 @@ const css = `
   .drape-toast-slot { transition: none; }
   @keyframes drape-toast-in { from { opacity: 0; } }
   @keyframes drape-toast-out { to { opacity: 0; } }
+}
 }
 `;
 

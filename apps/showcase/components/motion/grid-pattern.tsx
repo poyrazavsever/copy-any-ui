@@ -5,6 +5,8 @@ import type { CSSProperties } from "react";
  * optional slow pan. Pure CSS. Put it inside a `relative isolate overflow-hidden` parent.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-grid-pattern {
   to { transform: translate3d(var(--grid-cell), var(--grid-cell), 0); }
 }
@@ -28,6 +30,7 @@ const css = `
   .drape-grid-pattern[data-pan] > span {
     animation: drape-grid-pattern var(--grid-pan, 6s) linear infinite;
   }
+}
 }
 `;
 

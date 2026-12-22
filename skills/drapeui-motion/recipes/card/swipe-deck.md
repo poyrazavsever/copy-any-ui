@@ -32,6 +32,8 @@ import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 
  * works without a pointer, and each decision is announced.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-swipe { display: grid; justify-items: center; gap: 1rem; }
 .drape-swipe__stack { display: grid; width: 100%; max-width: var(--swipe-width, 20rem); padding-top: calc(var(--swipe-peek, 22px) * 3); }
 .drape-swipe__card {
@@ -60,6 +62,7 @@ const css = `
 @media (prefers-reduced-motion: reduce) {
   .drape-swipe__card, .drape-swipe__card[data-gone] { transition: opacity 150ms; }
   .drape-swipe__card[data-gone] { transform: none; }
+}
 }
 `;
 

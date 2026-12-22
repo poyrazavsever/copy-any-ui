@@ -28,6 +28,8 @@ import type { ElementType, ReactNode } from "react";
  * so the box never changes size. Pure CSS; only on devices that can hover.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-border-draw { position: relative; isolation: isolate; }
 .drape-border-draw::before, .drape-border-draw::after,
 .drape-border-draw > .drape-border-draw__v::before, .drape-border-draw > .drape-border-draw__v::after {
@@ -52,6 +54,7 @@ const css = `
 @media (prefers-reduced-motion: reduce) {
   .drape-border-draw::before, .drape-border-draw::after,
   .drape-border-draw > .drape-border-draw__v::before, .drape-border-draw > .drape-border-draw__v::after { transition: none; }
+}
 }
 `;
 

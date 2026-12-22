@@ -39,6 +39,8 @@ const css = `
 @property --mg-y3 { syntax: "<percentage>"; inherits: false; initial-value: 85%; }
 @property --mg-x4 { syntax: "<percentage>"; inherits: false; initial-value: 20%; }
 @property --mg-y4 { syntax: "<percentage>"; inherits: false; initial-value: 80%; }
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-mg-1 { 50% { --mg-x1: 40%; --mg-y1: 45%; } }
 @keyframes drape-mg-2 { 50% { --mg-x2: 60%; --mg-y2: 10%; } }
 @keyframes drape-mg-3 { 50% { --mg-x3: 90%; --mg-y3: 55%; } }
@@ -59,6 +61,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-mesh { animation: none; }
+}
 }
 `;
 

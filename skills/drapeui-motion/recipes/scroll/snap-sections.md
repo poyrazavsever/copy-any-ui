@@ -28,10 +28,13 @@ import type { ReactNode } from "react";
  * and nothing traps the reader.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-snap { height: 100dvh; overflow-y: auto; scroll-snap-type: y var(--snap-strictness, proximity); }
 .drape-snap > * { scroll-snap-align: start; min-height: 100dvh; }
 @media (prefers-reduced-motion: no-preference) {
   .drape-snap { scroll-behavior: smooth; }
+}
 }
 `;
 

@@ -10,6 +10,8 @@ import { type ReactNode, useEffect, useRef } from "react";
  * transition does the moving. Only `transform` changes, so nothing below shifts.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-smart-header {
   position: sticky; top: 0; z-index: 40;
   transition: transform var(--dui-duration-slow, 300ms) var(--dui-ease-out, ease-out);
@@ -23,6 +25,7 @@ const css = `
 .drape-smart-header[data-hidden]:not(:focus-within) { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) {
   .drape-smart-header { transition: none; }
+}
 }
 `;
 

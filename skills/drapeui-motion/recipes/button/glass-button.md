@@ -29,6 +29,8 @@ import type { ButtonHTMLAttributes } from "react";
  * without `backdrop-filter` get a frosted solid instead.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-glass {
   position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
   padding: 0.7em 1.4em; border-radius: 9999px; border: 0; cursor: pointer;
@@ -47,6 +49,7 @@ const css = `
 .drape-glass:focus-visible { outline: 2px solid rgb(255 255 255 / 0.9); outline-offset: 3px; }
 @supports not (backdrop-filter: blur(1px)) { .drape-glass { background: rgb(255 255 255 / 0.7); color: #111; text-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { .drape-glass { transition: none; } .drape-glass:active { transform: none; } }
+}
 `;
 
 export function GlassButton({

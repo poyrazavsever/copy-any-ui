@@ -39,6 +39,8 @@ import { type ReactNode, useEffect, useRef } from "react";
  * appears, and with reduced motion the ring sits exactly on the pointer, without the trail.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-cursor { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none;
   display: grid; place-items: center; width: var(--cursor-size, 28px); height: var(--cursor-size, 28px);
   margin: calc(var(--cursor-size, 28px) / -2) 0 0 calc(var(--cursor-size, 28px) / -2);
@@ -54,6 +56,7 @@ const css = `
 .drape-cursor > span { opacity: 0; transition: opacity var(--dui-duration-fast, 120ms) linear; }
 .drape-cursor[data-state="label"] > span { opacity: 1; }
 @media not ((hover: hover) and (pointer: fine)) { .drape-cursor { display: none; } }
+}
 `;
 
 interface CursorFollowerProps {

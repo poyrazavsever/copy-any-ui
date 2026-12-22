@@ -33,6 +33,8 @@ import { Button } from "@/components/ui/button";
  * by mistake. The countdown is announced once, not every second.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-undo { display: inline-flex; align-items: center; gap: 0.4rem; }
 .drape-undo-count { position: relative; display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; font-size: 0.8em; font-variant-numeric: tabular-nums; }
 .drape-undo-count svg { position: absolute; inset: 0; transform: rotate(-90deg); }
@@ -46,6 +48,7 @@ const css = `
 .drape-undo-label > * { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 0.45em; justify-content: center; transition: opacity var(--dui-duration-base, 200ms), transform var(--dui-duration-slow, 320ms) var(--dui-ease-out, ease-out); }
 .drape-undo-label > [aria-hidden="true"] { opacity: 0; transform: translateY(70%); }
 @media (prefers-reduced-motion: reduce) { .drape-undo-count circle { animation: none; } .drape-undo-label > * { transform: none !important; } }
+}
 `;
 
 type Phase = "idle" | "wait" | "sent";

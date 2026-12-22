@@ -10,6 +10,8 @@ import type { CSSProperties, ElementType, ReactNode } from "react";
  * know where the phrase should break.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-enter-lines > span { display: block; overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .drape-enter-lines > span > span {
   display: block;
@@ -22,6 +24,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-enter-lines > span > span { animation: none; }
+}
 }
 `;
 

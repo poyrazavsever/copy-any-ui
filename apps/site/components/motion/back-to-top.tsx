@@ -7,6 +7,8 @@
  * visible with a full ring. While it's hidden it can't be focused or clicked.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-back-to-top { position: fixed; z-index: 40; }
 .drape-back-to-top__ring { transform: rotate(-90deg); }
 .drape-back-to-top__ring circle:last-child { stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -35,6 +37,7 @@ const css = `
   @media (prefers-reduced-motion: reduce) {
     .drape-back-to-top { animation-name: drape-back-to-top-fade; }
   }
+}
 }
 `;
 

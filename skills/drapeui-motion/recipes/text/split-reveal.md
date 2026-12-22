@@ -27,6 +27,8 @@ import { type CSSProperties, type ElementType, Fragment } from "react";
  * Timing comes from drapeui's motion tokens, with fallbacks for apps without them.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-split-reveal {
   from {
     opacity: 0;
@@ -44,6 +46,7 @@ const css = `
   .drape-split-reveal .drape-split-part {
     animation: none;
   }
+}
 }
 `;
 

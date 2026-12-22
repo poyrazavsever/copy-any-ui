@@ -8,6 +8,8 @@ import { type CSSProperties, Fragment } from "react";
  * Put it inside the link or button that receives hover and focus.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-text-roll { display: inline-flex; overflow: clip; line-height: var(--roll-line, 1.25); height: calc(var(--roll-line, 1.25) * 1em); }
 .drape-text-roll > span[aria-hidden] { display: inline-flex; flex-direction: column; }
 .drape-text-roll > span[aria-hidden] > span {
@@ -21,6 +23,7 @@ const css = `
 :focus-visible > .drape-text-roll > span[aria-hidden] > span { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) {
   .drape-text-roll > span[aria-hidden] > span { transition: none; }
+}
 }
 `;
 

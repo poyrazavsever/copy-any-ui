@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
  * `opacity` move, so the layout never does.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-like-pop { 0% { transform: scale(0.6); } 55% { transform: scale(var(--pop-scale, 1.3)); } 100% { transform: scale(1); } }
 @keyframes drape-like-dot { 0% { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; } 100% { transform: rotate(var(--a)) translateY(calc(-1 * var(--like-reach, 14px))) scale(0); opacity: 0; } }
 .drape-like { position: relative; display: inline-grid; place-items: center; }
@@ -20,6 +22,7 @@ const css = `
 [aria-pressed="true"] .drape-like i { animation: drape-like-dot var(--dui-duration-slow, 320ms) var(--dui-ease-out, ease-out) both; }
 @media (prefers-reduced-motion: reduce) {
   [aria-pressed="true"] .drape-like svg, [aria-pressed="true"] .drape-like i { animation: none; }
+}
 }
 `;
 

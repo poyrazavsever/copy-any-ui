@@ -15,6 +15,28 @@ A very large headline, a one-line subhead and one button. Nothing else above the
 - **Seen on:** Apple's product pages, where one sentence carries the screen; Linear's homepage headline.
 - **Avoid when:** the product is hard to picture from words alone. Then use `hero/product-frame`.
 
+## hero/object
+
+The thing the business makes or serves, drawn large, and the visitor can turn it, open it or change it. The headline sits beside or over it.
+
+- **Character:** any temperature, high boldness. The object carries the personality, so the type can stay simple.
+- **Fits:** makers, food and drink, shops, hardware, music, anything with a physical thing at its centre.
+- **Layout:** the object takes at least half the screen and may run off the edge. Text keeps clear ground of its own.
+- **Motion:** it settles once on load in a way that hints it can be moved, then it waits for the hand. See the `object` recipes.
+- **Seen on:** product pages where the watch, shoe or car can be rotated and configured.
+- **Avoid when:** there is no single thing to show. Then use `hero/scene`.
+
+## hero/scene
+
+A drawn place that the visitor can change: the hour, the weather, the season, the crowd.
+
+- **Character:** warm, high boldness.
+- **Fits:** venues, travel, food places, events, anything whose appeal is being there.
+- **Layout:** full width, with the headline on calm ground inside the drawing. Check its contrast in every state.
+- **Motion:** driven by scrolling or by pressing something in the scene, never by a slider. Small life in it is welcome if it stops off screen.
+- **Seen on:** illustrated landing pages whose landscape follows the time of day.
+- **Avoid when:** the page is about a task. A scene in front of a form is a delay.
+
 ## hero/product-frame
 
 Headline and button above, a large real screenshot of the product below or beside, in a crafted frame (window chrome, soft shadow, hairline border, sometimes a slight perspective tilt).

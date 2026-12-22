@@ -8,6 +8,8 @@ import { useEffect, useRef } from "react";
  * listener stands in where they aren't supported.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-scroll-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -22,6 +24,7 @@ const css = `
   }
   .drape-scroll-progress[data-scroller="page"] { animation-timeline: scroll(root block); }
   .drape-scroll-progress[data-scroller="parent"] { animation-timeline: scroll(nearest block); }
+}
 }
 `;
 

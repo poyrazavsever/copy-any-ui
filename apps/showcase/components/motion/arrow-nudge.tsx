@@ -7,8 +7,12 @@ import type { CSSProperties } from "react";
  * Put it as the last child of the button or link.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
+  .drape-arrow-nudge { display: inline-grid; }
+}
 .drape-arrow-nudge {
-  display: inline-grid;
+  
   overflow: hidden;
   vertical-align: middle;
 }

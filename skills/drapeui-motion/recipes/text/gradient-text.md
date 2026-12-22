@@ -29,6 +29,8 @@ import type { ElementType, ReactNode } from "react";
  * With reduced motion the gradient holds still.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-gradient-text { to { background-position: 200% 50%; } }
 .drape-gradient-text {
   background: linear-gradient(90deg, var(--gt-a, var(--primary)), var(--gt-b, var(--chart-2)), var(--gt-c, var(--chart-4)), var(--gt-a, var(--primary))) 0% 50% / 200% 100%;
@@ -36,6 +38,7 @@ const css = `
   animation: drape-gradient-text var(--gt-period, 8s) linear infinite;
 }
 @media (prefers-reduced-motion: reduce) { .drape-gradient-text { animation: none; } }
+}
 `;
 
 export function GradientText({

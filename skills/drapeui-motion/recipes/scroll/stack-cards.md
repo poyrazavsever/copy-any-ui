@@ -29,6 +29,8 @@ import { Children, type CSSProperties, isValidElement, type ReactNode } from "re
  * support, or with reduced motion, the cards still stack, just without shrinking.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-stack { view-timeline-name: --drape-stack; list-style: none; margin: 0; padding: 0; }
 .drape-stack > li {
   position: sticky;
@@ -53,6 +55,7 @@ const css = `
     }
     .drape-stack > li:last-child > .drape-stack__card { animation: none; }
   }
+}
 }
 `;
 

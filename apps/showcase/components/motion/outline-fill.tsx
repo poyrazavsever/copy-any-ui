@@ -7,6 +7,8 @@ import type { ComponentProps } from "react";
  * `clip-path`, so the text never moves. Pure CSS.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-outline { position: relative; display: inline-block; color: transparent; text-decoration: none;
   -webkit-text-stroke: var(--outline-width, 1.5px) var(--outline-color, var(--foreground)); }
 .drape-outline::after { content: attr(data-text); position: absolute; inset: 0; color: var(--outline-fill, var(--primary));
@@ -17,6 +19,7 @@ const css = `
 .drape-outline:focus-visible { outline: 2px solid var(--ring); outline-offset: 6px; border-radius: 4px; }
 @media (hover: none) { .drape-outline { -webkit-text-stroke: 0; color: var(--foreground); } .drape-outline::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .drape-outline::after { transition: clip-path 1ms; } }
+}
 `;
 
 export function OutlineFill({ children, ...props }: ComponentProps<"a"> & { children: string }) {
