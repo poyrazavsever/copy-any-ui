@@ -1,0 +1,481 @@
+/* Keycap hero. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --hero-bg: #f8f5ef;
+  --hero-fg: #0a0a0a;
+  --hero-headline: #2b2622;
+  --hero-muted: #3f3f3f;
+  --hero-logo: #9a9a9a;
+  --hero-accent: #f26b3a;
+  --hero-accent-fg: #ffffff;
+  --hero-key-ink: #4d1c0a;
+  --hero-key-light: #ffffff;
+  --hero-key-dark: #3b1500;
+  --hero-shadow: #2a1a0a;
+  --font-display: var(--font-keycap-display), "Arial Black", sans-serif;
+  --font-body: var(--font-keycap-body), system-ui, sans-serif;
+
+  --k: clamp(170px, 19.5vw, 290px);
+
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- nav ---------- */
+
+.nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 34px clamp(20px, 7.6vw, 110px) 0;
+  font-size: 13px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--hero-fg);
+  text-decoration: none;
+  justify-self: start;
+}
+
+.brandMark {
+  width: 22px;
+  height: 22px;
+  color: var(--hero-accent);
+}
+
+.links {
+  display: flex;
+  gap: 42px;
+}
+
+.links a,
+.login {
+  color: var(--hero-fg);
+  text-decoration: none;
+  font-weight: 450;
+}
+
+.links a:hover,
+.login:hover {
+  color: var(--hero-accent);
+}
+
+.actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.cta {
+  background: var(--hero-accent);
+  color: var(--hero-accent-fg);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px 10px 20px;
+  border-radius: 999px;
+  transition: filter 0.2s ease;
+}
+
+.ctaArrow {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+
+.cta:hover .ctaArrow {
+  transform: translateX(2px);
+}
+
+.cta:hover {
+  filter: brightness(1.06);
+}
+
+.cta:focus-visible,
+.links a:focus-visible,
+.login:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- headline + key ---------- */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(48px, 6.2vw, 92px);
+}
+
+.headline {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 78%;
+  text-transform: uppercase;
+  font-size: clamp(48px, 8.6vw, 130px);
+  color: var(--hero-headline);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.line {
+  display: block;
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.keyWrap {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--k) * -0.035);
+  animation: drop 0.9s cubic-bezier(0.2, 0.8, 0.25, 1.15) 0.45s both;
+}
+
+.keyBob {
+  animation: bob 4.2s ease-in-out 1.4s infinite;
+}
+
+.key {
+  position: relative;
+  display: block;
+  width: var(--k);
+  height: calc(var(--k) * 1.02);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 14%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 4px;
+}
+
+/* Soft contact shadow on the page. */
+.keyShadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -7%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--hero-shadow) 45%, transparent),
+    transparent
+  );
+  filter: blur(6px);
+  transition:
+    transform 0.14s ease,
+    opacity 0.14s ease;
+}
+
+/* The skirt: the sloped sides of the cap, darker toward the bottom. */
+.keyBase {
+  position: absolute;
+  inset: 0;
+  border-radius: 13%;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--hero-key-dark) 22%, transparent),
+      transparent 14%,
+      transparent 86%,
+      color-mix(in srgb, var(--hero-key-dark) 26%, transparent)
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--hero-accent) 82%, var(--hero-key-light)) 0%,
+      var(--hero-accent) 30%,
+      color-mix(in srgb, var(--hero-accent) 78%, var(--hero-key-dark)) 82%,
+      color-mix(in srgb, var(--hero-accent) 58%, var(--hero-key-dark)) 100%
+    );
+  box-shadow:
+    inset 0 2px 1px color-mix(in srgb, var(--hero-key-light) 55%, transparent),
+    inset 0 -6px 10px color-mix(in srgb, var(--hero-key-dark) 35%, transparent),
+    0 2px 0 color-mix(in srgb, var(--hero-accent) 45%, var(--hero-key-dark)),
+    0 18px 30px -12px color-mix(in srgb, var(--hero-shadow) 55%, transparent);
+  transition: transform 0.12s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+/* The top face: inset, a little concave, catches the light at the top-left. */
+.keyTop {
+  position: absolute;
+  top: 6.5%;
+  left: 8%;
+  right: 8%;
+  bottom: 15%;
+  border-radius: 10%;
+  background:
+    linear-gradient(
+      172deg,
+      color-mix(in srgb, var(--hero-key-light) 24%, transparent) 0%,
+      color-mix(in srgb, var(--hero-key-light) 8%, transparent) 34%,
+      transparent 52%
+    ),
+    radial-gradient(
+      120% 90% at 30% 10%,
+      color-mix(in srgb, var(--hero-key-light) 22%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      100% 100% at 50% 50%,
+      color-mix(in srgb, var(--hero-accent) 92%, var(--hero-key-light)) 0%,
+      var(--hero-accent) 60%,
+      color-mix(in srgb, var(--hero-accent) 88%, var(--hero-key-dark)) 100%
+    );
+  box-shadow:
+    inset 0 3px 6px color-mix(in srgb, var(--hero-key-dark) 22%, transparent),
+    inset 0 -3px 4px color-mix(in srgb, var(--hero-key-light) 30%, transparent),
+    inset 3px 0 6px color-mix(in srgb, var(--hero-key-light) 14%, transparent),
+    0 1px 0 color-mix(in srgb, var(--hero-key-light) 35%, transparent),
+    0 -1px 1px color-mix(in srgb, var(--hero-key-dark) 25%, transparent);
+  transition: transform 0.12s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.keyGlyph {
+  position: absolute;
+  top: 12%;
+  right: 13%;
+  font-family: var(--font-body);
+  font-size: calc(var(--k) * 0.1);
+  line-height: 1;
+  color: color-mix(in srgb, var(--hero-key-ink) 55%, transparent);
+}
+
+.keyLabel {
+  position: absolute;
+  top: 13%;
+  left: 13%;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: calc(var(--k) * 0.135);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--hero-key-ink);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--hero-key-light) 30%, transparent);
+}
+
+.keyMark {
+  position: absolute;
+  left: 38%;
+  top: 42%;
+  width: 32%;
+  height: 32%;
+  color: color-mix(in srgb, var(--hero-key-light) 55%, var(--hero-accent));
+  opacity: 0.85;
+}
+
+/* Pressed: the cap sinks, the top face sinks a little further, the shadow tightens. */
+.key[data-down] .keyBase,
+.key[data-down] .keyTop {
+  transform: translateY(calc(var(--k) * 0.035));
+}
+
+.key[data-down] .keyTop {
+  transform: translateY(calc(var(--k) * 0.05)) scale(0.985);
+}
+
+.key[data-down] .keyShadow {
+  transform: scale(0.9);
+  opacity: 0.7;
+}
+
+/* ---------- foot ---------- */
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(36px, 3.4vw, 52px) 20px clamp(28px, 3vw, 44px);
+  animation: fade 0.9s ease 0.8s both;
+}
+
+.caption {
+  margin: 0 0 clamp(20px, 2.1vw, 30px);
+  text-align: center;
+  font-size: clamp(14px, 1.12vw, 16.5px);
+  line-height: 1.45;
+  color: var(--hero-muted);
+}
+
+.logos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: clamp(28px, 4.6vw, 70px);
+  row-gap: 18px;
+  color: var(--hero-logo);
+}
+
+.logos2 {
+  margin-top: clamp(14px, 1.5vw, 22px);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.logoGlyph {
+  width: 0.85em;
+  height: 0.85em;
+}
+
+.lNorthwind {
+  letter-spacing: -0.03em;
+}
+.lBramble {
+  font-size: clamp(16px, 1.35vw, 19px);
+}
+.lHalcyon {
+  font-size: clamp(12px, 0.95vw, 14px);
+  letter-spacing: 0.18em;
+}
+.lLedgerly {
+  letter-spacing: -0.02em;
+}
+.lFernway {
+  letter-spacing: -0.01em;
+}
+.lPinecrest {
+  font-size: clamp(17px, 1.5vw, 21px);
+}
+.lOrbitly {
+  letter-spacing: 0.01em;
+}
+.lQuarto {
+  font-size: clamp(17px, 1.55vw, 22px);
+}
+.lMosaic {
+  letter-spacing: -0.02em;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotate(-4deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-0.6deg);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .keyWrap,
+  .keyBob,
+  .foot {
+    animation: none;
+  }
+  .keyTop,
+  .keyBase,
+  .keyShadow {
+    transition: none;
+  }
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 820px) {
+  .nav {
+    grid-template-columns: 1fr auto;
+    padding-top: 22px;
+  }
+  .links,
+  .login {
+    display: none;
+  }
+  .cta {
+    padding: 10px 16px;
+  }
+  .stage {
+    padding-top: 84px;
+  }
+  .headline {
+    font-size: clamp(40px, 12.6vw, 90px);
+  }
+  .root {
+    --k: clamp(160px, 52vw, 240px);
+  }
+  .keyWrap {
+    margin-top: 10px;
+  }
+  .logos {
+    column-gap: 26px;
+  }
+}

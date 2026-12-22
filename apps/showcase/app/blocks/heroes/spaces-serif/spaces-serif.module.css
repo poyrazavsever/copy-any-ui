@@ -1,0 +1,277 @@
+.root {
+  --hero-bg: #eeefe8;
+  --hero-fg: #252b27;
+  --hero-muted: #585f59;
+  --hero-line: rgba(37, 43, 39, 0.08);
+  --hero-accent: #2e3b34;
+  --hero-accent-fg: #eeefe8;
+  --font-display: var(--ss-display), "Times New Roman", serif;
+  --font-body: var(--ss-body), system-ui, sans-serif;
+
+  /* Geometry, in viewport widths so the photo and headline stay locked together. */
+  --pad: 2.2vw;
+  --title-top: 8.6vw;
+  --title-size: 15.75vw;
+  --photo-top: 4.8vw;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100svh;
+  min-height: 600px;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  font-family: var(--font-body);
+}
+
+/* Faint column rules, as on the reference sheet. */
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: 6% 34% 22% 10% 28%;
+  margin-inline: var(--pad);
+  pointer-events: none;
+}
+.grid span {
+  border-right: 1px solid var(--hero-line);
+}
+.grid span:first-child {
+  border-left: 1px solid var(--hero-line);
+}
+
+.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.4vw var(--pad) 0 calc(var(--pad) + 0.9vw);
+  animation: fade 0.8s ease-out both;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--hero-fg);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.mark {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+.menu {
+  border: 0;
+  padding: 0.25rem 0;
+  background: none;
+  color: var(--hero-fg);
+  font: 500 0.7rem / 1 var(--font-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.title {
+  position: absolute;
+  top: var(--title-top);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.12em;
+  margin: 0;
+  padding-inline: calc(var(--pad) - 0.6vw);
+  font-family: var(--font-display);
+  font-size: var(--title-size);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--hero-fg);
+}
+.word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  scale: 1 1.12;
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.italic {
+  font-style: italic;
+  letter-spacing: -0.03em;
+  padding-right: 0.06em;
+}
+
+/* The photo sits above the headline; clip-path removes the sky so the roofline overlaps the letters. */
+.stage {
+  position: absolute;
+  top: var(--photo-top);
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1400 / 1174;
+  object-fit: cover;
+  clip-path: polygon(
+    0% 16.6%,
+    23.8% 25.9%,
+    32.1% 15.6%,
+    62% 32%,
+    62.05% 36.3%,
+    68.6% 39.3%,
+    68.6% 100%,
+    0% 100%
+  );
+  animation: settle 1.3s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.aside {
+  position: absolute;
+  z-index: 3;
+  top: 27.5vw;
+  left: calc(71vw + 1.4rem);
+  width: 24vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+  animation: fade 0.9s 0.6s ease-out both;
+}
+.copy {
+  margin: 0;
+  max-width: 21rem;
+  color: var(--hero-muted);
+  font-size: 0.66rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.55rem 0.55rem 1.05rem;
+  border-radius: 0.4rem;
+  background: var(--hero-accent);
+  color: var(--hero-accent-fg);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+.cta:hover {
+  background: var(--hero-fg);
+}
+.cta:focus-visible,
+.menu:focus-visible,
+.logo:focus-visible {
+  outline: 2px solid var(--hero-fg);
+  outline-offset: 3px;
+}
+.ctaIcon {
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 0.25rem;
+  background: var(--hero-accent-fg);
+  color: var(--hero-accent);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(3%) scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Phone: headline stacks, copy and button sit beside the short words, the house closes the screen. */
+@media (max-width: 767px) {
+  .root {
+    --pad: 1.25rem;
+    --title-top: 6.4rem;
+    --title-size: 31vw;
+    --photo-top: calc(3.9rem + 50vw);
+    min-height: 720px;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .grid span:nth-child(n + 3) {
+    display: none;
+  }
+  .nav {
+    padding: 1.4rem var(--pad) 0;
+  }
+  .title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.09em;
+    padding-inline: var(--pad);
+    line-height: 0.74;
+  }
+  .stage {
+    left: -30%;
+    width: 185%;
+  }
+  .aside {
+    top: calc(6.4rem + 45vw);
+    left: 61%;
+    right: var(--pad);
+    width: auto;
+    gap: 0.9rem;
+  }
+  .copy {
+    font-size: 0.56rem;
+  }
+  .cta {
+    padding: 0.45rem 0.45rem 0.45rem 0.85rem;
+    font-size: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .word,
+  .photo,
+  .aside {
+    animation: none;
+  }
+}

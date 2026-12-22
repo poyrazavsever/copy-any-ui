@@ -1,0 +1,629 @@
+/*
+ * Giant word hero. The photo is drawn twice on an identical "stage" that mimics object-fit: cover
+ * through container query units. The headline sits between the two copies, and the top copy is
+ * clipped to the building's silhouette, so the house stands in front of the word without a cut-out file.
+ */
+
+.hero {
+  /* Warm clay-and-sand take on the dark moody palette. */
+  --hero-bg: #1a1510;
+  --hero-fg: #f2e3cd;
+  --hero-muted: rgb(242 227 205 / 0.7);
+  --hero-accent: #e6c7a0;
+  --hero-accent-fg: #1d150e;
+  --hero-line: rgb(242 227 205 / 0.5);
+  --hero-ring: rgb(230 199 160 / 0.34);
+  --hero-glass: rgb(242 227 205 / 0.08);
+  --hero-glass-line: rgb(242 227 205 / 0.38);
+  --hero-track: rgb(26 21 16 / 0.32);
+  --hero-shade: rgb(20 15 11 / 0.9);
+  --hero-veil: rgb(22 16 11 / 0.64);
+  --hero-veil-soft: rgb(22 16 11 / 0);
+  --hero-photo-filter: brightness(0.6) contrast(1.08) saturate(0.95) sepia(0.2);
+
+  /* Photo framing: zoom over cover, and the focal point (like object-position). */
+  --zoom: 1.08;
+  --px: 0.5;
+  --py: 0;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: size;
+  height: max(100svh, 640px);
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  font-family: var(--font-body);
+}
+
+/* ---------- photo stage (both copies) ---------- */
+
+.stage {
+  --sw: calc(max(100cqw, 150.06cqh) * var(--zoom));
+  --sh: calc(max(100cqh, 66.64cqw) * var(--zoom));
+  position: absolute;
+  left: calc((100cqw - var(--sw)) * var(--px));
+  top: calc((100cqh - var(--sh)) * var(--py));
+  width: var(--sw);
+  height: var(--sh);
+  pointer-events: none;
+  transform-origin: 50% 40%;
+  animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: var(--hero-photo-filter);
+  user-select: none;
+}
+
+/* The building, traced in the photo's own coordinates (2000 x 1333). */
+.front {
+  z-index: 2;
+  clip-path: polygon(
+    10.65% 41.1%,
+    19.8% 34.1%,
+    62.05% 25.6%,
+    71.05% 39.45%,
+    71.05% 100%,
+    10.65% 100%
+  );
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--hero-veil) 0%, var(--hero-veil-soft) 16%),
+    linear-gradient(to top, var(--hero-veil) 0%, var(--hero-veil-soft) 34%);
+}
+
+/* ---------- dark discs ---------- */
+
+.disc {
+  position: absolute;
+  z-index: 3;
+  border-radius: 999px;
+  background: var(--hero-shade);
+  pointer-events: none;
+  animation: fade 1.6s 0.5s ease both;
+}
+
+.discA {
+  left: 5.5%;
+  top: 60.5%;
+  width: 15.5%;
+  aspect-ratio: 1;
+}
+
+.discB {
+  left: 7%;
+  top: 84%;
+  width: 15%;
+  aspect-ratio: 1;
+}
+
+.discC {
+  left: 88.5%;
+  top: 74%;
+  width: 13%;
+  aspect-ratio: 1;
+}
+
+/* ---------- headline ---------- */
+
+.word {
+  position: absolute;
+  z-index: 1;
+  left: 8.6%;
+  top: 16.5cqh;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-stretch: 112%;
+  font-size: min(21cqw, 39cqh);
+  line-height: 0.74;
+  letter-spacing: -0.04em;
+  color: var(--hero-fg);
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  animation: rise 1.1s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  animation-delay: calc(0.25s + var(--i) * 0.08s);
+}
+
+.script {
+  position: absolute;
+  z-index: 4;
+  right: 4.6%;
+  top: 44cqh;
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: min(10.6cqw, 19cqh);
+  line-height: 1;
+  color: var(--hero-fg);
+  animation: rise 1.2s 0.85s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+/* ---------- nav ---------- */
+
+.nav {
+  position: absolute;
+  z-index: 6;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 4.6cqh 2.75% 0;
+  animation: fade 1s 0.1s ease both;
+}
+
+.pills {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  border: 1px solid var(--hero-line);
+  border-radius: 999px;
+  background: var(--hero-track);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.2rem;
+  padding: 0 1.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--hero-fg);
+  text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.pill:hover {
+  background: var(--hero-glass);
+}
+
+.pillActive,
+.pillActive:hover {
+  background: var(--hero-accent);
+  border-color: var(--hero-accent);
+  color: var(--hero-accent-fg);
+}
+
+.brand {
+  position: absolute;
+  left: 59.7%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--hero-fg);
+  text-decoration: none;
+}
+
+.brandMark {
+  width: 1.85rem;
+  height: 1.85rem;
+}
+
+.brandName {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.brandName span:last-child {
+  font-weight: 600;
+  font-style: italic;
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 2.1rem;
+  margin-left: auto;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--hero-fg);
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--hero-muted);
+}
+
+.arrow {
+  width: 2rem;
+  height: 1.1rem;
+}
+
+/* ---------- small labels ---------- */
+
+.label {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--hero-muted);
+  animation: fade 1s 0.45s ease both;
+}
+
+.labelStudio {
+  left: 8.9%;
+  top: 12.2cqh;
+}
+
+.labelYear {
+  left: 59.7%;
+  top: 10.4cqh;
+}
+
+.traits {
+  position: absolute;
+  z-index: 5;
+  right: 2.75%;
+  top: 17.5cqh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: right;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--hero-fg);
+  animation: fade 1s 0.55s ease both;
+}
+
+/* ---------- hotspots on the building (stage coordinates) ---------- */
+
+.dot {
+  position: absolute;
+  z-index: 4;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin: -0.425rem 0 0 -0.425rem;
+  border-radius: 999px;
+  background: var(--hero-accent);
+  box-shadow: 0 0 0 4px var(--hero-ring);
+  animation: pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation-delay: calc(1.1s + var(--i) * 0.12s);
+}
+
+/* ---------- project card ---------- */
+
+.card {
+  position: absolute;
+  z-index: 5;
+  left: 28.9%;
+  top: 67cqh;
+  width: min(23.7%, 24rem);
+  padding: 1.25rem 1.4rem 1.35rem;
+  border: 1px solid var(--hero-glass-line);
+  border-radius: 1rem;
+  background: var(--hero-glass);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  animation: lift 1s 1s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.cardPin {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  height: 6.4cqh;
+  width: 1px;
+  background: var(--hero-line);
+}
+
+.cardPin::before {
+  content: "";
+  position: absolute;
+  left: -0.38rem;
+  top: -0.38rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 999px;
+  background: var(--hero-accent);
+  box-shadow: 0 0 0 4px var(--hero-ring);
+}
+
+.facts {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.42;
+  color: var(--hero-fg);
+}
+
+.facts div {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.facts dt {
+  font-weight: 400;
+  opacity: 0.92;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ---------- footer row ---------- */
+
+.socials {
+  position: absolute;
+  z-index: 5;
+  left: 2.75%;
+  bottom: 4.3cqh;
+  display: flex;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: fade 1s 1.2s ease both;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1.5px solid var(--hero-fg);
+  border-radius: 0.5rem;
+  color: var(--hero-fg);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+
+.social:hover {
+  background: var(--hero-glass);
+}
+
+.social svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.columns {
+  position: absolute;
+  z-index: 5;
+  right: 2.75%;
+  bottom: calc(3.8cqh + 3.25rem);
+  display: grid;
+  grid-template-columns: 19.8cqw 15.8cqw;
+  column-gap: 2.75cqw;
+  animation: fade 1s 1.25s ease both;
+}
+
+.columns p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--hero-fg);
+}
+
+/* ---------- motion ---------- */
+
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.18em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .stage,
+  .hero .letter,
+  .hero .script,
+  .hero .nav,
+  .hero .label,
+  .hero .traits,
+  .hero .disc,
+  .hero .dot,
+  .hero .card,
+  .hero .socials,
+  .hero .columns {
+    animation: none;
+  }
+
+  .hero .pill,
+  .hero .social {
+    transition: none;
+  }
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 767px) {
+  .hero {
+    --zoom: 0.9;
+    --px: 0.52;
+    --py: 1;
+    height: max(100svh, 760px);
+  }
+
+  /* The photo sits lower on a phone; its top fades into the page colour. */
+  .stage {
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 1rem;
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  .brand {
+    position: static;
+    order: 1;
+  }
+
+  .navRight {
+    order: 2;
+    gap: 1rem;
+  }
+
+  .navLink:first-child {
+    display: none;
+  }
+
+  .pills {
+    order: 3;
+    gap: 0;
+    width: 100%;
+    padding: 0.25rem;
+  }
+
+  .pills li {
+    flex: 1 1 auto;
+  }
+
+  .pill {
+    width: 100%;
+    height: 1.9rem;
+    padding: 0 0.5rem;
+    font-size: 0.625rem;
+  }
+
+  .labelStudio {
+    left: 1.25rem;
+    top: 25cqh;
+  }
+
+  .labelYear,
+  .traits {
+    display: none;
+  }
+
+  .word {
+    left: 1.1rem;
+    top: 29.2cqh;
+    font-size: 23cqw;
+  }
+
+  .script {
+    right: 1.25rem;
+    top: 40cqh;
+    font-size: 17cqw;
+  }
+
+  .card {
+    left: 1.25rem;
+    right: 1.25rem;
+    top: auto;
+    bottom: 23cqh;
+    width: auto;
+    padding: 1rem 1.1rem;
+  }
+
+  .cardPin {
+    height: 3.5cqh;
+    left: 1.5rem;
+  }
+
+  .columns {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 8.5cqh;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+  }
+
+  .columns p {
+    font-size: 0.6875rem;
+    line-height: 1.5;
+  }
+
+  .socials {
+    left: 1.25rem;
+    bottom: 2.6cqh;
+    gap: 0.75rem;
+  }
+
+  .discA,
+  .discB {
+    display: none;
+  }
+
+  .discC {
+    left: 78%;
+    top: 84%;
+    width: 34%;
+  }
+}
