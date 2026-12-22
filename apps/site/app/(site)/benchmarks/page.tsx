@@ -36,7 +36,7 @@ export default function BenchmarksPage() {
         </div>
       </section>
 
-      <ol className="grid gap-20 px-2 pb-28 sm:px-4">
+      <ol className="mx-auto grid max-w-7xl gap-20 px-5 pt-16 pb-28 lg:pt-24">
         {benchmarks.map((b) => {
           const [first] = b.builds;
           if (!first) return null;
@@ -47,12 +47,12 @@ export default function BenchmarksPage() {
                 className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--sky)]"
               >
                 <div
-                  className="relative h-[clamp(20rem,52vw,46rem)] overflow-clip rounded-2xl"
+                  className="relative h-[clamp(15rem,44vw,36rem)] overflow-clip rounded-2xl"
                   style={{
                     background: `radial-gradient(70% 90% at 22% 0%, ${first.stage[1]}, transparent 70%), radial-gradient(60% 80% at 100% 100%, ${first.stage[2]}, transparent 70%), ${first.stage[0]}`,
                   }}
                 >
-                  <div className="absolute top-[11%] left-1/2 w-[82%] max-w-[76rem] -translate-x-1/2 overflow-hidden rounded-xl bg-[#16181d] shadow-[0_40px_90px_-20px_rgb(0_0_0/0.65),0_0_0_1px_rgb(255_255_255/0.12)] transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none">
+                  <div className="absolute top-[11%] left-1/2 w-[76%] -translate-x-1/2 overflow-hidden rounded-xl bg-[#16181d] shadow-[0_40px_90px_-20px_rgb(0_0_0/0.65),0_0_0_1px_rgb(255_255_255/0.12)] transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none">
                     <div className="flex h-8 items-center gap-2 px-3.5 sm:h-11 sm:px-4" aria-hidden>
                       <i className="size-2.5 rounded-full bg-[#ff5f57] sm:size-3" />
                       <i className="size-2.5 rounded-full bg-[#febc2e] sm:size-3" />
@@ -78,7 +78,7 @@ export default function BenchmarksPage() {
                     />
                   </div>
                 </div>
-                <div className="mx-auto mt-6 grid max-w-7xl gap-x-16 gap-y-2 px-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+                <div className="mt-6 grid gap-x-16 gap-y-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
                   <h2 className="text-xl text-white/70">
                     {b.title}, {b.builds.length === 3 ? "three" : "two"} builds
                   </h2>
