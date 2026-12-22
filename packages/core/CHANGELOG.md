@@ -1,5 +1,13 @@
 # @drapeui/core
 
+## 0.1.3
+
+### Patch Changes
+
+- e116c27: Refresh the npm pages for the gallery's 90 designs.
+- b7a4e61: Three fixes for hand-written designs. A field border of 3:1 or stronger is kept, and `hairline-strong-dark` sets it in dark mode. Words a design turns down, such as "never bounce", no longer choose its motion. Quiet dark surfaces follow the design's own dark background when the light ones have a clashing colour.
+- f89cc4a: Refresh the npm pages for the gallery's 70 designs.
+
 ## 0.1.2
 
 ### Patch Changes
