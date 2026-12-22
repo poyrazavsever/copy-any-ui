@@ -9,10 +9,14 @@ import { Button } from "@/components/ui/button";
  * hover only on devices that can hover.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
+  .drape-fill-sweep { position: relative; }
+}
 /* Leaving is slower than arriving (1.8×, ease-in-out), so running the pointer across a row
    of these buttons drains each one smoothly instead of snapping it empty. */
 .drape-fill-sweep {
-  position: relative; isolation: isolate; overflow: clip;
+  isolation: isolate; overflow: clip;
   transition: color calc(var(--dui-duration-slow, 320ms) * 1.2) var(--dui-ease-in-out, ease-in-out) calc(var(--dui-duration-slow, 320ms) * 0.3);
 }
 .drape-fill-sweep::before {

@@ -31,6 +31,8 @@ import { type ReactNode, useEffect, useRef } from "react";
  * and `opacity` change: the header's own height never animates, so nothing below shifts.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-shrink-header { position: sticky; top: 0; z-index: 40; }
 .drape-shrink-header::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -48,6 +50,7 @@ const css = `
 .drape-shrink-header[data-scrolled] .drape-shrink-header__inner { transform: translateY(-8px) scale(0.96); }
 @media (prefers-reduced-motion: reduce) {
   .drape-shrink-header::before, .drape-shrink-header__inner { transition: none; }
+}
 }
 `;
 

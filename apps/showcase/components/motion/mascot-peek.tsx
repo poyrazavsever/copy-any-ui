@@ -10,6 +10,8 @@ import type { CSSProperties, ReactNode } from "react";
  * becomes a scroll container and the scroll timeline would stop following the page.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-mascot-peek { position: relative; overflow: clip; view-timeline-name: --drape-peek; }
 .drape-mascot-peek__body { position: absolute; z-index: 1; pointer-events: none; }
 .drape-mascot-peek[data-from="bottom"] .drape-mascot-peek__body { bottom: 0; right: var(--peek-inset, 10%); transform-origin: 50% 100%; }
@@ -38,6 +40,7 @@ const css = `
     [data-from="left"] > .drape-mascot-peek__body { animation-name: drape-peek-left; }
     [data-from="right"] > .drape-mascot-peek__body { animation-name: drape-peek-right; }
   }
+}
 }
 `;
 

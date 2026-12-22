@@ -35,6 +35,8 @@ const css = `
   inherits: false;
   initial-value: 0;
 }
+@layer theme, base, components, utilities;
+@layer components {
 .drape-scroll-counter { font-variant-numeric: tabular-nums; }
 .drape-scroll-counter > [data-count] { display: none; }
 @keyframes drape-scroll-counter {
@@ -53,6 +55,7 @@ const css = `
     }
     .drape-scroll-counter > [data-count]::after { content: counter(drape-count); }
   }
+}
 }
 `;
 

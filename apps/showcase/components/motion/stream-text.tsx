@@ -10,6 +10,8 @@ import { useEffect, useState } from "react";
  * Pass `text`; change `run` to stream it again.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-stream-in { from { opacity: 0; filter: blur(var(--stream-blur, 4px)); } }
 @keyframes drape-stream-caret { 50% { opacity: 0.2; } }
 .drape-stream-word { animation: drape-stream-in calc(var(--dui-duration-slow, 320ms) * 1.6) var(--dui-ease-out, ease-out) both; }
@@ -18,6 +20,7 @@ const css = `
 @media (prefers-reduced-motion: reduce) {
   .drape-stream-word { animation: none; }
   .drape-stream-caret { animation: none; opacity: 0.5; }
+}
 }
 `;
 

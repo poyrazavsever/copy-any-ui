@@ -30,6 +30,8 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
  * the line is simply there, so a link still looks like a link.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-link-underline {
   text-decoration: none;
   background-repeat: no-repeat;
@@ -64,6 +66,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-link-underline { transition: none; }
+}
 }
 `;
 

@@ -8,6 +8,8 @@ import { type ReactNode, useEffect, useRef } from "react";
  * becomes an ordinary swipeable row with snap points, and the page scrolls normally.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-hscroll__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; }
 .drape-hscroll__track { display: flex; gap: var(--hscroll-gap, 24px); padding-inline: var(--hscroll-pad, 24px); will-change: transform; }
 .drape-hscroll__track > * { flex: none; }
@@ -16,6 +18,7 @@ const css = `
   .drape-hscroll__pin { position: static; height: auto; overflow-x: auto; scroll-snap-type: x mandatory; }
   .drape-hscroll__track { transform: none !important; }
   .drape-hscroll__track > * { scroll-snap-align: start; }
+}
 }
 `;
 

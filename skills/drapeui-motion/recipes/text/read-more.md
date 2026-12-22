@@ -31,12 +31,15 @@ import { type ReactNode, useId, useLayoutEffect, useRef, useState } from "react"
  * moves. The button says whether it's open.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-more-body { overflow: clip; transition: height calc(var(--dui-duration-slow, 320ms) * 1.2) var(--dui-ease-in-out, ease-in-out); }
 .drape-more[data-closed] .drape-more-body {
   -webkit-mask: linear-gradient(#000 calc(100% - 2lh), transparent); mask: linear-gradient(#000 calc(100% - 2lh), transparent); }
 .drape-more-toggle { margin-top: 0.5rem; font-weight: 600; font-size: 0.875rem; color: var(--primary); text-underline-offset: 4px; }
 .drape-more-toggle:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .drape-more-body { transition: none; } }
+}
 `;
 
 export function ReadMore({

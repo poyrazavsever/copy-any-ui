@@ -10,8 +10,12 @@ import { Button } from "@/components/ui/button";
  * keeps its width. After a moment it goes back.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
+  .drape-copy { display: inline-grid; }
+}
 @keyframes drape-copy-pop { 0% { transform: scale(0.5); } 60% { transform: scale(var(--pop-scale, 1.2)); } 100% { transform: scale(1); } }
-.drape-copy { display: inline-grid; overflow: clip; }
+.drape-copy { overflow: clip; }
 .drape-copy > * {
   grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center;
   gap: var(--copy-gap, 0.45em);

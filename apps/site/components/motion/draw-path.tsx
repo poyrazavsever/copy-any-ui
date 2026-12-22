@@ -14,6 +14,8 @@ import { type CSSProperties, useEffect, useRef } from "react";
  * once, and again whenever the box resizes.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-draw-path path { fill: none; stroke: currentColor; stroke-linecap: round; }
 .drape-draw-path[data-measured] path { stroke-dasharray: var(--draw-len) var(--draw-len); }
 @keyframes drape-draw-path {
@@ -29,6 +31,7 @@ const css = `
     }
     .drape-draw-path { view-timeline-name: --drape-draw; }
   }
+}
 }
 `;
 

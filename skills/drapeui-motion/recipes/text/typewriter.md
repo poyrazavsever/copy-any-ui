@@ -30,6 +30,8 @@ import { useEffect, useState } from "react";
  * types one, deletes it and types the next. The longest line reserves the space up front.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-typewriter-blink {
   50% { opacity: 0; }
 }
@@ -47,6 +49,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-typewriter-caret { display: none; }
+}
 }
 `;
 

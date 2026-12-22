@@ -33,6 +33,8 @@ import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
  * width changes smoothly instead of jumping. Screen readers get the plain number.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-roll { display: inline-flex; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .drape-roll-slot { display: inline-grid; grid-template-columns: 1fr;
   transition: grid-template-columns calc(var(--dui-duration-slow, 320ms) * 1.6) var(--dui-ease-in-out, ease-in-out),
@@ -46,6 +48,7 @@ const css = `
   transition-delay: calc(var(--i) * 35ms); }
 @media (prefers-reduced-motion: reduce) {
   .drape-roll-slot, .drape-roll-digit > span { transition: none; }
+}
 }
 `;
 

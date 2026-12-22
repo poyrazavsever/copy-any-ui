@@ -10,6 +10,8 @@ import type { CSSProperties, ReactNode } from "react";
  * corners. clip-path cuts the figure as one piece.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-hover-caption {
   position: relative; display: block;
   clip-path: inset(0 round var(--drape-hover-caption-radius, 0px));
@@ -33,6 +35,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-hover-caption__text { transition: opacity var(--dui-duration-base, 200ms); transform: none; }
+}
 }
 `;
 

@@ -6,6 +6,8 @@ import type { CSSProperties } from "react";
  * animates. Put it inside a `relative isolate overflow-hidden` parent.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-aurora-a {
   50% { transform: translate3d(18%, 12%, 0) scale(1.15) rotate(25deg); }
 }
@@ -28,6 +30,7 @@ const css = `
   .drape-aurora > span {
     animation: none;
   }
+}
 }
 `;
 

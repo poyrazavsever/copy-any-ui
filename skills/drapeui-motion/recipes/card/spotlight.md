@@ -31,6 +31,8 @@ import { Card } from "@/components/ui/card";
  * the pointer is closest. Each card in a grid keeps its own light.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-spotlight {
   position: relative;
   isolation: isolate;
@@ -69,6 +71,7 @@ const css = `
 .drape-spotlight[data-active]::before,
 .drape-spotlight[data-active]::after {
   opacity: 1;
+}
 }
 `;
 

@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
  * press ripples from the centre. The ripple is drawn in the text colour, so it suits any variant.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-ripple {
   from { transform: translate(-50%, -50%) scale(0); opacity: var(--ripple-opacity, 0.3); }
   to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
@@ -28,6 +30,7 @@ const css = `
   .drape-ripple {
     animation-name: drape-ripple-still;
   }
+}
 }
 `;
 

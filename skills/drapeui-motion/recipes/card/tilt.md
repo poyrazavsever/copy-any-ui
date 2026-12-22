@@ -30,6 +30,8 @@ import { type CSSProperties, type PointerEvent, type ReactNode, useRef } from "r
  * back to flat when the pointer leaves. Wrap a card with it.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-tilt {
   position: relative;
   transition: transform var(--dui-duration-slow, 420ms)
@@ -54,6 +56,7 @@ const css = `
 }
 .drape-tilt[data-active] .drape-tilt-glare {
   opacity: 1;
+}
 }
 `;
 

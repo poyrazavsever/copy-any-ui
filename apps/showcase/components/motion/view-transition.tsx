@@ -19,6 +19,8 @@ import { flushSync } from "react-dom";
  * every kind becomes a short crossfade. Render `<ViewTransitionStyles />` once.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
@@ -59,6 +61,7 @@ html[data-vt="reduce"]::view-transition-old(*),
 html[data-vt="reduce"]::view-transition-new(*) {
   animation-duration: var(--dui-duration-fast, 120ms);
   animation-timing-function: linear;
+}
 }
 `;
 

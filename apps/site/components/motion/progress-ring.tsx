@@ -10,13 +10,16 @@ import { Button } from "@/components/ui/button";
  * or let it run a stand-in. It's a progress bar too, so screen readers hear the percentage.
  */
 const css = `
-.drape-ring { position: relative; }
+@layer theme, base, components, utilities;
+@layer components {
+  .drape-ring { position: relative; }
+  .drape-ring-icons { display: inline-grid; }
+}
 .drape-ring > svg.drape-ring-track { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); transform: rotate(-90deg); pointer-events: none; }
 .drape-ring-track circle { fill: none; stroke-width: 2.5; }
 .drape-ring-track .bg { stroke: color-mix(in oklab, currentColor 14%, transparent); }
 .drape-ring-track .fg { stroke: var(--ring-color, var(--primary)); stroke-linecap: round; transition: stroke-dashoffset var(--dui-duration-base, 200ms) linear, opacity var(--dui-duration-base, 200ms); }
 .drape-ring[data-phase="idle"] .drape-ring-track { opacity: 0; }
-.drape-ring-icons { display: inline-grid; }
 .drape-ring-icons > * { grid-area: 1 / 1; transition: transform var(--dui-duration-slow, 320ms) var(--dui-ease-spring, ease-out), opacity var(--dui-duration-base, 200ms); }
 .drape-ring[data-phase="done"] .drape-ring-icons > :first-child, .drape-ring:not([data-phase="done"]) .drape-ring-icons > :last-child { opacity: 0; transform: scale(0.4); }
 @keyframes drape-ring-nudge { 50% { transform: translateY(2px); } }

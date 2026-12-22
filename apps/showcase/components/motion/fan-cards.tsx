@@ -7,6 +7,8 @@ import { Children, type CSSProperties, type ReactNode } from "react";
  * see it half-fanned. Works in server components.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-fan { display: grid; justify-items: center; padding-block: 1rem; }
 .drape-fan > * {
   grid-area: 1 / 1;
@@ -35,6 +37,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-fan > * { transition: none; }
+}
 }
 `;
 

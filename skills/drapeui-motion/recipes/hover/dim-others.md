@@ -28,6 +28,8 @@ import type { ElementType, ReactNode } from "react";
  * devices that can hover. Browsers without `:has()` simply don't dim.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-dim-others > * {
   transition: opacity var(--dui-duration-base, 200ms) var(--dui-ease-out, ease-out),
     filter var(--dui-duration-base, 200ms) var(--dui-ease-out, ease-out);
@@ -40,6 +42,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-dim-others > * { transition: none; }
+}
 }
 `;
 

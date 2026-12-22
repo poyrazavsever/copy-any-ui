@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
  * Pure CSS; the hover version only on devices that can hover.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-icon-action svg { overflow: visible; transition: transform var(--dui-duration-slow, 320ms) var(--dui-ease-spring, var(--dui-ease-out, ease-out)); }
 .drape-icon-action svg * { transition: transform var(--dui-duration-slow, 320ms) var(--dui-ease-spring, var(--dui-ease-out, ease-out)), opacity var(--dui-duration-base, 200ms); transform-box: fill-box; }
 @keyframes drape-ring-bell { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(16deg); } 40% { transform: rotate(-13deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
@@ -32,6 +34,7 @@ const css = `
 .drape-icon-action[data-act="drop"]:is(:focus-visible, :active) svg { animation: drape-drop 450ms var(--dui-ease-out, ease-out); }
 @media (prefers-reduced-motion: reduce) {
   .drape-icon-action svg, .drape-icon-action svg * { animation: none !important; transform: none !important; }
+}
 }
 `;
 

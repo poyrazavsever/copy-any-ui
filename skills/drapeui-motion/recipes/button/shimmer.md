@@ -29,6 +29,8 @@ import { Button } from "@/components/ui/button";
  * and once more on hover. The sheen uses the button's text colour, so it shows in light and dark.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-shimmer-idle {
   0% { transform: translateX(-100%); }
   28%, 100% { transform: translateX(100%); }
@@ -67,6 +69,7 @@ const css = `
     animation: none;
     opacity: 0;
   }
+}
 }
 `;
 

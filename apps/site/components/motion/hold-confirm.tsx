@@ -12,9 +12,14 @@ import { Button } from "@/components/ui/button";
 const WAVE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q10 0 20 4 T40 4 V8 H0Z'/%3E%3C/svg%3E")`;
 
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
+  .drape-hold { position: relative; }
+  .drape-hold-label { display: inline-grid; }
+  .drape-hold-water { position: absolute; }
+}
 @keyframes drape-hold-wave { to { -webkit-mask-position: 40px 0; mask-position: 40px 0; } }
-.drape-hold { position: relative; isolation: isolate; overflow: clip; touch-action: none; -webkit-user-select: none; user-select: none; }
-.drape-hold-label { display: inline-grid; }
+.drape-hold { isolation: isolate; overflow: clip; touch-action: none; -webkit-user-select: none; user-select: none; }
 .drape-hold-label > * { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: inherit; }
 .drape-hold-label > * { transition: opacity var(--dui-duration-base, 200ms), transform var(--dui-duration-base, 200ms) var(--dui-ease-out, ease-out); }
 .drape-hold-label > [aria-hidden="true"] { opacity: 0; transform: translateY(40%); }
@@ -24,7 +29,7 @@ const css = `
   transition: transform calc(var(--dui-duration-slow, 320ms) * 2) var(--dui-ease-in-out, ease-in-out);
 }
 .drape-hold-water {
-  position: absolute; inset: -8px 0 0 0; z-index: 1; pointer-events: none; overflow: clip;
+  inset: -8px 0 0 0; z-index: 1; pointer-events: none; overflow: clip;
   color: var(--hold-text, #fff);
   transform: translateY(100%);
 }

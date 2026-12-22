@@ -31,6 +31,8 @@ import { type ReactNode, useState } from "react";
  * keeps its name for screen readers either way. Arrow keys move between them.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-icon-tabs { display: inline-flex; gap: 0.4rem; padding: 0.3rem; border-radius: 9999px; background: var(--muted); }
 .drape-icon-tab { display: inline-flex; align-items: center; height: 2.4rem; padding: 0 0.7rem; border-radius: 9999px; border: 0; cursor: pointer;
   background: transparent; color: var(--muted-foreground);
@@ -44,6 +46,7 @@ const css = `
 @media (hover: hover) { .drape-icon-tab:not([aria-selected="true"]):hover { color: var(--foreground); } }
 .drape-icon-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .drape-icon-tab > span, .drape-icon-tab > span > span { transition: opacity var(--dui-duration-base, 200ms); } }
+}
 `;
 
 export interface IconTab {

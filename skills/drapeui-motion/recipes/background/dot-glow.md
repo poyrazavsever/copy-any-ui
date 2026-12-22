@@ -31,6 +31,8 @@ import { type CSSProperties, type ReactNode, useRef } from "react";
  * only; on touch screens and with reduced motion only the faint grid shows.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-dot-glow { position: relative; isolation: isolate; }
 .drape-dot-glow__layer { position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image: radial-gradient(circle, var(--dg-color) var(--dg-dot, 1.2px), transparent calc(var(--dg-dot, 1.2px) + 0.5px));
@@ -48,6 +50,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-dot-glow__layer[data-lit] { display: none; }
+}
 }
 `;
 

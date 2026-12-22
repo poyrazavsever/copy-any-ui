@@ -9,6 +9,8 @@ import { type CSSProperties, type ElementType, type ReactNode, useEffect, useRef
  * JavaScript is slow, fails or is off.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-reveal-on-scroll {
   transition:
     opacity var(--dui-duration-slow, 420ms) var(--dui-ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
@@ -27,6 +29,7 @@ const css = `
     transform: none;
     filter: none;
   }
+}
 }
 `;
 

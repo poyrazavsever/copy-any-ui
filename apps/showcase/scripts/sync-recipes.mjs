@@ -18,6 +18,12 @@ const recipeFiles = readdirSync(recipesDir, { recursive: true })
 
 const problems = [];
 const used = new Set();
+// These only set things a shadcn button or a grid class would otherwise override.
+const UNLAYERED = new Set(
+  ["press", "stretch-button", "tilt-press", "sticky-story"].map(
+    (n) => `components/motion/${n}.tsx`,
+  ),
+);
 const SOURCE = /<!-- source: (\S+) -->\n```(\w+)\n[\s\S]*?\n?```/g;
 
 for (const file of recipeFiles) {
@@ -31,7 +37,15 @@ for (const file of recipeFiles) {
       return _;
     }
     used.add(path);
-    const code = readFileSync(path, "utf8").replace(/\r\n/g, "\n").trimEnd();
+    const text = readFileSync(path, "utf8");
+    if (
+      text.includes('precedence="drapeui"') &&
+      !text.includes("@layer") &&
+      !UNLAYERED.has(source)
+    ) {
+      problems.push(`${source}: put its CSS in "@layer components", so classes people pass win`);
+    }
+    const code = text.replace(/\r\n/g, "\n").trimEnd();
     return `<!-- source: ${source} -->\n\`\`\`${lang}\n${code}\n\`\`\``;
   });
   if (found === 0) problems.push(`${relative(recipesDir, file)}: no <!-- source: … --> block`);

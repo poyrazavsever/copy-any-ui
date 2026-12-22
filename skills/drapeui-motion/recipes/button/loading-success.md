@@ -40,13 +40,17 @@ import { Button } from "@/components/ui/button";
  * up into the next. All three share one grid cell, so the button never changes width.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
+  .drape-loading-success { display: inline-grid; }
+}
 @keyframes drape-loading-success-spin { to { transform: rotate(1turn); } }
 @keyframes drape-loading-success-pop {
   0% { transform: scale(0.4); }
   60% { transform: scale(var(--pop-scale, 1.25)); }
   100% { transform: scale(1); }
 }
-.drape-loading-success { display: inline-grid; place-items: center; overflow: clip; }
+.drape-loading-success { place-items: center; overflow: clip; }
 .drape-loading-success > * {
   grid-area: 1 / 1;
   display: inline-flex;

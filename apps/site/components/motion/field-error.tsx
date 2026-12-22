@@ -10,6 +10,8 @@ import { type ReactNode, useEffect, useId, useRef } from "react";
  * With reduced motion there is no shake and the message simply appears.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-field__control[data-shake] { animation: drape-field-shake 360ms var(--dui-ease-out, ease-out); }
 @keyframes drape-field-shake {
   0%, 100% { translate: 0 0; } 20% { translate: -6px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; }
@@ -21,6 +23,7 @@ const css = `
 @media (prefers-reduced-motion: reduce) {
   .drape-field__control[data-shake] { animation: none; }
   .drape-field__message { transition: none; }
+}
 }
 `;
 

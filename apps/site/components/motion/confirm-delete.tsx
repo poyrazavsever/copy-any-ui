@@ -10,12 +10,15 @@ import { Button } from "@/components/ui/button";
  * press Escape, or leave it alone for a few seconds. Focus moves to Confirm, and back.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-confirm { margin: 0; padding: 0; border: 0; min-width: 0; display: inline-flex; align-items: center; gap: 0.35rem; }
 .drape-confirm-ask { display: grid; grid-template-columns: 0fr; opacity: 0;
   transition: grid-template-columns var(--dui-duration-slow, 320ms) var(--dui-ease-out, ease-out), opacity var(--dui-duration-base, 200ms); }
 .drape-confirm-ask > div { min-width: 0; overflow: clip; display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
 .drape-confirm[data-open] .drape-confirm-ask { grid-template-columns: 1fr; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .drape-confirm-ask { transition: opacity var(--dui-duration-base, 200ms); } }
+}
 `;
 
 export function ConfirmDelete({

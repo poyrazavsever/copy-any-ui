@@ -31,6 +31,8 @@ import { type ReactNode, useEffect, useRef } from "react";
  * touch screens, or before the script runs, the links work as plain links.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-nav-pill { position: relative; display: flex; }
 .drape-nav-pill__pill {
   position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none;
@@ -47,6 +49,7 @@ const css = `
 .drape-nav-pill > :not(.drape-nav-pill__pill) { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .drape-nav-pill__pill { transition: opacity var(--dui-duration-base, 200ms); }
+}
 }
 `;
 

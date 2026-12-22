@@ -35,6 +35,8 @@ import type { CSSProperties, ElementType, ReactNode } from "react";
  * motion everything is simply there.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-enter {
   --enter-step: calc(var(--dui-stagger, 40ms) * 2.5);
   animation: var(--enter-name) calc(var(--dui-duration-slow, 320ms) * var(--enter-length, 2))
@@ -74,6 +76,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-enter { animation: none; }
+}
 }
 `;
 

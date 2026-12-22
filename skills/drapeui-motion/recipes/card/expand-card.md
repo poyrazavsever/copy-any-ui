@@ -34,13 +34,20 @@ import { flushSync } from "react-dom";
  * it, and focus returns to the card. With reduced motion it simply fades.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
+  .drape-expand-card { display: block; }
+  .drape-expand-panel { position: relative; }
+  .drape-expand-close { position: absolute; }
+  .drape-expand-ghost { position: absolute; }
+}
 /* The button's own look is reset in the base layer, so classes you pass (border, background) still win. */
 @layer base {
   .drape-expand-card { appearance: none; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit;
     text-align: inherit; border-radius: var(--expand-radius, 1rem); }
 }
 /* A block button still shrinks to its content; make it fill its place like a card. */
-.drape-expand-card { display: block; width: 100%; cursor: pointer; }
+.drape-expand-card { width: 100%; cursor: pointer; }
 .drape-expand-card:focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 3px; }
 .drape-expand-card[data-open] { visibility: hidden; }
 .drape-expand-dialog {
@@ -51,13 +58,13 @@ const css = `
   transition: opacity var(--dui-duration-slow, 400ms) var(--dui-ease-out, ease-out); }
 .drape-expand-dialog[data-shown]::backdrop { opacity: 1; }
 .drape-expand-panel {
-  position: relative; overflow: auto; max-height: calc(100dvh - 2rem);
+  overflow: auto; max-height: calc(100dvh - 2rem);
   border-radius: var(--expand-radius, 1rem); background: var(--card, Canvas); color: var(--card-foreground, CanvasText);
 }
-.drape-expand-close { position: absolute; top: 0.75rem; right: 0.75rem; border: 0; border-radius: 999px; padding: 0.3rem 0.8rem;
+.drape-expand-close { top: 0.75rem; right: 0.75rem; border: 0; border-radius: 999px; padding: 0.3rem 0.8rem;
   font: inherit; font-size: 0.875rem; cursor: pointer; background: color-mix(in oklab, var(--background, Canvas) 85%, transparent); color: inherit; }
 .drape-expand-close:focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
-.drape-expand-ghost { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; opacity: 0;
+.drape-expand-ghost { top: 0; left: 0; z-index: 1; pointer-events: none; opacity: 0;
   background: var(--card, Canvas); overflow: hidden; }
 .drape-expand-close { opacity: 0; transition: opacity var(--dui-duration-base, 200ms) var(--dui-ease-out, ease-out); }
 .drape-expand-dialog[data-shown] .drape-expand-close { opacity: 1; transition-delay: calc(var(--dui-duration-slow, 400ms) * 0.6); }

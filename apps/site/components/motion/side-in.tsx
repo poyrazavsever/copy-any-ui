@@ -10,6 +10,8 @@ import type { CSSProperties, ElementType, ReactNode } from "react";
  * animation would follow it instead of the page and never play.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-side-in {
   from {
     opacity: 0;
@@ -26,6 +28,7 @@ const css = `
       animation-range: entry 0% cover 40%;
     }
   }
+}
 }
 `;
 

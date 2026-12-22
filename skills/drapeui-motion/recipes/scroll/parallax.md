@@ -29,6 +29,8 @@ import type { CSSProperties, ElementType, ReactNode } from "react";
  * CSS scroll-driven animations. Where those aren't supported it simply stays in place.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-parallax {
   from { transform: translate3d(0, calc(var(--parallax-offset, 40px) * -1), 0); }
   to { transform: translate3d(0, var(--parallax-offset, 40px), 0); }
@@ -42,6 +44,7 @@ const css = `
       animation-range: cover;
     }
   }
+}
 }
 `;
 

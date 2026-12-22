@@ -29,7 +29,11 @@ import type { ReactNode } from "react";
  * can hover, so touch screens show the image as it is.
  */
 const css = `
-.drape-hover-zoom { overflow: clip; display: block; border-radius: inherit; }
+@layer theme, base, components, utilities;
+@layer components {
+  .drape-hover-zoom { display: block; }
+}
+.drape-hover-zoom { overflow: clip; border-radius: inherit; }
 .drape-hover-zoom > * {
   display: block;
   transition:

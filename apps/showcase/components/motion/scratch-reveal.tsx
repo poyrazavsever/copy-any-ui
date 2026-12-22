@@ -9,12 +9,15 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
  * reveal it at once.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-scratch { position: relative; display: inline-grid; border-radius: var(--scratch-radius, 0.9rem); overflow: clip; touch-action: none; }
 .drape-scratch > div { grid-area: 1 / 1; }
 .drape-scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; transition: opacity var(--dui-duration-slow, 320ms) var(--dui-ease-out, ease-out); }
 .drape-scratch[data-clear] canvas { opacity: 0; pointer-events: none; }
 .drape-scratch-skip { position: absolute; right: 0.5rem; bottom: 0.4rem; font-size: 0.7rem; opacity: 0.8; text-decoration: underline; }
 .drape-scratch[data-clear] .drape-scratch-skip { display: none; }
+}
 `;
 
 export function ScratchReveal({

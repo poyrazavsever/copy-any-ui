@@ -31,9 +31,12 @@ import { type CSSProperties, useLayoutEffect, useRef } from "react";
  * of a few words. Screen readers get the new text, announced if you pass `announce`.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-morph { position: relative; display: inline-block; white-space: pre; vertical-align: bottom; }
 .drape-morph > span { display: inline-block; }
 .drape-morph > [data-out] { position: absolute; top: 0; }
+}
 `;
 
 // Each letter's key is the letter plus how many of it came before, so shared letters match up.

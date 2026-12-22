@@ -11,12 +11,18 @@ import { type ReactNode, useState } from "react";
  * the row scrolls by hand instead.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
+  .drape-marquee { display: flex; }
+  .drape-marquee { position: relative; }
+  .drape-marquee-track { display: flex; }
+}
 @keyframes drape-marquee { to { transform: translateX(-50%); } }
-.drape-marquee { position: relative; display: flex; align-items: center; gap: 0.75rem; }
+.drape-marquee { align-items: center; gap: 0.75rem; }
 .drape-marquee-view { overflow: clip; flex: 1; min-width: 0;
   -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.drape-marquee-track { display: flex; width: max-content;
+.drape-marquee-track { width: max-content;
   animation: drape-marquee var(--marquee-duration, 30s) linear infinite; }
 .drape-marquee-track > * { display: flex; gap: var(--marquee-gap, 3rem); padding-inline-end: var(--marquee-gap, 3rem); flex: none; }
 .drape-marquee[data-paused] .drape-marquee-track,

@@ -7,6 +7,8 @@ import { Children, type ReactNode } from "react";
  * and all show. Works in server components.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-expand-row { display: flex; gap: var(--expand-gap, 0.5rem); height: var(--expand-height, 22rem); }
 .drape-expand-row > * {
   flex: 1 1 0; min-width: 0; position: relative; overflow: hidden;
@@ -32,6 +34,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-expand-row > *, .drape-expand-row [data-more] { transition: none; }
+}
 }
 `;
 

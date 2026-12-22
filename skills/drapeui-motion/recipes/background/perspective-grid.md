@@ -29,6 +29,8 @@ import type { CSSProperties } from "react";
  * horizon. Only the background position moves. Works in server components.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-pgrid { to { background-position: 0 var(--pg-cell, 48px); } }
 .drape-pgrid { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; perspective: var(--pg-perspective, 320px); }
 .drape-pgrid__floor {
@@ -44,6 +46,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-pgrid__floor { animation: none; }
+}
 }
 `;
 

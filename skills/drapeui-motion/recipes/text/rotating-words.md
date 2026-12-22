@@ -31,6 +31,8 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
  * the slot keeps the longest word's width instead, and the line never moves at all.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-rotating-words-in {
   from {
     opacity: 0;
@@ -67,6 +69,7 @@ const css = `
 .drape-rotating-words [data-state="leaving"] {
   animation: drape-rotating-words-out var(--dui-duration-base, 220ms)
     var(--dui-ease-out, cubic-bezier(0.2, 0, 0, 1)) both;
+}
 }
 `;
 

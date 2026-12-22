@@ -5,6 +5,8 @@ import type { CSSProperties, ElementType, ReactNode } from "react";
  * CSS scroll-driven animations do the work; where they aren't supported it is simply shown.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-mask-reveal {
   from { clip-path: inset(var(--mask-inset, 12%) round var(--mask-radius, 32px)); }
   to { clip-path: inset(0 round var(--radius, 12px)); }
@@ -17,6 +19,7 @@ const css = `
       animation-range: entry 10% cover 45%;
     }
   }
+}
 }
 `;
 

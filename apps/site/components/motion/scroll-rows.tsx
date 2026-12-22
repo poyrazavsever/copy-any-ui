@@ -7,6 +7,8 @@ import type { CSSProperties } from "react";
  * reduced motion, the rows sit still.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-scroll-rows { overflow: clip; }
 .drape-scroll-rows__row { display: flex; width: max-content; gap: 0.5em; white-space: nowrap; }
 @keyframes drape-scroll-row {
@@ -23,6 +25,7 @@ const css = `
       animation-range: cover;
     }
   }
+}
 }
 `;
 

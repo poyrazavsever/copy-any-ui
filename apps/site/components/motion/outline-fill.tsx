@@ -11,6 +11,8 @@ import type { ComponentProps } from "react";
 // word is drawn thick in the outline colour, then again on top in the background colour, so only
 // the outer edge shows. The fill's clip reaches past the box, so descenders fill too.
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-outline { position: relative; display: inline-block; text-decoration: none;
   color: var(--outline-color, var(--foreground));
   -webkit-text-stroke: calc(var(--outline-width, 1.5px) * 2) var(--outline-color, var(--foreground)); }
@@ -25,6 +27,7 @@ const css = `
 @media (hover: none) { .drape-outline { -webkit-text-stroke: 0; color: var(--foreground); }
   .drape-outline::before, .drape-outline::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .drape-outline::after { transition: clip-path 1ms; } }
+}
 `;
 
 export function OutlineFill({ children, ...props }: ComponentProps<"a"> & { children: string }) {

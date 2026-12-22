@@ -32,11 +32,14 @@ import { Button } from "@/components/ui/button";
  * hidden from screen readers, and skipped with reduced motion.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-print { 0% { opacity: var(--print-strength, 0.5); transform: translate(-50%, -50%) rotate(var(--r)) scale(0.85); }
   15% { opacity: var(--print-strength, 0.5); transform: translate(-50%, -50%) rotate(var(--r)) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--r)) scale(1.04); } }
 .drape-print-mark { position: absolute; pointer-events: none; width: 1.9em; height: 2.3em; color: currentColor;
   animation: drape-print calc(var(--dui-duration-slow, 320ms) * 4) var(--dui-ease-out, ease-out) forwards; mix-blend-mode: soft-light; }
 @media (prefers-reduced-motion: reduce) { .drape-print-mark { display: none; } }
+}
 `;
 
 const RINGS = [0, 1, 2, 3, 4, 5];

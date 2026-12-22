@@ -37,6 +37,8 @@ import { useEffect, useRef, useState } from "react";
  * arrives. Pass `loading` while a navigation is pending.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-route-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; pointer-events: none;
   opacity: 0; transition: opacity var(--dui-duration-base, 200ms) linear; }
 .drape-route-progress[data-shown] { opacity: 1; }
@@ -47,6 +49,7 @@ const css = `
   transform: scaleX(var(--p, 0)); transition: transform var(--dui-duration-slow, 300ms) var(--dui-ease-out, ease-out); }
 @media (prefers-reduced-motion: reduce) {
   .drape-route-progress > span { transition: none; }
+}
 }
 `;
 

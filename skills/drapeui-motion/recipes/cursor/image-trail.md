@@ -32,6 +32,8 @@ import { type ReactNode, useEffect, useRef } from "react";
  * with reduced motion nothing appears.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-trail { position: relative; overflow: hidden; isolation: isolate; }
 .drape-trail__img { position: absolute; left: 0; top: 0; width: var(--trail-size, 140px); aspect-ratio: 4 / 5;
   border-radius: 10px; pointer-events: none; z-index: -1; object-fit: cover; background-size: cover;
@@ -42,6 +44,7 @@ const css = `
   15% { opacity: 1; scale: 1; }
   70% { opacity: 1; scale: 1; }
   100% { opacity: 0; scale: 0.85; }
+}
 }
 `;
 

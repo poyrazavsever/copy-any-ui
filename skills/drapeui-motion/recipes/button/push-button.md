@@ -29,6 +29,8 @@ import type { ButtonHTMLAttributes } from "react";
  * the whole time, so nothing around it moves. Pure CSS.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-push {
   --edge: var(--push-edge, 5px);
   --face: var(--push-color, var(--primary));
@@ -47,6 +49,7 @@ const css = `
 .drape-push:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 .drape-push:disabled { --face: var(--muted); color: var(--muted-foreground); cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .drape-push { transition: none; } }
+}
 `;
 
 export function PushButton({

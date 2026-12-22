@@ -37,6 +37,8 @@ import {
  * Each child is wrapped in an item (`li` for lists, `div` otherwise) that carries its index.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-stagger-list > .drape-stagger-item {
   transition:
     opacity var(--dui-duration-slow, 420ms) var(--dui-ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
@@ -52,6 +54,7 @@ const css = `
     opacity: 1;
     transform: none;
   }
+}
 }
 `;
 

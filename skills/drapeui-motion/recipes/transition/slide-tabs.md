@@ -31,6 +31,8 @@ import { type ReactNode, useId, useRef, useState } from "react";
  * reduced motion the panel fades and the underline jumps.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-slide-tabs__list { position: relative; display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border, #e5e5e5); }
 .drape-slide-tabs__tab { all: unset; box-sizing: border-box; cursor: pointer; padding: 0.6rem 0.9rem; font-size: 0.875rem; font-weight: 500;
   color: var(--muted-foreground, #666); border-radius: 0.4rem 0.4rem 0 0; transition: color var(--dui-duration-fast, 120ms) linear; }
@@ -46,6 +48,7 @@ const css = `
   .drape-slide-tabs__bar { transition: none; }
   .drape-slide-tabs__panel { animation-name: drape-tab-fade; }
   @keyframes drape-tab-fade { from { opacity: 0; } }
+}
 }
 `;
 

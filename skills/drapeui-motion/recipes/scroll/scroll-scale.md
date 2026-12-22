@@ -28,6 +28,8 @@ import type { ElementType, ReactNode } from "react";
  * aren't supported, or motion is reduced, the frame simply sits flat at full size.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 @keyframes drape-scroll-scale {
   from { transform: perspective(1200px) rotateX(var(--scale-tilt, 18deg)) scale(var(--scale-from, 0.86)); }
   to { transform: perspective(1200px) rotateX(0deg) scale(1); }
@@ -41,6 +43,7 @@ const css = `
       animation-range: entry 0% cover 50%;
     }
   }
+}
 }
 `;
 

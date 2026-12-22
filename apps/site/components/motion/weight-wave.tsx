@@ -10,12 +10,15 @@ import { type ElementType, useRef } from "react";
  * plain text, and nothing happens on touch or with reduced motion.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-wave { display: inline-block; white-space: nowrap; }
 .drape-wave-l { display: inline-grid; justify-items: center; }
 .drape-wave-l > * { grid-area: 1 / 1; }
 .drape-wave-l > [data-reserve] { visibility: hidden; font-weight: var(--wave-max, 900); }
 .drape-wave-l > [data-face] { font-weight: var(--w, var(--wave-min, 300)); transition: font-weight var(--dui-duration-base, 200ms) var(--dui-ease-out, ease-out); }
 @media (prefers-reduced-motion: reduce) { .drape-wave-l > [data-face] { font-weight: var(--wave-min, 300) !important; } }
+}
 `;
 
 export function WeightWave({

@@ -30,6 +30,8 @@ import { type ReactNode, useEffect, useRef } from "react";
  * The wrapper's colours transition; the sections themselves stay transparent.
  */
 const css = `
+@layer theme, base, components, utilities;
+@layer components {
 .drape-section-color {
   background-color: var(--section-bg, var(--background));
   color: var(--section-fg, var(--foreground));
@@ -39,6 +41,7 @@ const css = `
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-section-color { transition-duration: 1ms; }
+}
 }
 `;
 
