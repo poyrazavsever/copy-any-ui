@@ -14,6 +14,7 @@ Type is most of what people see on a site, and the first thing that gives away a
 
 Do this for every family, by rendering and looking, not by trusting the font's page:
 
+- **by looking, not only by script:** a font can contain a letter and still draw it wrong (one draws `ü` as a capital, one draws `₺` like a pound sign)
 - every letter of the site's language, in capitals too. For Turkish: `ç ğ ı ö ş ü Ç Ğ İ Ö Ş Ü`
 - the currency sign, digits and punctuation the page uses: `₺ € 0123456789 – ’ “ ” %`. Some fonts draw ₺ so it reads as a pound sign
 - the weights you use really exist; the browser must not fake a bold or an italic

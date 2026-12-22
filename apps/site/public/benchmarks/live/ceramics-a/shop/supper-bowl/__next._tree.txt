@@ -1,0 +1,6 @@
+:HL["/benchmarks/live/ceramics-a/_next/static/chunks/43a_pxom0rcmz.css","style"]
+:HC["/",""]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"supper-bowl","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"shop","h":64,"c":"$Q2"}]]
+0:{"b":"w6JylTIPOoXK9GS7io0EC","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

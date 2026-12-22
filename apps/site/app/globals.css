@@ -126,6 +126,15 @@
   --sidebar-ring: oklch(0.74 0.13 245);
 }
 
+/* The page's own scrollbar: slim, and dark next to the ink pages. */
+html {
+  scrollbar-width: thin;
+}
+html:has([data-ink]) {
+  background: #02050c;
+  scrollbar-color: #3a4763 #02050c;
+}
+
 /* Small uppercase mono labels, the way technical sites mark sections. */
 @utility label {
   font-family: var(--font-mono);

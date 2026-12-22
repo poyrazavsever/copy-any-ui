@@ -1,0 +1,29 @@
+2:"$Sreact.fragment"
+3:"/benchmarks/live/ceramics-a/_next/static/chunks/12zzghlqdi8c5.js"
+4:"/benchmarks/live/ceramics-a/_next/static/chunks/0px26rhkf87c9.js"
+5:"/benchmarks/live/ceramics-a/_next/static/chunks/451qey2r6d639.js"
+6:"/benchmarks/live/ceramics-a/_next/static/chunks/21l2jog-xk40-.js"
+7:I[39756,["$3","$4","$5","$6"],"default"]
+8:I[37457,["$3","$4","$5","$6"],"default"]
+d:"$Sreact.suspense"
+e:"/benchmarks/live/ceramics-a/_next/static/chunks/2red2jfvpp1e_.js"
+f:I[1758,["$3","$4","$5","$6","$e"],"BookingFromLink"]
+10:I[97367,["$3","$4","$5","$6"],"OutletBoundary"]
+13:"ViewportBoundary"
+14:I[97367,["$3","$4","$5","$6"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$3","$4","$5","$6"],"$15"]
+17:I[27201,["$3","$4","$5","$6"],"IconMark"]
+a:X
+a:C
+b:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"shell pt-14 pb-24 lg:pt-20","children":[["$","h1",null,{"className":"mb-10 text-5xl sm:text-6xl","children":"Book a class"}],["$","$d",null,{"fallback":["$","div",null,{"className":"min-h-[44rem]","aria-busy":"true"}],"children":["$","$Lf",null,{"sessions":{"first-turns":[{"slug":"first-turns","date":"2026-12-29","left":2},{"slug":"first-turns","date":"2027-01-05","left":3},{"slug":"first-turns","date":"2027-01-12","left":3},{"slug":"first-turns","date":"2027-01-19","left":6},{"slug":"first-turns","date":"2027-01-26","left":6},{"slug":"first-turns","date":"2027-02-02","left":3}],"slow-mugs":[{"slug":"slow-mugs","date":"2026-12-23","left":0},{"slug":"slow-mugs","date":"2026-12-30","left":0},{"slug":"slow-mugs","date":"2027-01-06","left":5},{"slug":"slow-mugs","date":"2027-01-13","left":5},{"slug":"slow-mugs","date":"2027-01-20","left":5},{"slug":"slow-mugs","date":"2027-01-27","left":6}],"bowls-that-stack":[{"slug":"bowls-that-stack","date":"2026-12-23","left":6},{"slug":"bowls-that-stack","date":"2026-12-30","left":6},{"slug":"bowls-that-stack","date":"2027-01-06","left":1},{"slug":"bowls-that-stack","date":"2027-01-13","left":1},{"slug":"bowls-that-stack","date":"2027-01-20","left":2},{"slug":"bowls-that-stack","date":"2027-01-27","left":5}],"low-tide-glazing":[{"slug":"low-tide-glazing","date":"2026-12-24","left":2},{"slug":"low-tide-glazing","date":"2026-12-31","left":8},{"slug":"low-tide-glazing","date":"2027-01-07","left":2},{"slug":"low-tide-glazing","date":"2027-01-14","left":8},{"slug":"low-tide-glazing","date":"2027-01-21","left":3},{"slug":"low-tide-glazing","date":"2027-01-28","left":8}],"tall-things":[{"slug":"tall-things","date":"2026-12-25","left":1},{"slug":"tall-things","date":"2027-01-01","left":2},{"slug":"tall-things","date":"2027-01-08","left":5},{"slug":"tall-things","date":"2027-01-15","left":5},{"slug":"tall-things","date":"2027-01-22","left":5},{"slug":"tall-things","date":"2027-01-29","left":6}],"window-table":[{"slug":"window-table","date":"2026-12-26","left":1},{"slug":"window-table","date":"2027-01-02","left":7},{"slug":"window-table","date":"2027-01-09","left":1},{"slug":"window-table","date":"2027-01-16","left":7},{"slug":"window-table","date":"2027-01-23","left":2},{"slug":"window-table","date":"2027-01-30","left":8}],"family-pinch-pots":[{"slug":"family-pinch-pots","date":"2026-12-26","left":5},{"slug":"family-pinch-pots","date":"2027-01-02","left":0},{"slug":"family-pinch-pots","date":"2027-01-09","left":5},{"slug":"family-pinch-pots","date":"2027-01-16","left":8},{"slug":"family-pinch-pots","date":"2027-01-23","left":6},{"slug":"family-pinch-pots","date":"2027-01-30","left":8}],"open-wheel":[{"slug":"open-wheel","date":"2026-12-27","left":0},{"slug":"open-wheel","date":"2027-01-03","left":1},{"slug":"open-wheel","date":"2027-01-10","left":1},{"slug":"open-wheel","date":"2027-01-17","left":4},{"slug":"open-wheel","date":"2027-01-24","left":4},{"slug":"open-wheel","date":"2027-01-31","left":4}]}}]}]]}],[["$","script","script-0",{"src":"/benchmarks/live/ceramics-a/_next/static/chunks/2red2jfvpp1e_.js","async":true}]],["$","$L10",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$b"}}]]
+1:[["children",{"s":"booking","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#EFF0EA","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121C1E","media":"(prefers-color-scheme: dark)"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Book a class | Kiln & Tide"}],["$","meta","1",{"name":"description","content":"Choose a class, a date and tell us who is coming. Pay when you get here."}],["$","link","2",{"rel":"icon","href":"/benchmarks/live/ceramics-a/icon.svg?icon.0bggzxjhz8235.svg","sizes":"any","type":"image/svg+xml"}],["$","$L17","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$b"}},"u":"$@19","b":"w6JylTIPOoXK9GS7io0EC"}
+11:null
+19:true
+b:300
+b:C
+9:"$undefined"
+18:"$undefined"
+12:"$undefined"

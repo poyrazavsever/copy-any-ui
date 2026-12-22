@@ -1,2 +1,3 @@
 * text=auto eol=lf
 *.png binary
+apps/site/public/benchmarks/live/** -text -diff linguist-generated
