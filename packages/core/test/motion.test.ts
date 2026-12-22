@@ -71,6 +71,9 @@ describe("mapMotion", () => {
       reason: expect.stringContaining('"playful"'),
     });
     expect(mapMotion(design("", "Quiet, restrained and editorial.")).preset.name).toBe("calm");
+    expect(mapMotion(design("", "Calm. Things settle and never bounce.")).preset.name).toBe("calm");
+    expect(mapMotion(design("", "Calm, not cute, playful or bouncy.")).preset.name).toBe("calm");
+    expect(mapMotion(design("", "Playful, never quiet.")).preset.name).toBe("springy");
     expect(mapMotion(design("", "A product.")).preset.name).toBe("lively");
     expect(mapMotion(design("", "A product.")).values).toEqual(MOTION_PRESETS.lively);
   });

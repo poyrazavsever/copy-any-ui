@@ -89,6 +89,10 @@ const CHARACTER: Record<Exclude<MotionPresetName, "lively">, RegExp> = {
     /\b(playful|fun|bouncy|bounce|springy|joyful|whimsical|friendly|cheerful|energetic|vibrant|delightful|delight|cute|toy-?like)\b/gi,
 };
 
+/** "Never bounce", "not playful or cute", "no springy overshoot": words a design turns down. */
+const TURNED_DOWN =
+  /\b(?:never|not|no|don['’]t|avoid|without|nothing|isn['’]t)\b(?:\s+(?:be|use|a|an|any|too|overly|very))*\s+[\w-]+(?:(?:,\s*|\s+(?:or|and|nor)\s+|,\s*(?:or|and|nor)\s+)[\w-]+)*/gi;
+
 export type MotionKey = keyof MotionValues;
 
 export interface MotionTheme {
@@ -185,7 +189,9 @@ function choosePreset(design: ResolvedDesign): MotionTheme["preset"] {
     ...design.sections
       .filter((s) => /overview|brand|style|motion|voice/i.test(s.heading))
       .map((s) => s.content),
-  ].join("\n");
+  ]
+    .join("\n")
+    .replace(TURNED_DOWN, "");
   const hits = (pattern: RegExp) => [
     ...new Set((text.match(pattern) ?? []).map((w) => w.toLowerCase())),
   ];

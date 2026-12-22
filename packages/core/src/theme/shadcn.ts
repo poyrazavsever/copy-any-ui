@@ -78,6 +78,8 @@ export interface ShadcnTheme {
 /** Contrast minimums (WCAG 2.2 AA): text 4.5:1, focus rings and chart marks 3:1. */
 const TEXT = 4.5;
 const GRAPHIC = 3;
+/** Past this a field's edge reads as a heavy frame, which a design can still ask for per component. */
+const FIELD_LINE_MAX = 7;
 
 /** Lightness targets for a derived mode, close to shadcn's own neutral theme. */
 const TARGETS: Record<Mode, Record<string, number>> = {
@@ -285,7 +287,9 @@ function buildBase(tokens: Map<string, Token>, mode: Mode): ModeTheme {
     soft(0.12),
     derived("background and foreground"),
   ]);
-  t.from("input", pick(tokens, NAMES.input, line), () => [
+  // A field's edge is how people find it, so unlike other lines it may be 3:1 or stronger.
+  const fieldLine = (c: Oklch) => contrast(c, bg) > 1.02 && contrast(c, bg) < FIELD_LINE_MAX;
+  t.from("input", pick(tokens, NAMES.input, fieldLine), () => [
     t.get("border").color,
     derived("border"),
   ]);
@@ -352,17 +356,28 @@ function buildOpposite(tokens: Map<string, Token>, base: ModeTheme, mode: Mode):
   /** Base colours that were the primary follow this mode's primary. */
   const wasPrimary = (name: ShadcnColorVar) => ownPrimary && base[name].css === base.primary.css;
 
-  t.from("secondary", undefined, () => tone("secondary", target.secondary as number));
+  // Quiet surfaces keep the other mode's hue, unless this mode's own background is clearly
+  // another colour: a cool grey card on an aubergine page looks like a mistake.
+  const ownBackground = t.get("background").source.kind === "token" && bg.c > 0.03;
+  const clashes = (c: Oklch) => Math.abs(((c.h - bg.h + 540) % 360) - 180) > 45;
+  const quiet = (name: ShadcnColorVar, amount: number, maxChroma?: number): [Oklch, Source] =>
+    ownBackground && clashes(base[name].color)
+      ? [
+          mix(bg, t.get("foreground").color, amount),
+          { kind: "derived", from: "background and foreground" },
+        ]
+      : tone(name, target[name] as number, maxChroma);
+  t.from("secondary", undefined, () => quiet("secondary", 0.1));
   t.copy("secondary-foreground", "foreground");
   t.fix("secondary-foreground", ["secondary"], TEXT);
-  t.from("muted", undefined, () => tone("muted", target.muted as number));
+  t.from("muted", undefined, () => quiet("muted", 0.1));
   t.from(
     "muted-foreground",
     pick(tokens, names.mutedForeground, (c) => contrast(c, bg) >= 3),
     () => tone("muted-foreground", target.mutedForeground as number),
   );
   t.fix("muted-foreground", ["background", "muted", "card"], TEXT);
-  t.from("accent", undefined, () => tone("accent", target.accent as number, 0.05));
+  t.from("accent", undefined, () => quiet("accent", 0.13, 0.05));
   t.copy("accent-foreground", "foreground");
   t.fix("accent-foreground", ["accent"], TEXT);
 
@@ -377,7 +392,11 @@ function buildOpposite(tokens: Map<string, Token>, base: ModeTheme, mode: Mode):
     pick(tokens, names.border, (c) => contrast(c, bg) > 1.02 && contrast(c, bg) < 3),
     () => tone("border", target.border as number, 0.02),
   );
-  t.from("input", undefined, () => tone("input", target.input as number, 0.02));
+  t.from(
+    "input",
+    pick(tokens, names.input, (c) => contrast(c, bg) > 1.02 && contrast(c, bg) < FIELD_LINE_MAX),
+    () => tone("input", target.input as number, 0.02),
+  );
   if (wasPrimary("ring")) t.copy("ring", "primary");
   else t.set("ring", base.ring.color, from("ring"));
   t.fix("ring", ["background"], GRAPHIC);

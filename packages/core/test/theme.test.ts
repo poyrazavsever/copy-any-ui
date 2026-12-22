@@ -186,4 +186,30 @@ describe("own colours for the other mode", () => {
     // The light theme is untouched.
     expect(t.light.primary.source).toEqual({ kind: "token", token: "colors.primary" });
   });
+
+  it("keeps a field border of 3:1 or stronger, in both modes", () => {
+    const t = theme(`${yaml}
+  hairline: "#D9D6CB"
+  hairline-strong: "#7A7F78"
+  canvas-dark: "#141A16"
+  hairline-strong-dark: "#7F8A82"`);
+    expect(t.light.input.source).toEqual({ kind: "token", token: "colors.hairline-strong" });
+    expect(t.light.border.source).toEqual({ kind: "token", token: "colors.hairline" });
+    expect(t.dark.input.source).toEqual({ kind: "token", token: "colors.hairline-strong-dark" });
+  });
+
+  it("takes quiet surfaces from its own background when the hues clash", () => {
+    const t = theme(`colors:
+  canvas: "#FFFFFF"
+  surface-soft: "#E9EFF0"
+  ink: "#1D1436"
+  primary: "#006B45"
+  canvas-dark: "#191230"
+  on-dark: "#F7F4FF"`);
+    for (const name of ["secondary", "muted", "accent"] as const) {
+      expect(t.dark[name].color.h, name).toBeCloseTo(t.dark.background.color.h, -1.4);
+      expect(t.dark[name].color.l, name).toBeGreaterThan(t.dark.background.color.l);
+    }
+    expectReadable(t.dark);
+  });
 });
