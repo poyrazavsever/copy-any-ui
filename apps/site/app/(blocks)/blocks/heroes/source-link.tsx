@@ -2,7 +2,7 @@
 
 import { Link2 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { heroes } from "./heroes";
+import { heroes } from "@/lib/heroes";
 
 /** A small "Source" link on every hero page, crediting the design it was loosely rebuilt from. */
 export function SourceLink() {
