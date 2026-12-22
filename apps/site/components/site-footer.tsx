@@ -9,6 +9,7 @@ const columns = [
     links: [
       { href: "/designs", label: "Designs" },
       { href: "/motion", label: "Motion" },
+      { href: "/benchmarks", label: "Benchmarks" },
       { href: "/docs", label: "Docs" },
       { href: "/docs/agents", label: "Agents" },
     ],
@@ -52,7 +53,7 @@ export function SiteFooter() {
         </div>
         {columns.map((c) => (
           <div key={c.title} className="space-y-4">
-            <p className="label text-white/40">{c.title}</p>
+            <p className="label text-white/60">{c.title}</p>
             <ul className="space-y-2.5 text-sm">
               {c.links.map((l) => (
                 <li key={l.label}>

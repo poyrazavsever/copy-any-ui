@@ -19,6 +19,10 @@ tests changes that are not released yet, A reads them from a local copy, and its
 Since this folder is public, an agent sent to the repository could find earlier results. Check A's
 steps for it, and leave the run out if it read them.
 
+**C, brand first**, joins from scenario 02. It gets A's prompt, follows `drapeui-brand`, may ask questions and
+look at its own renders, and gets one review. It shows what the way of working gives, so its results are
+always reported apart from A and B.
+
 ## Measuring
 
 Build and start each site, then run the same script on each:
@@ -35,4 +39,4 @@ overflow, small controls, console errors, script size and full-page screenshots.
 | # | Scenario | Outcome |
 | --- | --- | --- |
 | 01 | [Ceramics studio](01-ceramics-studio/results.md) | B preferred; same measured quality; A used 55% more tokens |
-| 02 | [Meze restaurant](02-restaurant/results.md) | Same idea in both; A richer on desktop, broken on phones by a drapeui bug; A used 100% more tokens |
+| 02 | [Meze restaurant](02-restaurant/results.md) | Same idea in both; A richer on desktop, broken on phones by a drapeui bug; A used 100% more tokens. A third build, brand first, came out with an idea of its own |
