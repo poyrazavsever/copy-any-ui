@@ -1,6 +1,6 @@
 ---
 name: drapeui-brand
-description: Build a small brand kit with the user, one step at a time, before any page is designed - brief, references, character, colour, typography, wordmark and the one interactive idea - and save it as BRAND.md and DESIGN.md. Use at the start of any new website or app, when there is no brand or design system yet, when the user asks for a brand, identity, palette or font pairing, or when a site's type and colour look generic or messy. Run it before drapeui-direct. Skip it when the project already has a DESIGN.md or brand guide the user is happy with.
+description: Build a small brand kit with the user, one step at a time, before any page is designed - brief, references, character, colour, typography, wordmark, pictures and the one interactive idea - and save it as BRAND.md and DESIGN.md. Use at the start of any new website or app, when there is no brand or design system yet, when the user asks for a brand, identity, palette or font pairing, or when a site's type and colour look generic or messy. Run it before drapeui-direct. Skip it when the project already has a DESIGN.md or brand guide the user is happy with.
 ---
 
 # drapeui brand
@@ -31,6 +31,7 @@ Read what you already have first: the request, the repository, any files. Then a
 - what it offers and who comes for it
 - what already exists and must stay: a logo, colours, fonts, a sign over the door
 - the one thing a visitor should do
+- how the pictures will be made: their own files, an image tool they pay for, or drawn in code. Look at what is installed first, and see [pictures](references/pictures.md) for the question
 
 Never invent facts that a customer could rely on, such as an address, a price, a certificate or a review. If the page needs one, use a clear placeholder and list it at the end.
 
@@ -62,14 +63,18 @@ Follow [typography](references/typography.md). Show two or three pairs set in th
 
 Set the name in the chosen display face and refine it: spacing, one altered letter at most. Offer two or three. If the user has a logo, use it untouched. A drawn symbol is a separate job; only make one when asked.
 
-### 7. The one thing to play with
+### 7. Pictures
+
+Follow [pictures](references/pictures.md). Decide which pictures are drawn in code, which are made with the user's image tool and which must be real photos. Show one picture in two or three styles, set on a piece of the page. Nothing that costs money or uploads a file happens before the user has agreed to the tool, the number and the limit.
+
+### 8. The one thing to play with
 
 Choose the signature with "Make something people would show a friend" in [drapeui-direct](../drapeui-direct/SKILL.md) and the rules in [interaction](../drapeui-direct/references/interaction.md). Draw two or three ideas as three small frames each: what the visitor sees, what they do, what happens. Prefer the least expected one that still explains itself.
 
-### 8. Lock it
+### 9. Lock it
 
 - Write `DESIGN.md` from the choices, following [the format](../drapeui/references/design-md.md), and apply it with the [drapeui](../drapeui/SKILL.md) skill.
-- Finish `BRAND.md` (below) and show one page with everything on it: wordmark, colours, type, a button, a field, a card.
+- Finish `BRAND.md` (below) and show one page with everything on it: wordmark, colours, type, a picture, a button, a field, a card.
 - Show the page plan with it: the sections in order, one line each, no two built the same way.
 - Ask for a last yes to both. Then hand over to [drapeui-direct](../drapeui-direct/SKILL.md) for the pages.
 
@@ -98,6 +103,7 @@ Is:            Is not:
 ## Colour          chosen: B   because:
 ## Typography      chosen: A   because:
 ## Wordmark        chosen: C
+## Pictures        made with:   style:   agreed limit:
 ## Signature       what the visitor does, and what happens
 
 ## Rejected

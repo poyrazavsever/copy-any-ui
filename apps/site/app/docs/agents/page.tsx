@@ -42,7 +42,7 @@ export default function Page() {
           ["drapeui-motion", "110 motion recipes, in the design's own pace"],
           [
             "drapeui-brand",
-            "Settle the brand with you first, step by step: references, colour, typography, wordmark",
+            "Settle the brand with you first, step by step: references, colour, typography, wordmark, pictures",
           ],
           [
             "drapeui-direct",

@@ -20,7 +20,7 @@ drapeui reads the DESIGN.md format from Google Labs (https://github.com/google-l
 - [Gallery format](https://github.com/poyrazavsever/drapeui/blob/main/designs/README.md): how to write and submit a design, including drapeui's `shadow`, `borderWidth` and `borderColor` extensions
 - [Agent Skill](https://github.com/poyrazavsever/drapeui/blob/main/skills/drapeui/SKILL.md): when and how an agent should use drapeui
 - [Motion recipes](https://github.com/poyrazavsever/drapeui/blob/main/skills/drapeui-motion/SKILL.md): 110 effects tuned to a design's calm, lively or springy feel
-- [Brand first](https://github.com/poyrazavsever/drapeui/blob/main/skills/drapeui-brand/SKILL.md): settles brief, references, colour, typography and signature step by step before a page is designed; start here for a new site
+- [Brand first](https://github.com/poyrazavsever/drapeui/blob/main/skills/drapeui-brand/SKILL.md): settles brief, references, colour, typography, pictures and signature step by step before a page is designed; start here for a new site
 - [Art direction](https://github.com/poyrazavsever/drapeui/blob/main/skills/drapeui-direct/SKILL.md): turns requests like "make it premium" into section, component and motion choices with reference sites
 
 ## Gallery

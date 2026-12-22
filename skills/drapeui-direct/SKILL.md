@@ -22,7 +22,7 @@ A page can pass every rule in this file and still be forgettable. Before choosin
 - **Take it from the subject,** not from web design. What does this business make, pour, repair, grow, play or measure? Draw that, then let people turn it, open it, change it or run it.
 - **Let it answer the hand.** It responds to scrolling, a drag on the thing itself, or a press, with a real change each time. Read [interaction](references/interaction.md) before choosing how: no sliders or progress bars to move a drawing. Something that only fades in is not a signature.
 - **Give it room.** It is the largest or most detailed thing on its screen, and usually on the first one.
-- **Draw it properly.** With no photos, the drawing is the site. Give it form, light, material and small imperfections, and render it to an image to look at it. Spend more effort here than on any other section.
+- **Draw it properly.** With no photos, the drawing is the site. Code draws diagrams and simple shapes well, and food, people and places poorly: ask the user what they can make pictures with before you settle for code ([pictures](../drapeui-brand/references/pictures.md)). Give it form, light, material and small imperfections, and render it to an image to look at it. Spend more effort here than on any other section.
 - **Let it teach or sell something.** Turning the watch shows the movement; scrolling through the roast changes the tasting notes.
 
 The [`object` recipes](../drapeui-motion/SKILL.md#recipes) are starting points: turn, take apart, morph, scrub. Combine or go beyond them freely. They are not a list to choose from.

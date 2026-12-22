@@ -23,6 +23,10 @@ steps for it, and leave the run out if it read them.
 look at its own renders, and gets one review. It shows what the way of working gives, so its results are
 always reported apart from A and B.
 
+From scenario 03 both arms may ask questions and look at their own renders, and both get one round of corrections,
+so there is no separate C. The facts in the answers are the same for both. If one arm uses a paid tool the other
+does not have, its results say so first.
+
 ## Measuring
 
 Build and start each site, then run the same script on each:
@@ -55,3 +59,4 @@ Change nothing else, so people see what the agent delivered. Dates in a copy sta
 | --- | --- | --- |
 | 01 | [Ceramics studio](01-ceramics-studio/results.md) | B preferred; same measured quality; A used 55% more tokens |
 | 02 | [Meze restaurant](02-restaurant/results.md) | Same idea in both; A richer on desktop, broken on phones by a drapeui bug; A used 100% more tokens. A third build, brand first, came out with an idea of its own |
+| 03 | [Dental clinic](03-dental-clinic/results.md) | Both strong. A more memorable, drawn with an image tool B did not have; B more pages in half the time |
