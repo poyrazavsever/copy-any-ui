@@ -18,7 +18,7 @@ export default function BenchmarksPage() {
     <div className="text-white">
       <section className="relative isolate -mt-14 overflow-hidden">
         <PixelField className="opacity-70" />
-        <div className="relative mx-auto max-w-4xl px-5 pt-36 pb-32 text-center">
+        <div className="relative mx-auto max-w-4xl px-5 pt-36 pb-20 text-center">
           <EnterLines
             className="text-[clamp(2.5rem,6vw,4.75rem)] leading-[1] tracking-[-0.035em]"
             lines={[
@@ -36,44 +36,60 @@ export default function BenchmarksPage() {
         </div>
       </section>
 
-      <ol className="mx-auto max-w-7xl px-5 pb-20">
-        {benchmarks.map((b) => (
-          <li key={b.slug} className="border-t border-white/10 py-12 lg:py-16">
-            <Link
-              href={`/benchmarks/${b.slug}`}
-              className="group grid gap-8 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[var(--sky)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]"
-            >
-              <div className="flex flex-col items-start">
-                <h2 className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.05] tracking-[-0.03em]">
-                  {b.title}
-                </h2>
-                <p className="mt-4 max-w-md text-lg text-white/65">{b.verdict}</p>
-                <span className="label mt-6 inline-flex items-center gap-1.5 text-white/75 group-hover:text-white">
-                  See how it went <ArrowNudge />
-                </span>
-              </div>
-              <div
-                className={`grid gap-2 sm:gap-3 ${b.builds.length > 2 ? "grid-cols-3" : "grid-cols-2"}`}
+      <ol className="grid gap-20 px-2 pb-28 sm:px-4">
+        {benchmarks.map((b) => {
+          const [first] = b.builds;
+          if (!first) return null;
+          return (
+            <li key={b.slug}>
+              <Link
+                href={`/benchmarks/${b.slug}`}
+                className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--sky)]"
               >
-                {b.builds.map((build) => (
-                  <figure key={build.key} className="min-w-0">
-                    <div className="aspect-[3/4] overflow-hidden rounded-lg border border-white/10">
-                      <Image
-                        src={build.desktop.src}
-                        width={build.desktop.width}
-                        height={build.desktop.height}
-                        alt=""
-                        className="h-auto w-full"
-                        unoptimized
-                      />
+                <div
+                  className="relative h-[clamp(20rem,52vw,46rem)] overflow-clip rounded-2xl"
+                  style={{
+                    background: `radial-gradient(70% 90% at 22% 0%, ${first.stage[1]}, transparent 70%), radial-gradient(60% 80% at 100% 100%, ${first.stage[2]}, transparent 70%), ${first.stage[0]}`,
+                  }}
+                >
+                  <div className="absolute top-[11%] left-1/2 w-[82%] max-w-[76rem] -translate-x-1/2 overflow-hidden rounded-xl bg-[#16181d] shadow-[0_40px_90px_-20px_rgb(0_0_0/0.65),0_0_0_1px_rgb(255_255_255/0.12)] transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none">
+                    <div className="flex h-8 items-center gap-2 px-3.5 sm:h-11 sm:px-4" aria-hidden>
+                      <i className="size-2.5 rounded-full bg-[#ff5f57] sm:size-3" />
+                      <i className="size-2.5 rounded-full bg-[#febc2e] sm:size-3" />
+                      <i className="size-2.5 rounded-full bg-[#28c840] sm:size-3" />
                     </div>
-                    <figcaption className="label mt-3 text-white/60">{build.name}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </Link>
-          </li>
-        ))}
+                    <Image
+                      src={first.desktop.src}
+                      width={first.desktop.width}
+                      height={first.desktop.height}
+                      alt=""
+                      className="aspect-[16/9.7] h-auto w-full object-cover object-top"
+                      unoptimized
+                    />
+                  </div>
+                  <div className="absolute right-[4%] bottom-0 aspect-[410/864] w-[19%] max-w-[15rem] translate-y-[22%] overflow-hidden rounded-[13%/6.2%] bg-black p-[0.5%] shadow-[0_30px_60px_-10px_rgb(0_0_0/0.7),0_0_0_1px_rgb(255_255_255/0.22)] transition-transform duration-500 ease-out group-hover:translate-y-[14%] motion-reduce:transition-none">
+                    <Image
+                      src={first.phone.src}
+                      width={first.phone.width}
+                      height={first.phone.height}
+                      alt=""
+                      className="h-full w-full rounded-[11%/5.2%] object-cover object-top"
+                      unoptimized
+                    />
+                  </div>
+                </div>
+                <div className="mx-auto mt-6 grid max-w-7xl gap-x-16 gap-y-2 px-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+                  <h2 className="text-xl text-white/70">
+                    {b.title}, {b.builds.length === 3 ? "three" : "two"} builds
+                  </h2>
+                  <p className="text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.08] tracking-[-0.03em] text-balance">
+                    {b.verdict} <ArrowNudge />
+                  </p>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
       </ol>
 
       <section className="light bg-[var(--paper)] text-[var(--ink)]">
@@ -91,8 +107,8 @@ export default function BenchmarksPage() {
               accessibility violations, errors, sideways scrolling and script size.
             </p>
             <p>
-              Looks are judged by the person who runs drapeui. That is not neutral, so the whole
-              pages are here for you to judge as well.
+              Looks are judged by the person who runs drapeui. That is not neutral, so every site is
+              here, running, for you to judge as well.
             </p>
             <a
               href={`${REPO}/tree/main/benchmarks`}

@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+2:"/benchmarks/live/meze-b/_next/static/chunks/3kd0gwfm-w7nu.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+6:"/benchmarks/live/meze-b/_next/static/chunks/3oxe01ti9j6ao.js"
+7:"/benchmarks/live/meze-b/_next/static/chunks/39m1bh_odg-nf.js"
+8:"/benchmarks/live/meze-b/_next/static/chunks/0yzyoadsdh868.js"
+9:I[54287,["$2","$6","$7","$8"],"MasaProvider"]
+a:I[82932,["$2","$6","$7","$8"],"UstBar"]
+b:I[91353,["$2","$6","$7","$8"],"Tepsi"]
+c:I[82781,["$2","$6","$7","$8"],"Menu"]
+d:I[64511,["$2","$6","$7","$8"],"Kose"]
+e:I[96619,["$2","$6","$7","$8"],"Masa"]
+f:I[8496,["$2","$6","$7","$8"],"Rezervasyon"]
+10:I[66557,["$2","$6","$7","$8"],"MasaRozeti"]
+11:I[97367,["$2"],"OutletBoundary"]
+12:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$2"],"$14"]
+17:"MetadataBoundary"
+18:I[97367,["$2"],"$17"]
+1a:I[68027,["$2"],"default",1]
+:HL["/benchmarks/live/meze-b/_next/static/chunks/3cgp4h-9tw5af.css","style"]
+:HL["/benchmarks/live/meze-b/_next/static/media/1c299d465d3dabbc-s.p.3ur_zt1bghf9o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/benchmarks/live/meze-b/_next/static/media/9f95ec1ed06593a3-s.p.074o0n1qbw7yq.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/benchmarks/live/meze-b/_next/static/media/b596f47277c1e818-s.p.30a_ou6vtcpon.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/benchmarks/live/meze-b/_next/static/media/dc529e11a1a671e0-s.p.2de_w8cog2rj3.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+5:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L9",null,{"children":[["$","a",null,{"href":"#menu","className":"sr-only z-50 rounded-full bg-patlican px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3","children":"Menüye geç"}],["$","$La",null,{}],["$","main",null,{"children":[["$","$Lb",null,{}],["$","$Lc",null,{}],["$","$Ld",null,{}],["$","$Le",null,{}],["$","$Lf",null,{}]]}],["$","footer",null,{"className":"kenar flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 bg-patlican py-10 text-[#f3e6d6]","children":[["$","p",null,{"className":"levha text-4xl text-kavun","children":"Kuytu"}],["$","p",null,{"children":"Örnek Sokak No: 1, İstanbul"}],["$","p",null,{"children":["Salıdan pazara, 17.00 ile 00.00 arası",". ","Pazartesi kapalıyız","."]}],["$","a",null,{"href":"tel:+902120000000","className":"underline underline-offset-4 hover:text-kavun","children":"0212 000 00 00"}]]}],["$","$L10",null,{}]]}],[["$","script","script-0",{"src":"/benchmarks/live/meze-b/_next/static/chunks/3oxe01ti9j6ao.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/benchmarks/live/meze-b/_next/static/chunks/39m1bh_odg-nf.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/benchmarks/live/meze-b/_next/static/chunks/0yzyoadsdh868.js","async":true,"nonce":"$undefined"}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/benchmarks/live/meze-b/_next/static/chunks/3cgp4h-9tw5af.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/benchmarks/live/meze-b/_next/static/chunks/3kd0gwfm-w7nu.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"tr","className":"_69gvDG_variable kVYQmq_variable antialiased","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":"$L16"}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":"$L19"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1a",[["$","link","0",{"rel":"stylesheet","href":"/benchmarks/live/meze-b/_next/static/chunks/3cgp4h-9tw5af.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"kWlGKzJ5raU6W9UIKkzNz"}
+16:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4b24d"}]]
+1b:I[27201,["$2"],"IconMark"]
+13:null
+19:[["$","title","0",{"children":"Kuytu, İstanbul'da küçük bir meze lokantası"}],["$","meta","1",{"name":"description","content":"Tepsiyi çevirin, mezelerinizi seçin, masanızı kurup yerinizi ayırtın. Kuytu, İstanbul'da küçük bir meze lokantası."}],["$","link","2",{"rel":"icon","href":"/benchmarks/live/meze-b/icon.svg?icon.0dusr-4n6rxzc.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1b","3",{}]]

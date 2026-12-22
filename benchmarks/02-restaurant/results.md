@@ -74,8 +74,8 @@ wordmark, signature, lock. The project owner asked Claude to give the answers in
 
 ![C, whole page](../../apps/site/public/benchmarks/meze-restaurant/c-desktop.webp)
 
-The opening scene is pinned, so the picture shows it as three moments.
-[Video of the cabinet](../../apps/site/public/benchmarks/meze-restaurant/cabinet.mp4).
+The opening scene is pinned, so the picture shows it as three moments. All three builds run on
+[the benchmark's page](https://drapeui.com/benchmarks/meze-restaurant), where you can use them.
 
 | | C, brand first | A | B |
 | --- | --- | --- | --- |

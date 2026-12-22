@@ -13,9 +13,19 @@ export interface Build {
   name: string;
   /** What this build was given that the others were not. */
   setup: string;
+  /** The running copy, in public/benchmarks/live. */
+  live: string;
+  /** Colours behind the site: ground, light, second light. */
+  stage: [string, string, string];
   desktop: Shot;
   phone: Shot;
 }
+
+/** What was on the table at a step: a picture, a few facts, or words that stayed and went. */
+export type Board =
+  | (Shot & { alt: string })
+  | { facts: [string, string][] }
+  | { facts?: undefined; kept: string[]; dropped: string[]; size: string };
 
 export interface Step {
   title: string;
@@ -23,30 +33,32 @@ export interface Step {
   brought: string;
   /** The answer, shortened. */
   answer: string;
-  image?: Shot & { alt: string };
+  board: Board;
 }
 
-export interface Clip {
-  src: string;
-  poster: string;
-  width: number;
-  height: number;
-  label: string;
+/** Minutes of agent time, drawn to scale. */
+export interface Lane {
+  name: string;
+  parts: { label: string; minutes: number; asks?: boolean }[];
 }
 
 export interface Benchmark {
   slug: string;
   number: string;
   title: string;
+  /** The name of the made-up business. */
+  site: string;
+  /** What to try first in the first build. */
+  tip: string;
   prompt: string;
   /** One line for the list. */
   verdict: string;
   summary: string;
   builds: Build[];
-  clip?: Clip & { title: string; text: string };
   flow?: {
-    before: { title: string; text: string; steps: string[] };
-    after: { title: string; text: string };
+    title: string;
+    text: string;
+    lanes: Lane[];
     steps: Step[];
   };
   sentBack?: { title: string; text: string; items: { asked: string; did: string }[] };
@@ -66,6 +78,8 @@ const meze: Benchmark = {
   slug: "meze-restaurant",
   number: "02",
   title: "Meze restaurant",
+  site: "Kuytu",
+  tip: "Scroll to walk to the cabinet, then press a dish.",
   prompt: "Build a website for Kuytu, a small meze restaurant in Istanbul. The site is in Turkish.",
   verdict: "It asked eight questions first, and built a different restaurant.",
   summary:
@@ -75,6 +89,8 @@ const meze: Benchmark = {
       key: "c",
       name: "drapeui, brand first",
       setup: "The prompt plus one line, answers to eight questions, and one round of corrections.",
+      live: "meze-c",
+      stage: ["#0b261e", "#2f8468", "#7d8f1f"],
       desktop: shot("meze-restaurant", "c-desktop", 1200, 5929),
       phone: shot("meze-restaurant", "c-phone", 375, 7896),
     },
@@ -82,6 +98,8 @@ const meze: Benchmark = {
       key: "a",
       name: "drapeui, straight to the page",
       setup: "The prompt plus one line: use drapeui.",
+      live: "meze-a",
+      stage: ["#24101f", "#8a3a6d", "#b4571f"],
       desktop: shot("meze-restaurant", "a-desktop", 1200, 5929),
       phone: shot("meze-restaurant", "a-phone", 587, 8310),
     },
@@ -89,30 +107,27 @@ const meze: Benchmark = {
       key: "b",
       name: "Without drapeui",
       setup: "The prompt, and nothing else.",
+      live: "meze-b",
+      stage: ["#2a1207", "#c8622a", "#7d2348"],
       desktop: shot("meze-restaurant", "b-desktop", 1200, 4286),
       phone: shot("meze-restaurant", "b-phone", 375, 7210),
     },
   ],
-  clip: {
-    src: "/benchmarks/meze-restaurant/cabinet.mp4",
-    poster: "/benchmarks/meze-restaurant/cabinet.webp",
-    width: 1280,
-    height: 800,
-    label:
-      "Recording of the site: scrolling walks up to a lit cabinet of meze, pressed dishes move to the counter.",
-    title: "Walk up and point",
-    text: "In the earlier drapeui build you turned a tray and opened a dish with something that looked like a progress bar, and it was not clear what to do. Here scrolling is the walk, and pressing a dish brings it to the counter. What you picked goes along with the booking.",
-  },
   flow: {
-    before: {
-      title: "Before: straight to the page",
-      text: "The agent read the prompt and decided everything alone, from the colours to the main idea. The first thing anyone saw was the finished site.",
-      steps: ["Prompt", "20 minutes of silence", "Finished site"],
-    },
-    after: {
-      title: "Now: the brand, then the page",
-      text: "Each step brings something to look at, asks for a reference and waits for an answer. The page starts only after the last yes. The answers below are shortened.",
-    },
+    title: "From one long silence to eight short questions",
+    text: "Before, the first thing anyone saw was the finished site. Now each step puts something on the table and waits for an answer, and the page starts after the last yes. The answers here are shortened.",
+    lanes: [
+      {
+        name: "Brand first",
+        parts: [
+          { label: "Brand, 8 answers", minutes: 23, asks: true },
+          { label: "Build", minutes: 16 },
+          { label: "Corrections", minutes: 12, asks: true },
+        ],
+      },
+      { name: "Straight to the page", parts: [{ label: "Build", minutes: 20 }] },
+      { name: "Without drapeui", parts: [{ label: "Build", minutes: 13 }] },
+    ],
     steps: [
       {
         title: "Brief",
@@ -120,27 +135,52 @@ const meze: Benchmark = {
           "Six short questions: name, place, guests, food, what must stay, what a visitor should do.",
         answer:
           "Nine tables at the end of a dead-end passage. You choose from the cabinet, not from a menu. No beige with terracotta.",
+        board: {
+          facts: [
+            ["Name", "Kuytu"],
+            ["Place", "The end of a dead-end passage"],
+            ["Size", "Nine tables"],
+            ["Must stay", "Choosing from the cabinet"],
+            ["Visitors should", "Reserve a table"],
+            ["Never", "Beige with terracotta"],
+          ],
+        },
       },
       {
         title: "References",
         brought:
           "Five real things: old Istanbul street plates, a restaurant lit from inside, two printed menus, and a restaurant site with very few words.",
         answer: "The plate and the light. One plate, not twenty. Drop the patterned menu.",
+        board: {
+          kept: [
+            "One enamel street plate",
+            "A lit cabinet in a dark room",
+            "Prices in a ruled column",
+            "Very few words",
+          ],
+          dropped: ["Patterned menu cards"],
+          size: "text-[6.6cqw]",
+        },
       },
       {
         title: "Character",
         brought:
           "One sentence and six words. Quiet, certain, generous. Not nostalgic, mysterious or chic.",
         answer: "Right, but quiet must not end in a timid page.",
+        board: {
+          kept: ["Quiet", "Certain", "Generous"],
+          dropped: ["Nostalgic", "Mysterious", "Chic"],
+          size: "text-[9.5cqw]",
+        },
       },
       {
         title: "Colour",
         brought:
-          "Three palettes on the same small page, with the food in them. Shown here: bottle green and lemon. Lemon is only for things you press.",
+          "Three palettes on the same small page, with the food in them. The large one is bottle green and lemon. Lemon is only for things you press.",
         answer: "This one. Give each plate more air, and stand the cabinet on something.",
-        image: {
-          ...shot("meze-restaurant", "step-colour", 1200, 403),
-          alt: "The green and lemon palette on a small page with a cabinet of meze, in light and dark mode.",
+        board: {
+          ...shot("meze-restaurant", "step-colour", 1600, 1280),
+          alt: "Three palettes with the same cabinet of meze: green and lemon large, blue and red, and aubergine.",
         },
       },
       {
@@ -148,19 +188,19 @@ const meze: Benchmark = {
         brought:
           "Three pairs, set in the restaurant’s own words. Three other fonts were dropped along the way: one has no İ, one draws ü as a capital, one draws the lira sign like a pound.",
         answer: "The headline of the first with the text of the second.",
-        image: {
-          ...shot("meze-restaurant", "step-type", 1200, 380),
-          alt: "The headline “Çıkmazın sonunda dokuz masa” in tall painted letters on green, beside a phone version.",
+        board: {
+          ...shot("meze-restaurant", "step-type", 1600, 1280),
+          alt: "The headline “Çıkmazın sonunda dokuz masa” in three typefaces on green.",
         },
       },
       {
         title: "Wordmark",
         brought:
-          "Three versions of the name. In the second, the arm of the T shelters the last U. Kuytu means a sheltered corner.",
-        answer: "The second. Give the T a short left arm.",
-        image: {
-          ...shot("meze-restaurant", "step-wordmark", 1200, 464),
-          alt: "Three wordmarks for Kuytu on white enamel plates.",
+          "Three versions of the name. In the large one, the arm of the T shelters the last U. Kuytu means a sheltered corner.",
+        answer: "The one with the shelter. Give the T a short left arm.",
+        board: {
+          ...shot("meze-restaurant", "step-wordmark", 1600, 1280),
+          alt: "Three wordmarks for Kuytu on white enamel plates, the chosen one large.",
         },
       },
       {
@@ -168,8 +208,8 @@ const meze: Benchmark = {
         brought:
           "Three ideas, drawn as short comics: point at a dish and it comes, wipe a misted glass, or scroll through the day.",
         answer: "Pointing, because that is how the place works. Keep the walk short.",
-        image: {
-          ...shot("meze-restaurant", "step-signature", 1200, 361),
+        board: {
+          ...shot("meze-restaurant", "step-signature", 1600, 1280),
           alt: "Three frames: a lit cabinet at the end of a passage, a hand pointing at a dish, and dishes on the counter.",
         },
       },
@@ -178,8 +218,8 @@ const meze: Benchmark = {
         brought:
           "Everything on one sheet, made with the site’s real components, and the page plan in seven lines.",
         answer: "Two yeses. Build it.",
-        image: {
-          ...shot("meze-restaurant", "step-lock", 1200, 1046),
+        board: {
+          ...shot("meze-restaurant", "step-lock", 1600, 1280),
           alt: "The finished brand on one sheet: headline, plate, six colours, a price list and a form in light and dark.",
         },
       },
@@ -242,6 +282,8 @@ const ceramics: Benchmark = {
   slug: "ceramics-studio",
   number: "01",
   title: "Ceramics studio",
+  site: "Kiln & Tide",
+  tip: "Turn the pots with the pointer.",
   prompt:
     "Build a website for Kiln & Tide, a small ceramics studio by the sea that runs weekly classes and sells a few pieces. (The full brief also listed the pages and what each one must do.)",
   verdict: "The site without drapeui looked better. That is why we kept going.",
@@ -252,6 +294,8 @@ const ceramics: Benchmark = {
       key: "b",
       name: "Without drapeui",
       setup: "The brief, and nothing else.",
+      live: "ceramics-b",
+      stage: ["#24160f", "#b5653f", "#2f6b6f"],
       desktop: shot("ceramics-studio", "b-desktop", 1200, 4423),
       phone: shot("ceramics-studio", "b-phone", 375, 6600),
     },
@@ -259,6 +303,8 @@ const ceramics: Benchmark = {
       key: "a",
       name: "With drapeui",
       setup: "The brief plus the GitHub and npm links.",
+      live: "ceramics-a",
+      stage: ["#0d1a22", "#3f7f93", "#b08a5b"],
       desktop: shot("ceramics-studio", "a-desktop", 1200, 3601),
       phone: shot("ceramics-studio", "a-phone", 375, 7232),
     },
