@@ -10,7 +10,7 @@ A page looks generic when its colours, type and pictures were picked while build
 ## The rhythm of every step
 
 1. **Ask for a reference.** One line, every time: "Is there anything you like for this: a site, a sign, a menu, a photo, a record sleeve?" Links, files and descriptions all count. "No" is a fine answer.
-2. **Show two or three real options.** Rendered, with the brand's own name and words in them. Never a list of hex codes or font names alone.
+2. **Show two or three real options** (the brief and the character are words only). Rendered, with the brand's own name and words in them. Never a list of hex codes or font names alone.
 3. **Say which one you would pick, and why,** in a sentence.
 4. **Stop and wait.** One step per message. Silence, a finished render or your own taste is not a yes.
 5. **Write the choice down** in `BRAND.md` before moving on. A later step never quietly changes an earlier one.
@@ -36,7 +36,7 @@ Never invent facts that a customer could rely on, such as an address, a price, a
 
 ### 2. References
 
-Follow [references](references/references.md). Collect three to five: from the user if they have any, otherwise found by you and shown as links with one line each. At least one should come from outside web design. Ask which they like and **what exactly they like about it**; people often like the type and dislike the colours.
+Follow [references](references/references.md). Collect three to five: from the user if they have any, otherwise found by you. Show them as one picture board with a link and two lines under each: what to take, what to leave. At least one should come from outside web design. Ask which they like and **what exactly they like about it**; people often like the type and dislike the colours.
 
 No design starts without at least three references you can name.
 
@@ -64,13 +64,14 @@ Set the name in the chosen display face and refine it: spacing, one altered lett
 
 ### 7. The one thing to play with
 
-Choose the signature with "Make something people would show a friend" in [drapeui-direct](../drapeui-direct/SKILL.md) and the rules in [interaction](../drapeui-direct/references/interaction.md). Describe two or three ideas in a sentence each: what the visitor sees, what they do, what happens. Prefer the least expected one that still explains itself.
+Choose the signature with "Make something people would show a friend" in [drapeui-direct](../drapeui-direct/SKILL.md) and the rules in [interaction](../drapeui-direct/references/interaction.md). Draw two or three ideas as three small frames each: what the visitor sees, what they do, what happens. Prefer the least expected one that still explains itself.
 
 ### 8. Lock it
 
 - Write `DESIGN.md` from the choices, following [the format](../drapeui/references/design-md.md), and apply it with the [drapeui](../drapeui/SKILL.md) skill.
 - Finish `BRAND.md` (below) and show one page with everything on it: wordmark, colours, type, a button, a field, a card.
-- Ask for a last yes. Then hand over to [drapeui-direct](../drapeui-direct/SKILL.md) for the pages.
+- Show the page plan with it: the sections in order, one line each, no two built the same way.
+- Ask for a last yes to both. Then hand over to [drapeui-direct](../drapeui-direct/SKILL.md) for the pages.
 
 ## Showing options
 

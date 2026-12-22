@@ -36,7 +36,8 @@ import type { CSSProperties, ElementType } from "react";
 const css = `
 @layer theme, base, components, utilities;
 @layer components {
-.drape-enter-lines > span { display: block; overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+/* Room above for Ğ, İ and Ö and below for the tail of Ç, without changing the layout. */
+.drape-enter-lines > span { display: block; clip-path: inset(-0.16em -0.1em -0.26em); }
 .drape-enter-lines > span > span {
   display: block;
   animation: drape-enter-line calc(var(--dui-duration-slow, 320ms) * 2.4)
@@ -44,7 +45,7 @@ const css = `
   animation-delay: calc(var(--lines-delay, 0ms) + var(--i) * var(--dui-stagger, 40ms) * 3);
 }
 @keyframes drape-enter-line {
-  from { transform: translateY(110%); }
+  from { transform: translateY(calc(100% + 0.5em)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .drape-enter-lines > span > span { animation: none; }

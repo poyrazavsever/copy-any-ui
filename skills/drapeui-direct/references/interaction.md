@@ -20,6 +20,8 @@ People do not study a page to learn how it works. An interaction is good when th
 - **Show that it moves.** A small swing when it comes into view, something half hidden round the edge, a cursor that becomes a hand. Once, not on a loop.
 - **The first touch does something visible** at once, under the finger, in the direction it moved.
 - **The result stays on screen.** What changed is visible without scrolling, next to where the hand is.
+- **It answers from the first screen.** If the thing is visible but far away or not ready, pressing it takes people there. A press that does nothing teaches them to stop pressing.
+- **The whole thing is pressable.** Drawings overlap; check that no invisible corner of one covers the next, on a phone too.
 - **Nothing important is behind it.** Someone who never touches it still learns what is sold, for how much, and how to book.
 
 ## Scroll-driven passages
