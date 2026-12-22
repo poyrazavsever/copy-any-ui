@@ -11,7 +11,7 @@ export default function Page() {
       href="/docs/agents"
       toc={[
         { id: "install", label: "Install" },
-        { id: "skills", label: "The three skills" },
+        { id: "skills", label: "The four skills" },
         { id: "ask", label: "What to ask" },
       ]}
     >
@@ -31,7 +31,7 @@ export default function Page() {
       </p>
       <CopyCommand command="npx skills add poyrazavsever/drapeui" />
 
-      <H2 id="skills">The three skills</H2>
+      <H2 id="skills">The four skills</H2>
       <Table
         head={["Skill", "What it teaches"]}
         rows={[
@@ -39,7 +39,11 @@ export default function Page() {
             "drapeui",
             "Restyle a shadcn/ui app from a DESIGN.md: dry-run, apply, read the report, write a DESIGN.md",
           ],
-          ["drapeui-motion", "105 tested motion recipes, in the design's own pace"],
+          ["drapeui-motion", "110 motion recipes, in the design's own pace"],
+          [
+            "drapeui-brand",
+            "Settle the brand with you first, step by step: references, colour, typography, wordmark",
+          ],
           [
             "drapeui-direct",
             "An art director's judgement for “make it premium” or “make it feel like Stripe”",

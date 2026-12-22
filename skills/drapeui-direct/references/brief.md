@@ -1,5 +1,7 @@
 # The brief
 
+A short request is an invitation, not a gap. When someone says only "a site for my café", decide the name, the character and the idea yourself, and make them specific: a street, a speciality, an owner with an opinion.
+
 Turn what the user says into five dials, a page type and, if needed, three questions.
 
 ## The five dials
@@ -34,7 +36,17 @@ When they name a site, use the site's dials from [sites.md](sites.md) and borrow
 
 ### A signature
 
-Generic pages lack one memorable thing. Give every page exactly one signature, chosen from the design's character:
+Generic pages lack one memorable thing. Give every site one, made from what the business does. The best ones answer the visitor's hand:
+
+- **The thing itself, in your hands:** turn it, open it, take it apart.
+- **The process, played through:** raw to finished, one stage at a time, as they scroll.
+- **A choice that changes the picture:** pick a material, a strength or a size and see it at once.
+- **The place, at another time:** the same view through a day, a tide or a season, as they scroll.
+- **An instrument from the trade:** a working dial, scale, mixer, map or departure board that shows real facts.
+
+Find it by listing ten nouns and five verbs from the trade, then pairing the least expected two that still make sense.
+
+Quieter signatures suit pages about ideas or software:
 
 - **Type as image:** one oversized, tightly set headline (editorial, bold).
 - **A product frame:** the real UI shown large, in a crafted frame, maybe tilted or layered (SaaS, technical).
@@ -53,6 +65,11 @@ Generic pages lack one memorable thing. Give every page exactly one signature, c
 | Agency / studio | hero (manifesto) → work → services → clients → contact | start a project |
 | E-commerce product | product gallery + buy box → details → reviews → related | add to cart |
 | Event | hero (name, date, place) → speakers → schedule → venue → tickets | buy a ticket |
+| Workshop / studio / maker | hero with the made thing → how it is made → pieces or classes → the people → visit | book or buy |
+| Café / restaurant / bar | hero → what is served, in the open → the place and the people → hours and address → book | book a table |
+| Shop | hero with one product → the range → why these → visit or delivery | buy |
+| Hotel / venue | the place → rooms or spaces → what is around → prices → book | check dates |
+| Local service (salon, clinic, garage, gym) | what you do and for whom → services with prices → the people → where and when → book | book |
 | Blog / docs home | title + search → featured → latest → categories | read |
 | App dashboard | not a landing page: focus on [components.md](components.md) and density; no hero | the task at hand |
 

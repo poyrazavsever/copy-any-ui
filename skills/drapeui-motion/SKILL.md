@@ -1,6 +1,6 @@
 ---
 name: drapeui-motion
-description: Add tasteful motion to a React + Tailwind app from a library of recipes covering text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax and animated backgrounds. Each recipe is tuned through the design's drapeui motion tokens, so it feels calm, lively or springy to match. Use when the user asks for animation, motion, micro-interactions, hover effects, scroll effects, "make it feel alive", "less static", "more polished", or names an effect ("magnetic button", "text reveal", "tilt card").
+description: Add tasteful motion to a React + Tailwind app from a library of recipes covering text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax, animated backgrounds, and drawn objects people can turn, take apart, morph or scrub. Each recipe is tuned through the design's drapeui motion tokens, so it feels calm, lively or springy to match. Use when the user asks for animation, motion, micro-interactions, hover effects, scroll effects, "make it feel alive", "less static", "more polished", or names an effect ("magnetic button", "text reveal", "tilt card").
 ---
 
 # drapeui motion
@@ -9,7 +9,7 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 
 ## How to work
 
-1. **Read the user's intent, not just the effect name.** "Make the landing page feel alive" means two or three recipes in the right places, not ten.
+1. **Read the user's intent, not just the effect name.** "Make the landing page feel alive" means finding the one thing worth playing with and making it excellent, then supporting it with quieter recipes. If nothing on the page answers the visitor's hand, start with the `object` recipes.
 2. **Find the design's character.**
    - **drapeui applied:** if the stylesheet has a `/* drapeui:start */` region, read its motion comment, e.g. `Motion by drapeui: springy preset`, and the `--dui-*` variables.
    - **Otherwise:** look for a DESIGN.md.
@@ -29,8 +29,10 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
   - `var(--dui-stagger, 40ms)` between items.
 - **Respect `prefers-reduced-motion`.** Content must be visible and usable without the motion. Effects that follow the pointer turn off.
 - **Pointer effects are mouse-only** (`pointerType === "mouse"`). Touch users get the plain component.
-- **One hero effect per screen.** Motion is seasoning. If two effects compete for attention, remove one.
+- **One star per screen.** Go far with it: size, detail, physical feel. Everything around it is quieter so it can be seen.
 - **Don't move what people are trying to read or click,** like form fields, table rows or navigation, beyond a quick hover response.
+- **Sliders are for amounts.** Never turn, open or play a drawing with a range input: it reads as a progress bar. Use scrolling or the object itself; see [interaction](../drapeui-direct/references/interaction.md).
+- **Recipe CSS sits in Tailwind's `components` layer,** so classes you pass, such as `hidden md:flex`, win. Keep the two `@layer` lines when you copy or adapt one.
 - **Keyframes travel with the component** through React 19's `<style href="drapeui-…" precedence="drapeui">`. For React 18, move that CSS into the global stylesheet.
 
 ## The three characters
@@ -40,7 +42,9 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 | Feel | settles, never bounces | quick and crisp | overshoots and wobbles |
 | Distances | small (4–8px) | medium (8–16px) | larger (12–24px) |
 | Blur and scale | subtle or none | moderate | playful |
-| Good recipes | split reveal (words), reveal on scroll, spotlight card, noise | counters, shimmer, tilt, stagger | magnetic, ripple, letters, float |
+| Good recipes | turn object, scene scrub, split reveal (words), reveal on scroll | morph shape, layer stack, counters, tilt, stagger | layer stack, magnetic, ripple, letters |
+
+Calm describes how things move, not how much there is to do. A calm site can still have something wonderful to turn.
 
 The exact values, and the three playing the same screen side by side, are in the [motion styles guide](../../guides/styles.md).
 
@@ -48,6 +52,11 @@ The exact values, and the three playing the same screen side by side, are in the
 
 | Recipe | Category | What it does |
 | --- | --- | --- |
+| [Turn object](recipes/object/turn-object.md) | object | A drawn object you take hold of and turn with your hand, with no slider in sight. |
+| [Layer stack](recipes/object/layer-stack.md) | object | One drawn thing whose named layers lift off each other as the reader scrolls. |
+| [Morph shape](recipes/object/morph-shape.md) | object | An SVG shape that flows into the next one as a process, a choice or a step changes. |
+| [Scene scrub](recipes/object/scene-scrub.md) | object | A drawn scene that changes as the reader scrolls, such as dawn to night or raw to done. |
+| [Pin scrub](recipes/scroll/pin-scrub.md) | scroll | A stage that holds still while scrolling plays its drawing forward, and back again. |
 | [Enter](recipes/entrance/enter.md) | entrance | What plays as a page first opens: fade, rise, blur, scale, drop, curtain or pop, in sequence. |
 | [Enter lines](recipes/entrance/enter-lines.md) | entrance | A headline whose lines slide up from behind an invisible edge, one after another. |
 | [Draw on load](recipes/entrance/draw-on-load.md) | entrance | A mark or icon that draws its outline as the page opens, then optionally fills in. |

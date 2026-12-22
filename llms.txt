@@ -2,7 +2,7 @@
 
 > drapeui applies a DESIGN.md to a shadcn/ui + Tailwind CSS v4 app in one command. It writes colours for light and dark mode (WCAG AA contrast), corner radius, typography scale, component sizes, shadows, motion and openly licensed fonts into one marked block of the app's stylesheet. Component files are never touched, and every change can be undone.
 
-drapeui reads the DESIGN.md format from Google Labs (https://github.com/google-labs-code/design.md) with its reference linter, so any spec-compliant file works. It needs Node.js 22 or newer. The package is not on npm yet; until the first release, run it from a clone with `node packages/cli/dist/cli.mjs`.
+drapeui reads the DESIGN.md format from Google Labs (https://github.com/google-labs-code/design.md) with its reference linter, so any spec-compliant file works. It needs Node.js 22 or newer. Run it with `npx drapeui`.
 
 ## Commands
 
@@ -19,12 +19,13 @@ drapeui reads the DESIGN.md format from Google Labs (https://github.com/google-l
 - [Contributing](https://github.com/poyrazavsever/drapeui/blob/main/CONTRIBUTING.md): from clone to pull request
 - [Gallery format](https://github.com/poyrazavsever/drapeui/blob/main/designs/README.md): how to write and submit a design, including drapeui's `shadow`, `borderWidth` and `borderColor` extensions
 - [Agent Skill](https://github.com/poyrazavsever/drapeui/blob/main/skills/drapeui/SKILL.md): when and how an agent should use drapeui
-- [Motion recipes](https://github.com/poyrazavsever/drapeui/blob/main/skills/drapeui-motion/SKILL.md): 105 effects tuned to a design's calm, lively or springy feel
+- [Motion recipes](https://github.com/poyrazavsever/drapeui/blob/main/skills/drapeui-motion/SKILL.md): 110 effects tuned to a design's calm, lively or springy feel
+- [Brand first](https://github.com/poyrazavsever/drapeui/blob/main/skills/drapeui-brand/SKILL.md): settles brief, references, colour, typography and signature step by step before a page is designed; start here for a new site
 - [Art direction](https://github.com/poyrazavsever/drapeui/blob/main/skills/drapeui-direct/SKILL.md): turns requests like "make it premium" into section, component and motion choices with reference sites
 
 ## Gallery
 
-Designs in `designs/<name>/DESIGN.md`: `citrus`, `dusk`, `harbor`, `ledger`, `meadow`, `nightshift`, `notebook`, `paper`, `slate`, `sorbet`, `terminal`.
+90 designs in `designs/<name>/DESIGN.md`, each described in the [skill's gallery table](https://github.com/poyrazavsever/drapeui/blob/main/skills/drapeui/SKILL.md#the-gallery).
 
 ## Source
 

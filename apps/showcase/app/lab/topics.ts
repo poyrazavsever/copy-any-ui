@@ -5,6 +5,7 @@ import { CURSORS } from "./cursor/patterns";
 import { ENTRANCES } from "./entrance/patterns";
 import { HOVERS } from "./hover/patterns";
 import { LOADING } from "./loading/patterns";
+import { OBJECTS } from "./object/patterns";
 import { PATTERNS as SCROLLS } from "./scroll/patterns";
 import { STYLES } from "./styles/patterns";
 import { TEXTS } from "./text/patterns";
@@ -42,6 +43,7 @@ export const TOPICS: Topic[] = [
   { key: "button", name: "Buttons", guide: "button", items: list("button", BUTTONS) },
   { key: "text", name: "Text", guide: "text", items: list("text", TEXTS) },
   { key: "card", name: "Cards", guide: "card", items: list("card", CARDS) },
+  { key: "object", name: "Objects", guide: "object", items: list("object", OBJECTS) },
   {
     key: "background",
     name: "Backgrounds",
