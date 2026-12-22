@@ -1,6 +1,0 @@
-:HL["/benchmarks/live/dental-a/_next/static/chunks/1wjttn3q70b5w.css","style"]
-:HC["/",""]
-:HL["/benchmarks/live/dental-a/art/tooth.avif","image",{"type":"image/avif"}]
-:HL["/benchmarks/live/dental-a/art/gum.avif","image",{"type":"image/avif"}]
-1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"Tm-z7F_e2t_QU0PZRNYEY","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
