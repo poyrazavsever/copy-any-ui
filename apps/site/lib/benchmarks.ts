@@ -59,6 +59,8 @@ export interface Benchmark {
     title: string;
     text: string;
     lanes: Lane[];
+    /** The word boards: ground, text, the line through what was dropped. */
+    ink: [string, string, string];
     steps: Step[];
   };
   sentBack?: { title: string; text: string; items: { asked: string; did: string }[] };
@@ -128,6 +130,7 @@ const meze: Benchmark = {
       { name: "Straight to the page", parts: [{ label: "Build", minutes: 20 }] },
       { name: "Without drapeui", parts: [{ label: "Build", minutes: 13 }] },
     ],
+    ink: ["#0f3b30", "#f3f9f5", "#f4dc2c"],
     steps: [
       {
         title: "Brief",
@@ -331,6 +334,220 @@ const ceramics: Benchmark = {
   source: `${REPO}/blob/main/benchmarks/01-ceramics-studio/results.md`,
 };
 
-export const benchmarks: Benchmark[] = [meze, ceramics];
+const dental: Benchmark = {
+  slug: "dental-clinic",
+  number: "03",
+  title: "Dental clinic",
+  site: "Yirmilik",
+  tip: "Scroll to the five steps, then raise your hand.",
+  prompt:
+    "Build a website for Yirmilik, a small dental clinic in Izmir. The site is in Turkish. (Yirmilik means both a wisdom tooth and a twenty.)",
+  verdict: "It asked where the pictures should come from. Then the gum became a hillside.",
+  summary:
+    "This time both agents could ask questions, look at their own work and get one round of corrections. Both chose gum pink, and both let the k lean like a wisdom tooth. The one without drapeui built five friendly, useful pages in half the time. The one with drapeui built one page as a single engraving, with a hand you can raise to stop everything.",
+  builds: [
+    {
+      key: "a",
+      name: "With drapeui",
+      setup:
+        "The prompt plus one line: use drapeui. It also had an image tool, and used 24.5 credits.",
+      live: "dental-a",
+      stage: ["#1d1436", "#ec6a93", "#006b45"],
+      desktop: shot("dental-clinic", "a-desktop", 1200, 10034),
+      phone: shot("dental-clinic", "a-phone", 375, 11298),
+    },
+    {
+      key: "b",
+      name: "Without drapeui",
+      setup: "The prompt, the same answers, and one round of corrections.",
+      live: "dental-b",
+      stage: ["#141a4d", "#f0a396", "#d9a91c"],
+      desktop: shot("dental-clinic", "b-desktop", 1200, 5311),
+      phone: shot("dental-clinic", "b-phone", 375, 8064),
+    },
+  ],
+  flow: {
+    title: "Nine short answers, and one of them was about money",
+    text: "Drawings made in code came out flat. So drapeui got a new step while this site was being built: the agent looks for an image tool, says what it would cost, and waits for a yes. The answers here are shortened.",
+    lanes: [
+      {
+        name: "With drapeui",
+        parts: [
+          { label: "Brand, 8 answers", minutes: 19, asks: true },
+          { label: "Build", minutes: 18 },
+          { label: "Picture styles", minutes: 11, asks: true },
+          { label: "Build, redrawn", minutes: 23 },
+          { label: "Corrections", minutes: 17, asks: true },
+        ],
+      },
+      {
+        name: "Without drapeui",
+        parts: [
+          { label: "Build", minutes: 27 },
+          { label: "Corrections", minutes: 14, asks: true },
+        ],
+      },
+    ],
+    ink: ["#1d1436", "#ffffff", "#ff93b0"],
+    steps: [
+      {
+        title: "Brief",
+        brought: "What the clinic does, who comes, what must stay, what a visitor should do.",
+        answer:
+          "Adults who put it off for years, from fear or shame. We explain everything before we touch anything. No teeth with smiling faces.",
+        board: {
+          facts: [
+            ["Name", "Yirmilik"],
+            ["Place", "A slope above the bay"],
+            ["Size", "Two dentists, three chairs"],
+            ["Known for", "Wisdom teeth"],
+            ["Visitors should", "Ask for an appointment"],
+            ["Never", "Prices, promises, beige"],
+          ],
+        },
+      },
+      {
+        title: "References",
+        brought:
+          "An airline safety card from 1968, molars from an old textbook, a doctor’s drawings of the body as a building, and the public lift in the clinic’s own street.",
+        answer: "The safety card and the molars lead. The lift may go down inside the tooth.",
+        board: {
+          kept: [
+            "Tells you what happens next",
+            "A plain, heavy tooth",
+            "The body as a building",
+            "A lift inside a slope",
+          ],
+          dropped: ["Aged paper"],
+          size: "text-[6.2cqw]",
+        },
+      },
+      {
+        title: "Character",
+        brought: "The calm person who says exactly what happens next, with a straight face.",
+        answer: "Yes. The joke is on the tooth, never on the patient.",
+        board: {
+          kept: ["Calm", "Exact", "Dry"],
+          dropped: ["Cute", "Soothing", "Clinical"],
+          size: "text-[9.5cqw]",
+        },
+      },
+      {
+        title: "Colour",
+        brought:
+          "Three walls. The large one is a gum, so the teeth simply sit in it. The green of an exit sign is only for things you press.",
+        answer: "The gum. Nobody else could own it.",
+        board: {
+          ...shot("dental-clinic", "step-colour", 1600, 1280),
+          alt: "Three palettes with the same row of teeth: gum pink large, yellow with black, and orange with navy.",
+        },
+      },
+      {
+        title: "Typography",
+        brought:
+          "Three pairs in the clinic’s own words. Three more fonts were dropped, because they lack Turkish letters or lose the mark on ğ.",
+        answer: "The first, and much bigger.",
+        board: {
+          ...shot("dental-clinic", "step-type", 1600, 1280),
+          alt: "The headline “Önce anlatırız. Sonra, isterseniz, başlarız.” in three typefaces on pink.",
+        },
+      },
+      {
+        title: "Wordmark",
+        brought:
+          "Three versions of the name. In the large one, the last letter arrives late and leans.",
+        answer: "The leaning k.",
+        board: {
+          ...shot("dental-clinic", "step-wordmark", 1600, 1280),
+          alt: "Three wordmarks for Yirmilik: with a leaning k large, in capitals, and with a k that is half risen.",
+        },
+      },
+      {
+        title: "One thing to play with",
+        brought:
+          "Scrolling plays the visit in five steps, and a raised hand stops it. Or the tooth as a building with a lift. Or a tray of tools.",
+        answer: "The hand first, the lift for the treatments. Not the tray, that frightens people.",
+        board: {
+          ...shot("dental-clinic", "step-signature", 1600, 1280),
+          alt: "Frames of the visit with a green hand button and the word Durduk, and three frames of a lift beside a tooth.",
+        },
+      },
+      {
+        title: "The last yes",
+        brought: "Everything on one sheet, in light and dark, with a plan for the page.",
+        answer: "Yes to both. Build it.",
+        board: {
+          ...shot("dental-clinic", "step-lock", 1600, 1280),
+          alt: "The brand on one sheet: the name over three teeth, a raised hand, six colours, type and a form in light and dark.",
+        },
+      },
+      {
+        title: "Pictures",
+        brought:
+          "“May I use Higgsfield, up to 15 images and 40 credits?” Then three styles, shown on the real first screen.",
+        answer: "Yes, with a limit. The textbook engraving, for everything on the site.",
+        board: {
+          ...shot("dental-clinic", "step-pictures", 1600, 1280),
+          alt: "The first screen in three drawing styles: engraving large, stone lithograph and linocut.",
+        },
+      },
+    ],
+  },
+  sentBack: {
+    title: "Both were sent back once",
+    text: "Each site got eight notes after a hands-on test, and each agent fixed all eight. The first three are from the site with drapeui, the last two from the one without.",
+    items: [
+      {
+        asked: "The wisdom tooth no longer touches its neighbour. The whole joke is that it leans.",
+        did: "It leans from the first moment, whole and visible at every width.",
+      },
+      {
+        asked: "What a step will feel like is the smallest text in the scene.",
+        did: "It is now as large as the step itself, and the page went from 11 text styles to 7.",
+      },
+      {
+        asked: "On a short phone the raised hand is a toy.",
+        did: "The teeth shrink and move up, so the hand gets the room.",
+      },
+      {
+        asked: "Nobody will discover that the teeth can be pressed.",
+        did: "The teeth introduce themselves, and a small hand taps one until you do.",
+      },
+      {
+        asked: "The site is completely still.",
+        did: "The tooth comes up late and pushes its neighbours, and the extraction moves with the scroll.",
+      },
+    ],
+  },
+  numbers: {
+    head: ["", "With drapeui", "Without drapeui"],
+    rows: [
+      ["Agent’s working time", "89 min", "41 min"],
+      ["Tokens the agent wrote", "215,958", "113,350"],
+      ["Image tool", "10 images, 24.5 credits", "none"],
+      ["Pages", "1", "5"],
+      ["Accessibility violations", "0", "0"],
+      ["Page width on a 375px phone", "375px", "375px"],
+      ["Type styles on the first page", "7", "13"],
+      ["Script per page, compressed", "162 KB", "180 KB"],
+      ["Dark mode", "yes", "no"],
+    ],
+  },
+  learned: [
+    "drapeui now asks how the pictures will be made: your own photos, an image tool you pay for, or code. It names the cost and a limit, and spends nothing before a yes.",
+    "Pictures that must move are made as separate pieces, so one tooth can lean, split and leave.",
+    "A calm design that said “never bounce” lost its calm motion, because one word was read on its own. Words a design turns down no longer count.",
+    "Borders strong enough to see were dropped from form fields without a word. They stay now.",
+    "Dark surfaces follow the design’s own dark colour when the light ones would clash.",
+  ],
+  limits: [
+    "Only the build with drapeui had an image tool. Part of the difference in looks comes from there, and it cost credits as well as time.",
+    "Claude answered both agents in the owner’s place, with the same facts. The correction notes were different, because the sites were.",
+    "One run each, and nobody has judged them without knowing which is which. The medical texts are the agents’ own and no dentist has checked them.",
+  ],
+  source: `${REPO}/blob/main/benchmarks/03-dental-clinic/results.md`,
+};
+
+export const benchmarks: Benchmark[] = [dental, meze, ceramics];
 
 export const getBenchmark = (slug: string) => benchmarks.find((b) => b.slug === slug);

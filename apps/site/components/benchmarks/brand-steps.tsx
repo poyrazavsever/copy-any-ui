@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { Board, Step } from "@/lib/benchmarks";
+import type { Benchmark, Board, Step } from "@/lib/benchmarks";
 import { cn } from "@/lib/utils";
 
+type Ink = NonNullable<Benchmark["flow"]>["ink"];
+
 /** Every step beside the thing that was shown at that step. The board stays while the steps pass. */
-export function BrandSteps({ steps }: { steps: Step[] }) {
+export function BrandSteps({ steps, ink }: { steps: Step[]; ink: Ink }) {
   const [now, setNow] = useState(0);
   const list = useRef<HTMLOListElement>(null);
 
@@ -36,7 +38,7 @@ export function BrandSteps({ steps }: { steps: Step[] }) {
               {s.answer}
             </p>
             <div className="mt-7 lg:hidden">
-              <BoardView board={s.board} />
+              <BoardView board={s.board} ink={ink} />
             </div>
           </li>
         ))}
@@ -53,7 +55,7 @@ export function BrandSteps({ steps }: { steps: Step[] }) {
                   i === now ? "opacity-100" : "scale-[0.98] opacity-0",
                 )}
               >
-                <BoardView board={s.board} />
+                <BoardView board={s.board} ink={ink} />
               </div>
             ))}
           </div>
@@ -63,7 +65,7 @@ export function BrandSteps({ steps }: { steps: Step[] }) {
   );
 }
 
-function BoardView({ board }: { board: Board }) {
+function BoardView({ board, ink: [ground, text, strike] }: { board: Board; ink: Ink }) {
   if ("src" in board)
     return (
       <Image
@@ -76,7 +78,10 @@ function BoardView({ board }: { board: Board }) {
       />
     );
   return (
-    <div className="@container aspect-[5/4] w-full rounded-2xl bg-[#0f3b30] text-[#f3f9f5]">
+    <div
+      className="@container aspect-[5/4] w-full rounded-2xl"
+      style={{ background: ground, color: text }}
+    >
       {board.facts ? (
         <dl className="flex h-full flex-col justify-center px-[6cqw]">
           {board.facts.map(([what, value]) => (
@@ -104,7 +109,9 @@ function BoardView({ board }: { board: Board }) {
               className={cn(board.size, "leading-[1.05] tracking-[-0.035em] text-white/55")}
             >
               <span className="sr-only">Not: </span>
-              <s className="decoration-[#f4dc2c] decoration-[0.07em]">{k}</s>
+              <s className="decoration-[0.07em]" style={{ textDecorationColor: strike }}>
+                {k}
+              </s>
             </li>
           ))}
         </ul>

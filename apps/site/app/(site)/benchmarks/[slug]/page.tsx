@@ -182,7 +182,7 @@ function Numbers({ head, rows }: Benchmark["numbers"]) {
   );
 }
 
-/** Where the time went in each way of working, to scale, then the eight steps. */
+/** Where the time went in each way of working, to scale, then the steps. */
 function Flow({ flow }: { flow: NonNullable<Benchmark["flow"]> }) {
   const longest = Math.max(...flow.lanes.map((l) => l.parts.reduce((n, p) => n + p.minutes, 0)));
   return (
@@ -194,15 +194,23 @@ function Flow({ flow }: { flow: NonNullable<Benchmark["flow"]> }) {
           {flow.lanes.map((lane) => (
             <div key={lane.name} className="grid gap-2 md:grid-cols-[11rem_1fr] md:items-center">
               <dt className="text-lg">{lane.name}</dt>
-              <dd className="flex h-16 gap-1">
+              <dd
+                className="flex h-16 gap-1"
+                style={{
+                  width: `${(lane.parts.reduce((n, p) => n + p.minutes, 0) / longest) * 100}%`,
+                }}
+              >
                 {lane.parts.map((p) => (
                   <span
                     key={p.label}
-                    className={`flex min-w-0 flex-col justify-center overflow-hidden rounded-lg px-3 text-[15px] leading-tight ${p.asks ? "bg-[var(--blue)] text-white" : "bg-black/10"}`}
-                    style={{ width: `${(p.minutes / longest) * 100}%` }}
+                    className={`flex min-w-0 flex-col justify-center overflow-hidden rounded-lg px-2 sm:px-3 text-[15px] leading-tight ${p.asks ? "bg-[var(--blue)] text-white" : "bg-black/10"}`}
+                    style={{ flex: `${p.minutes} 1 0%` }}
                   >
                     <span className="truncate max-sm:sr-only">{p.label}</span>
-                    <span className="whitespace-nowrap tabular-nums">{p.minutes} min</span>
+                    <span className="whitespace-nowrap tabular-nums">
+                      {p.minutes}
+                      <span className="max-sm:sr-only"> min</span>
+                    </span>
                   </span>
                 ))}
               </dd>
@@ -214,7 +222,7 @@ function Flow({ flow }: { flow: NonNullable<Benchmark["flow"]> }) {
           Blue is time spent with somebody answering. Minutes are the agent’s own working time.
         </p>
         <div className="mt-28 lg:mt-20">
-          <BrandSteps steps={flow.steps} />
+          <BrandSteps steps={flow.steps} ink={flow.ink} />
         </div>
       </div>
     </section>
