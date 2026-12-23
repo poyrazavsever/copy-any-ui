@@ -1,5 +1,13 @@
 # drapeui
 
+## 1.0.1
+
+### Patch Changes
+
+- 5ca57a0: Keep only the npm and MIT badges on the npm pages.
+- Updated dependencies [5ca57a0]
+  - @drapeui/core@1.0.1
+
 ## 1.0.0
 
 ### Major Changes
