@@ -1,8 +1,9 @@
 import { Instrument_Sans } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { type Service, ServiceList } from "./service-list";
 import s from "./services.module.css";
 
-export const metadata = { title: "Growing services · drapeui" };
+export const metadata = blockMetadata("sections", "services");
 
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-services" });
 

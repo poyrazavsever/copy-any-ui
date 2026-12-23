@@ -1,9 +1,10 @@
 import { ArrowRight, ArrowUpRight, ChevronDown, Globe } from "lucide-react";
 import { Inter_Tight, Outfit } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
+import { blockMetadata } from "@/lib/seo";
 import styles from "./glow-star.module.css";
 
-export const metadata = { title: "Glow star · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "glow-star");
 
 const display = Inter_Tight({
   subsets: ["latin"],

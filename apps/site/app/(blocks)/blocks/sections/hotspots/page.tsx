@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Rethink_Sans } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./hotspots.module.css";
 import { Room } from "./room";
 
-export const metadata: Metadata = { title: "Shoppable room" };
+export const metadata = blockMetadata("sections", "hotspots");
 
 const sans = Rethink_Sans({ subsets: ["latin"], variable: "--font-hotspots" });
 

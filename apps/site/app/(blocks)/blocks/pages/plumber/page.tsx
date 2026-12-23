@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { Albert_Sans, Newsreader } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { BookingProvider, BookLink, Valve } from "./booking";
 import { services, steps } from "./data";
 import { Jobs } from "./jobs";
@@ -17,7 +17,7 @@ import s from "./plumber.module.css";
 const display = Newsreader({ subsets: ["latin"], weight: ["400", "500"] });
 const body = Albert_Sans({ subsets: ["latin"] });
 
-export const metadata: Metadata = { title: "Ferrow · Landing pages" };
+export const metadata = blockMetadata("pages", "plumber");
 
 const theme = {
   "--page-bg": "#efebe1",

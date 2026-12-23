@@ -1,8 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 import { Instrument_Sans, Lora } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./portrait-card.module.css";
 
-export const metadata = { title: "Portrait card · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "portrait-card");
 
 const display = Lora({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-pc-display" });
 const body = Instrument_Sans({

@@ -1,8 +1,9 @@
 import { Host_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { ReviewPile } from "./review-pile";
 import s from "./reviews-wall.module.css";
 
-export const metadata = { title: "Reviews wall section · drapeui" };
+export const metadata = blockMetadata("sections", "reviews-wall");
 
 const grotesk = Host_Grotesk({ subsets: ["latin"], variable: "--font-reviews" });
 

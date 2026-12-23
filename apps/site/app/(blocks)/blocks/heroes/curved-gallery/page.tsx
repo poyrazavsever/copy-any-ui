@@ -1,8 +1,9 @@
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import styles from "./curved-gallery.module.css";
 
-export const metadata = { title: "Curved gallery · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "curved-gallery");
 
 const display = IBM_Plex_Mono({ subsets: ["latin"], weight: "600", variable: "--font-cg-display" });
 const body = Inter({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-cg-body" });

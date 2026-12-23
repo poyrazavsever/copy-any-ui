@@ -1,12 +1,13 @@
 import { Archivo, Frank_Ruhl_Libre } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./horizontal-gallery.module.css";
 import { type Painting, PaintingStrip } from "./painting-strip";
 
 const serif = Frank_Ruhl_Libre({ subsets: ["latin"], weight: ["300", "700"] });
 const sans = Archivo({ subsets: ["latin"], weight: ["400", "500"] });
 
-export const metadata = { title: "Horizontal gallery · Section blocks" };
+export const metadata = blockMetadata("sections", "horizontal-gallery");
 
 const theme = {
   "--sec-bg": "#fbfaf8",

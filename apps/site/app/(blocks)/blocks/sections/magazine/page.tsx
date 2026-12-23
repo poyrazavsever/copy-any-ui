@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Alumni_Sans, Source_Serif_4 } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Book } from "./book";
 import s from "./magazine.module.css";
 
-export const metadata: Metadata = { title: "Magazine spread" };
+export const metadata = blockMetadata("sections", "magazine");
 
 const display = Alumni_Sans({ subsets: ["latin"], variable: "--font-magazine-display" });
 const body = Source_Serif_4({ subsets: ["latin"], variable: "--font-magazine-body" });

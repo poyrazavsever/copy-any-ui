@@ -1,8 +1,9 @@
 import { Poppins } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Glass, type Plan } from "./glass";
 import s from "./pricing.module.css";
 
-export const metadata = { title: "Pricing · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "pricing");
 
 const sans = Poppins({
   subsets: ["latin"],

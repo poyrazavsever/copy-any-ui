@@ -1,8 +1,9 @@
 import { Hanken_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Compare, type Feature, type Plan } from "./compare";
 import s from "./compare.module.css";
 
-export const metadata = { title: "Compare table · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "compare-table");
 
 const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-compare" });
 

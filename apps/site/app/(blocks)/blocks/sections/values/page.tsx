@@ -1,8 +1,9 @@
 import { Nunito_Sans, Quicksand } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Garden, type Value } from "./garden";
 import s from "./values.module.css";
 
-export const metadata = { title: "Values · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "values");
 
 const round = Quicksand({ subsets: ["latin"], variable: "--font-values-round" });
 const body = Nunito_Sans({ subsets: ["latin"], variable: "--font-values-body" });

@@ -1,5 +1,6 @@
 import { Host_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Booking, PickTreatment } from "./booking";
 import s from "./dentist.module.css";
 import { Nav } from "./nav";
@@ -8,7 +9,7 @@ import { Tooth } from "./tooth";
 
 const face = Host_Grotesk({ subsets: ["latin"], weight: ["300", "400", "500"] });
 
-export const metadata = { title: "Halden · Landing pages" };
+export const metadata = blockMetadata("pages", "dentist");
 
 const theme = {
   "--page-bg": "#fbfcfd",

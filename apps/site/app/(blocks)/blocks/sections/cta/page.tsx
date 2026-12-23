@@ -1,8 +1,9 @@
 import { Archivo, Figtree } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./cta.module.css";
 import { Spotlight } from "./spotlight";
 
-export const metadata = { title: "Spotlight CTA section · drapeui" };
+export const metadata = blockMetadata("sections", "cta");
 
 const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-cta-display" });
 const body = Figtree({ subsets: ["latin"], variable: "--font-cta-body" });

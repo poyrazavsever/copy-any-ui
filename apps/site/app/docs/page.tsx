@@ -13,19 +13,22 @@ import {
   Type,
   Wand2,
 } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CopyCommand } from "@/components/copy-command";
 import { Cube, Gauge, Globe, IconGrid, Spring, Terminal } from "@/components/docs/line-art";
 import { EnterLines } from "@/components/motion/enter-lines";
+import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Docs",
   description:
     "Apply a DESIGN.md to your shadcn/ui app: install, apply, preview and undo, every command, how tokens map, and how to set up your coding agent.",
-};
+  path: "/docs",
+  image: "docs",
+  imageAlt: "drapeui docs",
+});
 
 // The faint icons behind the title, placed by hand on a loose grid.
 const pattern: Array<{ icon: LucideIcon; x: number; y: number }> = [
@@ -152,7 +155,7 @@ export default function DocsHome() {
         <Card
           href="/motion"
           title="Motion recipes"
-          text="105 recipes, each one live."
+          text="110 recipes, each one live."
           art={<Spring />}
         />
       </section>

@@ -1,5 +1,6 @@
 import { Outfit, Tulpen_One } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { backdrop } from "./data";
 import { DrillMenu } from "./drill-menu";
 import { MegaMenu } from "./mega-menu";
@@ -8,7 +9,7 @@ import s from "./mega-menu.module.css";
 const body = Outfit({ subsets: ["latin"], weight: ["400", "500", "600"] });
 const display = Tulpen_One({ subsets: ["latin"], weight: "400" });
 
-export const metadata = { title: "Mega menu · Section blocks" };
+export const metadata = blockMetadata("sections", "mega-menu");
 
 const theme = {
   "--sec-bg": "#1b1917",

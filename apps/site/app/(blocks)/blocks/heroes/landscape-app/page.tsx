@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Inter, Inter_Tight } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./hero.module.css";
 
 const display = Inter_Tight({
@@ -19,7 +20,7 @@ const display = Inter_Tight({
 });
 const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--la-body" });
 
-export const metadata = { title: "Landscape app · Hero blocks" };
+export const metadata = blockMetadata("heroes", "landscape-app");
 
 const theme = {
   "--font-display": "var(--la-display), ui-sans-serif, system-ui, sans-serif",

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { LabFallback } from "../../fallback";
 import { patternMetadata } from "../../meta";
 import { MotionSwitcher } from "../../motion-switcher";
+import { PatternLd } from "../../pattern-ld";
 import { PATTERNS } from "../patterns";
 
 export const generateMetadata = patternMetadata("scroll");
@@ -28,12 +29,14 @@ async function LabPatternContent({ params }: Pick<PageProps<"/motion/scroll/[slu
   if (pattern.bare)
     return (
       <div data-lab={slug}>
+        <PatternLd topic="scroll" slug={slug} />
         {pattern.render()}
         {switcher}
       </div>
     );
   return (
     <div data-lab={slug} className="min-h-screen bg-background text-foreground">
+      <PatternLd topic="scroll" slug={slug} />
       <header className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 break-words">
         <a
           href="/motion"

@@ -49,7 +49,7 @@ export const landingPages: LandingPage[] = [
   {
     slug: "grocer",
     name: "Greengrocer",
-    kind: "Grocery delivery",
+    kind: "Grocery store",
     fits: "Local business",
     reference: "https://www.pinterest.com/pin/1100989440159226179/",
   },
@@ -154,7 +154,7 @@ export const landingPages: LandingPage[] = [
   {
     slug: "devtool",
     name: "Dev tool",
-    kind: "Developer platform",
+    kind: "Software maker",
     fits: "Tech",
     reference: "https://www.pinterest.com/pin/817333032421390137/",
   },
@@ -189,7 +189,7 @@ export const landingPages: LandingPage[] = [
   {
     slug: "skincare",
     name: "Skincare",
-    kind: "Cosmetics",
+    kind: "Skincare",
     fits: "Shops",
     reference: "https://www.pinterest.com/pin/1082271354223641864/",
   },
@@ -203,7 +203,7 @@ export const landingPages: LandingPage[] = [
   {
     slug: "course",
     name: "Online school",
-    kind: "Education",
+    kind: "Online course",
     fits: "Culture",
     reference: "https://www.pinterest.com/pin/4599653065623296320/",
   },
@@ -217,7 +217,7 @@ export const landingPages: LandingPage[] = [
   {
     slug: "law",
     name: "Law office",
-    kind: "Legal",
+    kind: "Law firm",
     fits: "Services",
     reference: "https://www.pinterest.com/pin/985232856006223893/",
   },

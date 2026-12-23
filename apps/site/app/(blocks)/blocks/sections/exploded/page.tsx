@@ -1,8 +1,9 @@
 import { Albert_Sans } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./exploded.module.css";
 import { ExplodedView } from "./exploded-view";
 
-export const metadata = { title: "Exploded view · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "exploded");
 
 const sans = Albert_Sans({ subsets: ["latin"], variable: "--font-exploded" });
 

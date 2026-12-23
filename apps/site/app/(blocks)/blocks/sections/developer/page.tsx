@@ -1,13 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./developer.module.css";
 import { Editor } from "./editor";
 
 const face = Instrument_Sans({ subsets: ["latin"] });
 const mono = JetBrains_Mono({ subsets: ["latin"] });
 
-export const metadata = { title: "Tilted editor · Section blocks" };
+export const metadata = blockMetadata("sections", "developer");
 
 const theme = {
   "--sec-bg": "#e6e8ea",

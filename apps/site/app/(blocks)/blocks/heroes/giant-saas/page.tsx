@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Archivo, Caveat, Inter } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./giant-saas.module.css";
 
 const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
@@ -26,7 +27,7 @@ const body = Inter({
 });
 const hand = Caveat({ subsets: ["latin"], weight: ["600"], variable: "--font-hand" });
 
-export const metadata = { title: "Giant SaaS · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "giant-saas");
 
 const links = ["Product", "Solutions", "Resources", "Pricing"];
 const tabs = ["Plan", "Track", "Automate", "Grow"];

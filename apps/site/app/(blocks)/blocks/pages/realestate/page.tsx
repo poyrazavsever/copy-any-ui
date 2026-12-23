@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Cormorant_Garamond, Instrument_Sans, Instrument_Serif } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Dusk } from "./dusk";
 import { Listings } from "./listings";
 import { Night } from "./night";
@@ -11,7 +12,7 @@ const word = Cormorant_Garamond({ subsets: ["latin"], weight: "300" });
 const display = Instrument_Serif({ subsets: ["latin"], weight: "400" });
 const body = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500"] });
 
-export const metadata = { title: "Vesper · Landing pages" };
+export const metadata = blockMetadata("pages", "realestate");
 
 const theme = {
   "--page-bg": "#f3bd8f",

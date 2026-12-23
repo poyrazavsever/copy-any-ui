@@ -1,11 +1,12 @@
 import { Red_Hat_Display } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./contact.module.css";
 import { PhoneForm } from "./phone-form";
 
 const face = Red_Hat_Display({ subsets: ["latin"], weight: ["500", "700", "800"] });
 
-export const metadata = { title: "Contact · Section blocks" };
+export const metadata = blockMetadata("sections", "contact");
 
 const theme = {
   "--sec-bg": "#f1532f",

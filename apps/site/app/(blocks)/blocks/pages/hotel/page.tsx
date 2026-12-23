@@ -1,5 +1,6 @@
 import { Bellefair, Hanken_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Desk } from "./desk";
 import { Finder } from "./finder";
 import s from "./hotel.module.css";
@@ -18,7 +19,7 @@ import { Thread } from "./thread";
 const serif = Bellefair({ subsets: ["latin"], weight: "400" });
 const sans = Hanken_Grotesk({ subsets: ["latin"], weight: ["300", "400", "500"] });
 
-export const metadata = { title: "Tarne Hotel · Landing pages" };
+export const metadata = blockMetadata("pages", "hotel");
 
 const theme = {
   "--page-frame": "#7e8569",

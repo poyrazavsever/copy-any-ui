@@ -1,6 +1,7 @@
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Inter, Orbitron } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import styles from "./spaced-ring.module.css";
 
 const display = Orbitron({
@@ -10,7 +11,7 @@ const display = Orbitron({
 });
 const body = Inter({ subsets: ["latin"], variable: "--font-sr-body" });
 
-export const metadata = { title: "Spaced ring · Hero blocks" };
+export const metadata = blockMetadata("heroes", "spaced-ring");
 
 const links = ["Why OrvexVPN?", "Pricing", "Help", "Partners", "Journal"];
 const letters = ["O", "R", "V", "E", "X"];

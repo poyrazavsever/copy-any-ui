@@ -1,8 +1,9 @@
 import { Familjen_Grotesk, League_Gothic } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Program } from "./program";
 import s from "./schedule.module.css";
 
-export const metadata = { title: "Schedule section · drapeui" };
+export const metadata = blockMetadata("sections", "schedule");
 
 const display = League_Gothic({ subsets: ["latin"], variable: "--font-sch-display" });
 const body = Familjen_Grotesk({ subsets: ["latin"], variable: "--font-sch-body" });

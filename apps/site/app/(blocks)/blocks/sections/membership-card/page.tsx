@@ -1,9 +1,10 @@
 import { Instrument_Sans } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Join } from "./join";
 import s from "./membership-card.module.css";
 import { MetalCard } from "./metal-card";
 
-export const metadata = { title: "Membership card · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "membership-card");
 
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-membership" });
 

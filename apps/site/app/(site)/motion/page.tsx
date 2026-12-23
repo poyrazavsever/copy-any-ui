@@ -1,17 +1,20 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { MotionPlayground } from "@/components/landing/motion-playground";
 import { PixelField } from "@/components/landing/pixel-field";
 import { ArrowNudge } from "@/components/motion/arrow-nudge";
 import { EnterLines } from "@/components/motion/enter-lines";
 import { PageDock } from "@/components/page-dock";
 import { RecipeLink } from "@/components/recipe-link";
+import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { TOPICS } from "./topics";
 
-export const metadata: Metadata = {
-  title: "Motion recipes",
+export const metadata = pageMetadata({
+  title: "Motion recipes for shadcn/ui",
   description:
-    "105 motion recipes your coding agent can follow: buttons, text, cards, scroll, backgrounds, cursors and page transitions, each one live.",
-};
+    "110 motion recipes for shadcn/ui and Tailwind that your coding agent can follow: buttons, text, cards, scroll, backgrounds, cursors and page transitions, all live.",
+  path: "/motion",
+  image: "motion",
+});
 
 const blurbs: Record<string, string> = {
   scroll: "Things that arrive, pin and move as the reader scrolls.",
@@ -33,6 +36,7 @@ export default function MotionIndex() {
   const total = topics.reduce((n, t) => n + t.items.length, 0);
   return (
     <div className="dark bg-[var(--ink)] text-white">
+      <JsonLd graph={[breadcrumbLd([["Motion", "/motion"]])]} />
       <section className="relative isolate -mt-14 overflow-hidden">
         <PixelField />
         <div className="relative mx-auto max-w-5xl px-5 pt-40 pb-40 text-center">
@@ -40,7 +44,7 @@ export default function MotionIndex() {
           <EnterLines
             className="mt-6 text-[clamp(2.5rem,6vw,4.75rem)] leading-[1] tracking-[-0.035em]"
             lines={[
-              <>105 recipes.</>,
+              <>110 recipes.</>,
               <span key="demos" className="serif">
                 {total} live demos.
               </span>,

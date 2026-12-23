@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Host_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./ai.module.css";
 import { Oriel } from "./oriel";
 
-export const metadata: Metadata = { title: "Oriel · Landing pages" };
+export const metadata = blockMetadata("pages", "ai");
 
 const grotesk = Host_Grotesk({ subsets: ["latin"], variable: "--font-oriel" });
 

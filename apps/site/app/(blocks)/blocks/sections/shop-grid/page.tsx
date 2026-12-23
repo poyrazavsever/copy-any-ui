@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Urbanist } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Shop } from "./shop";
 import s from "./shop-grid.module.css";
 
-export const metadata: Metadata = { title: "Chair catalogue" };
+export const metadata = blockMetadata("sections", "shop-grid");
 
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-shop-grid" });
 

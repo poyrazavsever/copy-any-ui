@@ -1,8 +1,9 @@
 import { Geist } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Flow } from "./flow";
 import s from "./workflow.module.css";
 
-export const metadata = { title: "Workflow · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "workflow");
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-workflow" });
 

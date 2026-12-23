@@ -1,5 +1,6 @@
 import { Bowlby_One, Bricolage_Grotesque } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./big-footer.module.css";
 import { Blaze } from "./blaze";
 import { Cat } from "./cat";
@@ -7,7 +8,7 @@ import { Cat } from "./cat";
 const display = Bowlby_One({ subsets: ["latin"], weight: "400" });
 const body = Bricolage_Grotesque({ subsets: ["latin"], weight: ["400", "500", "800"] });
 
-export const metadata = { title: "Big footer · Section blocks" };
+export const metadata = blockMetadata("sections", "big-footer");
 
 const theme = {
   "--sec-bg": "#ff6257",

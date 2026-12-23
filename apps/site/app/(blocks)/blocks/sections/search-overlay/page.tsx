@@ -1,12 +1,13 @@
 import { Albert_Sans } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Overview } from "./overview";
 import { Palette } from "./palette";
 import s from "./search-overlay.module.css";
 
 const sans = Albert_Sans({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
-export const metadata = { title: "Search overlay · Section blocks" };
+export const metadata = blockMetadata("sections", "search-overlay");
 
 const theme = {
   "--sec-bg": "#f5f5f3",

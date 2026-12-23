@@ -1,8 +1,9 @@
 import { Onest } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Mosaic, type Tile } from "./mosaic";
 import s from "./stats.module.css";
 
-export const metadata = { title: "Stats · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "stats");
 
 const sans = Onest({ subsets: ["latin"], variable: "--font-stats" });
 

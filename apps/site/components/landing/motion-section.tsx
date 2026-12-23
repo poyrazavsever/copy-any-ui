@@ -22,7 +22,7 @@ export function MotionSection() {
           </p>
           <RevealOnScroll>
             <h2 className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.1] tracking-[-0.025em]">
-              105 motion recipes.{" "}
+              110 motion recipes.{" "}
               <span className="text-white/45">
                 Your coding agent reads them, and they move at the pace your DESIGN.md sets:{" "}
                 <span className="serif text-white/80">calm, lively or springy.</span>

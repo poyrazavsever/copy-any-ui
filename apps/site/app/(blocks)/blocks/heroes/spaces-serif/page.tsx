@@ -1,8 +1,9 @@
 import { ArrowDownRight } from "lucide-react";
 import { Instrument_Serif, Inter_Tight } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./spaces-serif.module.css";
 
-export const metadata = { title: "Spaces serif · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "spaces-serif");
 
 const display = Instrument_Serif({
   subsets: ["latin"],

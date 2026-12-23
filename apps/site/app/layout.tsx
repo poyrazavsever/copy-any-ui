@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { embedScript, themeScript } from "@/lib/head-scripts";
+import { pageMetadata, SITE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/seo";
 
 import "./globals.css";
 import "./designs.generated.css";
@@ -14,39 +15,47 @@ const serif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-const title = "drapeui: drape any design over your shadcn/ui app";
-const description =
-  "Apply a DESIGN.md to your shadcn/ui + Tailwind v4 app in one command: colours for light and dark mode with contrast you can count on, radius, motion and fonts.";
+const home = pageMetadata({
+  title: "drapeui",
+  description: SITE_DESCRIPTION,
+  path: "/",
+  image: "home",
+  imageAlt: "drapeui: drape any design over your shadcn/ui app",
+});
 
+/** What a page gets when it sets nothing itself. Canonical links are per page, so none is set here. */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://drapeui.com"),
-  title: { default: title, template: "%s · drapeui" },
-  description,
-  applicationName: "drapeui",
-  keywords: ["DESIGN.md", "shadcn/ui", "Tailwind CSS", "theme", "design tokens", "design system"],
-  icons: { icon: "/brand/icon.svg", apple: "/brand/icon-512.png" },
-  openGraph: {
-    type: "website",
-    url: "https://drapeui.com",
-    siteName: "drapeui",
-    title,
-    description,
-    images: [
-      {
-        url: "/before-after.png",
-        width: 1440,
-        height: 900,
-        alt: "A shadcn/ui app before and after drapeui",
-      },
+  metadataBase: new URL(SITE),
+  title: { default: SITE_TITLE, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  formatDetection: { telephone: false, email: false, address: false },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/brand/icon.svg", type: "image/svg+xml", sizes: "any" },
     ],
+    apple: { url: "/brand/apple-touch-icon.png", sizes: "180x180" },
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/before-after.png"] },
+  openGraph: { ...home.openGraph, title: SITE_TITLE },
+  twitter: { ...home.twitter, title: SITE_TITLE },
+  // Set these in the hosting settings to prove the site is ours in Search Console and Bing.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1226" },
+    { media: "(prefers-color-scheme: dark)", color: "#02050c" },
   ],
 };
 

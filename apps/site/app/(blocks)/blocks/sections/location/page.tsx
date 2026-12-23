@@ -1,8 +1,9 @@
 import { Fira_Sans, Geist_Mono } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./location.module.css";
 import { TrailMap } from "./trail-map";
 
-export const metadata = { title: "Location section · drapeui" };
+export const metadata = blockMetadata("sections", "location");
 
 const display = Fira_Sans({
   subsets: ["latin"],

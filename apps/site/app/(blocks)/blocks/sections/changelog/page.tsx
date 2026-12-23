@@ -1,11 +1,12 @@
 import { Host_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./changelog.module.css";
 import { Steps } from "./steps";
 
 const face = Host_Grotesk({ subsets: ["latin"] });
 
-export const metadata = { title: "Step roadmap · Section blocks" };
+export const metadata = blockMetadata("sections", "changelog");
 
 const theme = {
   "--sec-bg": "#121113",

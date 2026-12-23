@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { Host_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./charity.module.css";
 import { Give } from "./give";
 import { Header } from "./header";
@@ -9,7 +9,7 @@ import { Opening } from "./opening";
 import { Report } from "./report";
 import { Villages } from "./villages";
 
-export const metadata: Metadata = { title: "Wellmend · Landing pages" };
+export const metadata = blockMetadata("pages", "charity");
 
 const grotesk = Host_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"] });
 

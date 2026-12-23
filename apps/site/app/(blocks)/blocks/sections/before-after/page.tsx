@@ -1,12 +1,13 @@
 import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./before-after.module.css";
 import { type Row, Versus } from "./versus";
 
 const display = Barlow_Semi_Condensed({ subsets: ["latin"], weight: ["600", "700"] });
 const body = Barlow({ subsets: ["latin"], weight: ["400", "500"] });
 
-export const metadata = { title: "Versus · Section blocks" };
+export const metadata = blockMetadata("sections", "before-after");
 
 const theme = {
   "--sec-bg": "#0b0908",

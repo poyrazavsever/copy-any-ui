@@ -1,8 +1,9 @@
 import { Schibsted_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./community.module.css";
 import { Orbit } from "./orbit";
 
-export const metadata = { title: "Community · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "community");
 
 const grotesk = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-community" });
 

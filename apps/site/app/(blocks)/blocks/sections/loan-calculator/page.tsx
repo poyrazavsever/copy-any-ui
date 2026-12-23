@@ -1,9 +1,10 @@
 import { Onest, Source_Serif_4 } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Calculator } from "./calculator";
 import s from "./loan-calculator.module.css";
 import { Mark } from "./mark";
 
-export const metadata = { title: "Loan calculator · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "loan-calculator");
 
 const sans = Onest({ subsets: ["latin"], variable: "--font-loan" });
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-loan-serif" });

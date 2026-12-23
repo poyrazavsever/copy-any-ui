@@ -1,11 +1,12 @@
 import { Host_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { FloatingGallery, type Photo } from "./floating-gallery";
 import s from "./gallery.module.css";
 
 const grotesk = Host_Grotesk({ subsets: ["latin"], weight: ["400", "500"] });
 
-export const metadata = { title: "Floating gallery · Section blocks" };
+export const metadata = blockMetadata("sections", "gallery");
 
 const theme = {
   "--sec-bg": "#fbfaf7",

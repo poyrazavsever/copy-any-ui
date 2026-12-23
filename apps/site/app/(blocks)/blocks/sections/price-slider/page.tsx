@@ -1,8 +1,9 @@
 import { Mona_Sans } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { type Band, Calculator } from "./calculator";
 import s from "./price-slider.module.css";
 
-export const metadata = { title: "Price slider · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "price-slider");
 
 const sans = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-price-slider" });
 

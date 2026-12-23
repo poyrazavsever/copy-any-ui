@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyCommand } from "@/components/copy-command";
 import { Callout, Doc, H2 } from "@/components/docs/doc";
+import { docMetadata } from "@/lib/doc-seo";
 
-export const metadata: Metadata = { title: "Introduction" };
+export const metadata = docMetadata("/docs/introduction");
 
 export default function Page() {
   return (

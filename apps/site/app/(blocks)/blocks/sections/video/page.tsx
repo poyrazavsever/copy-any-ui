@@ -1,11 +1,12 @@
 import { Bricolage_Grotesque } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { type Film, FilmOrbit } from "./film-orbit";
 import s from "./video.module.css";
 
 const grotesk = Bricolage_Grotesque({ subsets: ["latin"], weight: ["400", "500", "800"] });
 
-export const metadata = { title: "Film orbit · Section blocks" };
+export const metadata = blockMetadata("sections", "video");
 
 const theme = {
   "--sec-bg": "#070606",

@@ -1,12 +1,13 @@
 import { Albert_Sans, Yellowtail } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { CapStudio } from "./cap-studio";
 import s from "./configurator.module.css";
 
 const face = Albert_Sans({ subsets: ["latin"], weight: ["500", "600", "700"] });
 const script = Yellowtail({ subsets: ["latin"], weight: "400" });
 
-export const metadata = { title: "Configurator · Section blocks" };
+export const metadata = blockMetadata("sections", "configurator");
 
 const theme = {
   "--sec-bg": "#ffffff",

@@ -1,8 +1,9 @@
 import { Jost } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { FlipBoard } from "./flip-board";
 import s from "./impact.module.css";
 
-export const metadata = { title: "Impact · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "impact");
 
 const jost = Jost({ subsets: ["latin"], variable: "--font-impact" });
 

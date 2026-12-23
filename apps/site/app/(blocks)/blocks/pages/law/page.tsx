@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { Source_Serif_4 } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Fees } from "./fees";
 import { FirstHour } from "./first-hour";
 import { Header } from "./header";
@@ -9,7 +9,7 @@ import s from "./law.module.css";
 import { Letter } from "./letter";
 import { Sorter } from "./sorter";
 
-export const metadata: Metadata = { title: "Hollis & Marsh · Landing pages" };
+export const metadata = blockMetadata("pages", "law");
 
 const serif = Source_Serif_4({ subsets: ["latin"], axes: ["opsz"] });
 

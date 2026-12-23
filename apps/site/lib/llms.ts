@@ -1,0 +1,108 @@
+import type { BlockKind } from "./block-title";
+import { designs, NPM, REPO } from "./designs";
+import { DOC_GROUPS } from "./docs-nav";
+import { blocks, SITE, SITE_DESCRIPTION } from "./seo";
+
+const link = (name: string, path: string, about: string) => `- [${name}](${SITE}${path}): ${about}`;
+
+const blockList = (kind: BlockKind) =>
+  blocks.filter((b) => b.kind === kind).map((b) => link(b.title, b.path, b.about));
+
+const count = (kind: BlockKind) => blocks.filter((b) => b.kind === kind).length;
+
+const intro = [
+  "# drapeui",
+  "",
+  `> ${SITE_DESCRIPTION}`,
+  "",
+  "drapeui is a free, MIT licensed command line tool and gallery. It needs a shadcn/ui project with a components.json, Tailwind CSS v4 and Node.js 22 or newer.",
+  "",
+  "- Apply a gallery theme: `npx drapeui apply harbor`",
+  "- Apply your own file or a link: `npx drapeui apply ./DESIGN.md`",
+  "- Look first, change nothing: `npx drapeui apply harbor --dry-run`",
+  "- Go back: `npx drapeui undo`",
+  "",
+  "It writes one marked block into the project's stylesheet and leaves component files alone.",
+  "The blocks (landing pages, hero sections and sections) are live examples whose React source is in the repository. The CLI applies themes; it does not install blocks.",
+];
+
+const docs = DOC_GROUPS.flatMap((g) => g.pages).map((p) => link(p.title, p.href, p.search));
+
+/** /llms.txt: what drapeui is and where to read more, for AI assistants. See llmstxt.org. */
+export function llmsIndex() {
+  return [
+    ...intro,
+    "",
+    "## Docs",
+    "",
+    ...docs,
+    "",
+    "## Gallery",
+    "",
+    link(
+      "Designs",
+      "/designs",
+      `${count("pages")} landing pages, ${count("heroes")} hero sections, ${count("sections")} sections and ${designs.length} themes, all live`,
+    ),
+    link("Motion", "/motion", "110 motion recipes, with over 250 live demos in 20 topics"),
+    "",
+    "## Project",
+    "",
+    `- [GitHub](${REPO}): source code, issues and Agent Skills for coding agents`,
+    `- [npm](${NPM}): the drapeui package`,
+    "",
+    "## Optional",
+    "",
+    link(
+      "Everything in one file",
+      "/llms-full.txt",
+      "the full README, every block and every theme with a description",
+    ),
+    "",
+  ].join("\n");
+}
+
+/** /llms-full.txt: the README, every block, every theme and every motion topic in one file. */
+export function llmsFull(readme: string, motion: { name: string; key: string; count: number }[]) {
+  // The README opens with badges and pictures in HTML; the text starts after them.
+  const text = readme
+    .slice(readme.indexOf("Found a design"))
+    .replace(/<[^>]+>/g, "")
+    .replace(/^#/gm, "##")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return [
+    ...intro,
+    "",
+    "## README",
+    "",
+    text,
+    "",
+    "## Docs",
+    "",
+    ...docs,
+    "",
+    "## Landing pages",
+    "",
+    ...blockList("pages"),
+    "",
+    "## Hero sections",
+    "",
+    ...blockList("heroes"),
+    "",
+    "## Sections",
+    "",
+    ...blockList("sections"),
+    "",
+    "## Themes",
+    "",
+    "Apply any of them with `npx drapeui apply <name>`.",
+    "",
+    ...designs.map((d) => link(d.name, `/designs/${d.name}`, d.description)),
+    "",
+    "## Motion topics",
+    "",
+    ...motion.map((t) => link(t.name, `/motion/${t.key}`, `${t.count} live demos`)),
+    "",
+  ].join("\n");
+}

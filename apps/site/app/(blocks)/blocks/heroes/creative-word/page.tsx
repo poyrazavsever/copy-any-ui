@@ -1,6 +1,7 @@
 import { ArrowRight, Menu } from "lucide-react";
 import { Inter } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import styles from "./hero.module.css";
 
 // Inter is the closest free match to the reference's neutral grotesk (headline, giant word and nav).
@@ -10,7 +11,7 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-export const metadata = { title: "Creative word · Hero blocks" };
+export const metadata = blockMetadata("heroes", "creative-word");
 
 const theme = {
   "--hero-bg": "#ffffff",

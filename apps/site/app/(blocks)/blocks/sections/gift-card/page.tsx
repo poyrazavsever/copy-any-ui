@@ -1,5 +1,6 @@
 import { Crimson_Pro } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./gift-card.module.css";
 import { GiftForm } from "./gift-form";
 
@@ -9,7 +10,7 @@ const face = Crimson_Pro({
   style: ["normal", "italic"],
 });
 
-export const metadata = { title: "Gift card · Section blocks" };
+export const metadata = blockMetadata("sections", "gift-card");
 
 const theme = {
   "--sec-bg": "#f3dfe0",

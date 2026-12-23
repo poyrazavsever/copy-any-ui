@@ -1,8 +1,9 @@
 import { Flower2, Heart, Leaf } from "lucide-react";
 import { Figtree, Newsreader } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import styles from "./bloom.module.css";
 
-export const metadata = { title: "Bloom landscape · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "bloom-landscape");
 
 const display = Newsreader({
   subsets: ["latin"],

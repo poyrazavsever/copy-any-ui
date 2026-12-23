@@ -1,12 +1,13 @@
 import { Figtree, Gabarito } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./newsletter.module.css";
 import { Zoomies } from "./zoomies";
 
 const display = Gabarito({ subsets: ["latin"], weight: ["700", "900"] });
 const body = Figtree({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
-export const metadata = { title: "Newsletter · Section blocks" };
+export const metadata = blockMetadata("sections", "newsletter");
 
 const theme = {
   "--sec-bg": "#f5f0e5",

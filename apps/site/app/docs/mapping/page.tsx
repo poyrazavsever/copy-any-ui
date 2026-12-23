@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Doc, H2, Table } from "@/components/docs/doc";
+import { docMetadata } from "@/lib/doc-seo";
 
-export const metadata: Metadata = { title: "What gets mapped" };
+export const metadata = docMetadata("/docs/mapping");
 
 export default function Page() {
   return (

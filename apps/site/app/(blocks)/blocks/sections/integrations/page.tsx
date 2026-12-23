@@ -1,12 +1,13 @@
 import { Jost, Newsreader } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { AppShelf } from "./app-shelf";
 import s from "./integrations.module.css";
 
 const display = Newsreader({ subsets: ["latin"], weight: "variable", axes: ["opsz"] });
 const body = Jost({ subsets: ["latin"], weight: ["400", "500"] });
 
-export const metadata = { title: "App shelf · Section blocks" };
+export const metadata = blockMetadata("sections", "integrations");
 
 const theme = {
   "--sec-bg": "#050506",

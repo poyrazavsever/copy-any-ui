@@ -1,9 +1,10 @@
 import { Hanken_Grotesk, Poppins } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./careers.module.css";
 import { FoldedPaper } from "./folded-paper";
 import { Roles } from "./roles";
 
-export const metadata = { title: "Careers section · drapeui" };
+export const metadata = blockMetadata("sections", "careers");
 
 const display = Poppins({ subsets: ["latin"], weight: "500", variable: "--font-careers-display" });
 const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-careers-body" });

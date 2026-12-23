@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { Geologica } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Build } from "./build";
 import s from "./devtool.module.css";
 import { Hiss } from "./hiss";
@@ -8,7 +8,7 @@ import { Nav } from "./nav";
 import { PixelText } from "./pixel-text";
 import { Shelf } from "./shelf";
 
-export const metadata: Metadata = { title: "Octet · Landing pages" };
+export const metadata = blockMetadata("pages", "devtool");
 
 const sans = Geologica({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-octet" });
 

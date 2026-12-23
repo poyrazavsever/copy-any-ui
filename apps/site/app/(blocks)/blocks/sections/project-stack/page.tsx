@@ -1,11 +1,12 @@
 import { Manrope } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { PosterRoom } from "./poster-room";
 import s from "./project-stack.module.css";
 
 const sans = Manrope({ subsets: ["latin"], weight: ["300", "500", "800"] });
 
-export const metadata = { title: "Project stack · Section blocks" };
+export const metadata = blockMetadata("sections", "project-stack");
 
 const theme = {
   "--sec-bg": "#f3f1ea",

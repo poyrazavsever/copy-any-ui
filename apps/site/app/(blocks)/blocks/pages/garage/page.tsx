@@ -1,7 +1,7 @@
 import { ArrowDown } from "lucide-react";
-import type { Metadata } from "next";
 import { Instrument_Sans, Oswald } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { CallForm } from "./call-form";
 import s from "./garage.module.css";
 import { Header } from "./nav";
@@ -17,7 +17,7 @@ import { Bite, Slope, Tab } from "./shapes";
 const display = Oswald({ subsets: ["latin"], weight: ["400", "500", "600"] });
 const body = Instrument_Sans({ subsets: ["latin"] });
 
-export const metadata: Metadata = { title: "Kerbline · Landing pages" };
+export const metadata = blockMetadata("pages", "garage");
 
 const theme = {
   "--page-bg": "#ffffff",

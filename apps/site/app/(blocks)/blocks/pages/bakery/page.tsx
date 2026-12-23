@@ -1,5 +1,6 @@
 import { Bodoni_Moda, Lato, Pinyon_Script } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./bakery.module.css";
 import { BoxProvider } from "./box-context";
 import { Collect } from "./collect";
@@ -12,7 +13,7 @@ const display = Bodoni_Moda({ subsets: ["latin"], weight: ["400", "700"] });
 const script = Pinyon_Script({ subsets: ["latin"], weight: "400" });
 const body = Lato({ subsets: ["latin"], weight: ["400", "700"] });
 
-export const metadata = { title: "Twenty Seven · Landing pages" };
+export const metadata = blockMetadata("pages", "bakery");
 
 const theme = {
   "--page-bg": "#fdf5e7",

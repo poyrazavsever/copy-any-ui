@@ -1,9 +1,10 @@
 import { Hammer, Ruler, Truck } from "lucide-react";
 import { Instrument_Sans } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Journey, type Step } from "./journey";
 import s from "./steps.module.css";
 
-export const metadata = { title: "Steps · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "steps");
 
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-steps" });
 

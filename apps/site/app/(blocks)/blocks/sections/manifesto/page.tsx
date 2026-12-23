@@ -1,9 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 import { Host_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./manifesto.module.css";
 import { type Piece, Statement } from "./statement";
 
-export const metadata = { title: "Lit manifesto · drapeui" };
+export const metadata = blockMetadata("sections", "manifesto");
 
 const grotesk = Host_Grotesk({ subsets: ["latin"], variable: "--font-manifesto" });
 

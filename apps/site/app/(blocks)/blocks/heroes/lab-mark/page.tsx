@@ -1,13 +1,14 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Inter, Oswald, Ubuntu } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./lab-mark.module.css";
 
 const display = Ubuntu({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-display" });
 const numeral = Oswald({ subsets: ["latin"], weight: "700", variable: "--font-numeral" });
 const body = Inter({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-body" });
 
-export const metadata = { title: "Lab mark · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "lab-mark");
 
 // AI-generated figure (no real person), shot on a white backdrop so a multiply blend lets it
 // sit on both the page and the grey block without a cut-out file.

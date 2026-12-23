@@ -1,11 +1,12 @@
 import { Host_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./bento.module.css";
 import { BentoTiles } from "./bento-tiles";
 
 const body = Host_Grotesk({ subsets: ["latin"], weight: ["300", "400", "500"] });
 
-export const metadata = { title: "Bento · Section blocks" };
+export const metadata = blockMetadata("sections", "bento");
 
 const theme = {
   "--sec-bg": "#ffffff",

@@ -1,8 +1,9 @@
 import { Archivo, Sora } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { type Chapter, Dial } from "./dial";
 import s from "./timeline.module.css";
 
-export const metadata = { title: "Year dial · drapeui" };
+export const metadata = blockMetadata("sections", "timeline");
 
 // Sora light is wide and open, which is what the huge numerals need. Archivo can go wide for the small text.
 const display = Sora({ subsets: ["latin"], variable: "--font-timeline-display" });

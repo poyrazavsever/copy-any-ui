@@ -1,12 +1,13 @@
 import { Rethink_Sans } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Nav } from "./nav";
 import s from "./not-found.module.css";
 import { Wall } from "./wall";
 
 const sans = Rethink_Sans({ subsets: ["latin"], weight: ["500", "700"] });
 
-export const metadata = { title: "Not found · Section blocks" };
+export const metadata = blockMetadata("sections", "not-found");
 
 const theme = {
   "--sec-bg": "#f7f6f2",

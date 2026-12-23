@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Host_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { CaseRow } from "./case-row";
 import s from "./case-study.module.css";
 
-export const metadata: Metadata = { title: "Case study cards" };
+export const metadata = blockMetadata("sections", "case-study");
 
 const grotesk = Host_Grotesk({ subsets: ["latin"], variable: "--font-case-study" });
 

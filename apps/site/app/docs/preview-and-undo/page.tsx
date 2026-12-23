@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { CopyCommand } from "@/components/copy-command";
 import { Code, Doc, H2 } from "@/components/docs/doc";
+import { docMetadata } from "@/lib/doc-seo";
 
-export const metadata: Metadata = { title: "Preview and undo" };
+export const metadata = docMetadata("/docs/preview-and-undo");
 
 export default function Page() {
   return (

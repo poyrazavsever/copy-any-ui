@@ -1,11 +1,12 @@
 import { Schibsted_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./footer.module.css";
 import { Meadow } from "./meadow";
 
 const display = Schibsted_Grotesk({ subsets: ["latin"], weight: ["400", "500", "700"] });
 
-export const metadata = { title: "Footer · Section blocks" };
+export const metadata = blockMetadata("sections", "footer");
 
 const theme = {
   "--sec-bg": "#f3f5f4",

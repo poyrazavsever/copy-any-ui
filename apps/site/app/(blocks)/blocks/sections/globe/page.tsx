@@ -1,11 +1,12 @@
 import { Hanken_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Globe } from "./globe";
 import s from "./globe.module.css";
 
 const face = Hanken_Grotesk({ subsets: ["latin"] });
 
-export const metadata = { title: "Dotted globe · Section blocks" };
+export const metadata = blockMetadata("sections", "globe");
 
 const theme = {
   "--sec-bg": "#11100f",

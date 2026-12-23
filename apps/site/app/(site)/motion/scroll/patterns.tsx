@@ -231,6 +231,7 @@ export const PATTERNS: LabPattern[] = [
     bare: true,
     render: () => (
       <div className="relative">
+        <h1 className="sr-only">Shrinking header</h1>
         <ShrinkingHeader>
           <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
             <span className="font-heading font-bold">Acme</span>
@@ -488,7 +489,11 @@ export const PATTERNS: LabPattern[] = [
       <SnapSections>
         {["Hello", "Features", "Pricing", "Contact"].map((t, i) => (
           <section key={t} className={`grid place-items-center ${i % 2 ? "bg-muted" : ""}`}>
-            <h2 className="font-heading text-5xl font-bold">{t}</h2>
+            {i ? (
+              <h2 className="font-heading text-5xl font-bold">{t}</h2>
+            ) : (
+              <h1 className="font-heading text-5xl font-bold">{t}</h1>
+            )}
           </section>
         ))}
       </SnapSections>

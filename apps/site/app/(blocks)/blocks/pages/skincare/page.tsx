@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { Elsie, Raleway } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Bag } from "./bag";
 import { Cream } from "./cream";
 import { Jar } from "./jar";
@@ -8,7 +8,7 @@ import s from "./skincare.module.css";
 
 // Jars and bottles are our own renders (a small SDF path tracer); the hero cream is a live WebGL surface.
 
-export const metadata: Metadata = { title: "Largo · Landing pages" };
+export const metadata = blockMetadata("pages", "skincare");
 
 const display = Elsie({ subsets: ["latin"], weight: "400", variable: "--font-largo-display" });
 const body = Raleway({ subsets: ["latin"], variable: "--font-largo-body" });

@@ -1,7 +1,8 @@
 import { Anton, Inter } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import styles from "./profile.module.css";
 
-export const metadata = { title: "Profile letters · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "profile-letters");
 
 const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-profile-display" });
 const body = Inter({

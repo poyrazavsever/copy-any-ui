@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { Caveat_Brush, Mulish, Poppins } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./course.module.css";
 import { School } from "./school";
 
-export const metadata: Metadata = { title: "Penknife · Landing pages" };
+export const metadata = blockMetadata("pages", "course");
 
 const display = Poppins({ subsets: ["latin"], weight: ["500", "600", "700"] });
 const body = Mulish({ subsets: ["latin"] });

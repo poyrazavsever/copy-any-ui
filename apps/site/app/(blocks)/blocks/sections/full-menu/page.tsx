@@ -1,12 +1,13 @@
 import { Fira_Sans_Extra_Condensed, Spline_Sans_Mono } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { FullMenu } from "./full-menu";
 import s from "./full-menu.module.css";
 
 const display = Fira_Sans_Extra_Condensed({ subsets: ["latin"], weight: "800" });
 const body = Spline_Sans_Mono({ subsets: ["latin"], weight: ["400", "500"] });
 
-export const metadata = { title: "Full menu · Section blocks" };
+export const metadata = blockMetadata("sections", "full-menu");
 
 const theme = {
   "--sec-bg": "#fafaf8",

@@ -1,8 +1,9 @@
 import { EB_Garamond, Mrs_Saint_Delafield } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./founder-letter.module.css";
 import { Letter } from "./letter";
 
-export const metadata = { title: "Founder letter · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "founder-letter");
 
 const serif = EB_Garamond({ subsets: ["latin"], variable: "--font-letter-serif" });
 const hand = Mrs_Saint_Delafield({

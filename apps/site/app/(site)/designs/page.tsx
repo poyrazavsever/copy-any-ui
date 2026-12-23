@@ -1,8 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { BlockCard, PageCard } from "@/components/block-card";
 import { DesignCard } from "@/components/design-card";
+import { JsonLd } from "@/components/json-ld";
 import { CommandButton } from "@/components/landing/command-button";
 import { PixelField } from "@/components/landing/pixel-field";
 import { EnterLines } from "@/components/motion/enter-lines";
@@ -12,12 +12,14 @@ import { designs, REPO } from "@/lib/designs";
 import { heroes } from "@/lib/heroes";
 import { landingPages } from "@/lib/landing-pages";
 import { sectionGroups, sections } from "@/lib/sections";
+import { blocks, breadcrumbLd, itemListLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Designs",
-  description:
-    "Whole landing pages, hero sections and website sections, each with its own motion, plus DESIGN.md themes for shadcn/ui you can apply in one command.",
-};
+export const metadata = pageMetadata({
+  title: "Website blocks, landing pages and shadcn/ui themes",
+  description: `${landingPages.length} landing pages, ${heroes.length} hero sections, ${sections.length} website sections and ${designs.length} DESIGN.md themes for shadcn/ui. Every block is live, with one motion of its own.`,
+  path: "/designs",
+  image: "designs",
+});
 
 const topics = [
   {
@@ -69,6 +71,9 @@ function Topic({ at, aside, children }: { at: number; aside?: ReactNode; childre
 export default function DesignsPage() {
   return (
     <div className="dark bg-[var(--ink)] text-white">
+      <JsonLd
+        graph={[breadcrumbLd([["Designs", "/designs"]]), itemListLd("Website blocks", blocks)]}
+      />
       <section className="relative isolate -mt-14 overflow-hidden">
         <PixelField className="opacity-70" />
         <div className="relative mx-auto max-w-4xl px-5 pt-40 pb-36 text-center">

@@ -1,6 +1,7 @@
 import { ArrowRight, Phone } from "lucide-react";
 import { Manrope } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Asks } from "./asks";
 import { HeroDog } from "./hero-dog";
 import { Logo, Nav } from "./nav";
@@ -11,7 +12,7 @@ import { AskFor, VisitForm } from "./visit-form";
 
 const face = Manrope({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
-export const metadata = { title: "Heel & Hay · Landing pages" };
+export const metadata = blockMetadata("pages", "vet");
 
 const theme = {
   "--page-bg": "#ffffff",

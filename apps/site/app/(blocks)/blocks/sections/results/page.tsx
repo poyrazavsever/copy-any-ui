@@ -1,8 +1,9 @@
 import { Libre_Franklin } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { type Client, Pour } from "./pour";
 import s from "./results.module.css";
 
-export const metadata = { title: "Results · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "results");
 
 const franklin = Libre_Franklin({ subsets: ["latin"], variable: "--font-results" });
 

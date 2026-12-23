@@ -1,8 +1,9 @@
 import { Abril_Fatface, Cormorant, Hanken_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./about-split.module.css";
 import { Bands } from "./bands";
 
-export const metadata = { title: "About split · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "about-split");
 
 const serif = Cormorant({
   subsets: ["latin"],

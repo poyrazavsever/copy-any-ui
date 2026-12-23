@@ -1,28 +1,27 @@
 import type { MetadataRoute } from "next";
 import { designs } from "@/lib/designs";
 import { DOC_PAGES } from "@/lib/docs-nav";
-import { heroes } from "@/lib/heroes";
-import { landingPages } from "@/lib/landing-pages";
-import { sections } from "@/lib/sections";
+import { blocks, SITE } from "@/lib/seo";
 import { TOPICS } from "./(site)/motion/topics";
-
-const base = "https://drapeui.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: base, priority: 1 },
-    { url: `${base}/designs`, priority: 0.9 },
-    { url: `${base}/motion`, priority: 0.9 },
-    { url: `${base}/docs`, priority: 0.8 },
-    ...DOC_PAGES.map((p) => ({ url: `${base}${p.href}`, priority: 0.7 })),
-    ...designs.map((d) => ({ url: `${base}/designs/${d.name}`, priority: 0.7 })),
-    ...landingPages.map((p) => ({ url: `${base}/blocks/pages/${p.slug}`, priority: 0.6 })),
-    ...heroes.map((h) => ({ url: `${base}/blocks/heroes/${h.slug}`, priority: 0.6 })),
-    ...sections.map((s) => ({ url: `${base}/blocks/sections/${s.slug}`, priority: 0.6 })),
-    ...TOPICS.flatMap((t) =>
-      t.items
-        .filter((i) => !i.anti)
-        .map((i) => ({ url: `${base}/motion/${t.key}/${i.slug}`, priority: 0.5 })),
-    ),
+    { url: SITE, images: [`${SITE}/og/home.jpg`] },
+    { url: `${SITE}/designs`, images: [`${SITE}/og/designs.jpg`] },
+    { url: `${SITE}/motion`, images: [`${SITE}/og/motion.jpg`] },
+    { url: `${SITE}/docs` },
+    ...DOC_PAGES.map((p) => ({ url: `${SITE}${p.href}` })),
+    ...blocks.map((b) => ({
+      url: `${SITE}${b.path}`,
+      images: [`${SITE}/og/${b.kind}/${b.slug}.jpg`],
+    })),
+    ...designs.map((d) => ({
+      url: `${SITE}/designs/${d.name}`,
+      images: [`${SITE}/og/themes/${d.name}.jpg`],
+    })),
+    ...TOPICS.flatMap((t) => [
+      { url: `${SITE}/motion/${t.key}` },
+      ...t.items.filter((i) => !i.anti).map((i) => ({ url: `${SITE}/motion/${t.key}/${i.slug}` })),
+    ]),
   ];
 }

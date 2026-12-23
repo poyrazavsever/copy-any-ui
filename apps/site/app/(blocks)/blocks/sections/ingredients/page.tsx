@@ -1,11 +1,12 @@
 import { Schibsted_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { FlavourSwitch } from "./flavour-switch";
 import s from "./ingredients.module.css";
 
 const face = Schibsted_Grotesk({ subsets: ["latin"], weight: ["500", "700", "900"] });
 
-export const metadata = { title: "Ingredients · Section blocks" };
+export const metadata = blockMetadata("sections", "ingredients");
 
 const theme = {
   "--sec-bg": "#a30f2d",
