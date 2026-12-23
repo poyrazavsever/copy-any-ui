@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { BlockCard } from "@/components/block-card";
 import { DesignCard } from "@/components/design-card";
+import { HeroCard } from "@/components/hero-card";
 import { CommandButton } from "@/components/landing/command-button";
 import { PixelField } from "@/components/landing/pixel-field";
 import { EnterLines } from "@/components/motion/enter-lines";

@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { benchmarks } from "@/lib/benchmarks";
 import { designs } from "@/lib/designs";
 import { DOC_PAGES } from "@/lib/docs-nav";
 import { heroes } from "@/lib/heroes";
@@ -13,8 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, priority: 1 },
     { url: `${base}/designs`, priority: 0.9 },
     { url: `${base}/motion`, priority: 0.9 },
-    { url: `${base}/benchmarks`, priority: 0.8 },
-    ...benchmarks.map((b) => ({ url: `${base}/benchmarks/${b.slug}`, priority: 0.7 })),
     { url: `${base}/docs`, priority: 0.8 },
     ...DOC_PAGES.map((p) => ({ url: `${base}${p.href}`, priority: 0.7 })),
     ...designs.map((d) => ({ url: `${base}/designs/${d.name}`, priority: 0.7 })),
