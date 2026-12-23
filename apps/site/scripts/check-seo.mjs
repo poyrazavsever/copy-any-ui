@@ -87,7 +87,7 @@ async function check(url) {
   if (!/<h1[\s>]/.test(html)) report(path, "no h1");
 
   const ld = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)];
-  if (!ld.length && path !== "/docs") report(path, "no structured data");
+  if (!ld.length) report(path, "no structured data");
   for (const [, json] of ld) {
     try {
       const data = JSON.parse(json);

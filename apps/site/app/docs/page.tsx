@@ -17,8 +17,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { CopyCommand } from "@/components/copy-command";
 import { Cube, Gauge, Globe, IconGrid, Spring, Terminal } from "@/components/docs/line-art";
+import { JsonLd } from "@/components/json-ld";
 import { EnterLines } from "@/components/motion/enter-lines";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({
@@ -79,6 +80,7 @@ function Card({
 export default function DocsHome() {
   return (
     <div>
+      <JsonLd graph={[breadcrumbLd([["Docs", "/docs"]])]} />
       <section className="relative overflow-hidden border-b">
         <div
           aria-hidden
