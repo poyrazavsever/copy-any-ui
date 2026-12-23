@@ -1,0 +1,414 @@
+/* Shoppable room. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --sec-bg: #e9dcc8;
+  --sec-fg: #33241a;
+  --sec-muted: #75604f;
+  --sec-accent: #a4532a;
+  --sec-accent-fg: #fff6ea;
+  --sec-card: #fbf4ea;
+  --sec-dim: #1d120a;
+  --sec-lit: #fff3e2;
+
+  --font-display: var(--font-hotspots), system-ui, sans-serif;
+  --font-body: var(--font-hotspots), system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.view {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  container-type: size;
+  background: var(--sec-bg);
+  transition: background 0.7s ease;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* The photo at "cover" size. The camera moves this one box, so dots and cut-outs travel with it. */
+.stage {
+  --shrink: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max(100cqw + 3px, 150.4cqh);
+  aspect-ratio: 4800 / 3199;
+  transform-origin: 0 0;
+  transform: translate(calc(50cqw - 50%), calc(50cqh - 50%));
+}
+
+.view[data-active] {
+  background: color-mix(in srgb, var(--sec-bg), var(--sec-dim) 66%);
+}
+
+.photo,
+.dim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dim {
+  background: var(--sec-dim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.view[data-active] .dim {
+  opacity: 0.66;
+  pointer-events: auto;
+}
+
+.cut {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.cut[data-on] {
+  opacity: 1;
+}
+
+/* ---------- dots ---------- */
+
+.dot {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transform: scale(var(--shrink));
+}
+
+.dot::before,
+.dot::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  transition:
+    transform 0.45s var(--ease),
+    opacity 0.4s ease;
+}
+
+.dot::before {
+  inset: 11px;
+  background: color-mix(in srgb, var(--sec-lit) 38%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sec-lit) 75%, transparent);
+}
+
+.dot::after {
+  inset: 18px;
+  background: var(--sec-lit);
+  box-shadow: 0 1px 6px color-mix(in srgb, var(--sec-dim) 45%, transparent);
+}
+
+.dot:hover::before {
+  transform: scale(1.35);
+}
+
+.view[data-active] .dot:not([aria-pressed="true"]) {
+  opacity: 0.55;
+}
+
+.dot[aria-pressed="true"]::before {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.root button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.dot:focus-visible {
+  color: var(--sec-lit);
+}
+
+/* ---------- words ---------- */
+
+.head {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 4.4vh, 44px) clamp(20px, 3.4vw, 56px);
+  pointer-events: none;
+}
+
+.head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.9vw, 60px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+  transition:
+    opacity 0.4s ease,
+    transform 0.8s var(--ease);
+}
+
+.view[data-active] .head h2 {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.basket {
+  margin: 0;
+  font-size: 17px;
+  white-space: nowrap;
+  transition: color 0.6s ease;
+}
+
+.basket strong {
+  margin-left: 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.view[data-active] :is(.basket, .walk) {
+  color: var(--sec-lit);
+}
+
+/* ---------- card and its line ---------- */
+
+.wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.view[data-active] .wire {
+  opacity: 1;
+}
+
+.wire path {
+  fill: none;
+  stroke: var(--sec-lit);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  animation: draw 0.55s 0.3s var(--ease) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.card {
+  position: absolute;
+  box-sizing: border-box;
+  width: 292px;
+  visibility: hidden;
+}
+
+.view[data-active] .card {
+  visibility: visible;
+}
+
+.cardIn {
+  position: relative;
+  padding: 22px;
+  border-radius: 6px;
+  background: var(--sec-card);
+  animation: arrive 0.6s 0.55s var(--ease) both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+.card h3 {
+  margin: 0 36px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.card p {
+  margin: 8px 0 0;
+  color: var(--sec-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.buy button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 108px;
+  height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.buy button:hover {
+  background: color-mix(in srgb, var(--sec-accent), var(--sec-fg) 22%);
+}
+
+.buy button[aria-pressed="true"] {
+  background: var(--sec-fg);
+}
+
+.buy button:focus-visible {
+  outline-color: var(--sec-fg);
+}
+
+.root svg:not(.wire) {
+  width: 17px;
+  height: 17px;
+}
+
+.close {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--sec-muted);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--sec-fg);
+}
+
+.walk {
+  position: absolute;
+  bottom: clamp(20px, 3.6vh, 36px);
+  left: clamp(16px, 3.4vw, 56px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  transition: color 0.6s ease;
+}
+
+.walk button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-card);
+  color: var(--sec-fg);
+  cursor: pointer;
+}
+
+.walk button:active svg {
+  transform: scale(0.85);
+}
+
+.walk span {
+  margin-left: 8px;
+}
+
+@media (max-width: 999px) {
+  /* The photo's foot can lift above the card, so it melts into the colour below. */
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 10.5%;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--sec-bg), var(--sec-dim) 66%) 8%,
+      transparent
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease;
+  }
+
+  .view[data-active] .stage::after {
+    opacity: 1;
+  }
+
+  .head {
+    align-items: flex-start;
+  }
+
+  .head h2 {
+    max-width: 8.4em;
+  }
+
+  .basket {
+    padding-top: 6px;
+    font-size: 16px;
+  }
+
+  .card {
+    right: 16px;
+    bottom: 88px;
+    left: 16px;
+    width: auto;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

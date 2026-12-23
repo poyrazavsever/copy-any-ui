@@ -1,0 +1,508 @@
+/*
+ * Bookshelf. A real 3D shelf: every book is a box with a spine, a cover, a back and pages, placed in
+ * scene units (--u). shelf.tsx moves them; the wall is a photo by Zeynep S. and the wood a photo by
+ * Nathan Dumlao, both from Unsplash.
+ */
+
+.root {
+  --sec-bg: #dba878;
+  --sec-fg: #2f1a0d;
+  --sec-muted: #5d3a21;
+  --sec-accent: #2f1a0d;
+  --sec-accent-fg: #fbe9d0;
+  --sec-wood: #5a3018;
+  --sec-wood-dark: #1d0e06;
+  --sec-paper: #f2e6cd;
+  --sec-paper-line: #cdb994;
+  --sec-shade: #1a0b03;
+  --sec-ink: #22201f;
+  --sec-ink-fg: #e8cf98;
+  --sec-moss: #2f4532;
+  --sec-moss-fg: #f1e3bf;
+  --sec-wine: #6b1a24;
+  --sec-wine-fg: #f6dcc0;
+  --sec-cream: #eadfc6;
+  --sec-cream-fg: #33241a;
+  --sec-rust: #b14a20;
+  --sec-rust-fg: #fdebd0;
+  --sec-ochre: #c9962e;
+  --sec-ochre-fg: #33200b;
+  --sec-blue: #1f3557;
+  --sec-blue-fg: #eddfbd;
+  --font-display: var(--font-shelf-display), serif;
+  --font-body: var(--font-shelf-body), sans-serif;
+
+  --u: clamp(0.62px, min(100vw / 1440, 100svh / 800), 1.7px);
+
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--sec-bg) url("/sections/sticky-story/wall.webp") 50% 0 / cover;
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.title {
+  position: absolute;
+  top: calc(100% - var(--u) * 786);
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(var(--u) * 124);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-align: center;
+  opacity: 0.92;
+}
+
+.title em {
+  font-weight: 400;
+}
+
+/* ---------- room ---------- */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.scene[data-ready] {
+  opacity: 1;
+}
+
+.room {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  perspective: calc(var(--u) * 1500);
+  perspective-origin: 50% calc(100% - var(--u) * 635);
+}
+
+.world {
+  position: absolute;
+  bottom: calc(var(--u) * 215);
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.plank,
+.lip,
+.under {
+  position: absolute;
+  left: calc(var(--u) * -1500);
+  width: calc(var(--u) * 3000);
+}
+
+.plank {
+  top: calc(var(--u) * -290);
+  height: calc(var(--u) * 580);
+  background:
+    linear-gradient(180deg, rgb(from var(--sec-shade) r g b / 0.62), transparent 34%),
+    linear-gradient(90deg, transparent 40%, rgb(from var(--sec-shade) r g b / 0.4)),
+    var(--sec-wood) url("/sections/sticky-story/wood.webp") 50% 50% / calc(var(--u) * 1500) 100%;
+  transform: rotateX(90deg);
+}
+
+.lip {
+  top: 0;
+  height: calc(var(--u) * 52);
+  background:
+    linear-gradient(
+      180deg,
+      rgb(from var(--sec-accent-fg) r g b / 0.3),
+      transparent 5%,
+      transparent 40%,
+      rgb(from var(--sec-shade) r g b / 0.6)
+    ),
+    var(--sec-wood) url("/sections/sticky-story/wood.webp") 50% 82% / calc(var(--u) * 1500) auto;
+  transform: translateZ(calc(var(--u) * 290));
+}
+
+.under {
+  top: calc(var(--u) * 50);
+  height: calc(var(--u) * 700);
+  background: linear-gradient(180deg, var(--sec-shade), var(--sec-wood-dark) 22%);
+  transform: translateZ(calc(var(--u) * 270));
+}
+
+/* ---------- books ---------- */
+
+.shadow {
+  position: absolute;
+  top: 0;
+  left: calc(var(--u) * var(--t) / -2);
+  width: calc(var(--u) * var(--t));
+  height: calc(var(--u) * var(--w));
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.shadow::before {
+  position: absolute;
+  inset: -4% -34% -4% -8%;
+  background: var(--sec-shade);
+  opacity: 0.72;
+  filter: blur(calc(var(--u) * 9));
+  content: "";
+}
+
+.book {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--u) * var(--t) / -2);
+  width: calc(var(--u) * var(--t));
+  height: calc(var(--u) * var(--h));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  pointer-events: auto;
+  font: inherit;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.book[data-cloth="ink"] {
+  --cloth: var(--sec-ink);
+  --ink: var(--sec-ink-fg);
+}
+
+.book[data-cloth="moss"] {
+  --cloth: var(--sec-moss);
+  --ink: var(--sec-moss-fg);
+}
+
+.book[data-cloth="wine"] {
+  --cloth: var(--sec-wine);
+  --ink: var(--sec-wine-fg);
+}
+
+.book[data-cloth="cream"] {
+  --cloth: var(--sec-cream);
+  --ink: var(--sec-cream-fg);
+}
+
+.book[data-cloth="rust"] {
+  --cloth: var(--sec-rust);
+  --ink: var(--sec-rust-fg);
+}
+
+.book[data-cloth="ochre"] {
+  --cloth: var(--sec-ochre);
+  --ink: var(--sec-ochre-fg);
+}
+
+.book[data-cloth="blue"] {
+  --cloth: var(--sec-blue);
+  --ink: var(--sec-blue-fg);
+}
+
+.spine,
+.cover,
+.back,
+.pages {
+  position: absolute;
+  top: 0;
+  background: var(--cloth);
+}
+
+.spine {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--u) * 22) 0;
+  writing-mode: vertical-rl;
+}
+
+.spine::after,
+.cover::after {
+  position: absolute;
+  inset: 0;
+  background: var(--sec-shade);
+  opacity: var(--spine-shade, 0);
+  content: "";
+}
+
+/* The rounded back of the spine. */
+.spine::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(from var(--sec-shade) r g b / 0.36),
+    transparent 26%,
+    rgb(from var(--sec-paper) r g b / 0.14) 46%,
+    transparent 70%,
+    rgb(from var(--sec-shade) r g b / 0.3)
+  );
+  content: "";
+}
+
+.cover {
+  left: 100%;
+  width: calc(var(--u) * var(--w));
+  height: 100%;
+  transform: rotateY(90deg);
+  transform-origin: 0 50%;
+}
+
+.cover::after {
+  opacity: var(--cover-shade, 0);
+}
+
+/* The hinge beside the spine. */
+.cover::before {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--u) * 7);
+  width: calc(var(--u) * 5);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(from var(--sec-shade) r g b / 0.28),
+    transparent
+  );
+  content: "";
+}
+
+.back {
+  left: 0;
+  width: calc(var(--u) * var(--w));
+  height: 100%;
+  filter: brightness(0.7);
+  transform: rotateY(90deg);
+  transform-origin: 0 50%;
+}
+
+.pages {
+  left: 0;
+  width: 100%;
+  height: calc(var(--u) * var(--w));
+  border: solid var(--cloth);
+  border-width: calc(var(--u) * 4) calc(var(--u) * 3) 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--sec-paper) 0 calc(var(--u) * 2.4),
+    var(--sec-paper-line) calc(var(--u) * 2.4) calc(var(--u) * 3.2)
+  );
+  transform: rotateX(-90deg);
+  transform-origin: 50% 0;
+}
+
+.frame {
+  position: absolute;
+  inset: calc(var(--u) * 13) calc(var(--u) * 13) calc(var(--u) * 13) calc(var(--u) * 21);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--u) * 30) calc(var(--u) * 14) calc(var(--u) * 20);
+  border: calc(var(--u) * 1) solid rgb(from var(--ink) r g b / 0.45);
+  text-align: center;
+}
+
+.mark {
+  width: calc(var(--u) * 82);
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.cover .name {
+  margin-top: calc(var(--u) * 30);
+  font-size: calc(var(--u) * 31);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.author {
+  font-size: calc(var(--u) * 11.5);
+  font-weight: 500;
+}
+
+.cover .author {
+  margin-top: auto;
+}
+
+.spine .name {
+  font-size: calc(var(--u) * 21);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.spine .author {
+  font-size: calc(var(--u) * 10);
+  white-space: nowrap;
+}
+
+.book:focus-visible .spine,
+.book:focus-visible .cover {
+  outline: 2px solid var(--sec-paper);
+  outline-offset: -4px;
+}
+
+/* ---------- note ---------- */
+
+.aside {
+  position: absolute;
+  bottom: calc(var(--u) * 316);
+  left: calc(50% + var(--u) * 148);
+  width: calc(var(--u) * 236);
+}
+
+.note {
+  animation: write 0.7s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(var(--u) * 27);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.meta {
+  margin: calc(var(--u) * 14) 0 0;
+  color: var(--sec-muted);
+  font-size: max(13px, var(--u) * 14);
+}
+
+.arrows {
+  display: flex;
+  gap: 8px;
+  margin-top: calc(var(--u) * 22);
+}
+
+.arrows button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.arrows button:focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.arrows svg {
+  width: 18px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes write {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 699px) {
+  .root {
+    --u: min(0.78px, 100svh / 1080);
+
+    background-position: 62% 0;
+  }
+
+  .title {
+    top: calc(var(--u) * 46);
+    padding: 0 40px;
+    font-size: calc(var(--u) * 88);
+    line-height: 0.88;
+  }
+
+  .room {
+    perspective-origin: 50% calc(100% - 206px - var(--u) * 635);
+  }
+
+  .world {
+    bottom: calc(206px + var(--u) * 215);
+  }
+
+  .aside {
+    inset: auto 24px 0;
+    z-index: 1;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: auto;
+    height: 184px;
+    color: var(--sec-accent-fg);
+  }
+
+  .text {
+    font-size: 25px;
+  }
+
+  .meta {
+    margin-top: 10px;
+    color: inherit;
+    opacity: 0.75;
+  }
+
+  .arrows {
+    flex: none;
+    margin: 0;
+  }
+
+  .arrows button {
+    background: var(--sec-accent-fg);
+    color: var(--sec-accent);
+  }
+
+  .arrows button:focus-visible {
+    outline-color: var(--sec-accent-fg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note {
+    animation: none;
+  }
+
+  .scene {
+    transition: none;
+  }
+}

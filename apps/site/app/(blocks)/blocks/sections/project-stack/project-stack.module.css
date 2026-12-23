@@ -1,0 +1,125 @@
+/*
+ * Project stack. Posters on the inside of a cylinder: small on the far wall, towering where
+ * the wall passes the viewer. Drag to spin it, let go and it coasts back to a slow drift.
+ */
+
+.root {
+  position: relative;
+  min-height: max(100svh, 640px);
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding: clamp(72px, 14svh, 136px) 24px 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6vw, 92px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 27em;
+  margin: 0;
+  color: var(--sec-muted);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.room {
+  position: absolute;
+  inset: 0;
+  outline: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.room:active {
+  cursor: grabbing;
+}
+
+.canvas {
+  --mid: 0.67;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+.room[data-state="on"] .canvas {
+  opacity: 1;
+}
+
+.room:focus-visible::after {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  width: 64px;
+  height: 3px;
+  background: var(--sec-accent);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Only without WebGL: the names stand in for the wall. */
+.list {
+  position: relative;
+  columns: 2;
+  max-width: 640px;
+  margin: 64px auto;
+  padding: 0 24px;
+  font-size: 20px;
+  line-height: 1.8;
+  list-style: none;
+}
+
+@media (max-width: 719px) {
+  .head {
+    padding-top: 88px;
+  }
+
+  .text {
+    font-size: 17px;
+  }
+
+  .canvas {
+    --mid: 0.62;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    transition: none;
+  }
+}

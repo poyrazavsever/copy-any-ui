@@ -1,0 +1,405 @@
+/*
+ * Price slider section. The white card is the printer, the grey receipt feeds out from under it.
+ * The paper has a fixed length and only its translate changes, so nothing reflows while dragging.
+ */
+
+.root {
+  --sec-bg: #ffffff;
+  --sec-fg: #17181b;
+  --sec-muted: #6b6d74;
+  --sec-accent: #8b9cff;
+  --sec-accent-fg: #10132b;
+  --sec-paper: #eeeeec;
+  --sec-card: #ffffff;
+  --sec-tile: #f6f6f4;
+  --sec-track: #e4e4e1;
+  --sec-line: #d3d3cf;
+  --sec-button: #1d1e22;
+  --sec-button-fg: #ffffff;
+  --sec-shadow: rgb(23 24 27 / 0.14);
+  --font-display: var(--font-price-slider), sans-serif;
+  --font-body: var(--font-price-slider), sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: clamp(48px, 8svh, 84px) 16px 16px;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.head {
+  margin-bottom: clamp(28px, 4.6svh, 44px);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4vw, 58px);
+  font-stretch: 110%;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.sub {
+  margin: 14px 0 0;
+  color: var(--sec-muted);
+  font-size: 18px;
+}
+
+/* ---------- printer ---------- */
+
+.receipt {
+  --row: 44px;
+  --lip: 9px;
+
+  width: 100%;
+  max-width: 760px;
+}
+
+.machine {
+  position: relative;
+  z-index: 1;
+  padding: var(--lip) var(--lip) 0;
+}
+
+/* The still part of the receipt: stops halfway down the card so the paper can move below it. */
+.machine::before {
+  position: absolute;
+  inset: 0 0 60px;
+  border-radius: 34px 34px 0 0;
+  background: var(--sec-paper);
+  content: "";
+}
+
+.card {
+  position: relative;
+  padding: 26px 32px 30px;
+  border-radius: 26px;
+  background: var(--sec-card);
+  box-shadow:
+    0 1px 1px var(--sec-shadow),
+    0 12px 18px -12px var(--sec-shadow);
+}
+
+.row,
+.ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--sec-muted);
+}
+
+.row output {
+  color: var(--sec-fg);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ends {
+  font-size: 14px;
+}
+
+/* ---------- slider ---------- */
+
+.slider {
+  --thumb: 26px;
+
+  position: relative;
+  height: 44px;
+}
+
+.track {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 12px;
+  margin-top: -6px;
+  overflow: clip;
+  border-radius: 99px;
+  background: var(--sec-track);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--sec-accent);
+  transform: scaleX(calc(var(--at) * 0.966 + 0.017));
+  transform-origin: 0 50%;
+}
+
+.rail {
+  position: absolute;
+  inset: 0 var(--thumb) 0 0;
+  transform: translateX(calc(var(--at) * 100%));
+  pointer-events: none;
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc(var(--thumb) / -2);
+  border: 8px solid var(--sec-card);
+  border-radius: 50%;
+  background: var(--sec-accent);
+  box-shadow:
+    0 0 0 0.5px var(--sec-shadow),
+    0 2px 6px var(--sec-shadow);
+  transition: scale 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.slider input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: grab;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.slider input::-webkit-slider-thumb {
+  width: 26px;
+  height: 44px;
+}
+
+.slider input::-moz-range-thumb {
+  width: 26px;
+  height: 44px;
+}
+
+.slider input:active {
+  cursor: grabbing;
+}
+
+.slider:hover .thumb {
+  scale: 1.1;
+}
+
+.slider:has(input:active) .thumb {
+  scale: 1.24;
+}
+
+.slider:has(input:focus-visible) .thumb {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+/* ---------- total ---------- */
+
+.total {
+  margin: 16px 0;
+  padding: 12px 16px 18px;
+  border-radius: 18px;
+  background: var(--sec-tile);
+  text-align: center;
+}
+
+.price {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(72px, 7vw, 96px);
+  font-stretch: 106%;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+}
+
+.sign {
+  margin-right: 0.03em;
+}
+
+.counter {
+  display: inline-flex;
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-columns 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 240ms;
+}
+
+.slot[data-on] {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+.cell {
+  display: flex;
+  min-width: 0;
+  overflow: clip;
+}
+
+.window {
+  display: block;
+  height: 1.16em;
+  overflow: clip;
+  mask-image: linear-gradient(transparent 2%, #000 20%, #000 82%, transparent 98%);
+}
+
+.strip {
+  display: block;
+  will-change: transform;
+}
+
+/* Fixed cells instead of tabular figures, which carry a slashed zero in this typeface. */
+.strip span {
+  display: block;
+  width: 0.645em;
+  height: 1.16em;
+}
+
+.each {
+  margin: 0;
+  color: var(--sec-muted);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.actions a {
+  display: grid;
+  height: 50px;
+  place-items: center;
+  border-radius: 99px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: scale 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.actions a:active {
+  scale: 0.975;
+}
+
+.actions a:focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.primary {
+  background: var(--sec-button);
+  color: var(--sec-button-fg);
+}
+
+.secondary {
+  box-shadow: inset 0 0 0 1.5px var(--sec-track);
+  color: var(--sec-fg);
+}
+
+/* ---------- paper ---------- */
+
+.feed {
+  display: flow-root;
+  height: calc(var(--rows) * var(--row) + 46px);
+}
+
+.printing {
+  animation: print 1100ms 250ms steps(14, end) backwards;
+}
+
+.paper {
+  --bite: 34px;
+
+  /* Reaches up behind the card, far enough to cover the still part's edge when fully out. */
+  margin: -106px 0 0;
+  padding: 104px 40px 48px;
+  background: var(--sec-paper);
+  list-style: none;
+  transform: translateY(calc(var(--hidden) * var(--row) * -1));
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--bite) + 1px) no-repeat,
+    radial-gradient(circle at 50% 100%, transparent 27px, #000 27.7px) 0 100% / 69px var(--bite)
+    round no-repeat;
+  /* A paper feed: quick pulls with a short hold between them. */
+  transition: transform 640ms
+    linear(0, 0.2 7%, 0.23 14%, 0.48 25%, 0.51 33%, 0.74 45%, 0.77 53%, 0.93 66%, 0.94 74%, 1);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--row);
+  border-bottom: 1.5px dashed var(--sec-line);
+  font-weight: 500;
+}
+
+.line:last-child {
+  border-bottom: 0;
+}
+
+.rate {
+  color: var(--sec-muted);
+  font-weight: 400;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes print {
+  from {
+    transform: translateY(calc((var(--rows) * var(--row) + 60px) * -1));
+  }
+}
+
+@media (max-width: 640px) {
+  .head {
+    margin-bottom: 26px;
+  }
+
+  .sub {
+    font-size: 16px;
+    text-wrap: balance;
+  }
+
+  .card {
+    padding: 22px 18px 20px;
+  }
+
+  .paper {
+    padding-inline: 26px;
+    font-size: 15px;
+  }
+
+  .actions a {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .printing {
+    animation: none;
+  }
+
+  .paper,
+  .slot,
+  .thumb,
+  .actions a {
+    transition: none;
+  }
+}

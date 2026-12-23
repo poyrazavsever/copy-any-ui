@@ -1,0 +1,319 @@
+/*
+ * Exploded view. One hand-drawn lantern on a dark page. Scrolling the tall track pulls its parts
+ * along the axis (exploded-view.tsx); the light of the LEDs is the only colour.
+ */
+
+.root {
+  --sec-bg: #121315;
+  --sec-fg: #e9e8e4;
+  --sec-muted: #95969a;
+  --sec-accent: #ffb45e;
+  --sec-accent-fg: #241503;
+  --sec-line: #d9dadd;
+  --sec-surface-high: #3a3c41;
+  --sec-surface-mid: #1f2124;
+  --sec-surface-low: #141517;
+  --font-display: var(--font-exploded), sans-serif;
+  --font-body: var(--font-exploded), sans-serif;
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-weight: 300;
+}
+
+.track {
+  height: 300svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: clip;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  width: 330px;
+  padding: 52px 0 0 56px;
+}
+
+.title {
+  width: 340px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 3.9vw, 60px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.specs {
+  width: 240px;
+  margin: 36px 0 0;
+  font-size: 15px;
+}
+
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-top: 1px solid rgb(from var(--sec-line) r g b / 0.28);
+}
+
+.specs dt {
+  color: var(--sec-muted);
+}
+
+.specs dd {
+  margin: 0;
+}
+
+.drawing,
+.labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.stage[data-ready] .drawing,
+.stage[data-ready] .labels {
+  opacity: 1;
+}
+
+.labels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.labels li {
+  position: absolute;
+  top: -0.7em;
+  left: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* ---------- line weights ---------- */
+
+.drawing path,
+.drawing ellipse,
+.drawing rect {
+  vector-effect: non-scaling-stroke;
+}
+
+.edge,
+.halfRim,
+.rim {
+  stroke: rgb(from var(--sec-line) r g b / 0.86);
+  stroke-width: 1.1;
+}
+
+.edge:not([fill]),
+.rim {
+  fill: none;
+}
+
+.halfRim {
+  stroke: none;
+  clip-path: inset(50% 0 0);
+}
+
+.hair:not([fill]) {
+  fill: none;
+}
+
+.hair {
+  stroke: rgb(from var(--sec-line) r g b / 0.52);
+  stroke-width: 0.9;
+}
+
+.fine {
+  fill: none;
+  stroke: rgb(from var(--sec-line) r g b / 0.25);
+  stroke-width: 0.8;
+}
+
+.ghost {
+  fill: none;
+  stroke: rgb(from var(--sec-line) r g b / 0.12);
+  stroke-width: 0.8;
+}
+
+.axis,
+.axisFront {
+  fill: none;
+  stroke: rgb(from var(--sec-line) r g b / 0.5);
+  stroke-width: 0.9;
+  stroke-dasharray: 5 4;
+}
+
+.axisFront {
+  stroke: rgb(from var(--sec-line) r g b / 0.16);
+}
+
+.leader {
+  fill: none;
+  stroke: rgb(from var(--sec-line) r g b / 0.6);
+  stroke-width: 0.9;
+}
+
+.dot {
+  fill: var(--sec-line);
+}
+
+.tubeEdge {
+  stroke: rgb(from var(--sec-line) r g b / 0.86);
+  stroke-width: 13;
+}
+
+.tube {
+  stroke: var(--sec-surface-mid);
+  stroke-width: 10.2;
+}
+
+.gripEdge {
+  stroke: rgb(from var(--sec-line) r g b / 0.86);
+  stroke-width: 24;
+}
+
+.grip {
+  stroke: var(--sec-surface-mid);
+  stroke-width: 21.4;
+}
+
+.slotEdge {
+  stroke: rgb(from var(--sec-line) r g b / 0.42);
+  stroke-width: 6;
+}
+
+.slot {
+  stroke: var(--sec-bg);
+  stroke-width: 4;
+}
+
+.glyph {
+  fill: none;
+  stroke: var(--sec-line);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.chips {
+  fill: var(--sec-accent);
+  stroke: rgb(from var(--sec-accent) r g b / 0.5);
+  stroke-width: 3;
+}
+
+.mark {
+  fill: none;
+  stroke: var(--sec-accent);
+  stroke-width: 3;
+}
+
+.port {
+  fill: var(--sec-bg);
+  stroke: rgb(from var(--sec-line) r g b / 0.8);
+}
+
+.dots {
+  fill: none;
+  stroke: rgb(from var(--sec-line) r g b / 0.8);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.print {
+  fill: rgb(from var(--sec-line) r g b / 0.45);
+  font-size: 13px;
+}
+
+.brand {
+  fill: rgb(from var(--sec-line) r g b / 0.8);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.high {
+  stop-color: var(--sec-surface-high);
+}
+
+.mid {
+  stop-color: var(--sec-surface-mid);
+}
+
+.low {
+  stop-color: var(--sec-surface-low);
+}
+
+.glass {
+  stop-color: var(--sec-line);
+}
+
+.lit {
+  stop-color: var(--sec-accent);
+}
+
+/* Tubes: a light stroke with a slightly thinner dark one on top leaves two outlines. */
+.drawing .tubeEdge,
+.drawing .tube,
+.drawing .gripEdge,
+.drawing .grip,
+.drawing .slotEdge,
+.drawing .slot {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: none;
+}
+
+@media (max-width: 699px) {
+  .head {
+    width: auto;
+    padding: 36px 20px 0;
+  }
+
+  .title {
+    width: auto;
+    font-size: 34px;
+  }
+
+  .specs {
+    display: flex;
+    gap: 22px;
+    width: auto;
+    margin-top: 18px;
+    font-size: 14px;
+  }
+
+  .specs div {
+    display: block;
+    flex: 1;
+    padding: 8px 0 0;
+  }
+
+  .labels li {
+    font-size: 13.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    height: auto;
+  }
+
+  .drawing,
+  .labels {
+    transition: none;
+  }
+}

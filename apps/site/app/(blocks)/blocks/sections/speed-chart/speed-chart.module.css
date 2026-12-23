@@ -1,0 +1,609 @@
+/*
+ * Speed chart section. Five flat tiles, one colour each. The numbers behind every chart are springs; the
+ * script only writes --v on bars, flex-grow on the effort blocks and the svg line.
+ */
+
+.root {
+  --sec-bg: #070707;
+  --sec-fg: #f7f6f1;
+  --sec-muted: #9c9b96;
+  --sec-accent: #c8f44d;
+  --sec-accent-fg: #1a1d10;
+  --sec-orange: #ff7a3c;
+  --sec-yellow: #ffe273;
+  --sec-periwinkle: #a7b3ff;
+  --sec-black: #1c1c1d;
+  --sec-ink: #1f1c1a;
+  --sec-well: #1c1c1d;
+  --font-display: var(--font-speed-chart), sans-serif;
+  --font-body: var(--font-speed-chart), sans-serif;
+
+  display: grid;
+  min-height: 100svh;
+  padding: 40px 48px 64px;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.2vw, 62px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.title span,
+.label,
+.note,
+.reached > span,
+.day {
+  animation: swap 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.title span {
+  display: block;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+/* ---------- week or month ---------- */
+
+.toggle {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  width: 216px;
+  height: 56px;
+  min-width: 0;
+  margin: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--sec-well);
+}
+
+.toggle::before {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  border-radius: 23px;
+  background: var(--sec-fg);
+  content: "";
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.toggle[data-range="month"]::before {
+  transform: translateX(100%);
+}
+
+.toggle label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--sec-muted);
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.toggle label:hover {
+  color: var(--sec-fg);
+}
+
+.toggle label:has(:checked) {
+  color: var(--sec-ink);
+}
+
+.toggle:has(:focus-visible) {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.toggle input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---------- tiles ---------- */
+
+.grid {
+  display: grid;
+  flex: 1;
+  grid-template-areas:
+    "distance pace goal"
+    "distance pulse pulse"
+    "distance effort effort";
+  grid-template-rows: minmax(228px, 1.1fr) minmax(200px, 1fr) minmax(200px, 1fr);
+  grid-template-columns: minmax(0, 12fr) minmax(0, 5.4fr) minmax(0, 6.6fr);
+  gap: 10px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 24px 28px;
+  border-radius: 32px;
+  color: var(--sec-ink);
+}
+
+.tile[data-tile="distance"] {
+  grid-area: distance;
+  padding: 30px 34px 28px;
+  background: var(--sec-orange);
+}
+
+.tile[data-tile="pace"] {
+  grid-area: pace;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.tile[data-tile="goal"] {
+  grid-area: goal;
+  background: var(--sec-yellow);
+}
+
+.tile[data-tile="pulse"] {
+  grid-area: pulse;
+  background: var(--sec-black);
+  color: var(--sec-fg);
+}
+
+.tile[data-tile="effort"] {
+  grid-area: effort;
+  background: var(--sec-periwinkle);
+}
+
+.label {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.huge,
+.big,
+.note,
+.reached {
+  margin: 0;
+}
+
+.huge {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 6.7vw, 104px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.huge small,
+.big small {
+  font-size: 0.42em;
+  letter-spacing: -0.02em;
+}
+
+.big {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.tile[data-tile="pace"] .huge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -8px;
+  font-size: clamp(60px, 5.6vw, 88px);
+}
+
+.tile[data-tile="pace"] svg {
+  width: 0.66em;
+  height: 0.66em;
+  stroke-width: 2;
+}
+
+.note {
+  margin-top: 8px;
+  text-wrap: balance;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+/* ---------- distance bars ---------- */
+
+.chart {
+  display: flex;
+  flex: 1;
+  gap: 18px;
+  min-height: 0;
+  margin-top: 26px;
+}
+
+.scale {
+  --foot: 40px;
+
+  position: relative;
+  width: 26px;
+  margin: 0 0 var(--foot);
+  padding: 0;
+  font-size: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+  animation: swap 0.45s;
+}
+
+.scale li {
+  position: absolute;
+  bottom: calc(var(--at) * 100%);
+  left: 0;
+  line-height: 1;
+}
+
+.bars {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-width: 0;
+  outline: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.bars:focus-visible {
+  border-radius: 18px;
+  outline: 2px solid var(--sec-ink);
+  outline-offset: 6px;
+}
+
+.column {
+  --bar: 44px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  width: var(--bar);
+  overflow: hidden;
+  border-radius: calc(var(--bar) / 2);
+  background: color-mix(in srgb, var(--sec-ink) 20%, transparent);
+  transition: background-color 0.25s;
+}
+
+.track > span {
+  --v: 0;
+
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--sec-ink);
+  transform: translateY(calc((100% - var(--bar)) * (1 - var(--v))));
+  transition: opacity 0.25s;
+}
+
+/* The column under the pointer stays, the rest step back. */
+.bars[data-picking] .column:not([data-on]) .track > span {
+  opacity: 0.38;
+}
+
+.day {
+  display: grid;
+  place-items: end center;
+  height: 40px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ---------- goal gauge ---------- */
+
+.gauge {
+  position: absolute;
+  right: 24px;
+  bottom: 26px;
+  left: 24px;
+  width: calc(100% - 48px);
+  height: calc(100% - 78px);
+}
+
+.gauge line {
+  stroke: var(--sec-ink);
+  stroke-width: 5;
+  opacity: 0.2;
+  transform-origin: 0 -103px;
+}
+
+.reached {
+  position: absolute;
+  right: 0;
+  bottom: 24px;
+  left: 0;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+
+.reached strong {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.reached > span {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+/* ---------- pulse line ---------- */
+
+.plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 18px -10px 8px;
+}
+
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.plot svg:not([data-ready]) {
+  opacity: 0;
+}
+
+.plot path {
+  fill: none;
+  stroke: var(--sec-accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.plot circle {
+  r: 8px;
+  fill: var(--sec-accent);
+  stroke: var(--sec-black);
+  stroke-width: 0;
+  transition:
+    r 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
+    fill 0.2s,
+    stroke-width 0.2s;
+}
+
+.plot circle[data-on] {
+  r: 13px;
+  fill: var(--sec-fg);
+  stroke-width: 5;
+}
+
+/* ---------- effort blocks ---------- */
+
+.parts {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parts li {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.parts li > span {
+  flex: 1;
+  border-radius: 14px;
+  background: var(--sec-ink);
+}
+
+.parts li:nth-child(2) > span {
+  background: color-mix(in srgb, var(--sec-ink) 62%, var(--sec-periwinkle));
+}
+
+.parts li:nth-child(3) > span {
+  background: color-mix(in srgb, var(--sec-ink) 30%, var(--sec-periwinkle));
+}
+
+.parts li:nth-child(4) > span {
+  background: color-mix(in srgb, var(--sec-fg) 62%, var(--sec-periwinkle));
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .root {
+    padding-inline: 24px;
+  }
+
+  .column {
+    --bar: 34px;
+  }
+
+  .tile {
+    padding: 22px;
+  }
+}
+
+/* ---------- tablet and phone ---------- */
+
+@media (max-width: 940px) {
+  .root {
+    padding: 44px 12px 84px;
+  }
+
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    margin-bottom: 22px;
+    padding: 0 6px;
+  }
+
+  .title {
+    font-size: clamp(38px, 10.4vw, 60px);
+    text-wrap: balance;
+  }
+
+  .toggle {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .grid {
+    flex: none;
+    grid-template-areas:
+      "distance distance"
+      "pace goal"
+      "pulse pulse"
+      "effort effort";
+    grid-template-rows: 460px 190px 200px 200px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .tile,
+  .tile[data-tile="distance"] {
+    padding: 20px;
+    border-radius: 26px;
+  }
+
+  .huge {
+    font-size: 72px;
+  }
+
+  .tile[data-tile="pace"] .huge {
+    font-size: clamp(46px, 13.4vw, 80px);
+  }
+
+  .label {
+    font-size: 19px;
+  }
+
+  .note {
+    font-size: 14.5px;
+  }
+
+  .chart {
+    gap: 8px;
+  }
+
+  .column {
+    --bar: min(30px, 7.4vw);
+  }
+
+  .scale {
+    width: 20px;
+  }
+
+  .scale,
+  .day {
+    font-size: clamp(12.5px, 3.4vw, 16px);
+  }
+
+  .parts li {
+    min-width: 48px;
+    font-size: 14.5px;
+  }
+
+  .gauge {
+    right: 14px;
+    left: 14px;
+    bottom: 18px;
+    width: calc(100% - 28px);
+  }
+
+  .reached {
+    bottom: 18px;
+  }
+
+  .reached strong {
+    font-size: 34px;
+  }
+
+  .reached > span {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

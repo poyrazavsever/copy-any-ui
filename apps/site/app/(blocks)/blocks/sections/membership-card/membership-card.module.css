@@ -1,0 +1,274 @@
+/*
+ * Membership card section. The card is a real CSS 3D slab; a WebGL canvas on its visible face lights
+ * it as brushed metal. Metal, foil and glow colours are read from the custom properties below.
+ */
+
+.root {
+  --sec-bg: #f8ece8;
+  --sec-fg: #43373a;
+  --sec-muted: #76656a;
+  --sec-accent: #8b3a3f;
+  --sec-accent-fg: #fff5f1;
+  --sec-field: #ffffff;
+  --sec-title-end: #c49a8e;
+  --sec-blush: #f6c9c0;
+  --sec-cool: #e4e0e2;
+  --sec-metal-1: #5d4d4c;
+  --sec-metal-2: #d9c5bd;
+  --sec-foil-1: #6a2219;
+  --sec-foil-2: #ffc39c;
+  --sec-glow: #f08d76;
+  --sec-shadow: rgb(92 45 42 / 0.34);
+  --font-display: var(--font-membership), sans-serif;
+  --font-body: var(--font-membership), sans-serif;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: 100svh;
+  padding: 48px clamp(24px, 7vw, 128px);
+  overflow: clip;
+  background:
+    radial-gradient(60% 52% at 34% 108%, var(--sec-blush), transparent),
+    linear-gradient(100deg, transparent 62%, var(--sec-cool)), var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.title {
+  margin: 0;
+  padding-bottom: 0.12em;
+  background: linear-gradient(97deg, var(--sec-fg) 22%, var(--sec-title-end) 88%);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(58px, 7.9vw, 132px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.sub {
+  max-width: 24em;
+  margin: 20px 0 0;
+  color: var(--sec-muted);
+  font-size: 20px;
+}
+
+/* ---------- form ---------- */
+
+.form {
+  position: relative;
+  max-width: 440px;
+  margin-top: 36px;
+}
+
+.fields {
+  display: flex;
+  gap: 8px;
+  transition:
+    opacity 220ms,
+    visibility 220ms;
+}
+
+.fields[data-sent] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.fields input,
+.fields button {
+  height: 58px;
+  border: 0;
+  border-radius: 15px;
+  font: inherit;
+}
+
+.fields input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 20px;
+  background: var(--sec-field);
+  color: var(--sec-fg);
+}
+
+.fields input::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+
+.fields button {
+  padding: 0 30px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  cursor: pointer;
+  font-weight: 600;
+  transition: scale 200ms;
+}
+
+.fields button:active {
+  scale: 0.97;
+}
+
+.fields input:focus-visible,
+.fields button:focus-visible,
+.turn:focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.sent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  color: var(--sec-accent);
+  font-size: 20px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+/* ---------- card ---------- */
+
+.stage {
+  --w: min(372px, 47svh);
+
+  position: relative;
+  display: grid;
+  gap: 48px;
+  justify-items: center;
+  perspective: 1500px;
+}
+
+.card {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 1 / 1.586;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+  transform: rotateZ(6deg) rotateX(1deg) rotateY(-14deg);
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card:focus-visible {
+  outline: 0;
+}
+
+.card:focus-visible .edge {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 5px;
+}
+
+.edge,
+.metal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--w) * 0.062);
+}
+
+.edge {
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--sec-metal-1), var(--sec-metal-2) 62%),
+    var(--sec-metal-2) 48%,
+    color-mix(in oklab, var(--sec-metal-1), var(--sec-metal-2) 48%)
+  );
+}
+
+.metal {
+  opacity: 0;
+  transform: translateZ(3.1px);
+  transition: opacity 500ms;
+}
+
+.metal[data-lit] {
+  opacity: 1;
+}
+
+.shade {
+  position: absolute;
+  top: 22%;
+  width: var(--w);
+  height: calc(var(--w) * 1.36);
+  border-radius: 40px;
+  background: var(--sec-shadow);
+  filter: blur(46px);
+}
+
+.turn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--sec-fg);
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.turn svg {
+  transition: rotate 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.turn:hover svg {
+  rotate: 90deg;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 860px) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 60px;
+    align-content: start;
+    padding: 56px 20px 84px;
+  }
+
+  .sub {
+    font-size: 18px;
+  }
+
+  .form {
+    margin-top: 26px;
+  }
+
+  .stage {
+    --w: min(270px, 66vw);
+
+    gap: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fields,
+  .fields button,
+  .metal,
+  .turn svg {
+    transition: none;
+  }
+}

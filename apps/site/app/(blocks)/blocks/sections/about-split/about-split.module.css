@@ -1,0 +1,290 @@
+/*
+ * About section in one ink. The slanted type at the foot slides past itself with the speed of the
+ * scroll or the drag, then slows to a drift. The stamp turns with it.
+ */
+
+.root {
+  --sec-bg: #eadfca;
+  --sec-fg: #8c1c1a;
+  --sec-muted: #8c1c1a;
+  --sec-accent: #9c201d;
+  --sec-accent-fg: #eadfca;
+  --font-display: var(--font-as-serif), serif;
+  --font-body: var(--font-as-sans), sans-serif;
+  --font-poster: var(--font-as-poster), serif;
+  --pad: clamp(20px, 2.6vw, 48px);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: var(--pad);
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-inline: calc(var(--pad) * -1);
+  padding: 0 var(--pad) clamp(18px, 1.6vw, 28px);
+  border-bottom: 2px solid var(--sec-fg);
+}
+
+.title {
+  margin: 0 0 0 -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(80px, 17.4vw, 312px);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.stamp {
+  flex: none;
+  width: clamp(76px, 10.8vw, 180px);
+  margin-bottom: 0.4vw;
+  overflow: visible;
+  fill: none;
+}
+
+.stamp circle {
+  stroke: var(--sec-fg);
+  stroke-width: 1.5;
+}
+
+.stamp text {
+  fill: var(--sec-fg);
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.stamp .mark {
+  font-family: var(--font-poster);
+  font-size: 48px;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 24.4% minmax(0, 1fr);
+  padding: clamp(26px, 2.7vw, 44px) 0 clamp(30px, 3.2vw, 52px);
+}
+
+.facts {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.facts a:hover {
+  text-decoration: underline;
+}
+
+.facts a:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 4px;
+}
+
+.statement {
+  max-width: 17.5em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 78px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  max-width: 880px;
+  margin-top: clamp(20px, 2vw, 32px);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.columns p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* ---------- the band ---------- */
+
+.band {
+  position: relative;
+  flex: 1 0 clamp(250px, 19vw, 380px);
+  overflow: hidden;
+  background: var(--sec-accent);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.band[data-held] {
+  cursor: grabbing;
+}
+
+/* A dry roller: soft streaks where the ink ran out over the type. */
+.band::before {
+  position: absolute;
+  z-index: 1;
+  inset: -260% -30%;
+  background: repeating-linear-gradient(
+    98deg,
+    transparent 0 150px,
+    color-mix(in srgb, var(--sec-accent) 80%, transparent) 195px,
+    transparent 250px 430px,
+    color-mix(in srgb, var(--sec-accent) 48%, transparent) 480px,
+    transparent 560px 640px
+  );
+  content: "";
+  transform: rotate(38deg);
+  pointer-events: none;
+}
+
+/* Worn ink: specks of the paper colour's opposite, cut out of one noise tile. */
+.band::after {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 2.7'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--sec-accent);
+  content: "";
+  opacity: 0.62;
+  mask-image: var(--grain);
+  pointer-events: none;
+}
+
+.sheet {
+  --size: clamp(120px, 13.4vw, 260px);
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 124%;
+  transform: translate(-50%, -50%) rotate(-19deg);
+}
+
+.row {
+  height: calc(var(--size) * 0.66);
+}
+
+.strip {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.pair {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  font-family: var(--font-poster);
+  font-size: var(--size);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.pair b,
+.pair i {
+  font-style: normal;
+  font-weight: 400;
+  paint-order: stroke fill;
+}
+
+/* A solid word cuts its way through the row above it with an edge of ink. */
+.pair b {
+  position: relative;
+  z-index: 1;
+  color: var(--sec-accent-fg);
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.085em var(--sec-accent);
+}
+
+.pair i {
+  margin-inline: -0.02em 0.06em;
+  color: var(--sec-accent);
+  -webkit-text-stroke: 0.022em var(--sec-accent-fg);
+}
+
+@media (max-width: 760px) {
+  .root {
+    min-height: 0;
+  }
+
+  .head {
+    gap: 8px;
+    align-items: center;
+  }
+
+  .title {
+    font-size: 22vw;
+  }
+
+  .stamp {
+    width: 16.5vw;
+    margin: 0;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 28px 36px;
+  }
+
+  .story {
+    order: -1;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    font-size: 16px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .facts a {
+    display: inline-block;
+    padding-block: 10px;
+    margin-top: -10px;
+  }
+
+  .band {
+    flex-basis: 300px;
+  }
+
+  .sheet {
+    width: 190%;
+  }
+}

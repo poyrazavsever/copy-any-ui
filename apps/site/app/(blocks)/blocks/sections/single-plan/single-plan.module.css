@@ -1,0 +1,337 @@
+/*
+ * Single plan section. Two index cards live in one orange folder. The folder's tab slides to the
+ * chosen licence while the cards part, trade places and close again. --p (0 to 1) is the progress.
+ */
+
+.root {
+  --sec-bg: #e9e9e7;
+  --sec-fg: #f7f6f3;
+  --sec-muted: #a1a09c;
+  --sec-accent: #ff5a1f;
+  --sec-accent-fg: #260b02;
+  --sec-card: #232322;
+  --sec-card-edge: #0f0f0e;
+  --sec-card-light: rgb(255 255 255 / 0.11);
+  --sec-soft: #d8d6d1;
+  --sec-price: #c3c1bb;
+  --sec-off: #62615d;
+  --sec-done: #f7f6f3;
+  --sec-done-fg: #232322;
+  --sec-shadow: rgb(35 35 34 / 0.24);
+  --font-display: var(--font-single-plan), sans-serif;
+  --font-body: var(--font-single-plan), sans-serif;
+
+  display: grid;
+  min-height: 100svh;
+  padding: 40px 16px 56px;
+  place-items: center;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.folder {
+  --p: 0;
+  --tab-w: 188px;
+  --tab-h: 46px;
+  --round: 36px;
+
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 528px;
+  padding-top: var(--tab-h);
+  isolation: isolate;
+}
+
+/* ---------- folder ---------- */
+
+.sleeve {
+  position: absolute;
+  inset: var(--tab-h) 1px 3px;
+  border-radius: var(--round);
+  background: var(--sec-accent);
+  container-type: inline-size;
+}
+
+.tab {
+  position: absolute;
+  top: calc(var(--tab-h) * -1);
+  left: 0;
+  width: var(--tab-w);
+  height: calc(var(--tab-h) + var(--round) + 8px);
+  border-radius: calc(var(--round) - 18px * var(--p)) calc(18px + 18px * var(--p)) 0 0;
+  background: var(--sec-accent);
+  transform: translateX(calc((100cqw - var(--tab-w)) * var(--p)));
+}
+
+.labels {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.labels button {
+  width: var(--tab-w);
+  height: var(--tab-h);
+  padding: 2px 0 0;
+  border: 0;
+  background: none;
+  color: var(--sec-off);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  transition: color 260ms;
+}
+
+.labels button:hover {
+  color: var(--sec-card);
+}
+
+.labels button[aria-selected="true"] {
+  color: var(--sec-accent-fg);
+}
+
+.labels button:focus-visible {
+  border-radius: 18px;
+  outline: 2px solid var(--sec-card);
+  outline-offset: -5px;
+}
+
+/* ---------- card ---------- */
+
+.card {
+  position: relative;
+  z-index: 1;
+  grid-area: 2 / 1;
+  padding: 38px 42px 40px;
+  border-radius: var(--round);
+  background: var(--sec-card);
+  box-shadow:
+    inset 0 0 0 1px var(--sec-card-edge),
+    inset 0 2px 1px var(--sec-card-light),
+    0 36px 60px -30px var(--sec-shadow);
+  will-change: transform;
+}
+
+.card:nth-of-type(3) {
+  z-index: 2;
+}
+
+.sleeve {
+  z-index: 0;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.note {
+  margin: 8px 0 0;
+  color: var(--sec-muted);
+}
+
+.cost {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 26px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--sec-card-edge);
+  box-shadow: inset 0 1px 0 var(--sec-card-light);
+}
+
+.price {
+  background: linear-gradient(var(--sec-fg) 35%, var(--sec-price) 80%);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(76px, 20vw, 104px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  padding-right: 0.06em;
+}
+
+.terms {
+  color: var(--sec-soft);
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.terms small {
+  display: block;
+  color: var(--sec-muted);
+  font-size: 17px;
+}
+
+/* ---------- button ---------- */
+
+.buy {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 60px;
+  margin: 24px 0 28px;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  border-radius: 17px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  cursor: pointer;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  transition: scale 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.buy:active {
+  scale: 0.98;
+}
+
+.buy:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.ask,
+.done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ask svg {
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.buy:hover .ask svg {
+  transform: translate(3px, -3px);
+}
+
+.done {
+  background: var(--sec-done);
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  color: var(--sec-done-fg);
+  transition: clip-path 380ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.buy[data-done] .done {
+  clip-path: circle(120% at var(--x, 50%) var(--y, 50%));
+  transition-duration: 620ms;
+}
+
+/* ---------- checks ---------- */
+
+.check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--sec-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.1;
+}
+
+.check path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.12;
+  transition: stroke-dashoffset 0s 450ms;
+}
+
+.card[data-front] .features path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 420ms calc(430ms + var(--n) * 75ms) cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.done .check path {
+  transition: stroke-dashoffset 0s 300ms;
+}
+
+.buy[data-done] .done path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 420ms 260ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.features {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  color: var(--sec-soft);
+  list-style: none;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 520px) {
+  .folder {
+    --tab-w: 132px;
+    --round: 30px;
+  }
+
+  .card {
+    padding: 30px 24px 32px;
+  }
+
+  .cost {
+    gap: 14px;
+  }
+
+  .terms {
+    font-size: 17px;
+  }
+
+  .terms small {
+    font-size: 15px;
+  }
+
+  .features {
+    font-size: 16.5px;
+  }
+
+  .features li {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check path,
+  .card[data-front] .features path,
+  .buy[data-done] .done path,
+  .done,
+  .buy[data-done] .done,
+  .buy,
+  .ask svg,
+  .labels button {
+    transition: none;
+  }
+}

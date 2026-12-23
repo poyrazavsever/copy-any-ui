@@ -1,0 +1,529 @@
+/* Quote form. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(20rem, 29vw, 30rem) minmax(0, 1fr);
+  min-height: max(100svh, 48rem);
+}
+
+/* ---------- side panel ---------- */
+.side {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 2.75rem 1.75rem 2.5rem;
+  background: var(--sec-side);
+  color: var(--sec-side-fg);
+}
+
+.paint {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brand {
+  margin: 0 0 2.75rem 1rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps button {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  color: var(--sec-side-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+.steps button:disabled {
+  cursor: default;
+}
+
+.steps button:not(:disabled):hover,
+.steps [data-now="true"] button {
+  background: color-mix(in srgb, var(--sec-side-fg) 10%, transparent);
+}
+
+.steps [data-now="true"] button,
+.steps [data-done="true"] button {
+  color: var(--sec-side-fg);
+}
+
+.steps button:focus-visible {
+  outline: 2px solid var(--sec-paint-edge);
+  outline-offset: 2px;
+}
+
+.dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.75px currentColor;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background 0.35s ease;
+}
+
+.steps [data-done="true"] .dot {
+  background: var(--sec-side-fg);
+  color: var(--sec-paint);
+}
+
+.stepText {
+  display: grid;
+  min-width: 0;
+}
+
+.stepName {
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+
+.list {
+  color: var(--sec-side-fg);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.list span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.list span:not(:last-child)::after {
+  content: ",  ";
+}
+
+.list span[data-flying="true"] {
+  opacity: 0;
+}
+
+.sum {
+  display: grid;
+  margin: auto 0 0 1rem;
+  padding-top: 2rem;
+}
+
+.sum strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 4.4vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ghost {
+  position: absolute;
+  z-index: 5;
+  color: var(--sec-fg);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  white-space: pre;
+  pointer-events: none;
+  transform-origin: 0 0;
+  animation: soak 0.68s linear both;
+}
+
+/* dark on the page, light once it is over the paint */
+@keyframes soak {
+  0%,
+  48% {
+    color: var(--sec-fg);
+  }
+  68%,
+  100% {
+    color: var(--sec-side-fg);
+  }
+}
+
+/* ---------- form ---------- */
+.form {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 3rem clamp(1.25rem, 5vw, 5rem);
+}
+
+.page {
+  width: 100%;
+  max-width: 41rem;
+  animation: enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.page[data-way="on"] {
+  --from: 2.5rem;
+}
+
+.page[data-way="back"] {
+  --from: -2.5rem;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--from);
+  }
+}
+
+.page h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 3.5vw, 3.1rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.page h2:focus {
+  outline: none;
+}
+
+.lead {
+  margin: 1rem 0 0;
+  color: var(--sec-muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.question {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.question[data-count="6"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.question legend {
+  margin-bottom: 1rem;
+  padding: 0;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.question label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 3.75rem;
+  padding: 0 1.25rem;
+  border-radius: 0.75rem;
+  box-shadow: inset 0 0 0 1.25px var(--sec-line);
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease;
+}
+
+.question label > span {
+  line-height: 1.5rem;
+  transition: translate 0.45s cubic-bezier(0.22, 1.3, 0.36, 1);
+}
+
+/* a dab of paint pushes the word aside */
+.question label::before {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50% 46% 52% 48%;
+  background: var(--sec-dab);
+  scale: 0;
+  transition: scale 0.4s cubic-bezier(0.22, 1.6, 0.36, 1);
+}
+
+.question label:hover {
+  box-shadow: inset 0 0 0 1.25px var(--sec-muted);
+}
+
+.question label:has(:checked) {
+  box-shadow: inset 0 0 0 1.75px var(--sec-fg);
+}
+
+.question label:has(:checked)::before {
+  scale: 1;
+}
+
+.question label:has(:checked) > span {
+  translate: 1.35rem 0;
+}
+
+.question label:has(:focus-visible) {
+  outline: 2px solid var(--sec-paint);
+  outline-offset: 3px;
+}
+
+.question input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.details {
+  display: grid;
+  margin-top: 2.25rem;
+}
+
+.details label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.details input {
+  width: 100%;
+  height: 3.75rem;
+  margin-bottom: 1.5rem;
+  padding: 0 1.25rem;
+  border: 1.25px solid var(--sec-line);
+  border-radius: 0.75rem;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: inherit;
+  font-size: 1.125rem;
+}
+
+.details input:focus {
+  border-color: var(--sec-fg);
+  outline: 1px solid var(--sec-fg);
+}
+
+.nav {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2.75rem;
+}
+
+.details + .nav {
+  margin-top: 1rem;
+}
+
+.next,
+.back {
+  height: 3.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.next {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.next svg {
+  transition: translate 0.35s cubic-bezier(0.22, 1.3, 0.36, 1);
+}
+
+.next:hover svg {
+  translate: 0.25rem 0;
+}
+
+.back {
+  padding: 0 1.5rem;
+  background: none;
+  box-shadow: inset 0 0 0 1.25px var(--sec-line);
+  color: var(--sec-fg);
+}
+
+.lead + .back {
+  margin-top: 2rem;
+}
+
+.next:focus-visible,
+.back:focus-visible {
+  outline: 2px solid var(--sec-paint);
+  outline-offset: 3px;
+}
+
+.error {
+  min-height: 1.5em;
+  margin: 0.75rem 0 0;
+  color: var(--sec-error);
+}
+
+/* ---------- phone: the panel lies on top ---------- */
+@media (max-width: 860px) {
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100svh;
+  }
+
+  .side {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  .brand {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .sum {
+    margin: 0;
+    padding: 0;
+    text-align: right;
+  }
+
+  .sum > span {
+    font-size: 0.875rem;
+  }
+
+  .sum strong {
+    font-size: 1.75rem;
+  }
+
+  .steps {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(4, 2.75rem) 1fr;
+    gap: 0.25rem;
+    min-height: 6.5rem;
+    margin: 0.75rem -0.5rem 0;
+    align-content: start;
+  }
+
+  .steps li {
+    display: contents;
+  }
+
+  .steps button {
+    grid-row: 1;
+    min-height: 2.75rem;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    background: none;
+  }
+
+  .steps [data-now="true"] button {
+    background: none;
+  }
+
+  .steps [data-now="true"] .dot {
+    background: var(--sec-dab);
+    box-shadow: none;
+    color: var(--sec-side);
+  }
+
+  .steps .stepText {
+    display: none;
+  }
+
+  .steps [data-now="true"] .stepText {
+    position: absolute;
+    display: grid;
+    align-content: start;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1rem;
+    height: 3.25rem;
+  }
+
+  .page h2 {
+    font-size: 2.05rem;
+  }
+
+  .form {
+    align-items: start;
+    padding: 2rem 1.25rem 5rem;
+  }
+
+  .question {
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .question[data-count="6"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .question label {
+    height: 3.25rem;
+    padding: 0 0.9rem;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .question label::before {
+    left: 0.9rem;
+  }
+
+  .question label:has(:checked) > span {
+    translate: 1.15rem 0;
+  }
+
+  .question label > span {
+    line-height: 1.2;
+  }
+
+  .nav {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

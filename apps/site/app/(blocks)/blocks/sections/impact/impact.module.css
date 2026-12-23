@@ -1,0 +1,249 @@
+/*
+ * Impact section. A checkerboard of photos and flat green tiles. Changing the topic turns the
+ * tiles one after another like a split board; photos and numbers trade places.
+ */
+
+.root {
+  --sec-bg: #e8f1e1;
+  --sec-fg: #1f2b22;
+  --sec-muted: #526355;
+  --sec-accent: #4a7050;
+  --sec-accent-fg: #f4faef;
+  --sec-pale: #f5faf0;
+  --font-display: var(--font-impact), sans-serif;
+  --font-body: var(--font-impact), sans-serif;
+
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 72px;
+  align-items: center;
+  max-width: 1400px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 56px 88px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.1vw, 64px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.tabs {
+  display: flex;
+  margin: 40px 0 26px;
+}
+
+.tab {
+  height: 48px;
+  padding: 0 24px;
+  border: 2px solid var(--sec-accent);
+  background: none;
+  color: var(--sec-accent);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.tab + .tab {
+  margin-left: -2px;
+}
+
+.tab:hover {
+  background: var(--sec-pale);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.tab:focus-visible {
+  position: relative;
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.texts {
+  display: grid;
+  max-width: 390px;
+}
+
+.text {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--sec-muted);
+  font-size: 19px;
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+
+.text[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition-duration: 0.45s;
+  transition-delay: 0.2s;
+}
+
+/* ---------- board ---------- */
+
+.grid {
+  --side: clamp(170px, min(18vw, 28.4svh), 270px);
+
+  display: grid;
+  grid-template-columns: repeat(3, var(--side));
+  grid-auto-rows: var(--side);
+  margin: 0;
+  padding: 2px 0 0 2px;
+  list-style: none;
+}
+
+/* Neighbours share one border line. */
+.tile {
+  position: relative;
+  margin: -2px 0 0 -2px;
+  border: 2px solid var(--sec-accent);
+  background: var(--sec-accent);
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.upper {
+  clip-path: inset(0 0 50%);
+}
+
+.lower {
+  clip-path: inset(50% 0 0);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.number {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 9%;
+  background: var(--sec-pale);
+  color: var(--sec-fg);
+  font-size: calc(var(--side) * 0.077);
+  line-height: 1.2;
+}
+
+.number[data-solid] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.number strong {
+  font-family: var(--font-display);
+  font-size: calc(var(--side) * 0.34);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+}
+
+.number > span {
+  max-width: 9.5em;
+  text-wrap: balance;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    gap: 40px;
+    padding-inline: 40px;
+  }
+
+  .tab {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    display: block;
+    padding: 52px 20px 88px;
+  }
+
+  .title {
+    font-size: clamp(42px, 11.6vw, 64px);
+  }
+
+  .tabs {
+    margin: 26px 0 20px;
+  }
+
+  .tab {
+    flex: 1;
+  }
+
+  .texts {
+    max-width: 520px;
+    margin-bottom: 30px;
+  }
+
+  .text {
+    font-size: 18px;
+  }
+
+  /* Two columns; swapping every second pair keeps the checkerboard. */
+  .grid {
+    --side: calc((100vw - 38px) / 2);
+
+    grid-template-columns: repeat(2, var(--side));
+  }
+
+  .tile {
+    order: var(--slot);
+  }
+
+  .tile:nth-child(4n + 3) {
+    order: calc(var(--slot) + 1);
+  }
+
+  .tile:nth-child(4n) {
+    order: calc(var(--slot) - 1);
+  }
+
+  .number {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text,
+  .text[data-on],
+  .tab {
+    transition: none;
+  }
+}

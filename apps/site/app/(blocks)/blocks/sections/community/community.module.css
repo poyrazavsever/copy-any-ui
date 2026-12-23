@@ -1,0 +1,257 @@
+/*
+ * Community section. Round portraits at different depths circle a heading. They make room for the
+ * pointer, and joining drops your own initial into the ring.
+ */
+
+.root {
+  --sec-bg: #f5f6f8;
+  --sec-fg: #2a2c35;
+  --sec-muted: #5d616e;
+  --sec-accent: #2a2c35;
+  --sec-accent-fg: #ffffff;
+  --sec-field: #ffffff;
+  --sec-you: #ff5a36;
+  --sec-you-fg: #ffffff;
+  --sec-lilac: #b3a6fb;
+  --sec-coral: #ff9a80;
+  --sec-aqua: #79d8df;
+  --sec-butter: #ffcb61;
+  --sec-leaf: #b4dd9f;
+  --sec-stone: #d3d8df;
+  --font-display: var(--font-community), sans-serif;
+  --font-body: var(--font-community), sans-serif;
+
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: clip;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.disc {
+  --d: 120px;
+
+  position: absolute;
+  top: calc(var(--d) / -2);
+  left: calc(var(--d) / -2);
+  z-index: 1;
+  width: var(--d);
+  height: var(--d);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--tone);
+  transform: scale(0);
+  will-change: transform;
+}
+
+/* Distance is haze: far discs fade into the page. */
+.disc img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.disc[data-disc] {
+  opacity: min(1, 0.26 + var(--near) * 1.15);
+}
+
+.disc[data-tone="lilac"] {
+  --tone: var(--sec-lilac);
+}
+
+.disc[data-tone="coral"] {
+  --tone: var(--sec-coral);
+}
+
+.disc[data-tone="aqua"] {
+  --tone: var(--sec-aqua);
+}
+
+.disc[data-tone="butter"] {
+  --tone: var(--sec-butter);
+}
+
+.disc[data-tone="leaf"] {
+  --tone: var(--sec-leaf);
+}
+
+.disc[data-tone="stone"] {
+  --tone: var(--sec-stone);
+}
+
+.you {
+  --tone: var(--sec-you);
+
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  color: var(--sec-you-fg);
+  font-family: var(--font-display);
+  font-size: calc(var(--d) * 0.52);
+  font-weight: 700;
+  line-height: 1;
+  visibility: hidden;
+}
+
+.you[data-in] {
+  visibility: visible;
+}
+
+/* ---------- middle ---------- */
+
+.middle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(500px, 100vw - 48px);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 3.9vw, 58px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 380px;
+  margin: 18px 0 0;
+  color: var(--sec-muted);
+  font-size: 19px;
+  line-height: 1.42;
+  text-wrap: balance;
+}
+
+.form {
+  display: flex;
+  width: 100%;
+  max-width: 340px;
+  height: 60px;
+  margin-top: 30px;
+  padding: 6px;
+  border-radius: 30px;
+  background: var(--sec-field);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--sec-fg) 14%, transparent);
+}
+
+.form:focus-within {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px 0 20px;
+  border: 0;
+  background: none;
+  color: var(--sec-fg);
+  font: inherit;
+  font-size: 17px;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+
+.join {
+  padding: 0 28px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.join:active {
+  transform: scale(0.95);
+}
+
+.join:focus-visible {
+  outline: 2px solid var(--sec-you);
+  outline-offset: 2px;
+}
+
+/* Same height as the form, so the ring does not shift when it is replaced. */
+.hello {
+  display: grid;
+  min-height: 60px;
+  margin: 30px 0 0;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  outline: none;
+  animation: show 0.5s 0.15s backwards;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .lead {
+    max-width: 310px;
+    font-size: 18px;
+  }
+
+  .form {
+    max-width: 320px;
+    margin-top: 24px;
+  }
+
+  .hello {
+    max-width: 300px;
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hello {
+    animation: none;
+  }
+
+  .join {
+    transition: none;
+  }
+}
