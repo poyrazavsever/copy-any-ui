@@ -17,7 +17,7 @@ export const sectionGroups = [
   { key: "shop", name: "Shop", blurb: "Products to turn over, recolour and put in a bag." },
   {
     key: "contact",
-    name: "Contact and booking",
+    name: "Contact",
     blurb: "The moment someone writes, books, signs up or gives.",
   },
 ] as const;
