@@ -1,0 +1,459 @@
+/* Podcast shows. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --sec-bg: #0c0b0a;
+  --sec-fg: #f8f3ea;
+  --sec-muted: #a29b90;
+  --sec-accent: #ffc91f;
+  --sec-accent-fg: #14110e;
+  --sec-ink: #14110e;
+  --sec-light: #fffaf0;
+  --sec-bar: #1d1b19;
+  --sec-yellow: #ffc91f;
+  --sec-orange: #f4602b;
+  --sec-pink: #ff83c4;
+  --sec-teal: #22c4b1;
+
+  --font-display: var(--font-podcast), system-ui, sans-serif;
+  --font-body: var(--font-podcast), system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.root [data-tone="goose"] {
+  --tile: var(--sec-yellow);
+}
+
+.root [data-tone="hound"] {
+  --tile: var(--sec-orange);
+}
+
+.root [data-tone="cat"] {
+  --tile: var(--sec-pink);
+}
+
+.root [data-tone="frog"] {
+  --tile: var(--sec-teal);
+}
+
+.wrap {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  max-width: 1520px;
+  height: 100svh;
+  min-height: 720px;
+  max-height: 1080px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vh, 44px) clamp(16px, 3.4vw, 56px) 64px;
+}
+
+.wrap h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.2vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* ---------- tiles ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  position: relative;
+  grid-column: span 7;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--tile);
+  color: var(--sec-ink);
+}
+
+.tile:nth-child(2),
+.tile:nth-child(3) {
+  grid-column: span 5;
+}
+
+.host {
+  position: absolute;
+  right: 1.5%;
+  bottom: 0;
+  width: auto;
+  height: 97%;
+  overflow: visible;
+}
+
+.tile:nth-child(1) .host,
+.tile:nth-child(4) .host {
+  right: 8%;
+}
+
+.words {
+  position: relative;
+  max-width: 48%;
+  padding: clamp(16px, 2.6vh, 28px) 0 0 clamp(18px, 2vw, 30px);
+}
+
+.words h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.words p {
+  max-width: 13em;
+  margin: 10px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.play {
+  position: absolute;
+  bottom: clamp(16px, 2.6vh, 28px);
+  left: clamp(18px, 2vw, 30px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: 23px;
+  background: var(--sec-ink);
+  color: var(--sec-light);
+  font: 600 16px / 1 var(--font-body);
+  cursor: pointer;
+}
+
+/* The whole tile is the button. */
+.play::after {
+  content: "";
+  position: absolute;
+  inset: -600px -1200px -600px -600px;
+}
+
+.play svg,
+.main svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  transition: transform 0.3s var(--ease);
+}
+
+.tile:hover .play svg {
+  transform: scale(1.2);
+}
+
+.root :is(button, input):focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.play:focus-visible {
+  outline-color: var(--sec-ink);
+}
+
+/* ---------- player ---------- */
+
+.player {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 2fr) auto;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  height: 88px;
+  padding: 0 18px 0 12px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--sec-bar);
+  transition: color 0.3s ease;
+}
+
+.player[data-on] {
+  color: var(--sec-ink);
+}
+
+.flood {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--tile);
+  clip-path: circle(1600px at var(--x) 0);
+  animation: flood 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.flood[data-off] {
+  clip-path: circle(0 at var(--x) 0);
+  animation: drain 0.55s cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+@keyframes flood {
+  from {
+    clip-path: circle(0 at var(--x) 0);
+  }
+}
+
+@keyframes drain {
+  from {
+    clip-path: circle(1600px at var(--x) 0);
+  }
+}
+
+.thumb {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--tile);
+}
+
+.thumb svg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 84%;
+  transform: translateX(-54%);
+}
+
+.now {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.now strong {
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.now span {
+  font-size: 15px;
+  opacity: 0.72;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.controls button,
+.sound {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.skip svg,
+.sound svg {
+  width: 21px;
+  height: 21px;
+}
+
+.controls .main {
+  width: 56px;
+  height: 56px;
+  background: var(--sec-fg);
+  color: var(--sec-ink);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.main svg {
+  width: 21px;
+  height: 21px;
+}
+
+.player[data-on] .main {
+  background: var(--sec-ink);
+  color: var(--sec-light);
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.time span {
+  min-width: 2.8em;
+}
+
+.time input {
+  --done: 0;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.time input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 / calc(var(--done) * 100%) 100% no-repeat
+    color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.time input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 / calc(var(--done) * 100%) 100% no-repeat
+    color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.time input::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+  appearance: none;
+}
+
+.time input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 899px) {
+  .wrap {
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+    gap: 12px;
+  }
+
+  .tiles {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    min-height: 536px;
+  }
+
+  .tile,
+  .tile:nth-child(2),
+  .tile:nth-child(3) {
+    grid-column: auto;
+  }
+
+  .words {
+    max-width: none;
+    padding: 14px 12px 0 14px;
+  }
+
+  .words h3 {
+    font-size: 25px;
+  }
+
+  .words p {
+    display: none;
+  }
+
+  .tile:nth-child(n) .host {
+    right: 50%;
+    width: 104%;
+    height: auto;
+    transform: translateX(50%);
+  }
+
+  /* Only the round play sign on phones, tucked under the title. */
+  .play {
+    top: 72px;
+    bottom: auto;
+    left: 12px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+    gap: 0;
+  }
+
+  .player {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    row-gap: 0;
+    height: auto;
+    padding: 12px 12px 4px;
+  }
+
+  .skip {
+    display: none !important;
+  }
+
+  .time {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .time span:last-child {
+    text-align: right;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .tiles {
+    min-height: 720px;
+  }
+
+  .words h3 {
+    font-size: 36px;
+  }
+
+  .play {
+    top: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flood {
+    animation: none !important;
+  }
+
+  .root * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,372 @@
+/*
+ * Card stack section. One number, --p, says which card is in front. Everything a card does (wait below, slide
+ * over, shrink, darken, tuck behind) is worked out here from its own place --i against --p.
+ */
+
+.root {
+  --sec-bg: #edf2ec;
+  --sec-fg: #16201b;
+  --sec-muted: #56635c;
+  --sec-accent: #16201b;
+  --sec-accent-fg: #f5f8f3;
+  --sec-card-1: #0c1410;
+  --sec-card-2: #1b2621;
+  --sec-card-3: #2a3832;
+  --sec-card-4: #394a42;
+  --sec-card-5: #485b52;
+  --sec-card-fg: #f8faf6;
+  --sec-card-dim: #a3b0a8;
+  --sec-shade: #050a07;
+  --font-display: var(--font-card-stack), sans-serif;
+  --font-body: var(--font-card-stack), sans-serif;
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.track {
+  height: calc(100svh + var(--steps) * 90svh);
+}
+
+.view {
+  --p: 1;
+  --full: 100svh;
+  /* A tucked card shows its first title line and under half of the second, whatever the type size. */
+  --name: clamp(56px, 5.8vw, 92px);
+  --pad: 50px;
+  --edge: calc(0.96 * (var(--pad) + var(--name) * 1.44));
+  --top: calc(var(--edge) + 128px);
+  --rim: 26px;
+  --peek: 56px;
+
+  position: sticky;
+  top: 0;
+  height: var(--full);
+  min-height: 0;
+  overflow: clip;
+}
+
+/* ---------- head ---------- */
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 66px 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.call {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 18px;
+  height: 48px;
+  padding: 0 4px 0 22px;
+  border-radius: 24px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.call span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sec-accent-fg);
+  color: var(--sec-accent);
+}
+
+.call svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.call:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.call:focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- cards ---------- */
+
+.cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  --d: calc(var(--p) - var(--i));
+  --near: clamp(0, 2 + var(--d), 1);
+  --in: clamp(0, 1 + var(--d), 1);
+  --back: clamp(0, var(--d), 1);
+  --deep: clamp(0, var(--d) - 1, 1);
+  --gone: clamp(0, var(--d) - 2, 1);
+  --y: calc(
+    var(--full) +
+    24px -
+    var(--near) *
+    (var(--peek) + 24px) -
+    var(--in) *
+    (var(--full) - var(--peek) - var(--top)) -
+    var(--back) *
+    var(--edge) -
+    var(--deep) *
+    var(--rim) -
+    var(--gone) *
+    10px
+  );
+
+  position: absolute;
+  top: 0;
+  right: 66px;
+  left: 66px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(var(--full) - var(--top) - 24px);
+  padding: var(--pad) 56px 72px;
+  overflow: hidden;
+  border-radius: 40px;
+  background: var(--tone);
+  color: var(--sec-card-fg);
+  transform: translateY(var(--y))
+    scale(calc(1 - 0.04 * var(--back) - 0.035 * var(--deep) - 0.03 * var(--gone)));
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.card[data-tone="0"] {
+  --tone: var(--sec-card-1);
+}
+
+.card[data-tone="1"] {
+  --tone: var(--sec-card-2);
+}
+
+.card[data-tone="2"] {
+  --tone: var(--sec-card-3);
+}
+
+.card[data-tone="3"] {
+  --tone: var(--sec-card-4);
+}
+
+.card[data-tone="4"] {
+  --tone: var(--sec-card-5);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: var(--sec-shade);
+  opacity: calc(0.28 * var(--back) + 0.25 * var(--deep));
+  pointer-events: none;
+}
+
+.name {
+  margin: 0;
+  font: inherit;
+}
+
+.name button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: var(--name);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-align: left;
+  cursor: default;
+}
+
+.name span {
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.name span + span {
+  color: var(--sec-card-dim);
+}
+
+/* A card that is not in front can be pressed anywhere to bring it there. */
+.card:not([data-active]) .name button {
+  cursor: pointer;
+}
+
+.card:not([data-active]) .name button::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+}
+
+@media (hover: hover) {
+  .card:not([data-active]):hover .name span {
+    transform: translateX(10px);
+  }
+}
+
+.name button:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--sec-card-fg);
+  outline-offset: 8px;
+}
+
+.body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.text {
+  max-width: 620px;
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+}
+
+.parts {
+  flex: none;
+  min-width: 200px;
+  margin: 0;
+  padding: 0;
+  color: var(--sec-card-dim);
+  font-size: 18px;
+  line-height: 1.5;
+  list-style: none;
+}
+
+@media (max-height: 760px) and (min-width: 761px) {
+  .view {
+    --name: 60px;
+    --pad: 34px;
+    --top: calc(var(--edge) + 104px);
+    --rim: 18px;
+    --peek: 36px;
+  }
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 760px) {
+  .view {
+    --name: 54px;
+    --pad: 30px;
+    --top: calc(var(--edge) + 128px);
+    --rim: 18px;
+    --peek: 34px;
+  }
+
+  .head {
+    align-items: flex-start;
+    padding: 24px 16px 0 20px;
+  }
+
+  .title {
+    max-width: 6em;
+    font-size: 29px;
+    line-height: 1.04;
+  }
+
+  .call {
+    gap: 12px;
+    height: 44px;
+    padding-left: 18px;
+    font-size: 15px;
+  }
+
+  .call span {
+    width: 36px;
+    height: 36px;
+  }
+
+  .card {
+    right: 12px;
+    left: 12px;
+    padding: var(--pad) 24px 78px;
+    border-radius: 30px;
+  }
+
+  .body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .text {
+    font-size: 17.5px;
+  }
+
+  .parts {
+    order: -1;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}
+
+/* ---------- no motion: a plain list, nothing covered ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .view {
+    position: static;
+    height: auto;
+  }
+
+  .cards {
+    display: grid;
+    gap: 16px;
+    padding: 40px 66px 90px;
+  }
+
+  .card {
+    position: relative;
+    inset: auto;
+    height: auto;
+    min-height: 420px;
+    padding-bottom: 48px;
+    transform: none;
+  }
+
+  .name button::after,
+  .shade {
+    display: none;
+  }
+
+  .name span,
+  .call svg {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  .cards {
+    padding-inline: 12px;
+  }
+}

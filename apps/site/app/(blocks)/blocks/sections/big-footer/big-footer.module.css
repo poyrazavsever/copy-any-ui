@@ -1,0 +1,334 @@
+/* Big footer section. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --edge: 1.5rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.root a:focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 0.2rem;
+}
+
+/* ---------- scene ---------- */
+.scene {
+  position: relative;
+  flex: 1 0 auto;
+  height: max(22rem, 47svh);
+  background: var(--sec-night);
+}
+
+.blaze {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cat {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(33rem, 54svh);
+  aspect-ratio: 480 / 380;
+  margin-left: calc(min(33rem, 54svh) * -0.47);
+}
+
+/* The ledge: whatever sinks below it is hidden. */
+.window {
+  position: absolute;
+  inset: 0 -10% 0;
+  overflow: hidden;
+}
+
+.body {
+  position: absolute;
+  left: 8.333%;
+  bottom: 0;
+  width: 83.333%;
+  overflow: visible;
+  transition: transform 0.75s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* Only the ear tips stay up. */
+.cat[data-hiding="true"] .body {
+  transform: translateY(43%);
+  transition: transform 0.24s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+.head {
+  fill: var(--sec-night);
+  stroke: var(--sec-flame);
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+
+.stroke {
+  fill: none;
+  stroke: var(--sec-flame);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.eye,
+.nose,
+.wick {
+  fill: var(--sec-flame);
+}
+
+.nose {
+  stroke: var(--sec-flame);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.pupil {
+  fill: var(--sec-night);
+}
+
+.eyes {
+  transform-origin: 226px 312px;
+  animation: blink 5.2s 2s infinite;
+}
+
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  97.5% {
+    transform: scaleY(0.06);
+  }
+}
+
+.tube,
+.hollow {
+  fill: none;
+  stroke: var(--sec-flame);
+  stroke-width: 46;
+  stroke-linecap: round;
+}
+
+.hollow {
+  stroke: var(--sec-night);
+  stroke-width: 26;
+}
+
+.tail {
+  transform-origin: 380px 400px;
+  animation: sway 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+.wick {
+  transform-origin: 424px 160px;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    transform: skewX(4deg) scaleY(0.94);
+  }
+  to {
+    transform: skewX(-6deg) scaleY(1.1);
+  }
+}
+
+.paw {
+  position: absolute;
+  bottom: -9%;
+  left: 3%;
+  width: 19%;
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.paw[data-side="right"] {
+  left: 72%;
+}
+
+.cat[data-hiding="true"] .paw {
+  transform: translateY(14%) scaleY(0.86);
+}
+
+/* ---------- links ---------- */
+.info {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 2rem;
+  padding: 3rem var(--edge) 1.75rem;
+  font-size: 1.0625rem;
+}
+
+.info h2,
+.place strong {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.info ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.info li a {
+  display: inline-block;
+  padding: 0.2rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.info li a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.hello {
+  text-align: center;
+}
+
+.hello p {
+  margin: 0 0 1.1rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.75rem;
+  padding: 0 2.25rem;
+  border-radius: 999px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 1.1875rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.button:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.place {
+  text-align: right;
+  font-style: normal;
+  line-height: 1.6;
+}
+
+/* ---------- word ---------- */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.word {
+  margin: 0;
+  padding: 0 var(--edge);
+}
+
+.legal {
+  padding: 1.1rem var(--edge) 1.2rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--sec-muted);
+}
+
+.word svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font-family: var(--font-display);
+  fill: currentColor;
+}
+
+.word .narrow {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .root {
+    --edge: 1rem;
+  }
+
+  .scene {
+    height: 19rem;
+  }
+
+  .cat {
+    width: 15rem;
+    margin-left: -7.05rem;
+  }
+
+  .info {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem 1rem;
+    padding-top: 2.5rem;
+  }
+
+  .hello {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .info li a {
+    padding: 0.5rem 0;
+  }
+
+  .word .wide {
+    display: none;
+  }
+
+  .word .narrow {
+    display: block;
+  }
+
+  .word .narrow + .narrow {
+    margin-top: 0.6rem;
+  }
+
+  .legal {
+    padding-right: 11rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .cat[data-hiding="true"] .body {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cat[data-hiding="true"] .body,
+  .cat[data-hiding="true"] .paw {
+    transform: none;
+  }
+}

@@ -1,0 +1,387 @@
+/* Flavour switch. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --settle: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --glide: cubic-bezier(0.65, 0, 0.12, 1);
+  position: relative;
+  overflow: hidden;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(100svh, 40rem);
+  container-type: size;
+  height: max(100svh, 40rem);
+}
+
+.root [data-flavour="cherry"] {
+  --lit: var(--sec-cherry);
+  --edge: var(--sec-cherry-edge);
+  --word: var(--sec-cherry-word);
+  --ink: var(--sec-cherry-fg);
+  --soft: var(--sec-cherry-muted);
+}
+
+.root [data-flavour="mango"] {
+  --lit: var(--sec-mango);
+  --edge: var(--sec-mango-edge);
+  --word: var(--sec-mango-word);
+  --ink: var(--sec-mango-fg);
+  --soft: var(--sec-mango-muted);
+}
+
+.root [data-flavour="kiwi"] {
+  --lit: var(--sec-kiwi);
+  --edge: var(--sec-kiwi-edge);
+  --word: var(--sec-kiwi-word);
+  --ink: var(--sec-kiwi-fg);
+  --soft: var(--sec-kiwi-muted);
+}
+
+/* ---------- colour ---------- */
+.flood {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(62cqw 78cqh at 50% 58%, var(--lit) 12%, var(--edge) 118%);
+  animation: flood 1.15s cubic-bezier(0.5, 0, 0.16, 1) 0.16s both;
+}
+
+.flood[data-first="true"] {
+  animation: none;
+}
+
+@keyframes flood {
+  from {
+    clip-path: circle(0 at 50% 60%);
+  }
+  to {
+    clip-path: circle(125cqmax at 50% 60%);
+  }
+}
+
+/* ---------- stage ---------- */
+.stage {
+  --mouth: 57cqh;
+  position: absolute;
+  inset: 0;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.word {
+  position: absolute;
+  inset: 12.5cqh 0 auto;
+  display: flex;
+  justify-content: center;
+  color: var(--word);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: min(24.6cqw, 60cqh);
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.word[data-flavour="mango"] {
+  font-size: min(25.6cqw, 64cqh);
+}
+
+.word[data-flavour="kiwi"] {
+  font-size: min(37cqw, 74cqh);
+  inset-block-start: 7cqh;
+}
+
+.word span {
+  transition: translate 0.95s var(--glide);
+  transition-delay: calc(var(--n) * 38ms);
+}
+
+.word[data-side="left"] span {
+  translate: -110cqw 0;
+}
+
+.word[data-side="right"] span {
+  translate: 110cqw 0;
+}
+
+/* ---------- cup on its wheel ---------- */
+.wheel {
+  --w: min(29cqw, 47cqh);
+  position: absolute;
+  top: calc(var(--mouth) - var(--w) * 1.08);
+  left: 50%;
+  width: var(--w);
+  margin-left: calc(var(--w) * -0.5);
+  aspect-ratio: 620 / 1352;
+}
+
+.arm {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 250%;
+  rotate: calc(var(--step) * 38deg);
+  transition: rotate 1.15s cubic-bezier(0.3, 1.22, 0.42, 1);
+}
+
+.arm img {
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 88%;
+  rotate: calc(var(--step) * 46deg);
+  transition: rotate 1.35s cubic-bezier(0.3, 1.5, 0.4, 1);
+  filter: drop-shadow(0 2.5cqh 3.5cqh var(--sec-shadow));
+}
+
+/* ---------- fruit ---------- */
+.far,
+.near {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.near {
+  z-index: 1;
+}
+
+.fruit {
+  --s: calc(var(--size) * 1cqw);
+  position: absolute;
+  top: var(--mouth);
+  left: 50%;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) * -0.5);
+  display: grid;
+  place-items: center;
+  filter: blur(var(--blur));
+  opacity: 0;
+  scale: 0.12;
+  rotate: calc(var(--turn) * -7);
+  transition:
+    translate 0.42s cubic-bezier(0.6, 0, 0.9, 0.4),
+    scale 0.42s cubic-bezier(0.6, 0, 0.9, 0.4),
+    rotate 0.42s ease-in,
+    opacity 0.12s linear 0.3s;
+}
+
+.fruit[data-on="true"] {
+  translate: calc(var(--x) * 1cqw + var(--px, 0) * var(--depth) * 14px)
+    calc(var(--y) * 1cqh + var(--py, 0) * var(--depth) * 10px);
+  scale: 1;
+  rotate: var(--turn);
+  opacity: 1;
+  transition:
+    translate 1.15s var(--settle) calc(0.4s + var(--n) * 55ms),
+    scale 1.15s var(--settle) calc(0.4s + var(--n) * 55ms),
+    rotate 1.6s cubic-bezier(0.16, 1, 0.3, 1) calc(0.4s + var(--n) * 55ms),
+    opacity 0.12s linear calc(0.4s + var(--n) * 55ms);
+}
+
+/* once the burst has landed the pointer moves the fruit directly */
+.stage:hover .fruit[data-on="true"] {
+  transition-duration: 1.15s, 1.15s, 1.6s, 0.12s;
+}
+
+.fruit img {
+  max-width: 100%;
+  max-height: 100%;
+  animation: bob 7s ease-in-out calc(var(--n) * -1.7s) infinite alternate;
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-3%) rotate(-3deg);
+  }
+  to {
+    transform: translateY(4%) rotate(3deg);
+  }
+}
+
+/* ---------- text ---------- */
+.text {
+  position: absolute;
+  z-index: 2;
+  top: 52cqh;
+  left: 67.5cqw;
+  width: min(25cqw, 25rem);
+  color: var(--ink);
+  transition: color 0.5s ease 0.35s;
+}
+
+.text h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.35cqw, 2.6rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.text p {
+  display: grid;
+  margin: 0.9rem 0 1.6rem;
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: color 0.5s ease 0.35s;
+}
+
+.text p span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition:
+    opacity 0.18s ease,
+    translate 0s 0.2s;
+}
+
+.text p span[data-on="true"] {
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity 0.5s ease 0.45s,
+    translate 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.45s;
+}
+
+.picks {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picks legend {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.picks label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  width: 5.5rem;
+  padding: 0.75rem 0 0.6rem;
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    translate 0.4s var(--settle),
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.picks label:hover,
+.picks label:has(:checked) {
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.picks label:has(:checked) {
+  translate: 0 -0.4rem;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.picks label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.picks input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.picks img {
+  width: auto;
+  height: 4.6rem;
+}
+
+/* ---------- phone ---------- */
+@container (max-width: 860px) {
+  .stage {
+    --mouth: 60cqh;
+  }
+
+  .word {
+    inset-block-start: 25cqh;
+    font-size: 26cqw;
+  }
+
+  .word[data-flavour="mango"] {
+    font-size: 28cqw;
+  }
+
+  .word[data-flavour="kiwi"] {
+    inset-block-start: 25cqh;
+    font-size: 41cqw;
+  }
+
+  .wheel {
+    --w: min(84cqw, 40cqh);
+  }
+
+  .fruit {
+    --s: calc(var(--size) * 1.7cqw);
+  }
+
+  .text {
+    inset: 0;
+    width: auto;
+    padding: 1.75rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .text h2 {
+    font-size: 2rem;
+  }
+
+  .text p {
+    max-width: 21rem;
+    margin: 0.7rem 0 0;
+  }
+
+  .picks {
+    margin-top: auto;
+    margin-bottom: 3.75rem;
+    pointer-events: auto;
+  }
+
+  .picks label {
+    background: color-mix(in srgb, var(--edge) 82%, transparent);
+  }
+
+  .picks label:has(:checked) {
+    background: var(--edge);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

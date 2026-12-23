@@ -1,0 +1,240 @@
+/* Not found section. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --edge: 1.25rem;
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100svh;
+  min-height: 34rem;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  touch-action: pan-y;
+}
+
+.wall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--sec-bg);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- pills ---------- */
+.bar {
+  position: absolute;
+  z-index: 2;
+  inset: 1.25rem var(--edge) auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+}
+
+.bar > :last-child {
+  justify-self: end;
+}
+
+.pill,
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 2.75rem;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.35s var(--spring);
+}
+
+.pill:hover {
+  transform: scale(1.06);
+}
+
+.pill:active {
+  transform: scale(0.96);
+}
+
+.brand {
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  letter-spacing: -0.03em;
+}
+
+.menu {
+  position: relative;
+  justify-self: start;
+}
+
+.menu > .pill {
+  padding-left: 0.4rem;
+}
+
+.icon {
+  position: relative;
+  width: 1.95rem;
+  height: 1.95rem;
+  border-radius: 50%;
+  background: var(--sec-accent-fg);
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 28%;
+  width: 44%;
+  height: 2px;
+  background: var(--sec-accent);
+  transform: translateY(-3px);
+  transition: transform 0.35s var(--spring);
+}
+
+.icon::after {
+  transform: translateY(3px);
+}
+
+.menu[data-open="true"] .icon::before {
+  transform: rotate(45deg);
+}
+
+.menu[data-open="true"] .icon::after {
+  transform: rotate(-45deg);
+}
+
+.menu ul {
+  position: absolute;
+  top: 3.15rem;
+  left: 0;
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu li {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.9rem) scale(0.9);
+  transform-origin: 0 0;
+  transition:
+    opacity 0.14s,
+    transform 0.14s,
+    visibility 0s 0.14s;
+}
+
+.menu[data-open="true"] li {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.16s calc(var(--i) * 0.035s),
+    transform 0.42s var(--spring) calc(var(--i) * 0.035s),
+    visibility 0s;
+}
+
+/* ---------- the way home ---------- */
+.home {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.75rem;
+  border-radius: 999px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.home h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.home a {
+  display: inline-flex;
+  align-items: center;
+  height: 3.25rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  background: var(--sec-accent-fg);
+  color: var(--sec-accent);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.35s var(--spring);
+}
+
+.home a:hover {
+  transform: scale(1.04);
+}
+
+.home a:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 720px) {
+  .root {
+    --edge: 0.9rem;
+  }
+
+  .bar {
+    top: 0.9rem;
+  }
+
+  .home {
+    bottom: 5rem;
+    gap: 1rem;
+    padding-left: 1.4rem;
+  }
+
+  .home h2 {
+    font-size: 1.125rem;
+  }
+
+  .home a {
+    height: 3rem;
+    padding: 0 1.2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition: none !important;
+  }
+}

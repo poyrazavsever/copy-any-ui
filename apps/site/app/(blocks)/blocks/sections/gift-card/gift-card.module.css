@@ -1,0 +1,456 @@
+/* Gift card. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: clamp(1rem, 6.5svh, 5rem) clamp(1rem, 6vw, 6rem);
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+}
+
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  width: 100%;
+  max-width: 78rem;
+  min-height: min(46rem, 84svh);
+  padding: 1rem;
+  border-radius: 2.25rem;
+  background: var(--sec-surface);
+  box-shadow: 0 2.5rem 4rem -2rem var(--sec-shadow);
+}
+
+/* ---------- the scene ---------- */
+.panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: linear-gradient(var(--sec-panel), var(--sec-panel-lit));
+}
+
+.scene {
+  --slide: 0;
+  --flap: -1;
+  --rise: 0;
+  --glint: 0;
+  --thump: 0;
+  position: relative;
+  width: min(100%, 48rem);
+  aspect-ratio: 760 / 620;
+  container-type: inline-size;
+}
+
+.rings,
+.paper,
+.ribbon,
+.rig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rings circle {
+  fill: none;
+  stroke: var(--sec-ribbon);
+  stroke-width: 1.2;
+  opacity: 0.42;
+}
+
+.floor {
+  position: absolute;
+  inset: 90% 19% 3%;
+  border-radius: 50%;
+  background: var(--sec-velvet-deep);
+  opacity: calc(0.75 - var(--rise) * 0.15);
+  filter: blur(4px);
+  scale: calc(1 - var(--rise) * 0.06) 1;
+}
+
+.rig {
+  transform-origin: 50% 68.5%;
+  translate: 0 calc(var(--rise) * -17.5cqw);
+  scale: calc(1.07 + var(--rise) * 0.13 - var(--thump) * 0.018);
+}
+
+.inside {
+  fill: var(--sec-velvet-deep);
+}
+
+.edgeFill {
+  fill: var(--sec-velvet);
+}
+
+.lining {
+  fill: var(--sec-lining);
+}
+
+.stopLit {
+  stop-color: var(--sec-velvet);
+}
+
+.stopDeep {
+  stop-color: var(--sec-velvet-deep);
+}
+
+.under {
+  fill: var(--sec-velvet-deep);
+  opacity: 0.6;
+  filter: blur(5px);
+}
+
+.piping {
+  fill: none;
+  stroke: var(--sec-velvet-edge);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.nap {
+  mix-blend-mode: overlay;
+  opacity: 0.68;
+}
+
+/* the flap turns on its fold; below zero it stands open behind the card, above zero it lies on the pocket */
+.flapOpen,
+.flapShut {
+  transform-origin: 0 290px;
+  transform: scaleY(var(--flap));
+}
+
+.flapShut {
+  visibility: hidden;
+  filter: brightness(calc(1 + var(--glint) * 0.35));
+}
+
+.flapOpen {
+  filter: brightness(calc(1 - var(--glint) * 0.3));
+}
+
+.scene[data-shut="true"] .flapShut {
+  visibility: visible;
+}
+
+.scene[data-shut="true"] .flapOpen {
+  visibility: hidden;
+}
+
+/* ---------- the card ---------- */
+.card {
+  position: absolute;
+  overflow: hidden;
+  top: calc(100 / 620 * 100%);
+  left: calc(182 / 760 * 100%);
+  width: calc(396 / 760 * 100%);
+  height: calc(262 / 620 * 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 3cqw;
+  border-radius: 1.4cqw;
+  background: var(--sec-surface);
+  box-shadow: 0 0.6cqw 1.6cqw rgb(30 2 6 / 0.35);
+  color: var(--sec-accent);
+  text-align: center;
+  translate: 0 calc(var(--slide) * 25.2cqw);
+}
+
+/* printed frame; its foot runs off the card so the pocket never cuts it by a hair */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 1.1cqw 1.1cqw -3cqw;
+  border: 0.17cqw solid var(--sec-ribbon);
+  border-radius: 0.5cqw;
+}
+
+.brand {
+  font-size: 2.35cqw;
+  font-weight: 500;
+}
+
+.sum {
+  display: grid;
+  margin-top: 0.4cqw;
+  font-family: var(--font-display);
+  font-size: 13.4cqw;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.sum b {
+  grid-area: 1 / 1;
+  font-weight: 600;
+}
+
+.line {
+  max-width: 44cqw;
+  margin-top: 0.9cqw;
+  color: var(--sec-fg);
+  font-size: 2.7cqw;
+}
+
+/* reprint: a brass bar crosses the card, lifts the old sum and leaves the new one wet */
+.was {
+  animation: lift 0.85s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+.fresh {
+  animation:
+    print 0.85s cubic-bezier(0.6, 0, 0.3, 1) both,
+    dry 1.3s ease 0.3s both;
+}
+
+.press {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2.6cqw;
+  background: linear-gradient(
+    90deg,
+    var(--sec-ribbon-deep),
+    var(--sec-ribbon) 30%,
+    var(--sec-ribbon-lit) 52%,
+    var(--sec-ribbon) 72%,
+    var(--sec-ribbon-deep)
+  );
+  box-shadow: 0 0 1.6cqw rgb(30 2 6 / 0.4);
+  animation: sweep 0.85s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-4cqw);
+  }
+  to {
+    transform: translateX(54cqw);
+  }
+}
+
+@keyframes lift {
+  from {
+    clip-path: inset(-10% -40% -10% -40%);
+  }
+  to {
+    clip-path: inset(-10% -40% -10% 140%);
+  }
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(-10% 140% -10% -40%);
+  }
+  to {
+    clip-path: inset(-10% -40% -10% -40%);
+  }
+}
+
+@keyframes dry {
+  from {
+    color: var(--sec-velvet-deep);
+    text-shadow: 0 0.15cqw 0.5cqw var(--sec-velvet-edge);
+  }
+}
+
+/* ---------- the form ---------- */
+.fields {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem clamp(1.5rem, 3.6vw, 3.75rem);
+}
+
+.fields h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 3.9vw, 3.6rem);
+  letter-spacing: -0.022em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 1rem 0 2.25rem;
+  color: var(--sec-muted);
+  font-size: 1.25rem;
+}
+
+.amounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.amounts legend,
+.field label {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.amounts label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 3.5rem;
+  border-radius: 0.8rem;
+  box-shadow: inset 0 0 0 1.5px var(--sec-line);
+  font-size: 1.375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.amounts label:hover {
+  box-shadow: inset 0 0 0 1.5px var(--sec-accent);
+}
+
+.amounts label:has(:checked) {
+  background: var(--sec-bg);
+  box-shadow: inset 0 0 0 2px var(--sec-accent);
+  color: var(--sec-accent);
+}
+
+.amounts label:has(:focus-visible) {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.amounts input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.field {
+  display: grid;
+  margin-bottom: 1.25rem;
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--sec-line);
+  border-radius: 0;
+  background: none;
+  color: var(--sec-fg);
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+.field input:hover {
+  border-color: var(--sec-muted);
+}
+
+.field input:focus {
+  border-color: var(--sec-accent);
+  outline: none;
+  box-shadow: 0 1.5px 0 var(--sec-accent);
+}
+
+.go {
+  height: 3.75rem;
+  margin-top: 1rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    scale 0.3s var(--spring);
+}
+
+.go[data-wrapped="true"] {
+  background: var(--sec-bg);
+  color: var(--sec-accent);
+}
+
+.go:active {
+  scale: 0.98;
+}
+
+.go:focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0.75rem 0 0;
+  color: var(--sec-muted);
+}
+
+/* the words wait for the bow */
+.status span {
+  animation: arrive 0.5s ease 2.7s both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .root {
+    padding: 0.75rem;
+  }
+
+  .sheet {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 0.6rem 0.6rem 4rem;
+    border-radius: 1.75rem;
+  }
+
+  .panel {
+    border-radius: 1.3rem;
+  }
+
+  .fields {
+    padding: 1.75rem 0.9rem 0;
+  }
+
+  .fields h2 {
+    font-size: 2.5rem;
+  }
+
+  .lead {
+    margin: 0.75rem 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .was,
+  .press {
+    display: none;
+  }
+}

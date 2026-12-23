@@ -100,7 +100,8 @@ export function StaggerList({
           observer.disconnect();
         }
       },
-      { threshold: 0.15 },
+      // A margin, not a share of the list: a list many screens tall never shows 15% of itself.
+      { rootMargin: "0px 0px -12% 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();

@@ -1,0 +1,375 @@
+/* Magazine. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --sec-bg: #dfe2e3;
+  --sec-fg: #16181a;
+  --sec-muted: #565c60;
+  --sec-accent: #e2452b;
+  --sec-accent-fg: #fff3e4;
+  --sec-paper: #f7f7f4;
+  --sec-red: #e2452b;
+  --sec-red-ink: #fff3e4;
+  --sec-yellow: #f4cf3f;
+  --sec-shade: 22 24 28;
+
+  --font-display: var(--font-magazine-display), "Arial Narrow", sans-serif;
+  --font-body: var(--font-magazine-body), Georgia, serif;
+
+  overflow: hidden;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 100svh;
+  padding: 36px 0 20px;
+  box-sizing: border-box;
+}
+
+/* ---------- the object ---------- */
+
+.book {
+  --page-h: min(100svh - 128px, 46vw / 0.735, 980px);
+  position: relative;
+  flex: none;
+  width: calc(var(--page-h) * 1.47);
+  height: var(--page-h);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+/* Shadow the magazine throws on the table. */
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 2% 0.4% -0.6%;
+  box-shadow:
+    0 2px 5px rgb(var(--sec-shade) / 0.22),
+    0 26px 50px -8px rgb(var(--sec-shade) / 0.3);
+}
+
+/* The sheets still to come, a hair wider than the page on top. */
+.pile {
+  position: absolute;
+  top: 0.35%;
+  bottom: -0.35%;
+  width: 40%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--sec-paper) 0 1px,
+    color-mix(in srgb, var(--sec-paper), var(--sec-fg) 22%) 1px 2px
+  );
+  transition: opacity 0.3s ease;
+}
+
+.pile[data-side="left"] {
+  left: -5px;
+}
+
+.pile[data-side="right"] {
+  right: -5px;
+}
+
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: 0 0;
+  visibility: hidden;
+}
+
+/* First frame, before the script lays the pages out. */
+.leaf[data-first] {
+  visibility: visible;
+}
+
+.leaf[data-first][data-side="right"] {
+  transform: translateX(100%);
+}
+
+.page {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.page[data-paper="white"] {
+  --paper: var(--sec-paper);
+  --ink: var(--sec-fg);
+}
+
+.page[data-paper="red"] {
+  --paper: var(--sec-red);
+  --ink: var(--sec-red-ink);
+}
+
+.page[data-paper="yellow"] {
+  --paper: var(--sec-yellow);
+  --ink: var(--sec-fg);
+}
+
+/* The gutter: pages dip into the spine. */
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgb(var(--sec-shade) / 0.3),
+    rgb(var(--sec-shade) / 0.1) 2.5%,
+    rgb(var(--sec-shade) / 0.035) 8%,
+    transparent 17%
+  );
+  pointer-events: none;
+}
+
+.page[data-right]::after {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--sec-shade) / 0.24),
+    rgb(var(--sec-shade) / 0.07) 2%,
+    rgb(var(--sec-shade) / 0.02) 7%,
+    transparent 14%
+  );
+}
+
+.dark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- typography, all in page widths ---------- */
+
+.running,
+.folio {
+  position: absolute;
+  left: 6.5cqw;
+  font: 800 2.1cqw / 1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.running {
+  top: 4cqw;
+}
+
+.folio {
+  bottom: 4cqw;
+}
+
+.page[data-right] .running {
+  right: 6.5cqw;
+  left: auto;
+}
+
+.columns {
+  --gap: 3cqw;
+  --col: 27cqw;
+  position: absolute;
+  inset: 8.6cqw 6.5cqw 8cqw;
+  display: grid;
+  grid-template-columns: repeat(3, var(--col));
+  gap: var(--gap);
+}
+
+.page[data-columns="2"] .columns {
+  --col: 42cqw;
+  grid-template-columns: repeat(2, var(--col));
+}
+
+.column {
+  position: relative;
+  min-width: 0;
+}
+
+.column::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gap) / -2);
+  width: 1px;
+  background: var(--ink);
+  opacity: 0.16;
+}
+
+.column:first-child::before {
+  display: none;
+}
+
+/* Capitals as tall as the column is wide, turned a quarter to the left. */
+.word {
+  display: block;
+  width: var(--col);
+  margin-bottom: 2.6cqw;
+  font-family: var(--font-display);
+  font-size: calc(var(--col) / 0.7);
+  font-weight: 900;
+  letter-spacing: -0.012em;
+  line-height: var(--col);
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.by {
+  max-width: 7em;
+  margin: 0 0 3.4cqw;
+  font: 900 5.2cqw / 0.94 var(--font-display);
+  text-transform: uppercase;
+}
+
+.text {
+  margin: 0;
+  font-size: 2.36cqw;
+  line-height: 1.32;
+  hyphens: auto;
+}
+
+.text b {
+  font: 800 1.04em / 1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.page[data-columns="2"] .text {
+  font-size: 2.85cqw;
+}
+
+/* ---------- controls ---------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sec-muted);
+  font: 600 17px var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.nav span {
+  min-width: 9.5em;
+  text-align: center;
+}
+
+.nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--sec-fg);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.nav button:hover:not(:disabled) {
+  background: rgb(var(--sec-shade) / 0.08);
+}
+
+.nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.nav button:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 2px;
+}
+
+.nav svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.75;
+}
+
+/* ---------- one page at a time ---------- */
+
+@media (max-width: 1023px) {
+  .table {
+    padding: 24px 0 64px;
+  }
+
+  .book {
+    --page-h: min(100svh - 150px, (100vw - 36px) / 0.6);
+    width: calc(var(--page-h) * 0.6);
+  }
+
+  .leaf {
+    width: 100%;
+  }
+
+  .leaf[data-first][data-side="right"] {
+    visibility: hidden;
+  }
+
+  .page::after,
+  .page[data-right]::after {
+    background: linear-gradient(90deg, rgb(var(--sec-shade) / 0.16), transparent 6%);
+  }
+
+  .running,
+  .folio {
+    font-size: 3.4cqw;
+  }
+
+  .columns {
+    inset: 11cqw 6.5cqw 10cqw;
+  }
+
+  .column {
+    position: static;
+  }
+
+  .column::before {
+    display: none;
+  }
+
+  /* Only the first story text on the page is set, across the foot, at a size you can read. */
+  .text,
+  .page[data-columns="2"] .text {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: none;
+    font-size: 3.35cqw;
+    line-height: 1.36;
+  }
+
+  .column:first-child .text,
+  .page[data-columns="2"] .text {
+    display: block;
+    columns: 2;
+    column-gap: 4cqw;
+  }
+
+  .by {
+    display: none;
+  }
+}

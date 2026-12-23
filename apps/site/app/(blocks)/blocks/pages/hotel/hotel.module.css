@@ -1,0 +1,1305 @@
+/* Tarne Hotel. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --frame: clamp(0.625rem, 3.05vw, 3.5rem);
+  --pad: clamp(1.125rem, 2.4vw, 2.5rem);
+  /* Width of the sheet inside the frame: every title is sized from it. */
+  --w: calc(100vw - 2 * var(--frame));
+  min-height: 100svh;
+  padding: var(--frame);
+  overflow-x: clip;
+  background: var(--page-frame);
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet {
+  position: relative;
+  background: var(--page-bg);
+}
+
+.root :where(h1, h2, p, ul, dl, dd, fieldset) {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+.root :where(ul) {
+  list-style: none;
+}
+
+.root :where(em, b) {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.root :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root :where(fieldset) {
+  min-width: 0;
+  border: 0;
+}
+
+.root :where(img) {
+  display: block;
+  max-width: none;
+}
+
+.root :focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 4px;
+}
+
+.root [tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Two voices in every title: a light grotesk line, then the wide serif. */
+.sheet h2,
+.shoreGhost {
+  font-size: calc(var(--w) * 0.083);
+  line-height: 0.98;
+}
+
+.sheet h2 span,
+.shoreGhost span {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+}
+
+.sheet h2 em,
+.shoreGhost em {
+  display: block;
+  font-family: var(--font-display);
+  letter-spacing: -0.005em;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 2.875rem;
+  padding: 0 1.75rem;
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+
+.root .pill:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .pill:not(:disabled):hover {
+    background: var(--page-accent-fg);
+    color: var(--page-fg);
+  }
+
+  .areaText .pill:hover,
+  .desk .pill:not(:disabled):hover,
+  .sent .pill:hover {
+    background: var(--page-accent);
+    color: var(--page-accent-fg);
+  }
+}
+
+/* ---------- header ---------- */
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  height: 5rem;
+  color: var(--page-accent-fg);
+  font-size: 0.9375rem;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.header > *:not(.overlay) {
+  z-index: 2;
+}
+
+.root .menu {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  justify-self: start;
+  height: 100%;
+  padding: 0 var(--pad);
+  font-weight: 500;
+}
+
+.menu i {
+  position: relative;
+  width: 1.375rem;
+  height: 0.5rem;
+}
+
+.menu i::before,
+.menu i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1rem;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.menu i::before {
+  top: 0;
+}
+
+.menu i::after {
+  bottom: 0;
+  transform: translateX(0.375rem);
+}
+
+.header[data-open="true"] .menu i::before {
+  transform: translateX(0.375rem);
+}
+
+.header[data-open="true"] .menu i::after {
+  transform: none;
+}
+
+.brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.headLink {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--pad);
+}
+
+.book {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--pad);
+  font-weight: 500;
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.headLink:hover,
+.book:hover,
+.footer a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: calc(100svh - var(--frame));
+  padding-top: 5rem;
+  background: var(--night);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.5vw, 7.5rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  visibility: hidden;
+  clip-path: inset(0 50% 0 50%);
+  transition:
+    clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s 0.8s;
+}
+
+.header[data-open="true"] .overlay {
+  visibility: visible;
+  clip-path: inset(0);
+  transition:
+    clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s;
+}
+
+.overlay a:hover {
+  color: var(--tint);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: clamp(38rem, calc(100svh - var(--frame)), 64rem);
+  color: var(--page-accent-fg);
+  background: var(--night-deep);
+}
+
+.hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, var(--shade), var(--shade) 58%, var(--night-deep) 112%);
+}
+
+.hero > *:not(img) {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  margin-top: auto;
+  padding-top: 7rem;
+  font-family: var(--font-display);
+  font-size: calc(var(--w) * 0.074);
+  line-height: 1;
+  text-transform: uppercase;
+  word-spacing: 0.18em;
+  white-space: nowrap;
+}
+
+.hero > p {
+  max-width: 46rem;
+  margin-top: auto;
+  padding: 0 var(--pad) 2.25rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.root .hero > .finder {
+  z-index: 4;
+}
+
+.finder {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-top: clamp(1.75rem, 3vw, 3rem);
+}
+
+.field {
+  position: relative;
+  width: 10.75rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.root .field > button,
+.root .field > select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 2.875rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  appearance: none;
+  cursor: pointer;
+}
+
+.field option {
+  color: var(--page-fg);
+}
+
+.field > svg {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.finder .pill {
+  margin-left: 0.5rem;
+}
+
+.field:has(.popover) {
+  z-index: 3;
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  width: 23rem;
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  animation: unfold 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* ---------- calendar ---------- */
+.calHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calHead button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.calHead button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.calHead p {
+  font-size: 1.125rem;
+}
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.weekdays {
+  padding: 0.5rem 0;
+  color: var(--page-muted);
+  font-size: 0.875rem;
+}
+
+.grid button {
+  position: relative;
+  height: 2.625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid button::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  z-index: -1;
+}
+
+.grid {
+  isolation: isolate;
+}
+
+.grid button[data-in="true"]::before {
+  background: var(--page-frame);
+  opacity: 0.32;
+}
+
+.root .grid button[data-edge="true"] {
+  color: var(--page-accent-fg);
+}
+
+.grid button[data-edge="true"]::before {
+  background: var(--page-accent);
+}
+
+@media (hover: hover) {
+  .grid button:not([data-edge="true"]):hover::before {
+    box-shadow: inset 0 0 0 1px var(--page-fg);
+  }
+}
+
+/* ---------- sliding doors ---------- */
+.doors {
+  --px: 0px;
+  --py: 0px;
+  --pw: 100%;
+  --ph: 100%;
+  position: relative;
+}
+
+.doorLayer {
+  /* Half of the photo is still behind each door until --open reaches 1. */
+  --shut: calc(var(--pw) * 0.5 * (1 - var(--open)));
+  position: absolute;
+  inset: 0;
+  color: var(--page-accent-fg);
+  clip-path: inset(
+    var(--py) calc(100% - var(--px) - var(--pw) + var(--shut)) calc(100% - var(--py) - var(--ph))
+      calc(var(--px) + var(--shut))
+  );
+}
+
+.doorPhoto {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: var(--pw);
+  height: var(--ph);
+  background: var(--night-deep);
+}
+
+.doorPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1.16 - 0.16 * var(--open)));
+}
+
+.doorTitle {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- the house ---------- */
+.areas {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 8vw, 8.5rem) 0 clamp(5rem, 8.5vw, 9rem);
+}
+
+.thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.thread path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  opacity: 0.38;
+}
+
+.house {
+  position: relative;
+}
+
+.areaDoors {
+  --pw: 40%;
+  --px: 30%;
+  height: calc(var(--w) * 0.42);
+}
+
+.areaDoors .doorPhoto::after,
+.roomDoors [data-tone="tint"] .doorPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--shade), transparent 75%);
+}
+
+.areaDoors h2 {
+  position: absolute;
+  inset: auto 0 calc(var(--w) * 0.05);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.root .sidePhoto {
+  position: absolute;
+  top: calc(var(--w) * 0.03);
+  z-index: 1;
+  width: 18%;
+  height: calc(var(--w) * 0.36);
+  overflow: hidden;
+}
+
+.sidePhoto[data-side="left"] {
+  left: 0;
+}
+
+.sidePhoto[data-side="right"] {
+  right: 0;
+}
+
+.sidePhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sidePhoto:focus-visible {
+  outline-offset: -6px;
+  color: var(--page-accent-fg);
+}
+
+@media (hover: hover) {
+  .sidePhoto:hover img {
+    transform: scale(1.06);
+  }
+}
+
+.areaText {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 40%;
+  margin: 1.75rem auto 0;
+}
+
+.areaText p {
+  max-width: 22rem;
+}
+
+/* ---------- rooms ---------- */
+.rooms {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--page-accent-fg);
+}
+
+.roomGrid {
+  position: relative;
+  height: calc(var(--w) * 0.635);
+}
+
+.roomDoors {
+  --px: var(--pad);
+  --py: calc(var(--w) * 0.075);
+  --pw: 46.5%;
+  --ph: calc(var(--w) * 0.465);
+  position: absolute;
+  inset: 0;
+}
+
+.roomDoors h2 {
+  position: absolute;
+  top: calc(var(--w) * 0.155);
+  left: 27%;
+}
+
+.roomDoors h2 span {
+  white-space: nowrap;
+  font-size: 0.74em;
+}
+
+.roomDoors h2 em {
+  margin: 0.02em 0 0 calc(var(--w) * 0.268);
+}
+
+.roomDoors h2 b {
+  display: block;
+}
+
+.doorLayer[data-tone="ink"] {
+  color: var(--page-fg);
+}
+
+.doorLayer[data-tone="tint"] {
+  color: var(--tint);
+}
+
+.pager {
+  position: absolute;
+  top: calc(var(--w) * 0.545);
+  left: var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 46.5%;
+}
+
+.pager button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+}
+
+.pager button:first-child {
+  margin-left: -0.8rem;
+}
+
+.pager button:last-child {
+  margin-right: -0.8rem;
+}
+
+.roomText {
+  position: absolute;
+  top: calc(var(--w) * 0.045);
+  left: 53.8%;
+  width: min(25rem, 33%);
+}
+
+.root .next {
+  position: absolute;
+  top: calc(var(--w) * 0.055);
+  right: 4.5%;
+  display: grid;
+  place-items: center;
+  width: clamp(4rem, 7vw, 6.5rem);
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--page-accent);
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+
+.next span {
+  transform: rotate(14deg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .root .next:hover {
+    background: var(--page-accent-fg);
+    color: var(--page-fg);
+  }
+
+  .next:hover span {
+    transform: rotate(0deg);
+  }
+}
+
+.facts {
+  position: absolute;
+  right: 4.5%;
+  bottom: calc(var(--w) * 0.05);
+  width: 12.5rem;
+}
+
+.facts li {
+  padding: 0.3rem 0;
+}
+
+.roomPrice {
+  position: absolute;
+  left: 53.8%;
+  bottom: calc(var(--w) * 0.05);
+}
+
+/* ---------- the stay ---------- */
+.stay {
+  padding: clamp(5rem, 8.5vw, 9rem) var(--pad) clamp(5rem, 8vw, 8.5rem);
+}
+
+.stay h2 {
+  text-align: center;
+  font-size: calc(var(--w) * 0.066);
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(2.5rem, 8vw, 8rem);
+  max-width: 66rem;
+  margin: clamp(2.5rem, 5vw, 5rem) auto 0;
+}
+
+.desk .grid button {
+  height: clamp(2.75rem, 4.4vw, 4rem);
+  font-size: 1.125rem;
+}
+
+.desk .calHead p {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  line-height: 1;
+}
+
+.deskSide {
+  display: flex;
+  flex-direction: column;
+}
+
+.deskSide legend {
+  padding: 0;
+  color: var(--page-muted);
+}
+
+.deskSide label {
+  position: relative;
+  cursor: pointer;
+}
+
+.deskSide input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pickRoom label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.75rem 0 0.625rem;
+  border-bottom: 1px solid var(--page-muted);
+  color: var(--page-muted);
+}
+
+.pickRoom label span {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pickRoom label small {
+  font-size: 1.0625rem;
+}
+
+.pickRoom label:has(:checked) {
+  border-color: var(--page-fg);
+  box-shadow: 0 1px 0 var(--page-fg);
+  color: var(--page-fg);
+}
+
+.pickRoom label:has(:checked) span {
+  transform: translateX(0.75rem);
+}
+
+.pickRoom label:has(:focus-visible),
+.pickGuests input:focus-visible + span {
+  outline: 1.5px solid var(--page-fg);
+  outline-offset: 3px;
+}
+
+.pickGuests {
+  display: flex;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.pickGuests legend {
+  float: left;
+  margin-right: auto;
+}
+
+.pickGuests span {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 50%;
+}
+
+.pickGuests input:checked + span {
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+}
+
+.sum {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1rem 2rem;
+  min-height: 8.75rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.sum dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sum dl {
+  color: var(--page-muted);
+}
+
+.sum strong {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 5.4vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.8;
+}
+
+.send {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.send input {
+  flex: 1;
+  min-width: 0;
+  height: 2.875rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--page-fg);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.send input::placeholder {
+  color: var(--page-muted);
+}
+
+.sent {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-width: 36rem;
+  margin: clamp(2.5rem, 5vw, 5rem) auto 0;
+  text-align: center;
+  animation: unfold 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sent p:first-child {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+/* ---------- shore ---------- */
+/* The same trick lying down: the photo edge runs through the second line. */
+.shore {
+  --cut: calc(var(--w) * 0.128);
+  position: relative;
+}
+
+.shore h2,
+.shoreGhost {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.shore h2 {
+  height: var(--cut);
+}
+
+.shorePhoto {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--page-accent-fg);
+}
+
+.shorePhoto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.9;
+  object-fit: cover;
+}
+
+.shorePhoto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--shade), transparent 45%, var(--shade) 85%);
+}
+
+.root .shoreGhost {
+  position: absolute;
+  inset: calc(var(--cut) * -1) 0 auto;
+}
+
+.shoreText {
+  position: absolute;
+  left: 53.8%;
+  bottom: clamp(1.75rem, 4vw, 4rem);
+  width: min(28rem, 40%);
+}
+
+/* ---------- footer ---------- */
+.footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: clamp(3rem, 5vw, 5rem) var(--pad);
+  background: var(--night);
+  color: var(--page-accent-fg);
+}
+
+.footName {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.4vw, 6rem);
+  line-height: 0.85;
+  white-space: nowrap;
+}
+
+.footer div {
+  display: flex;
+  gap: clamp(2rem, 4.5vw, 5rem);
+  color: var(--night-muted);
+}
+
+.footer p a {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+.footer p:first-child {
+  padding-top: 0.45rem;
+  line-height: 2.35;
+}
+
+/* ---------- narrower ---------- */
+@media (max-width: 1000px) {
+  .desk {
+    grid-template-columns: 1fr;
+    max-width: 34rem;
+  }
+
+  .sum {
+    margin-top: 1rem;
+  }
+
+  .finder {
+    gap: 1rem;
+  }
+
+  .field {
+    width: 9rem;
+  }
+
+  .areaText {
+    width: 62%;
+  }
+
+  .roomGrid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.25rem 2rem;
+    height: auto;
+    padding: 0 var(--pad) 3rem;
+  }
+
+  .roomDoors {
+    --px: 0px;
+    --py: var(--pad);
+    --pw: 74%;
+    --ph: calc(var(--w) * 0.72);
+    position: relative;
+    grid-column: 1 / -1;
+    height: calc(var(--w) * 0.72 + var(--pad));
+  }
+
+  .roomDoors h2 {
+    top: auto;
+    bottom: calc(var(--w) * 0.06);
+    left: 22%;
+    font-size: calc(var(--w) * 0.125);
+  }
+
+  .roomDoors h2 span {
+    font-size: 0.6em;
+  }
+
+  .roomDoors h2 em {
+    margin-left: 0;
+  }
+
+  /* The title sits at the foot of the photo here, so it is always the light one. */
+  .doorLayer[data-tone] {
+    color: var(--page-accent-fg);
+  }
+
+  .roomDoors .doorLayer[data-tone] .doorPhoto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--night-deep), transparent 62%);
+  }
+
+  .rooms .thread {
+    display: none;
+  }
+
+  .pager {
+    position: static;
+    grid-column: 1 / -1;
+    width: 74%;
+  }
+
+  .roomText,
+  .facts,
+  .roomPrice,
+  .root .next {
+    position: static;
+    width: auto;
+  }
+
+  .root .next {
+    width: 5rem;
+  }
+
+  .facts {
+    grid-column: 1 / -1;
+    columns: 2;
+  }
+
+  .roomPrice {
+    justify-self: start;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    grid-template-columns: 1fr auto;
+    height: 4rem;
+  }
+
+  .headLink {
+    display: none;
+  }
+
+  .book {
+    justify-self: end;
+  }
+
+  .book::before {
+    display: none;
+  }
+
+  .brand {
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
+  }
+
+  .menu i {
+    display: none;
+  }
+
+  .overlay {
+    height: calc(100svh - 2 * var(--frame));
+    padding-top: 4rem;
+  }
+
+  .hero {
+    height: calc(100svh - 2 * var(--frame));
+    min-height: 40rem;
+  }
+
+  .hero > img {
+    object-position: 24% 50%;
+  }
+
+  .hero h1 {
+    padding-top: 6rem;
+    font-size: calc(var(--w) * 0.205);
+    line-height: 0.92;
+    text-align: center;
+    white-space: normal;
+    word-spacing: 100vw;
+  }
+
+  .finder {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.25rem;
+    width: 100%;
+    padding: 0 var(--pad);
+  }
+
+  .field {
+    width: auto;
+  }
+
+  .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .finder .pill {
+    grid-column: 1 / -1;
+    margin: 0.5rem 0 0;
+  }
+
+  .popover {
+    right: 0;
+    width: auto;
+    padding: 0.75rem;
+  }
+
+  .hero > p {
+    padding-bottom: 4.25rem;
+    font-size: 1rem;
+    text-wrap: pretty;
+  }
+
+  .areas {
+    padding: 4rem 0 4.5rem;
+  }
+
+  .areas .thread {
+    height: 62%;
+  }
+
+  .areaDoors {
+    --pw: 64%;
+    --px: 18%;
+    height: calc(var(--w) * 1.02);
+  }
+
+  .areaDoors h2 {
+    bottom: calc(var(--w) * 0.1);
+    font-size: calc(var(--w) * 0.116);
+  }
+
+  .root .sidePhoto {
+    top: calc(var(--w) * 0.12);
+    width: 9%;
+    height: calc(var(--w) * 0.78);
+  }
+
+  .areaText {
+    flex-direction: column;
+    width: auto;
+    margin: 1.75rem var(--pad) 0;
+  }
+
+  .roomDoors {
+    --pw: 86%;
+    --ph: calc(var(--w) * 1.02);
+    height: calc(var(--w) * 1.2 + var(--pad));
+  }
+
+  .roomDoors h2 {
+    left: 12%;
+    bottom: 0;
+    font-size: calc(var(--w) * 0.185);
+  }
+
+  .roomDoors h2 span {
+    font-size: 0.5em;
+  }
+
+  .pager {
+    width: 100%;
+  }
+
+  .stay h2 {
+    font-size: calc(var(--w) * 0.088);
+  }
+
+  .sum strong {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    padding: 0.75rem 0 0.25rem;
+  }
+
+  .sum dl {
+    grid-column: 1 / -1;
+  }
+
+  .send {
+    flex-direction: column;
+  }
+
+  .shore {
+    --cut: calc(var(--w) * 0.187);
+  }
+
+  .shore h2,
+  .shoreGhost {
+    font-size: calc(var(--w) * 0.122);
+  }
+
+  .shorePhoto img {
+    aspect-ratio: 0.72;
+    object-position: 60% 50%;
+  }
+
+  .shoreText {
+    left: var(--pad);
+    right: var(--pad);
+    width: auto;
+  }
+
+  .footer div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none;
+    transition: none;
+  }
+}
