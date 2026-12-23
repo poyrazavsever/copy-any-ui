@@ -7,6 +7,7 @@
  *   app/designs.generated.css   fonts, colours, radius, motion, type scale and components
  *   lib/designs.generated.json  what the pages need to list and describe each design
  *   lib/facts.generated.json    how many motion recipes there are, and the package version
+ *   lib/skills.generated.json   the Agent Skills, served under /.well-known/agent-skills
  *
  * `--check` fails when any of them is out of date instead of writing it.
  */
@@ -32,6 +33,7 @@ const designsDir = join(site, "../../designs");
 const cssOut = join(site, "app/designs.generated.css");
 const jsonOut = join(site, "lib/designs.generated.json");
 const factsOut = join(site, "lib/facts.generated.json");
+const skillsOut = join(site, "lib/skills.generated.json");
 
 /** Split CSS into its top-level blocks: `{ prelude, body }`. Comments are dropped. */
 function blocks(css) {
@@ -152,11 +154,30 @@ const recipes = readdirSync(recipesDir, { recursive: true }).filter((f) =>
 const { version } = JSON.parse(readFileSync(join(site, "../../packages/cli/package.json"), "utf8"));
 const factsText = `${JSON.stringify({ recipes, version }, null, 2)}\n`;
 
+// Served as single files, so links to a skill's other files have to point at the repository.
+const skillsDir = join(site, "../../skills");
+const skills = readdirSync(skillsDir, { withFileTypes: true })
+  .filter((d) => existsSync(join(skillsDir, d.name, "SKILL.md")))
+  .map(({ name }) => {
+    const base = `https://github.com/poyrazavsever/drapeui/blob/main/skills/${name}/`;
+    const content = readFileSync(join(skillsDir, name, "SKILL.md"), "utf8")
+      .replace(/\r\n/g, "\n")
+      .replace(
+        /\]\(((?:references|recipes|\.\.)[^)]*)\)/g,
+        (_, path) => `](${new URL(path, base)})`,
+      );
+    const description = content.match(/^description: (.+)$/m)?.[1];
+    if (!description) throw new Error(`skills/${name}/SKILL.md needs a one-line description`);
+    return { name, description, content };
+  });
+const skillsText = `${JSON.stringify(skills, null, 2)}\n`;
+
 if (process.argv.includes("--check")) {
   const stale = [
     [cssOut, cssText],
     [jsonOut, jsonText],
     [factsOut, factsText],
+    [skillsOut, skillsText],
   ].filter(([path, text]) => !existsSync(path) || readFileSync(path, "utf8") !== text);
   if (stale.length) {
     console.error(`Out of date: ${stale.map(([p]) => p).join(", ")}. Run pnpm build-designs.`);
@@ -167,5 +188,6 @@ if (process.argv.includes("--check")) {
   writeFileSync(cssOut, cssText);
   writeFileSync(jsonOut, jsonText);
   writeFileSync(factsOut, factsText);
+  writeFileSync(skillsOut, skillsText);
   console.log(`${names.length} designs written.`);
 }

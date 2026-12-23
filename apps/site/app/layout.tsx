@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { WebMcp } from "@/components/web-mcp";
+import { AGENT_META } from "@/lib/agent/markdown";
 import { embedScript, themeScript } from "@/lib/head-scripts";
 import { pageMetadata, SITE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/seo";
 
@@ -33,6 +35,7 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "technology",
+  other: AGENT_META,
   formatDetection: { telephone: false, email: false, address: false },
   icons: {
     icon: [
@@ -71,7 +74,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed theme script, no user input */}
         <script dangerouslySetInnerHTML={{ __html: themeScript + embedScript }} />
       </head>
-      <body className="min-h-svh">{children}</body>
+      <body className="min-h-svh">
+        {children}
+        <WebMcp />
+      </body>
     </html>
   );
 }

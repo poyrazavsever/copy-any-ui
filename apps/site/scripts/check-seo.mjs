@@ -123,13 +123,16 @@ const missing = await get("/this-page-does-not-exist");
 if (missing.status !== 404) report("/this-page-does-not-exist", `status ${missing.status}`);
 else if (!/noindex/.test(await missing.text())) report("404 page", "can be indexed");
 
-// Every page llms.txt points to has to be a page we list.
+// Every page llms.txt points to has to be a page we list. Files for agents only have to exist.
 const known = new Set(urls.map((u) => u.replace(/\/$/, "")));
 for (const file of ["/llms.txt", "/llms-full.txt"])
   for (const [, url] of (await (await get(file)).text()).matchAll(
     /\]\((https:\/\/drapeui\.com[^)#]*)/g,
   ))
-    if (!known.has(url.replace(/\/$/, "")) && !url.endsWith(".txt"))
+    if (/\.com\/(\.well-known|mcp)\//.test(url)) {
+      const { status } = await fetch(local(url));
+      if (status !== 200) report(file, `links to ${url}, status ${status}`);
+    } else if (!known.has(url.replace(/\/$/, "")) && !url.endsWith(".txt"))
       report(file, `links to ${url}`);
 
 console.log(`${urls.length} pages, ${pictures.size} pictures, ${problems.length} problems`);

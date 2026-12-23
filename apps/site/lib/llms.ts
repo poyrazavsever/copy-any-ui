@@ -58,6 +58,13 @@ export function llmsIndex(demos: number, topics: number) {
     `- [GitHub](${REPO}): source code, issues and Agent Skills for coding agents`,
     `- [npm](${NPM}): the drapeui package`,
     "",
+    "## For agents",
+    "",
+    `- Search the site: ${SITE}/.well-known/search?q={query}`,
+    "- Read any page as Markdown: request its normal URL with the header `Accept: text/markdown`",
+    `- [MCP server card](${SITE}/mcp/server-card): read-only \`search_site\` and \`read_page\` tools at ${SITE}/mcp, no sign-in`,
+    `- [Agent Skills](${SITE}/.well-known/agent-skills/index.json)`,
+    "",
     "## Optional",
     "",
     link(
