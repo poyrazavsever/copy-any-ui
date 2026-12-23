@@ -1,6 +1,7 @@
 import { styleText } from "node:util";
 import {
   type FontChoice,
+  KITS,
   type MotionKey,
   SHADCN_COLOR_VARS,
   type Source,
@@ -27,6 +28,11 @@ export function explain(r: ApplyResult): string {
     `${label("Colours")}${count("token")} from tokens · ${count("derived")} derived · ${count("default")} defaults · ${adjusted.length} adjusted for contrast`,
     `${label("")}${dim(`${base} mode is the design's own; the other mode is built from it`)}`,
   );
+  if (r.kit !== "shadcn" && r.kit !== "tailwind" && r.kit !== "css") {
+    lines.push(
+      `${label("")}${dim(`names below are drapeui's roles; ${KITS[r.kit].label} gets them as its own variables`)}`,
+    );
+  }
   for (const [v, e] of entries) {
     if (e.source.kind === "default") continue;
     lines.push(`${label("")}${pad(`--${v}`, 30)}${describe(e.source)}`);

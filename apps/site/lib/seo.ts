@@ -8,9 +8,9 @@ import { sections } from "./sections";
 
 export const SITE = "https://drapeui.com";
 export const SITE_NAME = "drapeui";
-export const SITE_TITLE = "drapeui: drape any design over your shadcn/ui app";
+export const SITE_TITLE = "drapeui: drape any design over your app";
 export const SITE_DESCRIPTION =
-  "Open source themes, website blocks and motion for shadcn/ui. Turn any DESIGN.md into a working theme with one command, in light and dark mode.";
+  "Open source themes, blocks and motion for shadcn/ui, Tailwind, daisyUI, MUI, Mantine, Bootstrap and more. Turn any DESIGN.md into a theme with one command.";
 
 interface PageSeo {
   /** Without the site name: the root layout adds it. */

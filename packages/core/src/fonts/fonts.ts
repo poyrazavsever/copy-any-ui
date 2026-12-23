@@ -358,7 +358,12 @@ export interface FontOutput {
  * Render the font part of a Tailwind v4 `globals.css`. Fontsource self-hosts the files through
  * npm, which keeps visitors' requests on your own domain; Google Fonts needs no install.
  */
-export function renderFontCss(plan: FontPlan, loader: FontLoader = "fontsource"): FontOutput {
+export function renderFontCss(
+  plan: FontPlan,
+  loader: FontLoader = "fontsource",
+  options: { tailwind?: boolean } = {},
+): FontOutput {
+  const tailwind = options.tailwind !== false;
   const choices = unique([plan.sans, plan.heading, plan.mono]);
   const packages: string[] = [];
   const imports: string[] = [];
@@ -395,12 +400,16 @@ export function renderFontCss(plan: FontPlan, loader: FontLoader = "fontsource")
 
   const lines = [
     `/* Fonts by drapeui. ${describe(plan.sans)}${plan.heading !== plan.sans && plan.heading.font !== plan.sans.font ? ` Headings: ${describe(plan.heading)}` : ""} */`,
-    "@theme {",
-    `  --font-sans: ${stack(plan.sans)};`,
-    `  --font-heading: ${stack(plan.heading)};`,
-    `  --font-mono: ${stack(plan.mono)};`,
-    "}",
-    "",
+    ...(tailwind
+      ? [
+          "@theme {",
+          `  --font-sans: ${stack(plan.sans)};`,
+          `  --font-heading: ${stack(plan.heading)};`,
+          `  --font-mono: ${stack(plan.mono)};`,
+          "}",
+          "",
+        ]
+      : []),
     // next/font and similar loaders set these variables with a class on <html>, which
     // beats Tailwind's theme layer. One more selector than a class keeps the design's fonts.
     "html:root {",
@@ -415,11 +424,15 @@ export function renderFontCss(plan: FontPlan, loader: FontLoader = "fontsource")
   ) {
     lines.push(
       "",
-      "@layer base {",
-      "  h1, h2, h3, h4 {",
-      "    font-family: var(--font-heading);",
-      "  }",
-      "}",
+      ...(tailwind
+        ? [
+            "@layer base {",
+            "  h1, h2, h3, h4 {",
+            "    font-family: var(--font-heading);",
+            "  }",
+            "}",
+          ]
+        : ["h1, h2, h3, h4 {", "  font-family: var(--font-heading);", "}"]),
     );
   }
   return {

@@ -130,7 +130,7 @@ export function H2({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-export function Table({ head, rows }: { head: [string, string]; rows: string[][] }) {
+export function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
     <div className="not-prose overflow-x-auto rounded-xl border">
       <table className="w-full text-left text-sm">
@@ -144,10 +144,14 @@ export function Table({ head, rows }: { head: [string, string]; rows: string[][]
           </tr>
         </thead>
         <tbody>
-          {rows.map(([a, b]) => (
+          {rows.map(([a, ...rest]) => (
             <tr key={a} className="border-t">
               <td className="px-4 py-2.5 font-mono text-[0.85em] whitespace-nowrap">{a}</td>
-              <td className="px-4 py-2.5 text-muted-foreground">{b}</td>
+              {rest.map((cell) => (
+                <td key={cell} className="px-4 py-2.5 text-muted-foreground">
+                  {cell}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>

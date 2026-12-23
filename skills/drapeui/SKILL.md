@@ -1,6 +1,6 @@
 ---
 name: drapeui
-description: Restyle a shadcn/ui + Tailwind CSS v4 app from a DESIGN.md with the drapeui CLI, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a drapeui gallery design (harbor, kern, cassette, splitflap or any other in the gallery table below), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine"). Also use when the user wants a ready-made landing page, hero or website section to start from.
+description: Restyle an app from a DESIGN.md with the drapeui CLI, for shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap and plain CSS, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a drapeui gallery design (harbor, kern, cassette, splitflap or any other in the gallery table below), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine"). Also use when the user wants a ready-made landing page, hero or website section to start from.
 ---
 
 # drapeui
@@ -11,8 +11,10 @@ drapeui reads a [DESIGN.md](https://github.com/google-labs-code/design.md) and w
 
 Check that the project fits:
 
-- `components.json` exists (shadcn/ui). Without it drapeui guesses the stylesheet from common paths.
-- The stylesheet has `@import "tailwindcss"` (Tailwind v4). For Tailwind v3 (`@tailwind base`), stop and tell the user. drapeui doesn't support it.
+- It uses one of the kits drapeui knows: `shadcn`, `tailwind`, `daisyui`, `heroui`, `nuxt-ui`, `radix-themes`, `mantine`, `mui`, `chakra`, `bootstrap`, or none of them (`css`). drapeui finds the kit from `components.json` and `package.json`; the report's **For** line names it. If it's wrong, add `--for <kit>`.
+- drapeui finds the stylesheet from `components.json` or common paths. If it can't, pass `--css <file>`. For kits without Tailwind that file may be new; import it after the kit's own CSS.
+- With shadcn/ui, Tailwind, daisyUI, HeroUI or Nuxt UI, the stylesheet has to be on Tailwind v4. For Tailwind v3 (`@tailwind base`), tell the user. `--for css` still gives them the theme as plain CSS variables.
+- MUI needs `cssVariables: true` in `createTheme`. Mantine needs its default `primaryColor`.
 - Node.js 22 or newer.
 
 ## Workflow
@@ -35,7 +37,7 @@ Check that the project fits:
    If the report says "Install the fonts before you build", run the install command it prints.
 5. **Check the result.**
    - Run the project's build. It must pass.
-   - If you can open a browser, look at the app in light and dark mode. Dark mode needs the `.dark` class on a parent element. If you can't, say that the build passed and ask the user to have a look.
+   - If you can open a browser, look at the app in light and dark mode. Dark mode follows the kit's own switch: the `.dark` class for shadcn/ui, HeroUI, Nuxt UI, Radix Themes, MUI and Chakra UI, `data-theme` for daisyUI, `data-bs-theme` for Bootstrap, the colour scheme for Mantine. Plain Tailwind, daisyUI and plain CSS also follow the system setting. If you can't, say that the build passed and ask the user to have a look.
    - drapeui keeps backups in `.drapeui/`. In a git repository, add `/.drapeui/` to `.gitignore` if it isn't there yet.
 6. **If the user doesn't like it:**
    ```sh
@@ -58,6 +60,9 @@ When the user wants a whole landing page, a hero or a section rather than a them
 
 | Option | Use it when |
 | --- | --- |
+| `--for <kit>` | drapeui picked the wrong UI kit, or the project has two. It remembers the choice. |
+| `--css <file>` | The stylesheet is somewhere unusual, or there isn't one yet. |
+| `--dark media` or `class` | Dark mode should follow the system setting, or wait for the app's own switch. |
 | `--fonts google` | The user doesn't want npm font packages. It loads fonts from Google Fonts. |
 | `--fonts none` | The project already loads its fonts. |
 | `--cwd <dir>` | The app is in a subfolder, e.g. a monorepo's `apps/web`. |
@@ -70,6 +75,7 @@ To check a DESIGN.md you wrote before applying it, run `npx drapeui lint ./DESIG
 
 ```
 Would drape Terminal over app/globals.css
+  For      shadcn/ui
   Colours  light and dark · radius 0.25rem · 4 adjusted for contrast
            light: chart-2, chart-3, chart-4, chart-5
   Motion   lively (the design doesn't describe its pace, so drapeui uses its default)
@@ -78,9 +84,10 @@ Would drape Terminal over app/globals.css
   Parts    buttons 30px, flat · inputs 30px · cards flat, 1px border, padding 16px
 ```
 
+- **For.** The UI kit the theme is written for. Type and Parts below only show where they apply: Type with Tailwind, Parts with shadcn/ui.
 - **File.** "fixed N small mistakes" means drapeui corrected harmless slips in the DESIGN.md before reading it, such as `letterSpacing: 0` without a unit. Nothing to do.
 - **Colours.**
-  - drapeui sets every shadcn colour variable for both modes.
+  - drapeui sets the kit's colour variables for both modes. The report uses drapeui's own role names (`primary`, `muted-foreground`…) for every kit.
   - The "adjusted" line lists the variables whose lightness drapeui shifted to reach WCAG AA (4.5:1 for text; 3:1 for rings and charts).
   - A few chart adjustments are normal. Many text adjustments mean the design's palette fights itself. Say so, and suggest fixing the DESIGN.md.
 - **Motion.** One of three presets: calm, lively or springy. drapeui picks it from the design's motion tokens or its own description, and the reason is in brackets.

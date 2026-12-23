@@ -45,7 +45,7 @@ describe("findProject", () => {
 
   it("explains a folder with no stylesheet", async () => {
     const dir = mkdtempSync(join(tmpdir(), "drapeui-empty-"));
-    await expect(findProject(dir)).rejects.toThrow(/shadcn@latest init/);
+    await expect(findProject(dir)).rejects.toThrow(/--css <file>/);
   });
 });
 

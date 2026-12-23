@@ -30,6 +30,15 @@ export default function Page() {
       <Table
         head={["Option", "What it does"]}
         rows={[
+          [
+            "--for <kit>",
+            "The UI kit: shadcn, tailwind, daisyui, heroui, nuxt-ui, radix-themes, mantine, mui, chakra, bootstrap or css (default: found from your project)",
+          ],
+          ["--css <file>", "The stylesheet to write to (default: found from your project)"],
+          [
+            "--dark <how>",
+            "media: dark mode follows the system setting. class: it waits for your app's own switch",
+          ],
           ["--dry-run", "Show what would change, without writing anything"],
           ["--explain", "Say where every value came from and what was adjusted"],
           [
@@ -46,6 +55,7 @@ export default function Page() {
 
       <H2 id="examples">Examples</H2>
       <Code title="Terminal">{`npx drapeui apply harbor
+npx drapeui apply harbor --for daisyui
 npx drapeui apply ./DESIGN.md --dry-run
 npx drapeui apply https://example.com/DESIGN.md --fonts google
 npx drapeui lint ./DESIGN.md

@@ -19,7 +19,7 @@ export async function generateMetadata({
   const design = getDesign((await params).name);
   if (!design) return {};
   return pageMetadata({
-    title: `${design.title}: shadcn/ui theme`,
+    title: `${design.title}: shadcn/ui and Tailwind theme`,
     description: `${design.description} Apply it with npx drapeui apply ${design.name}.`,
     path: `/designs/${design.name}`,
     image: `themes/${design.name}`,

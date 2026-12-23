@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
 export const metadata = pageMetadata({
   title: "Docs",
   description:
-    "Apply a DESIGN.md to your shadcn/ui app: install, apply, preview and undo, every command, how tokens map, and how to set up your coding agent.",
+    "Apply a DESIGN.md to your app: install, apply, preview and undo, every command, how tokens map, and how to set up your coding agent.",
   path: "/docs",
   image: "docs",
   imageAlt: "drapeui docs",
@@ -104,8 +104,9 @@ export default function DocsHome() {
             lines={[<>drapeui Docs</>]}
           />
           <p className="mt-5 text-muted-foreground">
-            drapeui dresses a shadcn/ui app in any DESIGN.md: colours for light and dark mode,
-            contrast, radius, motion and fonts. One command, one marked block, undo any time.
+            drapeui dresses your app in any DESIGN.md, whatever UI kit it uses: colours for light
+            and dark mode, contrast, radius, motion and fonts. One command, one marked block, undo
+            any time.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-2 rounded-full border bg-background/80 py-1 pr-1 pl-3 text-xs backdrop-blur">
             <span className="text-muted-foreground">Teach your agent drapeui:</span>

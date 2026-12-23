@@ -16,16 +16,17 @@ export default function Page() {
       ]}
     >
       <p>
-        <strong>drapeui</strong> applies a <code>DESIGN.md</code> to a shadcn/ui app. A DESIGN.md is
-        a design system in one file: its colours, type, corners, depth and the way it moves. drapeui
-        reads it and writes the theme your components already know how to use.
+        <strong>drapeui</strong> applies a <code>DESIGN.md</code> to your app. A DESIGN.md is a
+        design system in one file: its colours, type, corners, depth and the way it moves. drapeui
+        reads it and writes the theme your components already know how to use, for{" "}
+        <Link href="/docs/ui-kits">eleven UI kits</Link> from shadcn/ui to Bootstrap and plain CSS.
       </p>
 
       <H2 id="what">What it does</H2>
       <ul>
         <li>
-          Sets every shadcn/ui colour variable for <strong>light and dark mode</strong>, deriving
-          the ones the design doesn't name from its own palette.
+          Sets your UI kit's colour variables for <strong>light and dark mode</strong>, deriving the
+          ones the design doesn't name from its own palette.
         </li>
         <li>
           Checks <strong>contrast</strong>: text pairs reach WCAG AA (4.5:1), focus rings and charts
@@ -40,16 +41,16 @@ export default function Page() {
           ones.
         </li>
         <li>
-          Brings <strong>component sizes and depth</strong> to buttons, inputs, cards and badges
-          through <code>data-slot</code> rules.
+          With shadcn/ui, brings <strong>component sizes and depth</strong> to buttons, inputs,
+          cards and badges through <code>data-slot</code> rules.
         </li>
       </ul>
 
       <H2 id="leaves">What it leaves alone</H2>
       <p>
-        Your component files. drapeui writes one clearly marked block into the stylesheet named in
-        your <code>components.json</code>, and nothing else in that file changes. Run it again and
-        only the block is replaced.
+        Your component files. drapeui writes one clearly marked block into your stylesheet and takes
+        out the old values it replaces. The rest of the file stays as it is. Run it again and only
+        the block changes.
       </p>
 
       <H2 id="quick">In one minute</H2>

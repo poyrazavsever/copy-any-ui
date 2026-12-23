@@ -1,14 +1,24 @@
 {
   "name": "drapeui",
-  "version": "0.1.0",
-  "description": "Restyle a shadcn/ui + Tailwind v4 app from a DESIGN.md: colours, motion, fonts, type and component depth.",
+  "version": "1.0.0",
+  "description": "Restyle an app from a DESIGN.md: colours, motion and fonts, for shadcn/ui, Tailwind, daisyUI, MUI, Mantine, Bootstrap and more.",
   "author": {
-    "name": "drapeui contributors",
+    "name": "Poyraz Avsever",
     "url": "https://github.com/poyrazavsever"
   },
   "homepage": "https://github.com/poyrazavsever/drapeui",
   "repository": "https://github.com/poyrazavsever/drapeui",
   "license": "MIT",
-  "keywords": ["design", "shadcn", "tailwind", "theme", "design-md"],
+  "keywords": [
+    "design",
+    "shadcn",
+    "tailwind",
+    "daisyui",
+    "mui",
+    "mantine",
+    "bootstrap",
+    "theme",
+    "design-md"
+  ],
   "icon": ".claude-plugin/icon.png"
 }

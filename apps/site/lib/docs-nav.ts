@@ -22,21 +22,28 @@ export const DOC_GROUPS: DocGroup[] = [
         title: "Introduction",
         description: "What drapeui does, and what it leaves alone.",
         search:
-          "drapeui reads a DESIGN.md and dresses a shadcn/ui app in it: colours for light and dark mode, contrast, radius, motion and fonts. Your components stay as they are.",
+          "drapeui reads a DESIGN.md and dresses your app in it: colours for light and dark mode, contrast, radius, motion and fonts. Your components stay as they are.",
       },
       {
         href: "/docs/installation",
         title: "Installation",
         description: "What your project needs before the first apply.",
         search:
-          "What drapeui needs to run: a shadcn/ui project with a components.json, Tailwind CSS v4 and Node.js 22 or newer. Run it with npx, nothing to install.",
+          "What drapeui needs to run: a project with a stylesheet, Node.js 22 or newer, and Tailwind CSS v4 if you use Tailwind. Run it with npx, nothing to install.",
       },
       {
         href: "/docs/apply",
         title: "Apply a design",
         description: "From the gallery, a file, a link or awesome-design-md.",
         search:
-          "Apply a theme to your shadcn/ui app from the drapeui gallery, a DESIGN.md file, any public link or awesome-design-md, and see what gets written.",
+          "Apply a theme to your app from the drapeui gallery, a DESIGN.md file, any public link or awesome-design-md, and see what gets written.",
+      },
+      {
+        href: "/docs/ui-kits",
+        title: "UI kits",
+        description: "shadcn/ui, Tailwind, daisyUI, MUI and seven more.",
+        search:
+          "Use drapeui with shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap or plain CSS.",
       },
       {
         href: "/docs/preview-and-undo",
@@ -74,14 +81,14 @@ export const DOC_GROUPS: DocGroup[] = [
         title: "Commands",
         description: "Every command and option of the CLI.",
         search:
-          "Every drapeui command and option: apply, add, undo and lint, with --dry-run, --explain, --fonts, --force and --cwd, plus examples to copy.",
+          "Every drapeui command and option: apply, add, undo and lint, with --for, --dry-run, --explain, --fonts, --force and --cwd, plus examples to copy.",
       },
       {
         href: "/docs/mapping",
         title: "What gets mapped",
-        description: "How DESIGN.md tokens become shadcn/ui variables.",
+        description: "How DESIGN.md tokens become theme variables.",
         search:
-          "How DESIGN.md tokens become shadcn/ui CSS variables: colours in both modes, contrast that meets WCAG AA, corner radius, motion and fonts.",
+          "How DESIGN.md tokens become CSS variables: colours in both modes, contrast that meets WCAG AA, corner radius, motion and fonts.",
       },
       {
         href: "/docs/lint",
@@ -95,7 +102,7 @@ export const DOC_GROUPS: DocGroup[] = [
         title: "Library",
         description: "Everything the CLI does, from @drapeui/core.",
         search:
-          "Use @drapeui/core in your own tool: load a DESIGN.md, map it to shadcn/ui variables, motion and fonts, and render the CSS.",
+          "Use @drapeui/core in your own tool: load a DESIGN.md, map it to colours, motion and fonts, and render the CSS for your UI kit.",
       },
     ],
   },
@@ -107,7 +114,7 @@ export const DOC_GROUPS: DocGroup[] = [
         title: "Agent Skills",
         description: "Teach your coding agent drapeui, motion and art direction.",
         search:
-          "Agent Skills that teach Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot to restyle a shadcn/ui app, add motion and direct the design.",
+          "Agent Skills that teach Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot to restyle an app, add motion and direct the design.",
       },
     ],
   },

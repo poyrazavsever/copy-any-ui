@@ -15,11 +15,23 @@
     "contrast",
     "oklch",
     "motion",
-    "fonts"
+    "fonts",
+    "daisyui",
+    "heroui",
+    "nuxt-ui",
+    "radix-themes",
+    "mantine",
+    "mui",
+    "chakra-ui",
+    "bootstrap"
   ],
   "homepage": "https://github.com/poyrazavsever/drapeui#readme",
   "bugs": "https://github.com/poyrazavsever/drapeui/issues",
   "license": "MIT",
+  "author": {
+    "name": "Poyraz Avsever",
+    "url": "https://github.com/poyrazavsever"
+  },
   "type": "module",
   "repository": {
     "type": "git",

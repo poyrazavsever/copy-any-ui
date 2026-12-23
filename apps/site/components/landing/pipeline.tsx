@@ -16,7 +16,7 @@ const sources = [
 const features: Feature[] = [
   {
     title: "Colours, in both modes",
-    body: "Every shadcn/ui colour variable, set for light and dark. Named roles are used as they are; the rest is derived from the design's own palette.",
+    body: "Your kit's own colour variables, set for light and dark. Named roles are used as they are; the rest is derived from the design's own palette.",
   },
   {
     title: "Contrast you can count on",
@@ -31,8 +31,8 @@ const features: Feature[] = [
     body: "Open fonts as they are. Proprietary ones get a close open stand-in from 2,300 Fontsource families, self-hosted through npm.",
   },
   {
-    title: "Components, untouched",
-    body: "Heights, corners and depth reach buttons, inputs, cards and badges through data-slot rules. Your component files never change.",
+    title: "Your UI kit, untouched",
+    body: "shadcn/ui, Tailwind, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap or plain CSS. Your component files never change.",
   },
   {
     title: "Look first, step back any time",

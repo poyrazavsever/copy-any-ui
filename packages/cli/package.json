@@ -1,18 +1,30 @@
 {
   "name": "drapeui",
   "version": "0.1.3",
-  "description": "Drape any design over your app. Apply a DESIGN.md to a shadcn/ui project in one command.",
+  "description": "Drape any design over your app. Apply a DESIGN.md to shadcn/ui, Tailwind, daisyUI, MUI, Mantine, Bootstrap and more in one command.",
   "keywords": [
     "design-md",
     "shadcn",
     "tailwindcss",
     "theme",
     "design-tokens",
-    "cli"
+    "cli",
+    "daisyui",
+    "heroui",
+    "nuxt-ui",
+    "radix-themes",
+    "mantine",
+    "mui",
+    "chakra-ui",
+    "bootstrap"
   ],
   "homepage": "https://github.com/poyrazavsever/drapeui#readme",
   "bugs": "https://github.com/poyrazavsever/drapeui/issues",
   "license": "MIT",
+  "author": {
+    "name": "Poyraz Avsever",
+    "url": "https://github.com/poyrazavsever"
+  },
   "type": "module",
   "repository": {
     "type": "git",

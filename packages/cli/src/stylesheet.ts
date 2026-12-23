@@ -16,6 +16,8 @@ export interface DrapeCss {
   css: string;
   /** Custom properties drapeui sets in `:root` and `.dark` (without `--`). */
   variables: string[];
+  /** Custom properties drapeui sets in `@theme` (without `--`). */
+  themeVariables?: string[];
 }
 
 export interface WriteResult {
@@ -25,6 +27,8 @@ export interface WriteResult {
   /** Whether an earlier drapeui region was replaced. */
   replaced: boolean;
 }
+
+const isTheme = (selector: string) => /^@theme\b/.test(selector);
 
 const SLOT = "\u0000drapeui\u0000";
 
@@ -42,16 +46,18 @@ export function writeDrapeCss(source: string, drape: DrapeCss): WriteResult {
   // 2. Remove the values drapeui sets from the stylesheet's own :root and .dark blocks,
   //    keeping anything else in them. The first block touched marks where the theme goes.
   const names = new Set(drape.variables);
+  const themeNames = new Set(drape.themeVariables);
   let removed = 0;
   const touched = topLevelBlocks(content)
-    .filter((b) => b.selector === ":root" || b.selector === ".dark")
+    .filter((b) => b.selector === ":root" || b.selector === ".dark" || isTheme(b.selector))
     .map((b) => {
+      const own = isTheme(b.selector) ? themeNames : names;
       const body = content.slice(b.bodyStart, b.bodyEnd);
       let count = 0;
       const kept = body.replace(
         /^[ \t]*--([\w-]+)[ \t]*:[^;{}]*;[ \t]*\n?/gm,
         (line, name: string) => {
-          if (!names.has(name)) return line;
+          if (!own.has(name)) return line;
           count++;
           return "";
         },

@@ -73,6 +73,16 @@ export {
 } from "./resolve.js";
 export { renderShadcnCss } from "./theme/css.js";
 export {
+  type DarkMode,
+  detectDarkMode,
+  KIT_IDS,
+  KITS,
+  type Kit,
+  type KitCss,
+  type KitId,
+  renderKitCss,
+} from "./theme/kits.js";
+export {
   type Mode,
   type ModeTheme,
   mapToShadcn,
