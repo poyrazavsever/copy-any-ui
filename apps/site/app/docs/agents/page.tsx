@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyCommand } from "@/components/copy-command";
 import { Doc, H2, Table } from "@/components/docs/doc";
+import { docMetadata } from "@/lib/doc-seo";
 
-export const metadata: Metadata = { title: "Agent Skills" };
+export const metadata = docMetadata("/docs/agents");
 
 export default function Page() {
   return (

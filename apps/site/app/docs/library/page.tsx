@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { CopyCommand } from "@/components/copy-command";
 import { Code, Doc, H2, Table } from "@/components/docs/doc";
+import { docMetadata } from "@/lib/doc-seo";
 
-export const metadata: Metadata = { title: "Library" };
+export const metadata = docMetadata("/docs/library");
 
 export default function Page() {
   return (

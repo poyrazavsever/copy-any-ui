@@ -1,6 +1,7 @@
 import { MoveRight, Send } from "lucide-react";
 import { Archivo, Inter, Pinyon_Script } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./giant-word.module.css";
 
 const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
@@ -11,7 +12,7 @@ const body = Inter({
 });
 const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-script" });
 
-export const metadata = { title: "Giant word · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "giant-word");
 
 // Photo: Karsten Winegeart on Unsplash, "Modern black cabin in Vík" (https://unsplash.com/photos/y-RquUrvyO0)
 const PHOTO = "https://images.unsplash.com/photo-1790302798119-49a36639e529?w=2000&q=80";

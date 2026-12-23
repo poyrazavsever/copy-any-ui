@@ -9,7 +9,7 @@ import type { Design } from "@/lib/designs";
  */
 export function DesignThumb({ design }: { design: Design }) {
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-lg" inert>
+    <div data-nosnippet className="relative aspect-[16/10] overflow-hidden rounded-lg" inert>
       <div
         data-design={design.name}
         className={`${design.base} absolute inset-0 bg-background`}

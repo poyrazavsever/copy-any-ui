@@ -1,8 +1,9 @@
 import { Caprasimo, Hanken_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { DishWheel } from "./dish-wheel";
 import s from "./menu.module.css";
 
-export const metadata = { title: "Menu section · drapeui" };
+export const metadata = blockMetadata("sections", "menu");
 
 const display = Caprasimo({ subsets: ["latin"], weight: "400", variable: "--font-menu-display" });
 const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-menu-body" });

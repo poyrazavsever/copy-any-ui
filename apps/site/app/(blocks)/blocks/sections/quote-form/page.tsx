@@ -1,11 +1,12 @@
 import { Instrument_Sans } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { QuoteForm } from "./quote-form";
 import s from "./quote-form.module.css";
 
 const face = Instrument_Sans({ subsets: ["latin"], weight: ["500", "600", "700"] });
 
-export const metadata = { title: "Quote form · Section blocks" };
+export const metadata = blockMetadata("sections", "quote-form");
 
 const theme = {
   "--sec-bg": "#ffffff",

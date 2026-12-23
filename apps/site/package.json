@@ -9,6 +9,7 @@
     "prebuild": "node scripts/build-designs.mjs",
     "build": "next build",
     "start": "next start --port 3100",
+    "check:seo": "node scripts/check-seo.mjs",
     "typecheck": "node scripts/build-designs.mjs && next typegen && tsc --noEmit"
   },
   "dependencies": {

@@ -1,8 +1,9 @@
 import { Lexend } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Awards } from "./awards";
 import s from "./awards.module.css";
 
-export const metadata = { title: "Awards section · drapeui" };
+export const metadata = blockMetadata("sections", "awards");
 
 const sans = Lexend({ subsets: ["latin"], variable: "--font-awards" });
 

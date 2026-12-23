@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { LabFallback } from "../../fallback";
 import { patternMetadata } from "../../meta";
 import { LAB_PRESETS, type LabPresetName, presetCss } from "../../motion-presets";
+import { PatternLd } from "../../pattern-ld";
 import { ENTRANCES } from "../patterns";
 import { Replay } from "../replay";
 
@@ -50,6 +51,7 @@ async function EntranceLabContent({
   if (!pattern) notFound();
   return (
     <div data-lab={slug} className="min-h-screen bg-background text-foreground">
+      <PatternLd topic="entrance" slug={slug} />
       <main>{pattern.render()}</main>
       <aside className="fixed inset-x-4 bottom-4 z-50 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border bg-background/95 px-4 py-3 text-sm shadow-lg">
         <div className="min-w-0 flex-1">

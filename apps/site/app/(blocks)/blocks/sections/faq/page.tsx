@@ -1,8 +1,9 @@
 import { Hanken_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { EmberRows } from "./ember-rows";
 import s from "./faq.module.css";
 
-export const metadata = { title: "FAQ section · drapeui" };
+export const metadata = blockMetadata("sections", "faq");
 
 const grotesk = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-faq" });
 

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { LabFallback } from "../../fallback";
 import { patternMetadata } from "../../meta";
 import { MotionSwitcher } from "../../motion-switcher";
+import { PatternLd } from "../../pattern-ld";
 import { TABLES } from "../patterns";
 
 export const generateMetadata = patternMetadata("table");
@@ -26,6 +27,7 @@ async function TableLabContent({ params }: Pick<PageProps<"/motion/table/[slug]"
   if (!pattern) notFound();
   return (
     <div data-lab={slug} className="min-h-screen bg-background text-foreground">
+      <PatternLd topic="table" slug={slug} />
       <header className="mx-auto max-w-4xl px-6 pt-16">
         <a
           href="/motion"

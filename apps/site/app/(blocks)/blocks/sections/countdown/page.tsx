@@ -1,5 +1,6 @@
 import { Instrument_Sans } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Countdown } from "./countdown";
 import s from "./countdown.module.css";
 
@@ -9,7 +10,7 @@ const face = Instrument_Sans({
   style: ["normal", "italic"],
 });
 
-export const metadata = { title: "Countdown · Section blocks" };
+export const metadata = blockMetadata("sections", "countdown");
 
 const theme = {
   "--sec-bg": "#ec4128",

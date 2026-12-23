@@ -1,11 +1,12 @@
 import { Outfit } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Waitlist } from "./waitlist";
 import s from "./waitlist.module.css";
 
 const face = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600"] });
 
-export const metadata = { title: "Waitlist · Section blocks" };
+export const metadata = blockMetadata("sections", "waitlist");
 
 const theme = {
   "--sec-bg": "#060708",

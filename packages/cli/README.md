@@ -14,7 +14,7 @@ drapeui reads the design and dresses your app in it: colours for light and dark 
 
 - **90 designs** in the gallery, each with a live preview: [drapeui.com/designs](https://drapeui.com/designs)
 - **Any DESIGN.md:** your own file, a link, or one of 130+ from awesome-design-md
-- **105 motion recipes** for your coding agent, with over 250 live demos: [drapeui.com/motion](https://drapeui.com/motion)
+- **110 motion recipes** for your coding agent, with over 250 live demos: [drapeui.com/motion](https://drapeui.com/motion)
 
 ```sh
 npx drapeui apply kern                   # a gallery design

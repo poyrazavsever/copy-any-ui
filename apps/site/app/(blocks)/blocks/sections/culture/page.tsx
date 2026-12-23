@@ -1,8 +1,9 @@
 import { Bricolage_Grotesque, Rock_Salt } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./culture.module.css";
 import { type Photo, Wall } from "./wall";
 
-export const metadata = { title: "Culture · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "culture");
 
 const hand = Rock_Salt({ subsets: ["latin"], weight: "400", variable: "--font-culture-hand" });
 const sans = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-culture-sans" });

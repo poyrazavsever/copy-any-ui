@@ -1,27 +1,29 @@
 "use client";
 
 import { Link2 } from "lucide-react";
-import { usePathname } from "next/navigation";
-import { heroes } from "@/lib/heroes";
-import { landingPages } from "@/lib/landing-pages";
-import { sections } from "@/lib/sections";
+import { useBlock } from "./use-block";
 
-const LISTS = { heroes, sections, pages: landingPages };
+const pill =
+  "inline-flex h-7 items-center gap-1.5 rounded-full border border-black/10 bg-white/85 font-sans text-black/70 text-xs shadow-sm backdrop-blur hover:text-black";
 
-/** A small "Source" link on every block page, crediting the design it was loosely rebuilt from. */
+/** On every block page: the way back to the gallery, and the design it was loosely rebuilt from. */
 export function SourceLink() {
-  const [, , kind, slug] = usePathname().split("/");
-  const block = LISTS[kind as keyof typeof LISTS]?.find((b) => b.slug === slug);
+  const block = useBlock();
   if (!block) return null;
   return (
-    <a
-      href={block.reference}
-      target="_blank"
-      rel="noreferrer"
-      className="fixed right-4 bottom-4 z-50 inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/85 px-3 py-1.5 font-sans text-black/70 text-xs shadow-sm backdrop-blur hover:text-black"
-    >
-      <Link2 aria-hidden className="size-3.5" />
-      Source
-    </a>
+    <div className="fixed right-4 bottom-4 z-50 flex items-center gap-1.5">
+      <a
+        href={block.gallery}
+        aria-label="More blocks on drapeui"
+        className={`${pill} w-7 justify-center`}
+      >
+        {/* biome-ignore lint/performance/noImgElement: a small static SVG */}
+        <img src="/brand/icon.svg" alt="" width={16} height={16} />
+      </a>
+      <a href={block.reference} target="_blank" rel="noreferrer" className={`${pill} px-3`}>
+        <Link2 aria-hidden className="size-3.5" />
+        Source
+      </a>
+    </div>
   );
 }

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Instrument_Serif, Inter_Tight, Pinyon_Script } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./orbit.module.css";
 
 const display = Instrument_Serif({
@@ -20,7 +21,7 @@ const display = Instrument_Serif({
 const body = Inter_Tight({ subsets: ["latin"], weight: ["400", "500", "600"] });
 const script = Pinyon_Script({ subsets: ["latin"], weight: "400" });
 
-export const metadata = { title: "Orbit portrait · Hero blocks" };
+export const metadata = blockMetadata("heroes", "orbit-portrait");
 
 const theme = {
   "--hero-bg": "#ebe8e3",

@@ -1,11 +1,12 @@
 import { Outfit } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Members } from "./members";
 import s from "./team.module.css";
 
 const face = Outfit({ subsets: ["latin"], weight: ["400", "500", "800"] });
 
-export const metadata = { title: "Team · Section blocks" };
+export const metadata = blockMetadata("sections", "team");
 
 const theme = {
   "--sec-bg": "#e4e4e2",

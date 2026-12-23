@@ -1,8 +1,9 @@
 import { ArrowDown } from "lucide-react";
 import { Anton, Inter, Permanent_Marker } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import styles from "./brush.module.css";
 
-export const metadata = { title: "Brush script · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "brush-script");
 
 const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-brush-display" });
 const script = Permanent_Marker({

@@ -1,5 +1,6 @@
 import { Bebas_Neue, Comfortaa, DM_Mono, Newsreader, Syne, Zilla_Slab } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { DiscPile } from "./disc-pile";
 import s from "./logo-wall.module.css";
 
@@ -10,7 +11,7 @@ const slab = Zilla_Slab({ subsets: ["latin"], weight: "700" });
 const tall = Bebas_Neue({ subsets: ["latin"], weight: "400" });
 const mono = DM_Mono({ subsets: ["latin"], weight: "500" });
 
-export const metadata = { title: "Logo wall · Section blocks" };
+export const metadata = blockMetadata("sections", "logo-wall");
 
 const theme = {
   "--sec-bg": "#0b0b0a",

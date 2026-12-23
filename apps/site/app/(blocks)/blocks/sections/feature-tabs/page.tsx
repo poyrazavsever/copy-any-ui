@@ -1,11 +1,12 @@
 import { Hanken_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Columns } from "./columns";
 import s from "./feature-tabs.module.css";
 
 const body = Hanken_Grotesk({ subsets: ["latin"], weight: ["300", "400", "500"] });
 
-export const metadata = { title: "Feature tabs · Section blocks" };
+export const metadata = blockMetadata("sections", "feature-tabs");
 
 const theme = {
   "--sec-bg": "#ffffff",

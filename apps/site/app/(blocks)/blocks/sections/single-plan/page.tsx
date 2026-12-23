@@ -1,8 +1,9 @@
 import { Host_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Folder, type Plan } from "./folder";
 import s from "./single-plan.module.css";
 
-export const metadata = { title: "Single plan · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "single-plan");
 
 const sans = Host_Grotesk({ subsets: ["latin"], variable: "--font-single-plan" });
 

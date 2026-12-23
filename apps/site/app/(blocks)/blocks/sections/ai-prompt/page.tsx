@@ -1,11 +1,12 @@
 import { Google_Sans_Flex } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./ai-prompt.module.css";
 import { Prompt } from "./prompt";
 
 const face = Google_Sans_Flex({ subsets: ["latin"] });
 
-export const metadata = { title: "Prompt box · Section blocks" };
+export const metadata = blockMetadata("sections", "ai-prompt");
 
 const theme = {
   "--sec-bg": "#fbfcf8",

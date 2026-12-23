@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { RecipeLink } from "@/components/recipe-link";
+import { breadcrumbLd, itemListLd } from "@/lib/seo";
 import { TOPICS } from "./topics";
 
 /** One topic's patterns as a list; every topic index page renders this. */
@@ -9,6 +11,18 @@ export function TopicIndex({ topic }: { topic: string }) {
   const items = t.items.filter((i) => !i.anti);
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <JsonLd
+        graph={[
+          breadcrumbLd([
+            ["Motion", "/motion"],
+            [t.name, `/motion/${t.key}`],
+          ]),
+          itemListLd(
+            `${t.name} motion`,
+            items.map((i) => ({ title: i.title, path: `/motion/${t.key}/${i.slug}` })),
+          ),
+        ]}
+      />
       <div className="mx-auto max-w-4xl px-5 py-20">
         <a href="/motion" className="label text-muted-foreground hover:text-foreground">
           ← All motion

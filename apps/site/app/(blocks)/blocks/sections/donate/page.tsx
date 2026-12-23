@@ -1,5 +1,6 @@
 import { Alegreya_Sans, Protest_Revolution, Source_Serif_4 } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Donate } from "./donate";
 import s from "./donate.module.css";
 
@@ -7,7 +8,7 @@ const serif = Source_Serif_4({ subsets: ["latin"], weight: ["600", "700"] });
 const sans = Alegreya_Sans({ subsets: ["latin"], weight: ["400", "500"] });
 const brush = Protest_Revolution({ subsets: ["latin"], weight: "400" });
 
-export const metadata = { title: "Donate · Section blocks" };
+export const metadata = blockMetadata("sections", "donate");
 
 const theme = {
   "--sec-bg": "#24435a",

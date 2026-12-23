@@ -1,5 +1,6 @@
 import { Figtree } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./cleaning.module.css";
 import { Nav } from "./nav";
 import { Planner } from "./planner";
@@ -8,7 +9,7 @@ import { Wipe } from "./wipe";
 
 const face = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
-export const metadata = { title: "Two Buckets · Landing pages" };
+export const metadata = blockMetadata("pages", "cleaning");
 
 const theme = {
   "--page-bg": "#ffffff",

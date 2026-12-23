@@ -1,5 +1,6 @@
 import { Anybody, Italiana, Raleway } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Breath } from "./breath";
 import { Day } from "./day";
 import { Nav } from "./nav";
@@ -17,7 +18,7 @@ const serif = Italiana({ subsets: ["latin"], weight: "400" });
 const wide = Anybody({ subsets: ["latin"], axes: ["wdth"] });
 const body = Raleway({ subsets: ["latin"], weight: ["400", "500"] });
 
-export const metadata = { title: "Ebb · Landing pages" };
+export const metadata = blockMetadata("pages", "spa");
 
 const theme = {
   "--page-morning": "#eeebe6",

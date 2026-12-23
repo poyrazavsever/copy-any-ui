@@ -1,9 +1,10 @@
 import { Bodoni_Moda, League_Gothic, STIX_Two_Text, UnifrakturMaguntia } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { NewsPile } from "./news-pile";
 import { papers } from "./papers";
 import s from "./press.module.css";
 
-export const metadata = { title: "Press · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "press");
 
 const text = STIX_Two_Text({
   subsets: ["latin"],

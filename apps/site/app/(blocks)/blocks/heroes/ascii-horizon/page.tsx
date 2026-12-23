@@ -1,9 +1,10 @@
 import { ArrowUpRight, Asterisk, ChevronLeft, Hash, Percent } from "lucide-react";
 import { Doto, Inter } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import styles from "./ascii.module.css";
 import { AsciiField } from "./ascii-field";
 
-export const metadata = { title: "ASCII horizon · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "ascii-horizon");
 
 const display = Doto({ subsets: ["latin"], weight: ["600"], variable: "--font-ascii-display" });
 const body = Inter({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-ascii-body" });

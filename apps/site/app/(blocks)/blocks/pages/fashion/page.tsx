@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Bebas_Neue, Chivo_Mono } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./fashion.module.css";
 import { Skarv } from "./skarv";
 
-export const metadata: Metadata = { title: "Skarv · Landing pages" };
+export const metadata = blockMetadata("pages", "fashion");
 
 const display = Bebas_Neue({
   subsets: ["latin"],

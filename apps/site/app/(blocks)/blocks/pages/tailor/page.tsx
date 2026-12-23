@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { Hanken_Grotesk, Ibarra_Real_Nova } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { AtelierProvider, Board, Fitting, Mills } from "./atelier";
 import { ChalkLine } from "./chalk";
 import { Doors } from "./doors";
@@ -18,7 +18,7 @@ import s from "./tailor.module.css";
 const display = Ibarra_Real_Nova({ subsets: ["latin"], weight: ["500", "600"] });
 const body = Hanken_Grotesk({ subsets: ["latin"] });
 
-export const metadata: Metadata = { title: "Ormeley · Landing pages" };
+export const metadata = blockMetadata("pages", "tailor");
 
 const theme = {
   "--page-bg": "#f5f0e2",

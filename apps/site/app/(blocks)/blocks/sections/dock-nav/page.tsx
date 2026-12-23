@@ -1,8 +1,9 @@
 import { Figtree } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Dock } from "./dock";
 import s from "./dock-nav.module.css";
 
-export const metadata = { title: "Dock navigation · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "dock-nav");
 
 const sans = Figtree({ subsets: ["latin"], variable: "--font-dock" });
 

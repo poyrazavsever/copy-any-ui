@@ -9,8 +9,8 @@ import {
   Sparkle,
   Target,
 } from "lucide-react";
-import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./hero.module.css";
 
 const display = Playfair_Display({
@@ -21,7 +21,7 @@ const display = Playfair_Display({
 });
 const body = Inter({ subsets: ["latin"], variable: "--font-serif-cards-body" });
 
-export const metadata: Metadata = { title: "Serif cards hero · drapeui" };
+export const metadata = blockMetadata("heroes", "serif-cards");
 
 const u = (id: string, w = 2000) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80`;
 

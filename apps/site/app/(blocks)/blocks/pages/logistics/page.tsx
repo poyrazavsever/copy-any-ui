@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Albert_Sans, Urbanist } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Fairlead } from "./fairlead";
 import s from "./logistics.module.css";
 
-export const metadata: Metadata = { title: "Fairlead · Landing pages" };
+export const metadata = blockMetadata("pages", "logistics");
 
 const display = Urbanist({ subsets: ["latin"], variable: "--font-fairlead-display" });
 const body = Albert_Sans({ subsets: ["latin"], variable: "--font-fairlead-body" });

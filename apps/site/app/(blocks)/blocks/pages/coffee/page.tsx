@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Bagel_Fat_One, Figtree } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Bobbin } from "./bobbin";
 import s from "./coffee.module.css";
 
-export const metadata: Metadata = { title: "Bobbin · Landing pages" };
+export const metadata = blockMetadata("pages", "coffee");
 
 const display = Bagel_Fat_One({
   subsets: ["latin"],

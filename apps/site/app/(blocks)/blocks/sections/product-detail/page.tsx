@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Hanken_Grotesk, Italiana } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Product } from "./product";
 import s from "./product-detail.module.css";
 
-export const metadata: Metadata = { title: "Product detail" };
+export const metadata = blockMetadata("sections", "product-detail");
 
 const display = Italiana({
   subsets: ["latin"],

@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Anton, DM_Sans } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./journal.module.css";
 import { JournalGrid } from "./journal-grid";
 
-export const metadata: Metadata = { title: "Journal front" };
+export const metadata = blockMetadata("sections", "journal");
 
 const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-journal-display" });
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-journal-body" });

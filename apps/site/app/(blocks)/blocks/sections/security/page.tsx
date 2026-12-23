@@ -1,8 +1,9 @@
 import { Albert_Sans, Archivo } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Guard } from "./guard";
 import s from "./security.module.css";
 
-export const metadata = { title: "Security section · drapeui" };
+export const metadata = blockMetadata("sections", "security");
 
 // Archivo at its widest setting stands in for the extended grotesque of the reference.
 const display = Archivo({

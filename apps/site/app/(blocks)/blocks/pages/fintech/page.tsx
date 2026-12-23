@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { Host_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Accounts } from "./accounts";
 import { Control } from "./control";
 import s from "./fintech.module.css";
@@ -8,7 +8,7 @@ import { Nav } from "./nav";
 import { Order } from "./order";
 import { Services } from "./services";
 
-export const metadata: Metadata = { title: "Tessel · Landing pages" };
+export const metadata = blockMetadata("pages", "fintech");
 
 const sans = Host_Grotesk({ subsets: ["latin"], variable: "--font-tessel" });
 

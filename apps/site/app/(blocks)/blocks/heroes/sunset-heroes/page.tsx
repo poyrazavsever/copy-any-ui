@@ -1,7 +1,8 @@
 import { Anton, Poppins } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import styles from "./sunset.module.css";
 
-export const metadata = { title: "Sunset heroes · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "sunset-heroes");
 
 const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-sunset-display" });
 const body = Poppins({

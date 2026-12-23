@@ -11,10 +11,11 @@ import {
   Space_Grotesk,
   Syne,
 } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Keycap } from "./keycap";
 import s from "./keycap.module.css";
 
-export const metadata = { title: "Keycap hero · drapeui" };
+export const metadata = blockMetadata("heroes", "keycap");
 
 // Display: Archivo is variable on weight and width, so it can go black and a touch condensed.
 const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-keycap-display" });

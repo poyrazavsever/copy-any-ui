@@ -1,8 +1,9 @@
 import { Urbanist } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Board } from "./board";
 import s from "./dashboard-peek.module.css";
 
-export const metadata = { title: "Dashboard peek · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "dashboard-peek");
 
 const sans = Urbanist({ subsets: ["latin"], variable: "--font-peek" });
 

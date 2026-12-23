@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Anton, Barlow } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Lowboy } from "./lowboy";
 import s from "./restaurant.module.css";
 
-export const metadata: Metadata = { title: "Lowboy · Landing pages" };
+export const metadata = blockMetadata("pages", "restaurant");
 
 const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-lowboy-display" });
 const body = Barlow({

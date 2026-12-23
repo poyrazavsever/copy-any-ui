@@ -1,8 +1,9 @@
 import { DM_Mono, Sofia_Sans_Extra_Condensed } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { type Project, WorkIndex } from "./work-index";
 import s from "./work-index.module.css";
 
-export const metadata = { title: "Work index · drapeui" };
+export const metadata = blockMetadata("sections", "work-index");
 
 const display = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], variable: "--font-work-display" });
 const mono = DM_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-work-mono" });

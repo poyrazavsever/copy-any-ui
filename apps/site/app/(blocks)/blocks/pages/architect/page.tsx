@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Bellefair, Hanken_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./architect.module.css";
 import { Commission } from "./commission";
 import { Daylight } from "./daylight";
@@ -10,7 +11,7 @@ import { Works } from "./works";
 const display = Bellefair({ subsets: ["latin"], weight: "400" });
 const body = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500"] });
 
-export const metadata = { title: "Orsa Hale · Landing pages" };
+export const metadata = blockMetadata("pages", "architect");
 
 const theme = {
   "--page-bg": "#f1eee8",

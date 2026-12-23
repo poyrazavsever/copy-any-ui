@@ -1,8 +1,9 @@
 import { Geist } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./app-download.module.css";
 import { Showcase } from "./showcase";
 
-export const metadata = { title: "App download section · drapeui" };
+export const metadata = blockMetadata("sections", "app-download");
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-appdl" });
 

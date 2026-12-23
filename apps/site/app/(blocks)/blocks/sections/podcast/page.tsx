@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Changa } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./podcast.module.css";
 import { Shows } from "./shows";
 
-export const metadata: Metadata = { title: "Podcast shows" };
+export const metadata = blockMetadata("sections", "podcast");
 
 const sans = Changa({ subsets: ["latin"], variable: "--font-podcast" });
 

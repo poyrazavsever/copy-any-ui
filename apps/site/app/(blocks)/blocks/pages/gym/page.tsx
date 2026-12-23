@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Manrope } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Classes } from "./classes";
 import { FirstForm } from "./first-form";
 import s from "./gym.module.css";
@@ -18,7 +19,7 @@ import { PlanProvider } from "./plan";
 
 const face = Manrope({ subsets: ["latin"], weight: ["400", "500"] });
 
-export const metadata = { title: "Tare · Landing pages" };
+export const metadata = blockMetadata("pages", "gym");
 
 const theme = {
   "--page-bg": "#d2d4d3",

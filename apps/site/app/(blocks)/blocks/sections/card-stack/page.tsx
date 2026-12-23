@@ -1,9 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 import { Rethink_Sans } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import s from "./card-stack.module.css";
 import { type Service, Stack } from "./stack";
 
-export const metadata = { title: "Card stack · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "card-stack");
 
 const sans = Rethink_Sans({ subsets: ["latin"], variable: "--font-card-stack" });
 

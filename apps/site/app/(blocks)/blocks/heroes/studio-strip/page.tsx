@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Inter_Tight } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import styles from "./studio-strip.module.css";
 
 const display = Inter_Tight({
@@ -10,7 +11,7 @@ const display = Inter_Tight({
 });
 const body = Inter_Tight({ subsets: ["latin"], weight: ["500"], variable: "--hero-font-body" });
 
-export const metadata = { title: "Studio strip · Hero blocks · drapeui" };
+export const metadata = blockMetadata("heroes", "studio-strip");
 
 const menu = ["Projects", "Services", "The Studio", "Journal", "Careers"];
 

@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { Chango, Nunito } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Evening } from "./evening";
 import s from "./furniture.module.css";
 import { Hero } from "./hero";
@@ -9,7 +9,7 @@ import { Visit } from "./visit";
 
 // Every chair and room is our own render (a small SDF path tracer); no stock photos.
 
-export const metadata: Metadata = { title: "Plump · Landing pages" };
+export const metadata = blockMetadata("pages", "furniture");
 
 const display = Chango({ subsets: ["latin"], weight: "400", variable: "--font-plump-display" });
 const body = Nunito({ subsets: ["latin"], variable: "--font-plump-body" });

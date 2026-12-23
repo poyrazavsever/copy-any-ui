@@ -1,8 +1,9 @@
 import { Cormorant, Hanken_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Shelf } from "./shelf";
 import s from "./sticky-story.module.css";
 
-export const metadata = { title: "Bookshelf · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "sticky-story");
 
 const serif = Cormorant({
   subsets: ["latin"],

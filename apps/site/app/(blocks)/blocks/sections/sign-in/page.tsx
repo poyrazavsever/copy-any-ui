@@ -1,11 +1,12 @@
 import { Host_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { SignIn } from "./sign-in";
 import s from "./sign-in.module.css";
 
 const face = Host_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
-export const metadata = { title: "Sign in · Section blocks" };
+export const metadata = blockMetadata("sections", "sign-in");
 
 const theme = {
   "--sec-bg": "#fdfdfb",

@@ -10,6 +10,12 @@
     },
     "typecheck": {
       "dependsOn": ["^build"]
+    },
+    "@drapeui/site#build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "env": ["GOOGLE_SITE_VERIFICATION", "BING_SITE_VERIFICATION"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/README.md"]
     }
   }
 }

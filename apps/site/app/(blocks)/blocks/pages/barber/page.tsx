@@ -1,5 +1,6 @@
 import { Barlow_Condensed, Rye } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import s from "./barber.module.css";
 import { Booking } from "./booking";
 import { ChooseService } from "./choose-service";
@@ -10,7 +11,7 @@ import { Pole } from "./pole";
 const display = Rye({ subsets: ["latin"], weight: "400" });
 const body = Barlow_Condensed({ subsets: ["latin"], weight: ["500", "600"] });
 
-export const metadata = { title: "Pike & Son · Landing pages" };
+export const metadata = blockMetadata("pages", "barber");
 
 const theme = {
   "--page-bg": "#efe5d1",

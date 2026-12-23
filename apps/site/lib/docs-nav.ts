@@ -1,7 +1,10 @@
 export interface DocPage {
   href: string;
   title: string;
+  /** One line for the page itself, the sidebar and the next link. */
   description: string;
+  /** A fuller sentence for search results and link previews. */
+  search: string;
 }
 
 export interface DocGroup {
@@ -18,21 +21,29 @@ export const DOC_GROUPS: DocGroup[] = [
         href: "/docs/introduction",
         title: "Introduction",
         description: "What drapeui does, and what it leaves alone.",
+        search:
+          "drapeui reads a DESIGN.md and dresses a shadcn/ui app in it: colours for light and dark mode, contrast, radius, motion and fonts. Your components stay as they are.",
       },
       {
         href: "/docs/installation",
         title: "Installation",
         description: "What your project needs before the first apply.",
+        search:
+          "What drapeui needs to run: a shadcn/ui project with a components.json, Tailwind CSS v4 and Node.js 22 or newer. Run it with npx, nothing to install.",
       },
       {
         href: "/docs/apply",
         title: "Apply a design",
         description: "From the gallery, a file, a link or awesome-design-md.",
+        search:
+          "Apply a theme to your shadcn/ui app from the drapeui gallery, a DESIGN.md file, any public link or awesome-design-md, and see what gets written.",
       },
       {
         href: "/docs/preview-and-undo",
         title: "Preview and undo",
         description: "See the diff first; put the stylesheet back any time.",
+        search:
+          "Preview a theme as a diff with --dry-run, see where every value came from with --explain, and put your stylesheet back with drapeui undo.",
       },
     ],
   },
@@ -43,21 +54,29 @@ export const DOC_GROUPS: DocGroup[] = [
         href: "/docs/commands",
         title: "Commands",
         description: "Every command and option of the CLI.",
+        search:
+          "Every drapeui command and option: apply, undo and lint, with --dry-run, --explain, --fonts, --no-install and --cwd, plus examples to copy.",
       },
       {
         href: "/docs/mapping",
         title: "What gets mapped",
         description: "How DESIGN.md tokens become shadcn/ui variables.",
+        search:
+          "How DESIGN.md tokens become shadcn/ui CSS variables: colours in both modes, contrast that meets WCAG AA, corner radius, motion and fonts.",
       },
       {
         href: "/docs/lint",
         title: "Check a DESIGN.md",
         description: "Errors, warnings and contrast, in CI or by hand.",
+        search:
+          "Check a DESIGN.md with npx drapeui lint: errors, warnings and contrast problems, by hand or on every pull request in GitHub Actions.",
       },
       {
         href: "/docs/library",
         title: "Library",
         description: "Everything the CLI does, from @drapeui/core.",
+        search:
+          "Use @drapeui/core in your own tool: load a DESIGN.md, map it to shadcn/ui variables, motion and fonts, and render the CSS.",
       },
     ],
   },
@@ -68,6 +87,8 @@ export const DOC_GROUPS: DocGroup[] = [
         href: "/docs/agents",
         title: "Agent Skills",
         description: "Teach your coding agent drapeui, motion and art direction.",
+        search:
+          "Agent Skills that teach Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot to restyle a shadcn/ui app, add motion and direct the design.",
       },
     ],
   },

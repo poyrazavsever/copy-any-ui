@@ -1,5 +1,6 @@
 import { DM_Sans, DM_Serif_Display, IBM_Plex_Mono } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { BasketProvider, Nav } from "./basket";
 import { Bunch } from "./bunch";
 import s from "./florist.module.css";
@@ -13,7 +14,7 @@ const display = DM_Serif_Display({ subsets: ["latin"], weight: "400" });
 const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600"] });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"] });
 
-export const metadata = { title: "Bramble & Twine · Landing pages" };
+export const metadata = blockMetadata("pages", "florist");
 
 const theme = {
   "--page-bg": "#f7efe2",

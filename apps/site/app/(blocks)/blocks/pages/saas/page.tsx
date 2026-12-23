@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import type { Metadata } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Door } from "./door";
 import { Envelope, Key, Sheet } from "./icons";
 import { Nav } from "./nav";
@@ -9,7 +9,7 @@ import { Price } from "./price";
 import s from "./saas.module.css";
 import { SignUp } from "./sign-up";
 
-export const metadata: Metadata = { title: "Gatepost · Landing pages" };
+export const metadata = blockMetadata("pages", "saas");
 
 const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-gatepost" });
 

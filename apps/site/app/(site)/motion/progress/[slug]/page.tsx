@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { LabFallback } from "../../fallback";
 import { patternMetadata } from "../../meta";
 import { MotionSwitcher } from "../../motion-switcher";
+import { PatternLd } from "../../pattern-ld";
 import { PROGRESS_PATTERNS } from "../patterns";
 
 export const generateMetadata = patternMetadata("progress");
@@ -28,6 +29,7 @@ async function ProgressLabContent({
   if (!pattern) notFound();
   return (
     <div data-lab={slug} className="min-h-screen bg-background text-foreground">
+      <PatternLd topic="progress" slug={slug} />
       <header className="mx-auto max-w-4xl px-6 pt-16">
         <a
           href="/motion"

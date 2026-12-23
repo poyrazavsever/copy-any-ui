@@ -1,11 +1,12 @@
 import { Archivo } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Dial } from "./dial";
 import s from "./image-trail.module.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
 
-export const metadata = { title: "Falling portfolio · Section blocks" };
+export const metadata = blockMetadata("sections", "image-trail");
 
 const theme = {
   "--sec-bg": "#dcdddb",

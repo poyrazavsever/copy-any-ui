@@ -1,8 +1,10 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { JsonLd } from "@/components/json-ld";
 import { REPO } from "@/lib/designs";
 import { DOC_GROUPS, docNeighbours } from "@/lib/docs-nav";
+import { breadcrumbLd, organizationLd, SITE } from "@/lib/seo";
 
 export interface TocItem {
   id: string;
@@ -23,6 +25,28 @@ export function Doc({
   const group = DOC_GROUPS.find((g) => g.pages.some((p) => p.href === href));
   return (
     <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-12 px-6 py-14 sm:px-10 xl:grid-cols-[minmax(0,1fr)_11rem]">
+      {page && (
+        <JsonLd
+          graph={[
+            {
+              "@type": "TechArticle",
+              headline: page.title,
+              description: page.search,
+              url: `${SITE}${href}`,
+              image: `${SITE}/og/docs.jpg`,
+              inLanguage: "en",
+              author: { "@id": `${SITE}/#organization` },
+              publisher: { "@id": `${SITE}/#organization` },
+              isPartOf: { "@id": `${SITE}/#website` },
+            },
+            organizationLd,
+            breadcrumbLd([
+              ["Docs", "/docs"],
+              [page.title, href],
+            ]),
+          ]}
+        />
+      )}
       <article className="min-w-0">
         <p className="label text-muted-foreground">{group?.title}</p>
         <h1 className="mt-3 text-[2.25rem] leading-tight font-semibold tracking-[-0.03em]">

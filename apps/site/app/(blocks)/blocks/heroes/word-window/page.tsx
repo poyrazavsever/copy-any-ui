@@ -1,11 +1,12 @@
 import { Inter, Inter_Tight } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import styles from "./hero.module.css";
 
 const display = Inter_Tight({ subsets: ["latin"], weight: ["800"], variable: "--font-display" });
 const body = Inter({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-body" });
 
-export const metadata = { title: "Word window · Hero blocks" };
+export const metadata = blockMetadata("heroes", "word-window");
 
 const before = ["G", "R"];
 const after = ["V", "E"];

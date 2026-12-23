@@ -1,11 +1,12 @@
 import { Albert_Sans } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { type Look, LookStack } from "./look-stack";
 import s from "./lookbook.module.css";
 
 const sans = Albert_Sans({ subsets: ["latin"], weight: ["400", "600"] });
 
-export const metadata = { title: "Lookbook · Section blocks" };
+export const metadata = blockMetadata("sections", "lookbook");
 
 const theme = {
   "--sec-bg": "#e4e2dc",

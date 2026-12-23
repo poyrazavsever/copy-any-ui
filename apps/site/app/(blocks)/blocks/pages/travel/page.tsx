@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Figtree, Marcellus } from "next/font/google";
 import type { CSSProperties } from "react";
+import { blockMetadata } from "@/lib/seo";
 import { Day } from "./day";
 import { Hero } from "./hero";
 import { Journeys } from "./journeys";
@@ -11,7 +12,7 @@ import s from "./travel.module.css";
 const body = Figtree({ subsets: ["latin"], weight: ["400", "500"] });
 const flare = Marcellus({ subsets: ["latin"], weight: "400" });
 
-export const metadata = { title: "Lonnen · Landing pages" };
+export const metadata = blockMetadata("pages", "travel");
 
 const theme = {
   "--page-bg": "#f8f3ea",

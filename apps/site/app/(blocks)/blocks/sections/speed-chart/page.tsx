@@ -1,8 +1,9 @@
 import { Funnel_Display } from "next/font/google";
+import { blockMetadata } from "@/lib/seo";
 import { Board } from "./board";
 import s from "./speed-chart.module.css";
 
-export const metadata = { title: "Speed chart · Section blocks · drapeui" };
+export const metadata = blockMetadata("sections", "speed-chart");
 
 const sans = Funnel_Display({ subsets: ["latin"], variable: "--font-speed-chart" });
 

@@ -4,8 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DemoApp } from "@/components/demo-app";
+import { JsonLd } from "@/components/json-ld";
 import { CommandButton } from "@/components/landing/command-button";
 import { designSource, designs, getDesign } from "@/lib/designs";
+import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return designs.map((d) => ({ name: d.name }));
@@ -16,10 +18,12 @@ export async function generateMetadata({
 }: PageProps<"/designs/[name]">): Promise<Metadata> {
   const design = getDesign((await params).name);
   if (!design) return {};
-  return {
-    title: `${design.title} design for shadcn/ui`,
+  return pageMetadata({
+    title: `${design.title}: shadcn/ui theme`,
     description: `${design.description} Apply it with npx drapeui apply ${design.name}.`,
-  };
+    path: `/designs/${design.name}`,
+    image: `themes/${design.name}`,
+  });
 }
 
 /** The name is URL data, so it is read inside <Suspense>: links to every design share one shell. */
@@ -47,6 +51,14 @@ async function DesignContent({ params }: Pick<PageProps<"/designs/[name]">, "par
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-14 pb-24">
+      <JsonLd
+        graph={[
+          breadcrumbLd([
+            ["Designs", "/designs"],
+            [design.title, `/designs/${design.name}`],
+          ]),
+        ]}
+      />
       <Link
         href="/designs"
         className="label inline-flex items-center gap-1.5 text-white/50 hover:text-white"
@@ -82,7 +94,11 @@ async function DesignContent({ params }: Pick<PageProps<"/designs/[name]">, "par
               {mode === "light" ? "Light" : "Dark"} mode
               {design.base === mode ? " · as designed" : " · derived"}
             </figcaption>
-            <div data-design={design.name} className={`${mode} overflow-hidden rounded-lg`}>
+            <div
+              data-nosnippet
+              data-design={design.name}
+              className={`${mode} overflow-hidden rounded-lg`}
+            >
               <DemoApp design={design.name} />
             </div>
           </figure>
