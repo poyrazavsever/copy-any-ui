@@ -19,7 +19,7 @@ pulldown-cmark = { version = "0.13", default-features = false }
 regex = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-yaml-rust2 = { version = "0.10", default-features = false }
+yaml-rust2 = { version = "0.13", default-features = false }
 
 # Windows and macOS bring their own TLS and certificates; elsewhere the binary carries rustls.
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
