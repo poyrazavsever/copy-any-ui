@@ -35,9 +35,9 @@ export default function Home() {
     <>
       <JsonLd graph={[organizationLd, websiteLd, softwareLd]} />
       <Hero />
-      <Blocks />
       <Showcase />
       <Pipeline />
+      <Blocks />
       <MotionSection />
       <Agents />
       <Cta />

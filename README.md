@@ -17,7 +17,7 @@
 <p align="center">
   <img alt="Previews from the drapeui gallery wiping one into the next: Kern, Cassette, Splitflap, Gouache, Voltage, Joinery, Dispatch and Tally, each with its npx drapeui apply command" src="assets/demo/gallery.gif" width="960">
   <br>
-  <sub>Eight of the 90 gallery designs, each one command away. <a href="assets/demo/gallery.mp4">Watch in full quality</a></sub>
+  <sub>Eight of the 90 themes, each one command away. <a href="assets/demo/gallery.mp4">Watch in full quality</a></sub>
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@ Found a design you love? drapeui reads its `DESIGN.md` and dresses your shadcn/u
 npx drapeui apply kern
 ```
 
-- **90 designs** to start from, each shown live in light and dark at [drapeui.com/designs](https://drapeui.com/designs).
+- **90 themes** to start from, each shown live in light and dark at [drapeui.com/designs](https://drapeui.com/designs).
 - **Any DESIGN.md** works too: your own file, a link, or one of 130+ from awesome-design-md.
 - **110 motion recipes** your coding agent can copy, tuned to the design, with over 250 live demos at [drapeui.com/motion](https://drapeui.com/motion).
 - **130 website blocks:** 30 landing pages, 20 heroes and 80 sections, each with a motion of its own. Copy one in with `npx drapeui add law`.
@@ -61,13 +61,31 @@ npx drapeui undo                      # restore the previous stylesheet
 
 ## Add a block
 
-Landing pages for 30 kinds of business, hero sections and website sections are live at [drapeui.com/designs](https://drapeui.com/designs). Copy one into a Next.js project, pictures included:
+30 landing pages, 20 hero sections and 80 website sections are live at [drapeui.com/designs](https://drapeui.com/designs). Copy one into a Next.js project, pictures included:
 
 ```sh
 npx drapeui add law          # a whole landing page
 npx drapeui add globe faq    # a few sections
 npx drapeui add --list       # see every block
 ```
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://drapeui.com/blocks/pages/dentist"><img alt="Dentist" src="assets/blocks/dentist.webp"></a><br><sub><b>Dentist</b> · <code>npx drapeui add dentist</code></sub></td>
+    <td width="33%"><a href="https://drapeui.com/blocks/pages/realestate"><img alt="Estate agent" src="assets/blocks/realestate.webp"></a><br><sub><b>Estate agent</b> · <code>npx drapeui add realestate</code></sub></td>
+    <td width="33%"><a href="https://drapeui.com/blocks/pages/devtool"><img alt="Dev tool" src="assets/blocks/devtool.webp"></a><br><sub><b>Dev tool</b> · <code>npx drapeui add devtool</code></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://drapeui.com/blocks/pages/bakery"><img alt="Bakery" src="assets/blocks/bakery.webp"></a><br><sub><b>Bakery</b> · <code>npx drapeui add bakery</code></sub></td>
+    <td width="33%"><a href="https://drapeui.com/blocks/pages/law"><img alt="Law office" src="assets/blocks/law.webp"></a><br><sub><b>Law office</b> · <code>npx drapeui add law</code></sub></td>
+    <td width="33%"><a href="https://drapeui.com/blocks/pages/festival"><img alt="Festival" src="assets/blocks/festival.webp"></a><br><sub><b>Festival</b> · <code>npx drapeui add festival</code></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://drapeui.com/blocks/pages/florist"><img alt="Florist" src="assets/blocks/florist.webp"></a><br><sub><b>Florist</b> · <code>npx drapeui add florist</code></sub></td>
+    <td width="33%"><a href="https://drapeui.com/blocks/heroes/ascii-horizon"><img alt="ASCII horizon" src="assets/blocks/ascii-horizon.webp"></a><br><sub><b>ASCII horizon</b> · <code>npx drapeui add ascii-horizon</code></sub></td>
+    <td width="33%"><a href="https://drapeui.com/blocks/sections/globe"><img alt="Dotted globe" src="assets/blocks/globe.webp"></a><br><sub><b>Dotted globe</b> · <code>npx drapeui add globe</code></sub></td>
+  </tr>
+</table>
 
 The code lands in `components/blocks/<name>/` and is yours to change. The pictures are free for commercial use; [see where each one comes from](https://drapeui.com/docs/image-credits). The shadcn CLI works too: `npx shadcn@latest add https://drapeui.com/r/law.json`.
 
