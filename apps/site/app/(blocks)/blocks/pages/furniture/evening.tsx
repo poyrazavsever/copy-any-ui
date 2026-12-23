@@ -53,7 +53,7 @@ export function Evening() {
           />
           <div className={s.eveningText}>
             <h2 id="evening-title">
-              Sit down. Put your feet up.
+              Shoes off by the door.
               <br />
               The day is over.
             </h2>

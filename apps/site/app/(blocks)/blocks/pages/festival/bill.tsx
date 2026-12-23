@@ -127,7 +127,7 @@ export function Bill({ time, setTime }: { time: Time; setTime: (t: Time) => void
   return (
     <section id="line-up" className={s.bill} aria-labelledby="bill-title">
       <div className={s.billTop}>
-        <h2 id="bill-title">The bill</h2>
+        <h2 id="bill-title">Who plays when</h2>
         <div>
           <p>
             {time === "day"
