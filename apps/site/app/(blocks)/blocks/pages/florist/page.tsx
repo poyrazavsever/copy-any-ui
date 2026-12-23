@@ -111,9 +111,9 @@ export default function FloristPage() {
             </svg>
             <div className={s.pickHead}>
               <h2 id="pick-title">
-                Pick your stems.
+                Choose them one by one.
                 <br />
-                We’ll tie them by noon.
+                We do the knot.
               </h2>
               <p>
                 €2 to €5 a stem, five at least.

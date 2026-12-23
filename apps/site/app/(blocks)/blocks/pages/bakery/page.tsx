@@ -112,7 +112,7 @@ export default function BakeryPage() {
           <section className={s.magic} id="baking" aria-labelledby="magic-title">
             <h2 id="magic-title">
               <span className={s.narrow}>
-                The <i>magic</i> is mostly butter
+                It is <i>mostly</i> the butter
               </span>
             </h2>
             <div className={s.pair}>

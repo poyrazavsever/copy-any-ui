@@ -72,9 +72,9 @@ export function Collect() {
           <form onSubmit={submit} noValidate>
             <h2 id="collect-title">
               <span className={s.narrow}>
-                Ready to collect
+                Come and collect
                 <br />
-                your box?
+                your box
               </span>
             </h2>
             <p>Order before eight tonight and it is warm when you arrive. A box holds six.</p>

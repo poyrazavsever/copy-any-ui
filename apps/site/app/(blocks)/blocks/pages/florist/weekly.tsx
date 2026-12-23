@@ -81,7 +81,7 @@ export function Weekly() {
         <Bunch key={plan} stems={chosen.stems} label={`${chosen.name} bunch in a glass jar`} />
       </div>
       <div>
-        <h2 id="weekly-title">Fresh flowers every Friday, from €28.</h2>
+        <h2 id="weekly-title">Something new in the jar each week, from €28.</h2>
         <p>
           Whatever looked best at the market that morning, on your table by noon. Skip a week when
           you are away.
