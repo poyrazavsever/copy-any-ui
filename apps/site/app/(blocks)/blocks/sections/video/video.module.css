@@ -1,0 +1,388 @@
+.root {
+  position: relative;
+  overflow: hidden;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  position: relative;
+  min-height: 100svh;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.top {
+  position: absolute;
+  top: clamp(24px, 3.4vw, 48px);
+  left: clamp(20px, 3.4vw, 48px);
+  max-width: 17rem;
+  pointer-events: none;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--sec-muted);
+  text-wrap: balance;
+}
+
+/* ---------- the film in front ---------- */
+
+.now {
+  position: absolute;
+  left: clamp(20px, 3.4vw, 48px);
+  bottom: clamp(28px, 4vw, 56px);
+  right: clamp(20px, 3.4vw, 48px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: clamp(14px, 1.5vw, 22px);
+  row-gap: 10px;
+  pointer-events: none;
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 4.4vw, 64px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--film);
+  color: var(--sec-accent-fg);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background-color 0.5s ease,
+    scale 0.35s cubic-bezier(0.22, 1, 0.3, 1);
+}
+
+.play:hover {
+  scale: 1.08;
+}
+
+.play:active {
+  scale: 0.96;
+}
+
+.play svg {
+  width: 38%;
+  height: 38%;
+  margin-left: 8%;
+  fill: currentColor;
+}
+
+.name {
+  margin: 0;
+  overflow: hidden;
+  padding: 0.06em 0 0.14em;
+  margin-block: -0.06em -0.14em;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.7rem, 6.6vw, 7.25rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.name span {
+  display: block;
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.3, 1);
+}
+
+.meta {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--sec-muted);
+}
+
+.meta span {
+  margin-right: 0.6em;
+  color: var(--sec-fg);
+  font-weight: 500;
+}
+
+@keyframes rise {
+  from {
+    translate: 0 105%;
+    rotate: 3deg;
+  }
+}
+
+/* ---------- keyboard list, and the fallback when there is no WebGL ---------- */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage:not([data-flat]) .list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stage:has(.list :focus-visible) .name {
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.08em;
+}
+
+.stage[data-flat] .list {
+  display: grid;
+  gap: 4px;
+  padding: 180px clamp(20px, 3.4vw, 48px) 220px;
+}
+
+.stage[data-flat] .list button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ---------- player ---------- */
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sec-fg);
+  overflow: hidden;
+}
+
+.dialog[open] {
+  display: grid;
+  place-items: center;
+}
+
+.dialog::backdrop {
+  background: var(--sec-bg);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.dialog[data-open]::backdrop {
+  opacity: 0.88;
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.frame {
+  position: relative;
+  width: min(92vw, calc((100svh - 64px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--sec-bg);
+  will-change: transform, clip-path;
+}
+
+.frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 72px 20px 16px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--sec-bg) 82%, transparent),
+    transparent
+  );
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.dialog[data-open] .controls {
+  opacity: 1;
+  transition: opacity 0.4s ease 0.4s;
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: var(--sec-line);
+}
+
+.controls button:first-child {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.controls svg {
+  width: 20px;
+  height: 20px;
+}
+
+.controls button:first-child svg {
+  fill: currentColor;
+  stroke-width: 1;
+}
+
+.controlName {
+  white-space: nowrap;
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.controls input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.controls input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--sec-accent) var(--at), var(--sec-line) var(--at));
+}
+
+.controls input::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--sec-accent) var(--at), var(--sec-line) var(--at));
+}
+
+.controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--sec-accent);
+}
+
+.controls input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-accent);
+}
+
+.play:focus-visible,
+.controls :focus-visible,
+.stage[data-flat] .list button:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .now {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    row-gap: 14px;
+    bottom: 72px;
+  }
+
+  .name {
+    font-size: clamp(1.9rem, 10vw, 4.5rem);
+    white-space: nowrap;
+  }
+
+  .frame {
+    width: calc(100vw - 24px);
+    aspect-ratio: 4 / 5;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 64px 16px 12px;
+  }
+
+  .controlName {
+    flex: 1;
+  }
+
+  .controls input {
+    order: 5;
+    flex: 1 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name span {
+    animation: none;
+  }
+
+  .play,
+  .controls,
+  .dialog::backdrop,
+  .dialog[data-open] .controls {
+    transition: none;
+  }
+}

@@ -1,0 +1,247 @@
+/* Reviews wall. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --sec-bg: #fdfdfb;
+  --sec-fg: #17161c;
+  --sec-muted: #5f5e66;
+  --sec-accent: #ffce3a;
+  --sec-accent-fg: #1d1805;
+  --sec-ink: #1a1820;
+  --sec-ink-fg: #f7f5f0;
+  --sec-blue: #8fb4ff;
+  --sec-blue-fg: #0d1a38;
+  --sec-paper: #eff1f0;
+  --sec-paper-fg: #3f4144;
+  --sec-star: #4f7df0;
+  --sec-shadow: #1c1a2b;
+  --font-display: var(--font-reviews), "Helvetica Neue", sans-serif;
+  --font-body: var(--font-reviews), "Helvetica Neue", sans-serif;
+
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(64px, 10svh, 104px) 20px 40px;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(38px, 4.7vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.pile {
+  --note: clamp(260px, 22vw, 326px);
+  container-type: inline-size;
+  isolation: isolate;
+  position: relative;
+  flex: 1;
+  width: min(100%, 1160px);
+  min-height: 560px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--note);
+  min-height: var(--note);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--note) * 0.115);
+  border-radius: 20px 20px 4px 20px;
+  background: var(--note-bg);
+  color: var(--note-fg);
+  transform: translate(-50%, -50%) translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqw))
+    rotate(var(--r));
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+.note[data-held] {
+  cursor: grabbing;
+}
+
+/* Two shadows: lying on the pile, and in the air. Only their opacity changes. */
+.note::before,
+.note::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.note::before {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--sec-shadow) 10%, transparent),
+    0 10px 24px -8px color-mix(in srgb, var(--sec-shadow) 20%, transparent);
+  opacity: calc(1 - var(--lift, 0));
+}
+
+.note::after {
+  box-shadow: 0 46px 60px -18px color-mix(in srgb, var(--sec-shadow) 34%, transparent);
+  opacity: var(--lift, 0);
+}
+
+.note[data-tone="ink"] {
+  --note-bg: var(--sec-ink);
+  --note-fg: var(--sec-ink-fg);
+  --note-star: var(--sec-blue);
+}
+.note[data-tone="blue"] {
+  --note-bg: var(--sec-blue);
+  --note-fg: var(--sec-blue-fg);
+  --note-star: var(--sec-bg);
+}
+.note[data-tone="paper"] {
+  --note-bg: var(--sec-paper);
+  --note-fg: var(--sec-paper-fg);
+  --note-star: var(--sec-star);
+}
+.note[data-tone="sun"] {
+  --note-bg: var(--sec-accent);
+  --note-fg: var(--sec-accent-fg);
+  --note-star: var(--sec-accent-fg);
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+  color: var(--note-star);
+}
+
+.stars svg {
+  width: 21px;
+  height: 21px;
+}
+
+.stars .starOff {
+  opacity: 0.22;
+}
+
+.text {
+  margin: calc(var(--note) * 0.08) 0 0;
+  font-size: calc(var(--note) * 0.063);
+  font-weight: 500;
+  line-height: 1.32;
+  text-wrap: pretty;
+  letter-spacing: -0.012em;
+}
+
+.name {
+  margin: auto 0 0;
+  padding-top: 20px;
+  font-size: calc(var(--note) * 0.054);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.deal {
+  position: relative;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sec-paper);
+  color: var(--sec-fg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.deal:hover {
+  background: var(--sec-ink);
+  color: var(--sec-ink-fg);
+}
+
+.deal:active {
+  transform: scale(0.95);
+}
+
+.deal:focus-visible {
+  outline: 2px solid var(--sec-star);
+  outline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hidden until the script throws the notes; if it never runs they fade in by themselves. */
+@media (prefers-reduced-motion: no-preference) {
+  .pile:not([data-ready]) .note {
+    animation: show 0.4s ease 2.5s both;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+@container (max-width: 639.9px) {
+  .note {
+    transform: translate(-50%, -50%) translate(calc(var(--mx) * 1cqw), calc(var(--my) * 1cqw))
+      rotate(var(--mr));
+  }
+}
+
+@media (max-width: 680px) {
+  .root {
+    padding: 64px 16px 28px;
+  }
+  .pile {
+    --note: min(56vw, 250px);
+    min-height: 600px;
+  }
+  .note {
+    border-radius: 16px 16px 3px 16px;
+  }
+  .stars svg {
+    width: 17px;
+    height: 17px;
+  }
+  .text {
+    font-size: calc(var(--note) * 0.068);
+    line-height: 1.28;
+  }
+  .name {
+    font-size: calc(var(--note) * 0.06);
+    padding-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deal {
+    transition: none;
+  }
+}

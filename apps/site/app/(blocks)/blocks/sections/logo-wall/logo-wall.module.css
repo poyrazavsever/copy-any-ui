@@ -1,0 +1,144 @@
+.root {
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.stage {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  max-height: 1100px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.heading {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: clamp(56px, 7.1vw, 116px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.discs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  visibility: hidden;
+}
+
+.discs[data-ready] {
+  visibility: visible;
+}
+
+.disc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sec-disc);
+  color: var(--sec-fg);
+  cursor: grab;
+  touch-action: pan-y;
+  will-change: transform;
+  transition: background-color 0.25s ease;
+}
+
+.disc:hover,
+.disc[data-held] {
+  background: var(--sec-disc-hover);
+}
+
+.disc[data-held] {
+  z-index: 1;
+  cursor: grabbing;
+}
+
+.disc[data-light] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+/* Everything inside is sized in em, and the disc's font-size is its radius. */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  font-size: var(--size);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mark svg {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+.mark[data-stack] {
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.mark[data-stack] svg {
+  width: 1.9em;
+  height: 1.9em;
+}
+
+.mark[data-face="wide"] {
+  font-family: var(--font-wide);
+  font-weight: 700;
+}
+
+.mark[data-face="round"] {
+  font-family: var(--font-round);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.mark[data-face="slab"] {
+  font-family: var(--font-slab);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.mark[data-face="tall"] {
+  font-family: var(--font-tall);
+  letter-spacing: 0.04em;
+}
+
+.mark[data-face="tall"][data-stack] svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.mark[data-face="mono"] {
+  font-family: var(--font-mono-mark);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.mark[data-face="serif"] {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.mark[data-face="serif"] svg {
+  width: 0.8em;
+  height: 0.8em;
+}

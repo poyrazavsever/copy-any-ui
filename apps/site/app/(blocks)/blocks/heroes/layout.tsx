@@ -1,4 +1,4 @@
-import { SourceLink } from "./source-link";
+import { SourceLink } from "../source-link";
 
 export default function HeroesLayout({ children }: LayoutProps<"/blocks/heroes">) {
   return (

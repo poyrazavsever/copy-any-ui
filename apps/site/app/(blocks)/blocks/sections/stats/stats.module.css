@@ -1,0 +1,466 @@
+/*
+ * Stats section. Five flat tiles in a pinwheel. They slide in from their own side, the round tabs
+ * drop into place, and the figures roll like an odometer.
+ */
+
+.root {
+  --sec-bg: #10261d;
+  --sec-fg: #f7f3e6;
+  --sec-muted: #a9bdb0;
+  --sec-accent: #257d4c;
+  --sec-accent-fg: #f7f3e6;
+  --sec-sage: #c5d9bd;
+  --sec-sage-fg: #143324;
+  --sec-berry: #cf2c5b;
+  --sec-berry-fg: #fff3ef;
+  --sec-cream: #f7f3e6;
+  --sec-cream-fg: #1f6d42;
+  --sec-orange: #ff8b3e;
+  --sec-orange-fg: #33150a;
+  --font-display: var(--font-stats), sans-serif;
+  --font-body: var(--font-stats), sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 44px 56px 56px;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto 32px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4.2vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.note {
+  margin: 0;
+  color: var(--sec-muted);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.grid {
+  --tab: 60px;
+
+  display: grid;
+  flex: 1;
+  grid-template-areas:
+    "a a b"
+    "c d b"
+    "c e e";
+  grid-template-rows: repeat(3, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- tiles ---------- */
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 26px 32px 28px;
+  background: var(--fill);
+  color: var(--ink);
+  opacity: 0;
+}
+
+.tile[data-area="a"] {
+  --fill: var(--sec-accent);
+  --ink: var(--sec-accent-fg);
+  --from: translateX(-70%);
+  --size: clamp(120px, min(17vw, 22svh), 262px);
+
+  grid-area: a;
+  z-index: 2;
+  border-radius: 32px 0 0 0;
+}
+
+.tile[data-area="b"] {
+  --fill: var(--sec-sage);
+  --ink: var(--sec-sage-fg);
+  --from: translateY(-70%);
+  --size: clamp(90px, 14.4vw, 224px);
+
+  grid-area: b;
+  z-index: 0;
+  padding-left: 50px;
+  border-radius: 0 32px 0 0;
+}
+
+.tile[data-area="c"] {
+  --fill: var(--sec-berry);
+  --ink: var(--sec-berry-fg);
+  --from: translateY(70%);
+  --size: clamp(82px, 12.6vw, 196px);
+
+  grid-area: c;
+  z-index: 3;
+  border-radius: 0 0 0 32px;
+}
+
+.tile[data-area="d"] {
+  --fill: var(--sec-cream);
+  --ink: var(--sec-cream-fg);
+  --from: scale(0.4);
+  --size: clamp(80px, min(9.6vw, 14svh), 150px);
+
+  grid-area: d;
+  z-index: 1;
+}
+
+.tile[data-area="e"] {
+  --fill: var(--sec-orange);
+  --ink: var(--sec-orange-fg);
+  --from: translateX(70%);
+  --size: clamp(104px, min(12.8vw, 22svh), 222px);
+
+  grid-area: e;
+  z-index: 4;
+  border-radius: 0 0 32px 0;
+}
+
+/* Each tile plugs into a neighbour with one round tab; the sage tile only receives. */
+.tile::after {
+  position: absolute;
+  width: var(--tab);
+  height: var(--tab);
+  border-radius: 50%;
+  background: var(--fill);
+  content: "";
+}
+
+.tile[data-area="a"]::after {
+  right: calc(var(--tab) * -0.5);
+  bottom: 28px;
+}
+
+.tile[data-area="d"]::after {
+  top: 36px;
+  right: calc(var(--tab) * -0.5);
+}
+
+.tile[data-area="e"]::after {
+  top: 28px;
+  left: calc(var(--tab) * -0.5);
+}
+
+.tile[data-area="c"]::after {
+  top: calc(var(--tab) * -0.5);
+  right: 32px;
+}
+
+.tile[data-area="b"]::after {
+  display: none;
+}
+
+.grid[data-on] .tile {
+  opacity: 1;
+  animation: lock 1s cubic-bezier(0.2, 1.12, 0.32, 1) backwards;
+}
+
+.grid[data-on] .tile:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.grid[data-on] .tile:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.grid[data-on] .tile:nth-child(5) {
+  animation-delay: 270ms;
+}
+
+.grid[data-on] .tile:nth-child(4) {
+  animation-delay: 420ms;
+}
+
+@keyframes lock {
+  from {
+    opacity: 0;
+    transform: var(--from);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- figures ---------- */
+
+.value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.number {
+  display: flex;
+  margin-left: -0.04em;
+}
+
+.wheel {
+  display: block;
+  height: 0.92em;
+  overflow: visible clip;
+}
+
+/* A 1 is much narrower than the other digits, so its wheel sits closer to its neighbours. */
+.wheel[data-one] {
+  margin-inline: -0.075em;
+}
+
+.strip {
+  display: grid;
+  transform: translateY(calc(var(--stop) * -0.92em));
+}
+
+.strip > span {
+  display: block;
+  height: 0.92em;
+  padding-right: 0.03em;
+  text-align: center;
+}
+
+.sign {
+  display: block;
+}
+
+.label {
+  max-width: 250px;
+  margin: 0;
+  text-wrap: balance;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.label strong {
+  display: block;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+/* The two wide tiles read sideways, figure first. */
+.tile[data-area="a"],
+.tile[data-area="e"] {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 32px;
+}
+
+.tile[data-area="e"] {
+  padding-left: 56px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .root {
+    padding-inline: 32px;
+  }
+
+  .grid {
+    --tab: 48px;
+  }
+
+  .tile[data-area="b"] {
+    --size: 12.6vw;
+
+    padding-left: 38px;
+  }
+
+  .tile[data-area="e"] {
+    --size: 11vw;
+
+    padding-left: 40px;
+  }
+
+  .tile {
+    padding: 22px 24px;
+  }
+
+  .label {
+    font-size: 18px;
+  }
+
+  .label strong {
+    font-size: 32px;
+  }
+
+  .tile[data-area="a"],
+  .tile[data-area="e"] {
+    gap: 20px;
+  }
+}
+
+/* ---------- phone: the same pinwheel, two columns wide ---------- */
+
+@media (max-width: 760px) {
+  .root {
+    padding: 48px 16px 72px;
+  }
+
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+
+  .note {
+    text-align: left;
+  }
+
+  .grid {
+    --tab: 40px;
+
+    flex: none;
+    grid-template-areas:
+      "a a"
+      "c b"
+      "c d"
+      "e e";
+    grid-template-rows: auto 190px 170px auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile {
+    padding: 20px 18px;
+  }
+
+  .label {
+    font-size: 17px;
+  }
+
+  .label strong {
+    display: inline;
+    font-size: inherit;
+  }
+
+  .tile[data-area="a"],
+  .tile[data-area="e"] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px 18px 26px;
+  }
+
+  .tile[data-area="a"] {
+    --size: 37vw;
+
+    border-radius: 24px 24px 0 0;
+  }
+
+  .tile[data-area="b"] {
+    --from: translateX(70%);
+    --size: 21vw;
+
+    padding-left: 18px;
+    border-radius: 0;
+  }
+
+  .tile[data-area="c"] {
+    --from: translateX(-70%);
+    --size: 18.5vw;
+
+    padding-bottom: 38px;
+    border-radius: 0;
+  }
+
+  .tile[data-area="d"] {
+    --size: 20vw;
+  }
+
+  .tile[data-area="e"] {
+    --from: translateY(70%);
+    --size: 23.5vw;
+
+    border-radius: 0 0 24px 24px;
+  }
+
+  .tile[data-area="a"]::after {
+    right: 24px;
+    bottom: calc(var(--tab) * -0.5);
+  }
+
+  .tile[data-area="b"]::after {
+    bottom: calc(var(--tab) * -0.5);
+    left: 24px;
+    display: block;
+  }
+
+  .tile[data-area="c"]::after {
+    display: none;
+  }
+
+  .tile[data-area="d"]::after {
+    display: none;
+  }
+
+  .tile[data-area="e"]::after {
+    top: calc(var(--tab) * -0.5);
+    left: 28px;
+  }
+
+  .tile[data-area="b"] {
+    z-index: 1;
+  }
+
+  .tile[data-area="d"] {
+    z-index: 0;
+    padding-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .grid[data-on] .tile {
+    opacity: 1;
+    animation: none;
+  }
+}

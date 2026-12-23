@@ -1,0 +1,219 @@
+/* Work index. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --sec-bg: #dedfdd;
+  --sec-fg: #1a1a19;
+  --sec-muted: #b7b9b5;
+  --sec-accent: #e2401b;
+  --sec-accent-fg: #ffffff;
+  --note: #4c4e4a;
+  --font-display: var(--font-work-display), "Arial Narrow", sans-serif;
+  --font-body: var(--font-work-mono), ui-monospace, monospace;
+  --type: min(8.8vw, 14.8svh);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+/* For screen readers only: the names are the headline. */
+.heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- names ---------- */
+.names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.names li {
+  position: relative;
+  /* Pale names lie under the photo, the active one goes over it. */
+  z-index: 0;
+}
+
+.names li[data-active] {
+  z-index: 2;
+}
+
+.names a {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.12em;
+  color: var(--sec-muted);
+  font-family: var(--font-display);
+  font-size: var(--type);
+  font-weight: 900;
+  line-height: 0.81;
+  letter-spacing: -0.022em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.4s ease;
+}
+
+.names a:focus-visible {
+  outline: none;
+}
+
+.names li[data-active] a {
+  color: var(--sec-fg);
+  transition-duration: 0.12s;
+}
+
+.kind {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.9rem);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--note);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  translate: -10px -50%;
+  transition:
+    opacity 0.15s ease,
+    translate 0.15s ease;
+}
+
+.kind::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sec-accent);
+}
+
+.names a:focus-visible .kind {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 6px;
+}
+
+.names li[data-active] .kind {
+  opacity: 1;
+  translate: 0 -50%;
+  transition:
+    opacity 0.35s 0.08s ease,
+    translate 0.5s 0.08s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- following photo ---------- */
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  width: min(22.5vw, 26rem);
+  aspect-ratio: 1.39;
+  margin-left: 1.75rem;
+  overflow: hidden;
+  border-radius: 6px;
+  will-change: transform;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inline {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .root {
+    --type: 15.6vw;
+    height: auto;
+    min-height: 100svh;
+    padding: 5rem 1.25rem;
+  }
+
+  .stage {
+    display: none;
+  }
+
+  .names {
+    width: 100%;
+  }
+
+  .names a {
+    display: block;
+    padding: 0;
+    /* Tall enough to tap without opening the stack up. */
+    line-height: 0.82;
+  }
+
+  .kind {
+    display: none;
+  }
+
+  .inline {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s cubic-bezier(0.5, 0.05, 0.1, 1);
+  }
+
+  .names li[data-active] .inline {
+    grid-template-rows: 1fr;
+  }
+
+  .inline > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .inline img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.55;
+    margin: 0.5rem 0 0.9rem;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .names a,
+  .kind,
+  .names li[data-active] a,
+  .names li[data-active] .kind,
+  .inline {
+    transition: none;
+  }
+}

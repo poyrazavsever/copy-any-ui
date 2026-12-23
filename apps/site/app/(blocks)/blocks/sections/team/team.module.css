@@ -1,0 +1,201 @@
+/* Team section. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 100svh;
+  padding: 3.25rem 4.5vw 3.5rem;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.title {
+  margin: 0 0 0 -0.055em;
+  font-family: var(--font-display);
+  font-size: 19.85vw;
+  font-weight: 800;
+  line-height: 0.76;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--sec-accent);
+}
+
+/* ---------- people ---------- */
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.figure {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.03;
+}
+
+.roll {
+  position: absolute;
+  inset: -5% -5% auto;
+  display: block;
+}
+
+.shape {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  fill: var(--sec-accent);
+}
+
+.rise {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+}
+
+.rise img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  transition: transform 0.65s cubic-bezier(0.25, 1.5, 0.4, 1);
+}
+
+.card[data-on="true"] .rise img {
+  transform: scale(1.09);
+}
+
+.name {
+  position: relative;
+  display: block;
+  margin-top: -1.32em;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.75vw, 3.25rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--sec-accent);
+}
+
+.role {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-size: 1rem;
+  color: var(--sec-muted);
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.card[data-on="true"] .role {
+  color: var(--sec-fg);
+}
+
+.card:focus-visible .role {
+  text-decoration-color: var(--sec-accent);
+}
+
+/* ---------- entrance: shapes roll in, then people stand up in front of them ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .roll {
+    transform: translateX(-120vw) rotate(-540deg);
+  }
+
+  .rise {
+    opacity: 0;
+    transform: translateY(16%);
+  }
+
+  .name,
+  .role {
+    opacity: 0;
+  }
+
+  /* The last shape goes first, so they never pass through each other. */
+  .list[data-seen="true"] .roll {
+    animation: roll 1.35s cubic-bezier(0.16, 0.84, 0.3, 1.04) calc((3 - var(--i)) * 130ms) both;
+  }
+
+  .list[data-seen="true"] .rise {
+    animation: rise 0.75s cubic-bezier(0.2, 1.2, 0.35, 1) calc((3 - var(--i)) * 130ms + 720ms) both;
+  }
+
+  .list[data-seen="true"] .name,
+  .list[data-seen="true"] .role {
+    animation: show 0.4s ease calc((3 - var(--i)) * 130ms + 1050ms) both;
+  }
+}
+
+@keyframes roll {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  35% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .root {
+    justify-content: flex-start;
+    gap: 3.5rem;
+    padding: 2.5rem 1.25rem 5rem;
+  }
+
+  .title {
+    font-size: 19.6vw;
+  }
+
+  .list {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.25rem 0.75rem;
+  }
+
+  .role {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise img {
+    transition: none;
+  }
+
+  .card[data-on="true"] .rise img {
+    transform: none;
+  }
+}

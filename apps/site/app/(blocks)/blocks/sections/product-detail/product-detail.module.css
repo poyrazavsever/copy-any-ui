@@ -1,0 +1,554 @@
+/* Product detail. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --sec-bg: #eef3ea;
+  --sec-fg: #22301f;
+  --sec-muted: #5f6c5b;
+  --sec-accent: #2c3f27;
+  --sec-accent-fg: #f3f6ef;
+  --sec-line: rgb(34 48 31 / 0.16);
+  --sec-cast: 34 44 30;
+  --sec-print: #f1ecdc;
+
+  /* per scent: page, photo panel, swatch */
+  --sec-fig-bg: #eef3ea;
+  --sec-fig-panel: #dbe6d5;
+  --sec-fig: #4a603a;
+  --sec-neroli-bg: #f8f0e4;
+  --sec-neroli-panel: #f0dfc6;
+  --sec-neroli: #be763e;
+  --sec-iris-bg: #f4eef3;
+  --sec-iris-panel: #e6d8e4;
+  --sec-iris: #6e5270;
+  --sec-salt-bg: #ebf1f2;
+  --sec-salt-panel: #d3e0e3;
+  --sec-salt: #466470;
+
+  --font-display: var(--font-product-detail-display), Georgia, serif;
+  --font-body: var(--font-product-detail-body), system-ui, sans-serif;
+  --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --photo-h: clamp(420px, 73vh, 780px);
+
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.root [data-scent="fig"] {
+  --tone-bg: var(--sec-fig-bg);
+  --tone-panel: var(--sec-fig-panel);
+  --tone: var(--sec-fig);
+}
+
+.root [data-scent="neroli"] {
+  --tone-bg: var(--sec-neroli-bg);
+  --tone-panel: var(--sec-neroli-panel);
+  --tone: var(--sec-neroli);
+}
+
+.root [data-scent="iris"] {
+  --tone-bg: var(--sec-iris-bg);
+  --tone-panel: var(--sec-iris-panel);
+  --tone: var(--sec-iris);
+}
+
+.root [data-scent="salt"] {
+  --tone-bg: var(--sec-salt-bg);
+  --tone-panel: var(--sec-salt-panel);
+  --tone: var(--sec-salt);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wrap {
+  position: relative;
+  min-height: 100svh;
+}
+
+/* The scene layers and the real content share this grid, so the photo panel lines up in both. */
+.layout {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1400px;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: clamp(32px, 6vh, 72px) clamp(20px, 6.4vw, 110px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 6vw, 104px);
+  align-content: start;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  background: var(--tone-bg);
+}
+
+/* ---------- photo ---------- */
+
+.panel,
+.magnifier {
+  position: relative;
+  height: var(--photo-h);
+}
+
+.panel {
+  overflow: hidden;
+  background: var(--tone-panel);
+  outline: 1px solid var(--sec-line);
+  outline-offset: 10px;
+}
+
+.bottle {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  height: 86%;
+  aspect-ratio: 582 / 1265;
+  transform: translateX(-50%);
+  transition: transform 1s cubic-bezier(0.3, 0.1, 0.15, 1);
+}
+
+.bottle[data-view="pump"] {
+  transform: translate(-50%, 30%) scale(1.9);
+  transform-origin: 50% 12%;
+}
+
+.bottle[data-view="label"] {
+  transform: translate(-50%, -14%) scale(1.75);
+}
+
+.bottle img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The pump's axis sits a hair right of the photo's middle. */
+.bottle .pump {
+  transform-origin: 50.56% 50%;
+}
+
+.label {
+  position: absolute;
+  left: 9.53%;
+  top: 28%;
+  width: 80.3%;
+  height: 67%;
+  color: var(--sec-print);
+}
+
+.cast {
+  position: absolute;
+  inset: 20% -4% -1% 16%;
+  border-radius: 22% 22% 12% 12% / 12% 12% 6% 6%;
+  background: color-mix(in srgb, var(--tone), rgb(var(--sec-cast)) 45%);
+  opacity: 0.46;
+  filter: blur(22px);
+  transform: translate(7%, 2%);
+}
+
+.magnifier {
+  cursor: none;
+  touch-action: pan-y;
+}
+
+.lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 210px;
+  height: 210px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--tone-panel);
+  box-shadow:
+    inset 0 0 0 3px var(--tone-bg),
+    0 0 0 3px var(--tone-bg),
+    0 18px 40px rgb(var(--sec-cast) / 0.28);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(calc(var(--mx, 0px) - 50%), calc(var(--my, 0px) - 50%)) scale(0.6);
+  transition:
+    opacity 0.2s ease,
+    scale 0.35s var(--ease);
+  scale: 0.7;
+}
+
+.magnifier[data-on] .lens {
+  opacity: 1;
+  transform: translate(calc(var(--mx, 0px) - 50%), calc(var(--my, 0px) - 50%));
+  scale: 1;
+}
+
+.lensScene {
+  position: absolute;
+  top: 105px;
+  left: 105px;
+  width: var(--pw, 100%);
+  height: var(--ph, 100%);
+  transform-origin: 0 0;
+  transform: scale(var(--zoom)) translate(calc(var(--mx, 0px) * -1), calc(var(--my, 0px) * -1));
+}
+
+.thumbs {
+  display: flex;
+  gap: 10px;
+  margin: 22px -10px 0;
+}
+
+.thumbs button {
+  position: relative;
+  width: 84px;
+  height: 92px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--tone-panel);
+  cursor: pointer;
+  transition: background 0.6s ease;
+}
+
+.thumbs button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--sec-fg);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.thumbs button[aria-pressed="true"]::after {
+  opacity: 1;
+}
+
+.thumbs button:hover::after {
+  opacity: 0.45;
+}
+
+.thumbs button[aria-pressed="true"]:hover::after {
+  opacity: 1;
+}
+
+.thumbs .cast {
+  filter: blur(5px);
+}
+
+.root :is(button, a):focus-visible,
+.swatches label:has(:focus-visible),
+.sizes label:has(:focus-visible) {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+/* ---------- words ---------- */
+
+.info {
+  max-width: 520px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.info h2,
+.price {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.info h2 {
+  font-size: clamp(42px, 4.3vw, 68px);
+  letter-spacing: -0.01em;
+}
+
+.price {
+  font-size: clamp(28px, 2.4vw, 38px);
+}
+
+.note {
+  max-width: 40ch;
+  margin: 18px 0 0;
+  color: var(--sec-muted);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field legend {
+  float: left;
+  width: 74px;
+  padding: 0;
+  font-size: 14px;
+}
+
+.note + .field {
+  margin-top: clamp(18px, 3.2vh, 32px);
+}
+
+.field + .field {
+  margin-top: 10px;
+}
+
+.swatches,
+.sizes {
+  display: flex;
+  gap: 6px;
+}
+
+.swatches {
+  margin-left: -6px;
+}
+
+.swatches label {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.swatches label::before,
+.swatches label::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.swatches label::before {
+  inset: 8px;
+  background: var(--tone);
+}
+
+.swatches label::after {
+  inset: 3px;
+  border: 1px solid var(--sec-fg);
+  opacity: 0;
+  transform: scale(0.75);
+  transition:
+    opacity 0.25s ease,
+    transform 0.4s var(--ease);
+}
+
+.swatches label:hover::after {
+  opacity: 0.4;
+  transform: none;
+}
+
+.swatches label:has(:checked)::after {
+  opacity: 1;
+  transform: none;
+}
+
+.swatches input,
+.sizes input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sizes label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 42px;
+  padding-inline: 18px;
+  border: 1px solid var(--sec-line);
+  font-size: 15px;
+  transition: border-color 0.25s ease;
+}
+
+.sizes label:hover,
+.sizes label:has(:checked) {
+  border-color: var(--sec-fg);
+}
+
+.buy {
+  display: flex;
+  gap: 10px;
+  margin-top: clamp(18px, 3.2vh, 32px);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--sec-line);
+}
+
+.stepper button {
+  width: 44px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.stepper output {
+  min-width: 22px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper svg,
+.row svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+
+.add {
+  flex: 1;
+  height: 56px;
+  border: 0;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.add:hover {
+  opacity: 0.88;
+}
+
+/* ---------- accordion ---------- */
+
+.rows {
+  margin-top: clamp(18px, 3vh, 30px);
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.row {
+  border-top: 1px solid var(--sec-line);
+}
+
+.row h3 {
+  margin: 0;
+}
+
+.row button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.row svg {
+  transition: transform 0.4s var(--ease);
+}
+
+.row[data-open] svg {
+  transform: rotate(45deg);
+}
+
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+
+.row[data-open] .fold {
+  grid-template-rows: 1fr;
+}
+
+.fold p {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  max-width: 54ch;
+  color: var(--sec-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.row[data-open] .fold p {
+  padding-bottom: 16px;
+}
+
+@media (max-width: 860px) {
+  .root {
+    --photo-h: 420px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 26px 26px 80px;
+  }
+
+  .info {
+    margin-top: 30px;
+    max-width: none;
+  }
+
+  .thumbs button {
+    flex: 1;
+  }
+
+  .lens {
+    top: -90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle,
+  .lens,
+  .fold,
+  .row svg,
+  .swatches label::after,
+  .thumbs button {
+    transition: none;
+  }
+}

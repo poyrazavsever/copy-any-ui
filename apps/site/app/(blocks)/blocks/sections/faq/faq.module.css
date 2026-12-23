@@ -1,0 +1,273 @@
+/* Ember FAQ. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --sec-bg: #0c0709;
+  --sec-fg: #fdf4f1;
+  --sec-muted: #c7b1ae;
+  --sec-accent: #ff6f50;
+  --sec-accent-fg: #ffffff;
+  --sec-row: #150e10;
+  --sec-ember-core: #ff7f52;
+  --sec-ember-mid: #cf2a3d;
+  --sec-ember-deep: #760f26;
+  --font-display: var(--font-faq), "Helvetica Neue", sans-serif;
+  --font-body: var(--font-faq), "Helvetica Neue", sans-serif;
+
+  --pad: clamp(20px, 2.8vw, 48px);
+
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(40px, 6svh, 60px) clamp(16px, 3vw, 56px) clamp(48px, 5.4svh, 72px);
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.title {
+  margin: 0 0 0 -0.06em;
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(104px, 13vw, 210px);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+}
+
+.rows {
+  display: grid;
+  gap: 12px;
+  margin-top: clamp(36px, 5.4svh, 60px);
+}
+
+.row {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--sec-row);
+}
+
+/* Hairline that is warmest at the fire. */
+.row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--sec-accent) 26%, transparent);
+  pointer-events: none;
+}
+
+/* ---------- fire ---------- */
+
+.fire {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  animation: ignite 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) calc(150ms + var(--i) * 130ms) backwards;
+  transform-origin: 0 50%;
+}
+
+.fire > span {
+  position: absolute;
+  will-change: transform;
+}
+
+.trail {
+  inset: 0;
+  transform: scaleX(0.5);
+  transform-origin: 0 50%;
+  background: radial-gradient(
+    ellipse 100% 165% at 0% 118%,
+    var(--sec-ember-deep) 0%,
+    color-mix(in srgb, var(--sec-ember-deep) 82%, transparent) 30%,
+    color-mix(in srgb, var(--sec-ember-deep) 42%, transparent) 58%,
+    color-mix(in srgb, var(--sec-ember-deep) 12%, transparent) 82%,
+    transparent 100%
+  );
+}
+
+.source,
+.spark {
+  /* Both burn on the bottom edge, below the text. */
+  bottom: -150px;
+  height: 300px;
+  background: radial-gradient(
+    closest-side,
+    var(--sec-ember-core) 0%,
+    color-mix(in srgb, var(--sec-ember-core) 45%, var(--sec-ember-mid)) 18%,
+    var(--sec-ember-mid) 36%,
+    color-mix(in srgb, var(--sec-ember-mid) 62%, transparent) 54%,
+    color-mix(in srgb, var(--sec-ember-mid) 24%, transparent) 74%,
+    color-mix(in srgb, var(--sec-ember-mid) 6%, transparent) 90%,
+    transparent 100%
+  );
+}
+
+.source {
+  left: -150px;
+  width: 440px;
+  transform-origin: 34% 50%;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.row[data-open] .source {
+  transform: scale(1.5, 1.25);
+}
+
+.spark {
+  left: -360px;
+  width: 720px;
+  opacity: 0;
+}
+
+@keyframes ignite {
+  from {
+    opacity: 0;
+    transform: scaleX(0.12);
+  }
+}
+
+/* ---------- question ---------- */
+
+.question {
+  margin: 0;
+  font: inherit;
+}
+
+.question button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 92px;
+  padding: 20px var(--pad);
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1.75vw, 29px);
+  font-weight: 350;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: min-height 0.5s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+
+.question button:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: -5px;
+}
+
+.row[data-open] .question button {
+  min-height: 78px;
+}
+
+.plus {
+  position: relative;
+  flex: none;
+  width: clamp(26px, 2.8vw, 44px);
+  aspect-ratio: 1;
+  color: var(--sec-accent);
+  transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: currentColor;
+}
+
+.plus::after {
+  transform: rotate(90deg);
+  transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+
+.row[data-open] .plus::after {
+  transform: rotate(0deg);
+}
+
+/* ---------- answer ---------- */
+
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+
+.row[data-open] .answer {
+  grid-template-rows: 1fr;
+}
+
+.answerClip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.answer p {
+  margin: 0;
+  max-width: 47em;
+  padding: 0 var(--pad) 26px;
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.5s ease;
+}
+
+.row[data-open] .answer p {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease 0.14s,
+    transform 0.55s cubic-bezier(0.3, 0.8, 0.2, 1) 0.06s;
+}
+
+@media (max-width: 680px) {
+  .rows {
+    gap: 10px;
+  }
+  .row,
+  .question button {
+    border-radius: 16px;
+  }
+  .question button {
+    min-height: 84px;
+    padding-block: 16px;
+  }
+  .source {
+    left: -110px;
+    width: 320px;
+  }
+  .answer p {
+    padding-bottom: 22px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fire {
+    animation: none;
+  }
+  .source,
+  .question button,
+  .plus,
+  .plus::after,
+  .answer,
+  .answer p,
+  .row[data-open] .answer p {
+    transition: none;
+  }
+}

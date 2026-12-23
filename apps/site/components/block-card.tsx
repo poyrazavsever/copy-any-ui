@@ -1,9 +1,24 @@
 import { Link2 } from "lucide-react";
 import Link from "next/link";
-import type { HeroBlock } from "@/lib/heroes";
 
-/** A hero block in the gallery: a still of its first screen, its name and who it suits. */
-export function HeroCard({ hero, index }: { hero: HeroBlock; index: number }) {
+interface Block {
+  slug: string;
+  name: string;
+  fits: string;
+  reference: string;
+  kind?: string;
+}
+
+/** A block in the gallery: a still of its first screen, its name and who it suits. */
+export function BlockCard({
+  block,
+  type,
+  index,
+}: {
+  block: Block;
+  type: "heroes" | "sections";
+  index: number;
+}) {
   return (
     // The card holds two links (the block and its source), so the block link is stretched over
     // the card and the source link sits above it.
@@ -11,8 +26,8 @@ export function HeroCard({ hero, index }: { hero: HeroBlock; index: number }) {
       <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-white/5">
         {/* biome-ignore lint/performance/noImgElement: a fixed-size still, already sized and compressed */}
         <img
-          src={`/heroes/shots/${hero.slug}.webp`}
-          alt={`${hero.name} hero block`}
+          src={`/${type}/shots/${block.slug}.webp`}
+          alt={`${block.name} block`}
           width={960}
           height={600}
           loading="lazy"
@@ -23,15 +38,17 @@ export function HeroCard({ hero, index }: { hero: HeroBlock; index: number }) {
         <span className="label w-6 text-white/35">{String(index + 1).padStart(2, "0")}</span>
         <div className="min-w-0 flex-1">
           <Link
-            href={`/blocks/heroes/${hero.slug}`}
+            href={`/blocks/${type}/${block.slug}`}
             className="text-[15px] text-white outline-none after:absolute after:inset-0 after:z-10"
           >
-            {hero.name}
+            {block.name}
           </Link>
-          <p className="label truncate text-white/45">{hero.fits}</p>
+          <p className="label truncate text-white/45">
+            {block.kind ? `${block.kind} · ${block.fits}` : block.fits}
+          </p>
         </div>
         <a
-          href={hero.reference}
+          href={block.reference}
           target="_blank"
           rel="noreferrer"
           className="label relative z-20 inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-white/55 transition-colors hover:border-white/30 hover:text-white"

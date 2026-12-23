@@ -1,0 +1,237 @@
+/* Step roadmap. Colours and fonts come from the custom properties set on the root in page.tsx. */
+
+.root {
+  --pad: clamp(20px, 5.5vw, 80px);
+  --stage: clamp(380px, 62svh, 620px);
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px var(--pad) 64px;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The heading sits in the space the low steps leave free. */
+.head {
+  position: absolute;
+  z-index: 2;
+  top: clamp(64px, 11svh, 104px);
+  left: var(--pad);
+  width: min(400px, 40%);
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  margin: 22px 0 0;
+  color: var(--sec-muted);
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.steps {
+  position: relative;
+}
+
+.stage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--stage);
+}
+
+/* The canvas bleeds past the stage so the glow is never cut. Matches BLEED in steps.tsx. */
+.canvas {
+  position: absolute;
+  top: -150px;
+  left: -150px;
+  width: calc(100% + 300px);
+  height: calc(100% + 300px);
+  pointer-events: none;
+}
+
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: calc(var(--stage) + 22px) 16px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab:focus-visible {
+  outline: none;
+}
+
+.tab:focus-visible .name,
+.tab:focus-visible .short {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+.name {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  opacity: 0.62;
+  transition: opacity 400ms ease;
+}
+
+.tab:hover .name,
+.tab[aria-selected="true"] .name {
+  opacity: 1;
+}
+
+.date {
+  color: var(--sec-muted);
+  font-size: 15px;
+}
+
+.short,
+.panelName,
+.panelDate {
+  display: none;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 118px;
+  padding-top: 18px;
+}
+
+.panel {
+  grid-row: 1;
+  padding-right: 20px;
+  animation: settle 620ms 180ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.text {
+  margin: 0;
+  max-width: 300px;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 860px) {
+  .root {
+    --stage: 330px;
+    justify-content: flex-start;
+    padding-top: 72px;
+  }
+
+  .head {
+    position: static;
+    width: auto;
+    max-width: 420px;
+    margin-bottom: 8px;
+  }
+
+  .lede {
+    font-size: 17px;
+  }
+
+  .tabs {
+    gap: 6px;
+  }
+
+  .tab {
+    align-items: center;
+    padding: calc(var(--stage) + 6px) 0 0;
+  }
+
+  .name,
+  .date {
+    display: none;
+  }
+
+  .short {
+    display: grid;
+    place-items: center;
+    height: 40px;
+    color: var(--sec-muted);
+    font-size: 15px;
+    transition: color 400ms ease;
+  }
+
+  .tab[aria-selected="true"] .short {
+    color: var(--sec-fg);
+  }
+
+  .panels {
+    display: block;
+    min-height: 172px;
+    padding-top: 20px;
+  }
+
+  .panelName {
+    display: block;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .panelDate {
+    display: block;
+    margin: 6px 0 14px;
+    color: var(--sec-muted);
+    font-size: 15px;
+  }
+
+  .text {
+    max-width: 340px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+
+  .name,
+  .short {
+    transition: none;
+  }
+}

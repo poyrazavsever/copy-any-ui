@@ -1,0 +1,124 @@
+/* Spotlight CTA. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --sec-bg: #060607;
+  --sec-fg: #fffaf1;
+  --sec-muted: #85827c; /* the heading out of the light, still readable on the room */
+  --sec-accent: #fff6e6;
+  --sec-accent-fg: #17140f;
+  --sec-beam: #dfd3bd;
+  --font-display: var(--font-cta-display), "Arial Black", sans-serif;
+  --font-body: var(--font-cta-body), system-ui, sans-serif;
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.stage {
+  /* Written by spotlight.tsx; these defaults keep everything lit without it. */
+  --angle: 0rad;
+  --power: 1;
+
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas:not([data-on]) {
+  visibility: hidden;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(30px, 4.6svh, 46px);
+  padding: 0 20px;
+  margin-top: 1svh;
+}
+
+/* The same cone as the drawn beam, seen from inside each element, so the letters light up
+   exactly where the beam crosses them. */
+.title,
+.button {
+  --on: color-mix(in srgb, var(--lit) calc(var(--power) * 100%), var(--unlit));
+  --edge: var(--half, 3rad);
+  --cone: conic-gradient(
+    from calc(180deg - var(--angle) - var(--edge)) at var(--lx, 50%) var(--ly, -200px),
+    var(--unlit) 0rad,
+    var(--on) calc(var(--edge) * 0.24),
+    var(--on) calc(var(--edge) * 1.76),
+    var(--unlit) calc(var(--edge) * 2)
+  );
+}
+
+.title {
+  --lit: var(--sec-fg);
+  --unlit: var(--sec-muted);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 112%;
+  font-size: clamp(38px, 4.8vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-transform: uppercase;
+  color: transparent;
+  background: var(--cone);
+  background-clip: text;
+}
+
+.button {
+  --lit: var(--sec-accent);
+  --unlit: var(--sec-muted);
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--cone);
+  color: var(--sec-accent-fg);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.button:hover {
+  transform: scale(1.04);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 4px;
+}
+
+@media (forced-colors: active) {
+  .title {
+    color: CanvasText;
+    background: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

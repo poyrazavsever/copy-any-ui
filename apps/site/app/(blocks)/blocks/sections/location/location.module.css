@@ -1,0 +1,411 @@
+/*
+ * Location section. A dark green dotted map of Europe fills the screen, copy sits in the Atlantic and
+ * the region list stands on the right edge. The canvas camera lives in trail-map.tsx.
+ */
+
+.section {
+  --sec-bg: #0c3127;
+  --sec-fg: #f4f1e6;
+  --sec-muted: #9dbbab;
+  --sec-accent: #ffdc9c;
+  --sec-accent-fg: #17352b;
+  --sec-land: #2f6450;
+  --sec-land-near: #7fbf9b;
+  --sec-highlight: #a5e8b4;
+  --sec-card: #f8f3e4;
+  --sec-card-muted: #5b6f64;
+  --font-display: var(--font-loc-display), "Fira Sans", sans-serif;
+  --font-body: var(--font-loc-display), "Fira Sans", sans-serif;
+  --font-mono: var(--font-loc-mono), ui-monospace, monospace;
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.stage {
+  position: relative;
+  height: 100svh;
+  min-height: 700px;
+  max-height: 1200px;
+  overflow: hidden;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Quiets the dots behind the copy and the list, whatever the camera is looking at. */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--sec-bg) 18%, transparent 38%),
+    linear-gradient(270deg, var(--sec-bg) 11%, transparent 30%);
+}
+
+/* ---------- copy ---------- */
+
+.copy {
+  position: absolute;
+  top: 50%;
+  left: clamp(40px, 5vw, 96px);
+  width: 330px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.title em {
+  color: var(--sec-highlight);
+  font-style: normal;
+}
+
+.lead {
+  max-width: 290px;
+  margin: 20px 0 0;
+  color: var(--sec-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.coords {
+  position: absolute;
+  top: 40px;
+  right: clamp(40px, 5vw, 96px);
+  margin: 0;
+  color: var(--sec-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+/* ---------- region list ---------- */
+
+.regions {
+  --row: 46px;
+  position: absolute;
+  top: 50%;
+  right: clamp(40px, 5vw, 96px);
+  margin: 0;
+  padding: 0 22px 0 0;
+  border: 0;
+  transform: translateY(-50%);
+  background:
+    repeating-linear-gradient(180deg, var(--sec-muted) 0 1px, transparent 1px calc(var(--row) / 5))
+    right 0 / 6px 100% no-repeat;
+}
+
+.legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: var(--row);
+  transition: transform 0.7s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+
+.marker::after {
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--sec-accent);
+  content: "";
+}
+
+.region {
+  display: block;
+  width: 100%;
+  height: var(--row);
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--sec-muted);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  text-align: right;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.3s;
+}
+
+.region:hover {
+  color: var(--sec-fg);
+}
+
+.region[aria-pressed="true"] {
+  color: var(--sec-accent);
+  transform: translateX(-10px);
+}
+
+.region:focus-visible,
+.card a:focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- pins ---------- */
+
+.pins {
+  opacity: 0;
+  transition: opacity 0.6s 0.2s;
+}
+
+.stage[data-ready="true"] .pins {
+  opacity: 1;
+}
+
+.pin {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.25s;
+}
+
+.pin[data-covered="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pin::before,
+.pin::after {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  content: "";
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.4s;
+}
+
+.pin::before {
+  opacity: 0.2;
+  transform: scale(1.9);
+}
+
+.pin:hover::after {
+  transform: scale(1.25);
+}
+
+.pin[data-active="true"]::before {
+  opacity: 0.28;
+  transform: scale(3.1);
+}
+
+.pin[data-active="true"]::after {
+  transform: scale(1.3);
+}
+
+/* ---------- card ---------- */
+
+.anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.card {
+  position: absolute;
+  bottom: 26px;
+  left: 26px;
+  width: 248px;
+  padding: 8px 8px 16px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--sec-card);
+  color: var(--sec-accent-fg);
+  transform-origin: 0 100%;
+  animation: open 0.75s 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 158px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 14px 8px 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.card p {
+  margin: 3px 8px 0;
+  color: var(--sec-card-muted);
+  font-size: 14px;
+}
+
+.card a {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sec-accent-fg);
+  color: var(--sec-card);
+}
+
+.card a svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s;
+}
+
+.card a:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@keyframes open {
+  from {
+    clip-path: circle(0 at 0 100%);
+    transform: scale(0.55);
+  }
+  to {
+    clip-path: circle(150% at 0 100%);
+    transform: none;
+  }
+}
+
+.preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 859px) {
+  .stage {
+    height: max(100svh, 780px);
+    max-height: 900px;
+  }
+
+  .shade {
+    background:
+      linear-gradient(180deg, var(--sec-bg) 24%, transparent 38%),
+      linear-gradient(0deg, var(--sec-bg) 27%, transparent 40%);
+  }
+
+  .copy {
+    top: 40px;
+    right: 24px;
+    left: 24px;
+    width: auto;
+    transform: none;
+  }
+
+  .title {
+    max-width: 320px;
+    font-size: 36px;
+  }
+
+  .lead {
+    max-width: 320px;
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .coords,
+  .marker {
+    display: none;
+  }
+
+  .regions {
+    top: auto;
+    right: 24px;
+    bottom: 76px;
+    left: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    padding: 0;
+    background: none;
+    transform: none;
+  }
+
+  .region {
+    padding: 0;
+    border-top: 1px solid var(--sec-land);
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .region[aria-pressed="true"] {
+    transform: none;
+  }
+
+  .card {
+    width: 200px;
+  }
+
+  .card img {
+    height: 112px;
+  }
+
+  .card h3 {
+    margin-top: 10px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+
+  .marker,
+  .region,
+  .pins,
+  .pin,
+  .pin::before,
+  .pin::after,
+  .card a svg {
+    transition: none;
+  }
+}
