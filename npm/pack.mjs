@@ -21,7 +21,7 @@ for (const platform of all ? PLATFORMS : [`${process.platform}-${process.arch}`]
   const file = platform.startsWith("win32") ? "copy-any-ui.exe" : "copy-any-ui";
   const source = join(resolve(from), all ? platform : "", file);
   if (!existsSync(source)) throw new Error(`${source} is missing`);
-  mkdirSync(join(dist, "bin", platform));
+  mkdirSync(join(dist, "bin", platform), { recursive: true });
   copyFileSync(source, join(dist, "bin", platform, file));
   chmodSync(join(dist, "bin", platform, file), 0o755);
 }

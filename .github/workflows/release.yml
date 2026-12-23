@@ -10,6 +10,7 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch: # builds and tries the package without releasing it
 
 permissions:
   contents: read
@@ -57,6 +58,7 @@ jobs:
         with:
           path: binaries
       - name: Check the tag against Cargo.toml
+        if: github.ref_type == 'tag'
         run: test "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" = "$GITHUB_REF_NAME"
       - run: node npm/pack.mjs binaries --all
       - run: npm pack ./npm/dist
@@ -82,14 +84,15 @@ jobs:
         with:
           name: npm-package
           path: copy-any-ui-*.tgz
-      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes assets/*
+      - if: github.ref_type == 'tag'
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes assets/*
         env:
           GH_TOKEN: ${{ github.token }}
 
   npm:
     name: Publish to npm
     needs: release
-    if: vars.NPM_PUBLISH == 'true'
+    if: github.ref_type == 'tag' && vars.NPM_PUBLISH == 'true'
     runs-on: ubuntu-latest
     environment: npm
     permissions:
