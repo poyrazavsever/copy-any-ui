@@ -1,6 +1,6 @@
 # @drapeui/core
 
-[![npm version](https://img.shields.io/npm/v/@drapeui/core?color=1E6BF0)](https://www.npmjs.com/package/@drapeui/core) [![CI](https://github.com/poyrazavsever/drapeui/actions/workflows/ci.yml/badge.svg)](https://github.com/poyrazavsever/drapeui/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-1E6BF0)](https://github.com/poyrazavsever/drapeui/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/@drapeui/core?color=1E6BF0)](https://www.npmjs.com/package/@drapeui/core) [![MIT license](https://img.shields.io/badge/license-MIT-1E6BF0)](https://github.com/poyrazavsever/drapeui/blob/main/LICENSE)
 
 The engine behind [`drapeui`](https://www.npmjs.com/package/drapeui). It loads a `DESIGN.md`, checks it with [`@google/design.md`](https://www.npmjs.com/package/@google/design.md), and maps it to a working theme for shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap or plain CSS: colours for light and dark mode (repaired to meet WCAG contrast), corner radius, motion, fonts, a type scale and component sizes.
 
