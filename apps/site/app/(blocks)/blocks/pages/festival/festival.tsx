@@ -131,8 +131,8 @@ export function Festival() {
           <Thing id="tent" alt="Small orange ridge tent" w={820} h={623} />
           <div className={s.lead}>
             <p>
-              <b>A long weekend outdoors</b> in a very old forest. Pitch your tent under the
-              pines and stay up for the sets that start at dusk.
+              <b>A long weekend outdoors</b> in a very old forest. Pitch your tent under the pines
+              and stay up for the sets that start at dusk.
             </p>
             <div>
               <a href="#tickets" className={s.pill}>

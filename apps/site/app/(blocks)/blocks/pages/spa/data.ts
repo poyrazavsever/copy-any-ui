@@ -104,7 +104,7 @@ export const WEEK: { day: string; short: string; sessions: Session[] }[] = [
 ];
 
 export const PLANS = [
-  { id: "drop", name: "drop-in class", price: "£14", note: "per session" },
-  { id: "ten", name: "10-class pack", price: "£115", note: "valid for 4 months" },
-  { id: "month", name: "monthly unlimited", price: "£92", note: "per month" },
+  { id: "drop", name: "one tide", price: "£14", note: "a single class" },
+  { id: "ten", name: "ten tides", price: "£115", note: "use them by summer" },
+  { id: "month", name: "every tide", price: "£92", note: "a month, come daily" },
 ] as const;

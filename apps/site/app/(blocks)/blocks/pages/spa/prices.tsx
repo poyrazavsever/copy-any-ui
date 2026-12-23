@@ -23,14 +23,14 @@ export function Prices() {
             <button
               type="button"
               className={s.btn}
-              aria-label={`Sign up for the ${p.name}`}
+              aria-label={`Choose ${p.name}`}
               onClick={() => {
                 setAt(i);
                 setName("");
                 dialog.current?.showModal();
               }}
             >
-              Sign up <Chevrons />
+              Choose <Chevrons />
             </button>
           </li>
         ))}

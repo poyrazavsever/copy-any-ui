@@ -118,8 +118,8 @@ export default function SpaPage() {
 
           <section className={s.prices} id="prices" aria-labelledby="spa-prices">
             <h2 id="spa-prices">
-              <span>Join the</span>
-              <em>ebb regulars.</em>
+              <span>Come back</span>
+              <em>with the tide.</em>
             </h2>
             <Prices />
           </section>
