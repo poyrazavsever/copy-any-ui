@@ -8,6 +8,7 @@ export interface MotionValues {
   durationFast: number;
   durationBase: number;
   durationSlow: number;
+  delayBase: number;
   /** For things arriving or reacting: colour, hover, focus. */
   easeOut: string;
   /** For things moving from one place to another. */
@@ -48,6 +49,7 @@ export const MOTION_PRESETS: Record<MotionPresetName, MotionValues> = {
     durationFast: 120,
     durationBase: 200,
     durationSlow: 320,
+    delayBase: 0,
     easeOut: "cubic-bezier(0.25, 1, 0.5, 1)",
     easeInOut: "cubic-bezier(0.65, 0, 0.35, 1)",
     easeSpring: springEasing(1),
@@ -60,6 +62,7 @@ export const MOTION_PRESETS: Record<MotionPresetName, MotionValues> = {
     durationFast: 100,
     durationBase: 180,
     durationSlow: 300,
+    delayBase: 0,
     easeOut: "cubic-bezier(0.16, 1, 0.3, 1)",
     easeInOut: "cubic-bezier(0.65, 0, 0.35, 1)",
     easeSpring: springEasing(0.75),
@@ -72,6 +75,7 @@ export const MOTION_PRESETS: Record<MotionPresetName, MotionValues> = {
     durationFast: 110,
     durationBase: 220,
     durationSlow: 450,
+    delayBase: 0,
     easeOut: "cubic-bezier(0.16, 1, 0.3, 1)",
     easeInOut: "cubic-bezier(0.65, 0, 0.35, 1)",
     easeSpring: springEasing(0.55),
@@ -116,6 +120,7 @@ export function mapMotion(design: ResolvedDesign): MotionTheme {
     name,
     key: name.toLowerCase(),
     duration: parseDuration(value.duration),
+    delay: parseDuration(value.delay),
     ease:
       value.timingFunction && SAFE_EASING.test(value.timingFunction)
         ? value.timingFunction
@@ -126,6 +131,10 @@ export function mapMotion(design: ResolvedDesign): MotionTheme {
       kind: "token",
       token: `motion.${token.name}${field === "duration" ? ".duration" : ".timingFunction"}`,
     };
+    if (key === "durationBase" && token.delay !== undefined) {
+      values.delayBase = token.delay;
+      sources.delayBase = { kind: "token", token: `motion.${token.name}.delay` };
+    }
   };
 
   // Durations: by name first, then the remaining ones in order of length.
@@ -246,6 +255,7 @@ export function renderMotionCss(motion: MotionTheme): string {
 :root {
   --dui-duration-fast: ${v.durationFast}ms;
   --dui-duration-base: ${v.durationBase}ms;
+  --dui-delay: ${v.delayBase}ms;
   --dui-duration-slow: ${v.durationSlow}ms;
   --dui-ease-out: ${v.easeOut};
   --dui-ease-in-out: ${v.easeInOut};
@@ -283,7 +293,7 @@ export function renderMotionCss(motion: MotionTheme): string {
 
 @utility drape-enter {
   animation: drape-enter var(--dui-duration-slow) var(--dui-ease-spring) both;
-  animation-delay: calc(var(--drape-index, 0) * var(--dui-stagger));
+  animation-delay: calc(var(--dui-delay) + var(--drape-index, 0) * var(--dui-stagger));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -292,6 +302,7 @@ export function renderMotionCss(motion: MotionTheme): string {
     --dui-press-scale: 1;
     --dui-hover-lift: 0px;
     --dui-stagger: 0ms;
+    --dui-delay: 0ms;
     --dui-duration-slow: var(--dui-duration-fast);
   }
 }
