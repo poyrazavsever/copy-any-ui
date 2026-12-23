@@ -10,7 +10,7 @@ export function Showcase() {
       id="try"
       className="dark relative scroll-mt-14 overflow-hidden bg-[var(--ink)] text-white"
     >
-      <div className="mx-auto max-w-4xl px-5 pt-20 text-center">
+      <div className="mx-auto max-w-4xl px-5 pt-14 text-center sm:pt-56">
         <RevealOnScroll>
           <h2 className="text-[clamp(1.9rem,4.2vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-balance">
             Any look, on the app you already have.{" "}
