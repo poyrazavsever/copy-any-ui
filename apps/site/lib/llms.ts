@@ -1,6 +1,7 @@
 import type { BlockKind } from "./block-title";
 import { designs, NPM, REPO } from "./designs";
 import { DOC_GROUPS } from "./docs-nav";
+import facts from "./facts.generated.json";
 import { blocks, SITE, SITE_DESCRIPTION } from "./seo";
 
 const link = (name: string, path: string, about: string) => `- [${name}](${SITE}${path}): ${about}`;
@@ -30,7 +31,7 @@ const intro = [
 const docs = DOC_GROUPS.flatMap((g) => g.pages).map((p) => link(p.title, p.href, p.search));
 
 /** /llms.txt: what drapeui is and where to read more, for AI assistants. See llmstxt.org. */
-export function llmsIndex() {
+export function llmsIndex(demos: number, topics: number) {
   return [
     ...intro,
     "",
@@ -45,7 +46,11 @@ export function llmsIndex() {
       "/designs",
       `${count("pages")} landing pages, ${count("heroes")} hero sections, ${count("sections")} sections and ${designs.length} themes, all live`,
     ),
-    link("Motion", "/motion", "110 motion recipes, with over 250 live demos in 20 topics"),
+    link(
+      "Motion",
+      "/motion",
+      `${facts.recipes} motion recipes, with ${demos} live demos in ${topics} topics`,
+    ),
     "",
     "## Project",
     "",

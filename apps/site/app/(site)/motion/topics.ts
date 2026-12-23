@@ -96,3 +96,6 @@ export const TOPICS: Topic[] = [
   { key: "table", name: "Tables", guide: "table", items: list("table", TABLES) },
   { key: "icon", name: "Animated icons", guide: "icon", items: list("icon", ICONS) },
 ];
+
+/** Every live demo on the motion page. The deliberate bad examples don't count. */
+export const DEMO_COUNT = TOPICS.reduce((n, t) => n + t.items.filter((i) => !i.anti).length, 0);

@@ -1,5 +1,6 @@
 app/designs.generated.css
 lib/designs.generated.json
+lib/facts.generated.json
 .next/
 next-env.d.ts
 *.tsbuildinfo

@@ -19,7 +19,9 @@ import { CopyCommand } from "@/components/copy-command";
 import { Cube, Gauge, Globe, IconGrid, Spring, Terminal } from "@/components/docs/line-art";
 import { JsonLd } from "@/components/json-ld";
 import { EnterLines } from "@/components/motion/enter-lines";
-import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { designs } from "@/lib/designs";
+import facts from "@/lib/facts.generated.json";
+import { blocks, breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({
@@ -126,7 +128,7 @@ export default function DocsHome() {
         <Card
           href="/designs"
           title="Designs"
-          text="Fifty ready designs, live in light and dark."
+          text={`${blocks.length} website blocks and ${designs.length} themes, all live.`}
           art={<IconGrid />}
         />
         <Card
@@ -157,7 +159,7 @@ export default function DocsHome() {
         <Card
           href="/motion"
           title="Motion recipes"
-          text="110 recipes, each one live."
+          text={`${facts.recipes} recipes, each one live.`}
           art={<Spring />}
         />
       </section>

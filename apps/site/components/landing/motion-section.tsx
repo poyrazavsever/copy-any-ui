@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { TOPICS } from "@/app/(site)/motion/topics";
+import { DEMO_COUNT, TOPICS } from "@/app/(site)/motion/topics";
 import { ArrowNudge } from "@/components/motion/arrow-nudge";
 import { Marquee } from "@/components/motion/marquee";
 import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { RecipeLink } from "@/components/recipe-link";
+import facts from "@/lib/facts.generated.json";
 import { MotionPlayground } from "./motion-playground";
 
 const recipes = TOPICS.filter((t) => t.key !== "styles").flatMap((t) =>
@@ -22,7 +23,7 @@ export function MotionSection() {
           </p>
           <RevealOnScroll>
             <h2 className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.1] tracking-[-0.025em]">
-              110 motion recipes.{" "}
+              {facts.recipes} motion recipes.{" "}
               <span className="text-white/45">
                 Your coding agent reads them, and they move at the pace your DESIGN.md sets:{" "}
                 <span className="serif text-white/80">calm, lively or springy.</span>
@@ -32,7 +33,7 @@ export function MotionSection() {
               href="/motion"
               className="label mt-6 inline-flex items-center gap-1.5 text-white/70 hover:text-white"
             >
-              See all {recipes.length} live demos <ArrowNudge />
+              See all {DEMO_COUNT} live demos <ArrowNudge />
             </Link>
           </RevealOnScroll>
         </div>

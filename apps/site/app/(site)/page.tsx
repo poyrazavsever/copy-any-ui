@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { Agents } from "@/components/landing/agents";
+import { Blocks } from "@/components/landing/blocks";
 import { Cta } from "@/components/landing/cta";
 import { Hero } from "@/components/landing/hero";
 import { MotionSection } from "@/components/landing/motion-section";
@@ -34,6 +35,7 @@ export default function Home() {
     <>
       <JsonLd graph={[organizationLd, websiteLd, softwareLd]} />
       <Hero />
+      <Blocks />
       <Showcase />
       <Pipeline />
       <MotionSection />
