@@ -3,12 +3,15 @@
 import { Link2 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { heroes } from "@/lib/heroes";
+import { landingPages } from "@/lib/landing-pages";
 import { sections } from "@/lib/sections";
+
+const LISTS = { heroes, sections, pages: landingPages };
 
 /** A small "Source" link on every block page, crediting the design it was loosely rebuilt from. */
 export function SourceLink() {
   const [, , kind, slug] = usePathname().split("/");
-  const block = (kind === "sections" ? sections : heroes).find((b) => b.slug === slug);
+  const block = LISTS[kind as keyof typeof LISTS]?.find((b) => b.slug === slug);
   if (!block) return null;
   return (
     <a

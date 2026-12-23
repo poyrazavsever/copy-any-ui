@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { designs } from "@/lib/designs";
 import { DOC_PAGES } from "@/lib/docs-nav";
 import { heroes } from "@/lib/heroes";
+import { landingPages } from "@/lib/landing-pages";
 import { sections } from "@/lib/sections";
 import { TOPICS } from "./(site)/motion/topics";
 
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/docs`, priority: 0.8 },
     ...DOC_PAGES.map((p) => ({ url: `${base}${p.href}`, priority: 0.7 })),
     ...designs.map((d) => ({ url: `${base}/designs/${d.name}`, priority: 0.7 })),
+    ...landingPages.map((p) => ({ url: `${base}/blocks/pages/${p.slug}`, priority: 0.6 })),
     ...heroes.map((h) => ({ url: `${base}/blocks/heroes/${h.slug}`, priority: 0.6 })),
     ...sections.map((s) => ({ url: `${base}/blocks/sections/${s.slug}`, priority: 0.6 })),
     ...TOPICS.flatMap((t) =>

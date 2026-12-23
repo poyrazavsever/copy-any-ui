@@ -7,11 +7,21 @@ import { cn } from "@/lib/utils";
 type Entry = { key: string; name: string; count: number };
 
 /**
- * A floating bar at the bottom of the motion page, like a phone's tab bar. It shows once the
+ * A floating bar at the bottom of a long gallery page, like a phone's tab bar. It shows once the
  * hero has scrolled away: back to the top, the topic you're reading (tap it for all of them)
  * and a jump to the next topic.
  */
-export function MotionDock({ topics }: { topics: Entry[] }) {
+export function PageDock({
+  topics,
+  label,
+  start,
+}: {
+  topics: Entry[];
+  /** What the list holds, for screen readers. */
+  label: string;
+  /** Shown before the first topic is reached. */
+  start: string;
+}) {
   const [shown, setShown] = useState(false);
   const [current, setCurrent] = useState(-1);
   const [open, setOpen] = useState(false);
@@ -76,7 +86,7 @@ export function MotionDock({ topics }: { topics: Entry[] }) {
     >
       {open ? (
         <nav
-          aria-label="Motion topics"
+          aria-label={label}
           className="dock-open absolute bottom-full left-1/2 mb-2 w-[min(24rem,calc(100vw-1.5rem))] -translate-x-1/2 grid max-h-[60vh] grid-cols-2 gap-1 overflow-y-auto rounded-2xl border border-white/10 bg-[#0b1322]/90 p-2 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl"
         >
           {topics.map((t, i) => (
@@ -127,7 +137,7 @@ export function MotionDock({ topics }: { topics: Entry[] }) {
             {String(topics.length).padStart(2, "0")}
           </span>
           <span key={here?.key ?? "none"} className="dock-swap truncate">
-            {here ? here.name : "Playground"}
+            {here ? here.name : start}
           </span>
           <ChevronUp
             className={cn(
