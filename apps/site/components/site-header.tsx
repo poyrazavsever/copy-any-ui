@@ -6,7 +6,6 @@ import { TextRoll } from "./motion/text-roll";
 const links = [
   { href: "/designs", label: "Designs" },
   { href: "/motion", label: "Motion" },
-  { href: "/benchmarks", label: "Benchmarks" },
   { href: "/docs", label: "Docs" },
   { href: "/#agents", label: "Agents" },
 ];
