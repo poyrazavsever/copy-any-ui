@@ -196,7 +196,7 @@ export default function OrbitPortraitHero() {
         </svg>
         {/* AI-generated portrait, no real person. */}
         <div className={s.figure}>
-          {/* biome-ignore lint/performance/noImgElement: the block brief asks for a plain <img> from Unsplash */}
+          {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
           <img
             className={s.portrait}
             src="/heroes/orbit-portrait/portrait.jpg"

@@ -87,8 +87,8 @@ export default function DesignsPage() {
             ]}
           />
           <p className="mx-auto mt-6 max-w-xl text-white/60">
-            Whole landing pages, heroes and sections, each with one motion of its own. Every one is
-            loosely rebuilt from a public design and links to it.
+            Whole landing pages, heroes and sections, each with one motion of its own. Open one,
+            copy its command, and it's in your project.
           </p>
           <nav
             aria-label="Categories"

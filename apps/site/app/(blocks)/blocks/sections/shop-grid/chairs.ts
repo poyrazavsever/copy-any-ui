@@ -13,21 +13,21 @@ export type Chair = {
   finishes: [name: string, swatch: string][];
 };
 
-// Cut out from Unsplash photos by Hongly Oung and YU Carla (oak), ObjectType RAW (bent, spoon),
-// Sam Moghadam (wing), Rabie Madaci (block), Gahara Putra (perch), Jake Nackos (shell),
-// Rodrigo Rodrigues | WOLF Λ R T (rung). The second finishes are recoloured.
+// Cut out from Unsplash photos by ObjectType RAW (spoon), Sam Moghadam (wing), Gahara Putra (perch)
+// and Rodrigo Rodrigues | WOLF Λ R T (rung), the second finishes recoloured. Ring, tub, pebble and drum
+// are our own renders.
 export const chairs: Chair[] = [
   {
-    id: "oak",
+    id: "ring",
     name: "Tove",
-    type: "Chairs",
+    type: "Armchairs",
     material: "Wood",
-    size: "54 × 79 cm",
-    price: 420,
-    scale: 0.96,
+    size: "78 × 74 cm",
+    price: 690,
+    scale: 0.7,
     finishes: [
-      ["pale oak", "#dcc08f"],
-      ["smoked oak", "#6b4636"],
+      ["clay wool", "#c4643c"],
+      ["sage wool", "#7f8f72"],
     ],
   },
   {
@@ -46,7 +46,7 @@ export const chairs: Chair[] = [
   {
     id: "wing",
     name: "Aldous",
-    type: "Armchairs",
+    type: "Chairs",
     material: "Fabric",
     size: "58 × 96 cm",
     price: 640,
@@ -70,29 +70,16 @@ export const chairs: Chair[] = [
     ],
   },
   {
-    id: "block",
+    id: "tub",
     name: "Mason",
     type: "Armchairs",
-    material: "Moulded",
-    size: "61 × 78 cm",
-    price: 310,
-    scale: 0.86,
+    material: "Fabric",
+    size: "84 × 76 cm",
+    price: 720,
+    scale: 0.7,
     finishes: [
-      ["terracotta", "#b9653f"],
-      ["bone", "#d6cdbd"],
-    ],
-  },
-  {
-    id: "bent",
-    name: "Arlo",
-    type: "Chairs",
-    material: "Wood",
-    size: "50 × 84 cm",
-    price: 380,
-    scale: 1.02,
-    finishes: [
-      ["honey beech", "#d09a55"],
-      ["black lacquer", "#353231"],
+      ["moss", "#5d6b46"],
+      ["straw", "#c9a35a"],
     ],
   },
   {
@@ -109,16 +96,29 @@ export const chairs: Chair[] = [
     ],
   },
   {
-    id: "shell",
+    id: "pebble",
     name: "Cala",
     type: "Chairs",
-    material: "Moulded",
-    size: "47 × 82 cm",
-    price: 295,
-    scale: 1,
+    material: "Fabric",
+    size: "96 × 78 cm",
+    price: 560,
+    scale: 0.66,
     finishes: [
-      ["amber", "#b8690f"],
-      ["putty", "#aaa08f"],
+      ["oat", "#d8cfc0"],
+      ["plum", "#7d5a63"],
+    ],
+  },
+  {
+    id: "drum",
+    name: "Arlo",
+    type: "Stools",
+    material: "Fabric",
+    size: "58 × 40 cm",
+    price: 240,
+    scale: 0.5,
+    finishes: [
+      ["harbour blue", "#3f5872"],
+      ["rose", "#cf8b7a"],
     ],
   },
 ];

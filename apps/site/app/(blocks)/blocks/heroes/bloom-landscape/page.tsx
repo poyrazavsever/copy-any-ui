@@ -49,7 +49,7 @@ export default function BloomLandscapeHero() {
       className={`${styles.root} ${display.variable} ${body.variable}`}
       aria-label="Fernlea wellness"
     >
-      {/* biome-ignore lint/performance/noImgElement: the brief asks for a plain <img> from Unsplash */}
+      {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
       <img
         src={photo}
         alt="Sunlit mountain meadow dotted with wildflowers"

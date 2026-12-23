@@ -91,7 +91,7 @@ export default function CurvedGalleryHero() {
               aria-hidden={i >= houses.length ? true : undefined}
             >
               {/* Photos: via Unsplash, ids listed in `houses` above. */}
-              {/* biome-ignore lint/performance/noImgElement: the brief asks for a plain <img> from Unsplash */}
+              {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
               <img src={card(h.id)} alt={h.alt} loading="lazy" />
             </li>
           ))}

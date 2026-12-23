@@ -30,7 +30,7 @@ const theme = {
 export default function MegaMenuSection() {
   return (
     <section className={s.root} style={theme} aria-label="Store header">
-      {/* biome-ignore lint/performance/noImgElement: remote photo in a copy-paste block (Prydumano Design, Unsplash) */}
+      {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
       <img src={backdrop} alt="" className={s.backdrop} />
       <MegaMenu />
       <DrillMenu />

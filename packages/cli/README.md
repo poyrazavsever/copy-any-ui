@@ -15,12 +15,14 @@ drapeui reads the design and dresses your app in it: colours for light and dark 
 - **90 designs** in the gallery, each with a live preview: [drapeui.com/designs](https://drapeui.com/designs)
 - **Any DESIGN.md:** your own file, a link, or one of 130+ from awesome-design-md
 - **110 motion recipes** for your coding agent, with over 250 live demos: [drapeui.com/motion](https://drapeui.com/motion)
+- **130 website blocks:** landing pages, heroes and sections to copy into a Next.js project
 
 ```sh
 npx drapeui apply kern                   # a gallery design
 npx drapeui apply ./DESIGN.md            # your own file
 npx drapeui apply awesome/stripe         # from awesome-design-md
 npx drapeui apply kern --dry-run         # show the diff, change nothing
+npx drapeui add law                      # copy a block, pictures included
 npx drapeui undo                         # put the previous stylesheet back
 npx drapeui lint ./DESIGN.md             # check a design
 ```

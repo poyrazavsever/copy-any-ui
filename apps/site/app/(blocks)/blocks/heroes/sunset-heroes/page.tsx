@@ -56,7 +56,7 @@ export default function SunsetHeroesHero() {
       className={`${styles.root} ${display.variable} ${body.variable}`}
       aria-label="Wild Collective"
     >
-      {/* biome-ignore lint/performance/noImgElement: the brief asks for a plain <img> from Unsplash */}
+      {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
       <img
         src={photo}
         alt="Three figures running in silhouette through tall grass under a dusk sky"

@@ -140,7 +140,7 @@ export default function LandscapeAppHero() {
     <div className={`${display.variable} ${body.variable}`}>
       <section className={s.hero} style={theme}>
         {/* Photo: green rolling hills by Qingbao Meng on Unsplash */}
-        {/* biome-ignore lint/performance/noImgElement: the brief asks for plain <img> from Unsplash */}
+        {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
         <img
           className={s.photo}
           src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=2000&q=80"
