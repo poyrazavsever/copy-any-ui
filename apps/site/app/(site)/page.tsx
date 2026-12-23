@@ -5,6 +5,7 @@ import { Blocks } from "@/components/landing/blocks";
 import { Cta } from "@/components/landing/cta";
 import { Hero } from "@/components/landing/hero";
 import { MotionSection } from "@/components/landing/motion-section";
+import { Picks } from "@/components/landing/picks";
 import { Pipeline } from "@/components/landing/pipeline";
 import { Showcase } from "@/components/landing/showcase";
 import {
@@ -35,9 +36,10 @@ export default function Home() {
     <>
       <JsonLd graph={[organizationLd, websiteLd, softwareLd]} />
       <Hero />
-      <Blocks />
+      <Picks />
       <Showcase />
       <Pipeline />
+      <Blocks />
       <MotionSection />
       <Agents />
       <Cta />

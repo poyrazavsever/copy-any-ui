@@ -65,8 +65,8 @@ function Tile({
 
 const plans = { monthly: 24, yearly: 19 } as const;
 
-/** Real drapeui motion recipes, live, in the motion character you pick. */
-export function MotionPlayground() {
+/** Real drapeui motion recipes, live, in the motion character you pick. `short` keeps four of them. */
+export function MotionPlayground({ short = false }: { short?: boolean }) {
   const [preset, setPreset] = useState<LabPresetName>("lively");
   const [period, setPeriod] = useState<keyof typeof plans>("monthly");
   const [status, setStatus] = useState(0);
@@ -101,11 +101,11 @@ export function MotionPlayground() {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Tile
-          tag="Button · 01"
+          tag="Button"
           title="Hold to confirm"
           hint="Press and hold. It fills, then it's done."
           href="/motion/button/hold-confirm"
-          className="lg:col-span-2"
+          className={short ? undefined : "lg:col-span-2"}
         >
           <HoldConfirm
             size="lg"
@@ -117,38 +117,39 @@ export function MotionPlayground() {
             <Trash2 /> Delete project
           </HoldConfirm>
         </Tile>
-
+        {!short && (
+          <>
+            <Tile
+              tag="Button"
+              title="Like burst"
+              hint="Click the heart."
+              href="/motion/button/like"
+            >
+              <div className="flex items-center gap-3">
+                <LikeBurst size="icon-lg" variant="outline" label="Like" />
+                <PlusOne variant="outline" icon={<ThumbsUp />}>
+                  Upvote
+                </PlusOne>
+              </div>
+            </Tile>
+            <Tile
+              tag="Button"
+              title="Loading, then success"
+              hint="The label waits, then a check lands."
+              href="/motion/button/loading-success"
+            >
+              <LoadingSuccess
+                action={() => new Promise((r) => setTimeout(r, 1200))}
+                doneLabel="Sent"
+                size="lg"
+              >
+                <Send /> Send invite
+              </LoadingSuccess>
+            </Tile>
+          </>
+        )}
         <Tile
-          tag="Button · 02"
-          title="Like burst"
-          hint="Click the heart."
-          href="/motion/button/like"
-        >
-          <div className="flex items-center gap-3">
-            <LikeBurst size="icon-lg" variant="outline" label="Like" />
-            <PlusOne variant="outline" icon={<ThumbsUp />}>
-              Upvote
-            </PlusOne>
-          </div>
-        </Tile>
-
-        <Tile
-          tag="Button · 03"
-          title="Loading, then success"
-          hint="The label waits, then a check lands."
-          href="/motion/button/loading-success"
-        >
-          <LoadingSuccess
-            action={() => new Promise((r) => setTimeout(r, 1200))}
-            doneLabel="Sent"
-            size="lg"
-          >
-            <Send /> Send invite
-          </LoadingSuccess>
-        </Tile>
-
-        <Tile
-          tag="Text · 04"
+          tag="Text"
           title="Numbers that roll"
           hint="Switch the billing period."
           href="/motion/text/number-roll"
@@ -179,24 +180,26 @@ export function MotionPlayground() {
             </div>
           </div>
         </Tile>
-
+        {!short && (
+          <>
+            <Tile
+              tag="Text"
+              title="Words that morph"
+              hint="Shared letters glide; the rest swap."
+              href="/motion/text/morph"
+            >
+              <button
+                type="button"
+                onClick={() => setStatus((s) => (s + 1) % statuses.length)}
+                className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-lg text-white"
+              >
+                <TextMorph text={statuses[status]} />
+              </button>
+            </Tile>
+          </>
+        )}
         <Tile
-          tag="Text · 05"
-          title="Words that morph"
-          hint="Shared letters glide; the rest swap."
-          href="/motion/text/morph"
-        >
-          <button
-            type="button"
-            onClick={() => setStatus((s) => (s + 1) % statuses.length)}
-            className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-lg text-white"
-          >
-            <TextMorph text={statuses[status]} />
-          </button>
-        </Tile>
-
-        <Tile
-          tag="Card · 06"
+          tag="Card"
           title="Tilt with glare"
           hint="Move the pointer over it."
           href="/motion/card/tilt"
@@ -208,46 +211,47 @@ export function MotionPlayground() {
             </div>
           </Tilt>
         </Tile>
-
+        {!short && (
+          <>
+            <Tile
+              tag="Card"
+              title="Flip card"
+              hint="Click to turn it over."
+              href="/motion/card/flip"
+            >
+              <Flip
+                className="h-32 w-48 rounded-xl"
+                front={
+                  <div className="grid size-full place-items-center rounded-xl bg-white text-[var(--ink)]">
+                    <span className="serif text-3xl">Harbor</span>
+                  </div>
+                }
+                back={
+                  <div className="grid size-full place-items-center rounded-xl bg-[var(--blue)] text-white">
+                    <span className="font-mono text-xs">npx drapeui apply harbor</span>
+                  </div>
+                }
+              />
+            </Tile>
+            <Tile
+              tag="Text"
+              title="Rotating words"
+              hint="One word keeps changing."
+              href="/motion/text/rotating-words"
+              className="lg:col-span-2"
+            >
+              <p className="text-center text-3xl tracking-tight text-white sm:text-4xl">
+                Make it feel{" "}
+                <RotatingWords
+                  className="serif text-[var(--sky)]"
+                  words={["calm", "lively", "springy", "editorial", "playful"]}
+                />
+              </p>
+            </Tile>
+          </>
+        )}
         <Tile
-          tag="Card · 07"
-          title="Flip card"
-          hint="Click to turn it over."
-          href="/motion/card/flip"
-        >
-          <Flip
-            className="h-32 w-48 rounded-xl"
-            front={
-              <div className="grid size-full place-items-center rounded-xl bg-white text-[var(--ink)]">
-                <span className="serif text-3xl">Harbor</span>
-              </div>
-            }
-            back={
-              <div className="grid size-full place-items-center rounded-xl bg-[var(--blue)] text-white">
-                <span className="font-mono text-xs">npx drapeui apply harbor</span>
-              </div>
-            }
-          />
-        </Tile>
-
-        <Tile
-          tag="Text · 08"
-          title="Rotating words"
-          hint="One word keeps changing."
-          href="/motion/text/rotating-words"
-          className="lg:col-span-2"
-        >
-          <p className="text-center text-3xl tracking-tight text-white sm:text-4xl">
-            Make it feel{" "}
-            <RotatingWords
-              className="serif text-[var(--sky)]"
-              words={["calm", "lively", "springy", "editorial", "playful"]}
-            />
-          </p>
-        </Tile>
-
-        <Tile
-          tag="Button · 09"
+          tag="Button"
           title="Icons that act"
           hint="Hover or press each one."
           href="/motion/button/icon-actions"
@@ -264,17 +268,20 @@ export function MotionPlayground() {
             </IconAction>
           </div>
         </Tile>
-
-        <Tile tag="Button · 10" title="A real key" hint="Push it down." href="/motion/button/push">
-          <div className="flex flex-col items-center gap-4">
-            <PushButton>Start game</PushButton>
-            <GlowBorder radius="9999px">
-              <Button variant="ghost" className="rounded-full px-5">
-                <Heart /> Glow border
-              </Button>
-            </GlowBorder>
-          </div>
-        </Tile>
+        {!short && (
+          <>
+            <Tile tag="Button" title="A real key" hint="Push it down." href="/motion/button/push">
+              <div className="flex flex-col items-center gap-4">
+                <PushButton>Start game</PushButton>
+                <GlowBorder radius="9999px">
+                  <Button variant="ghost" className="rounded-full px-5">
+                    <Heart /> Glow border
+                  </Button>
+                </GlowBorder>
+              </div>
+            </Tile>
+          </>
+        )}
       </div>
     </div>
   );

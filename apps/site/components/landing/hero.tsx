@@ -15,9 +15,9 @@ export function Hero() {
       <PixelField />
       <Grain strength={0.06} />
       <DotGlow color="var(--sky)" cell={24} radius={180} className="relative">
-        <div className="mx-auto flex min-h-[92svh] max-w-5xl flex-col items-center justify-center px-5 pt-32 pb-48 text-center">
+        <div className="mx-auto flex min-h-[84svh] max-w-5xl flex-col items-center justify-center px-5 pt-32 pb-40 text-center">
           <a
-            href="#blocks"
+            href="/designs#pages"
             className="label inline-flex items-center gap-2 rounded-sm border border-white/10 bg-white/[0.04] px-2.5 py-1 text-white/70 backdrop-blur transition-colors hover:text-white"
           >
             <span className="size-1.5 rounded-full bg-[var(--sky)] shadow-[0_0_8px_var(--sky)]" />
