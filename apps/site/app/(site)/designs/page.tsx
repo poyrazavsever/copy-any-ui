@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import { BlockCard } from "@/components/block-card";
 import { DesignCard } from "@/components/design-card";
 import { HeroCard } from "@/components/hero-card";
 import { CommandButton } from "@/components/landing/command-button";
@@ -8,6 +9,7 @@ import { EnterLines } from "@/components/motion/enter-lines";
 import { StaggerList } from "@/components/motion/stagger-list";
 import { designs, REPO } from "@/lib/designs";
 import { heroes } from "@/lib/heroes";
+import { sections } from "@/lib/sections";
 
 export const metadata: Metadata = {
   title: "Designs",
@@ -43,6 +45,12 @@ export default function DesignsPage() {
             >
               {heroes.length} hero sections <ArrowDown className="size-3.5" />
             </a>
+            <a
+              href="#sections"
+              className="label inline-flex h-10 items-center gap-2 rounded-md border border-white/15 px-4 text-white/75 transition-colors hover:border-white/35 hover:text-white"
+            >
+              {sections.length} more sections <ArrowDown className="size-3.5" />
+            </a>
           </div>
         </div>
       </section>
@@ -67,7 +75,24 @@ export default function DesignsPage() {
         </div>
         <StaggerList className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {heroes.map((h, i) => (
-            <HeroCard key={h.slug} hero={h} index={i} />
+            <BlockCard key={h.slug} block={h} type="heroes" index={i} />
+          ))}
+        </StaggerList>
+      </section>
+
+      <section id="sections" className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-12 pb-20">
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.05] tracking-[-0.03em]">
+            {sections.length} more sections. <span className="serif">All different.</span>
+          </h2>
+          <p className="max-w-md text-white/55 sm:text-right">
+            Pricing, reviews, footers, maps and more, each with one motion of its own. Open one and
+            move things around.
+          </p>
+        </div>
+        <StaggerList className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {sections.map((s, i) => (
+            <BlockCard key={s.slug} block={s} type="sections" index={i} />
           ))}
         </StaggerList>
       </section>

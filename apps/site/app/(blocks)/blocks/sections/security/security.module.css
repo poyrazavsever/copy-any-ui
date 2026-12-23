@@ -1,0 +1,225 @@
+/* Security section. Every colour and font comes from the custom properties on .root. The *-rgb and *-core
+   triplets are read by the canvas. */
+
+.root {
+  --sec-bg: #060b10;
+  --sec-bg-glow: #0d3036;
+  --sec-fg: #f1f7f6;
+  --sec-fg-low: #7f9296;
+  --sec-muted: #a3b2b5;
+  --sec-accent: #74e8bf;
+  --sec-accent-fg: #04211a;
+  --sec-bad: #ffb547;
+  --sec-field: #0d161c;
+  --sec-field-line: #26343b;
+  --sec-line-rgb: 190 236 226;
+  --sec-good-rgb: 116 232 191;
+  --sec-bad-rgb: 255 181 71;
+  --sec-core-1: 206 255 236;
+  --sec-core-2: 78 196 160;
+  --sec-core-3: 28 122 112;
+  --sec-core-deep: 9 48 58;
+  --font-display: var(--font-security-display), "Arial Black", sans-serif;
+  --font-body: var(--font-security-body), system-ui, sans-serif;
+
+  min-height: 100svh;
+  display: flex;
+  overflow: hidden;
+  background: radial-gradient(ellipse 46% 62% at 71% 50%, var(--sec-bg-glow), transparent)
+    var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding: 48px clamp(24px, 7.5vw, 116px);
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.copy {
+  position: relative;
+  max-width: 580px;
+}
+
+.spot {
+  align-self: stretch;
+  margin-right: calc(clamp(24px, 7.5vw, 116px) * -0.8);
+}
+
+.title {
+  margin: 0;
+  max-width: 9.5em;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.3vw, 66px);
+  line-height: 1.06;
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, var(--sec-fg) 36%, var(--sec-fg-low));
+  background-clip: text;
+  color: transparent;
+}
+
+.intro {
+  margin: 28px 0 0;
+  max-width: 390px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--sec-muted);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 44px;
+  max-width: 500px;
+  height: 64px;
+  box-sizing: border-box;
+  padding: 0 7px 0 24px;
+  border: 1px solid var(--sec-field-line);
+  border-radius: 32px;
+  background: var(--sec-field);
+}
+
+.request {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+  font-size: 15px;
+  white-space: nowrap;
+  animation: tick 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+
+.path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ip {
+  color: var(--sec-fg-low);
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--sec-accent);
+}
+
+.request[data-bad] .verdict {
+  color: var(--sec-bad);
+}
+
+.button {
+  flex: none;
+  height: 50px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 25px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .root {
+    background: radial-gradient(ellipse 90% 42% at 50% 74%, var(--sec-bg-glow), transparent)
+      var(--sec-bg);
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(380px, 1fr);
+    align-items: start;
+    padding: 56px 20px 24px;
+  }
+
+  .spot {
+    margin: 0;
+  }
+
+  .intro {
+    margin-top: 18px;
+    font-size: 17px;
+  }
+
+  .line {
+    margin-top: 26px;
+    padding-left: 18px;
+    gap: 10px;
+  }
+
+  .ip {
+    display: none;
+  }
+
+  .request {
+    font-size: 14px;
+    gap: 10px;
+  }
+
+  .button {
+    padding: 0 16px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .request {
+    animation: none;
+  }
+
+  .button {
+    transition: none;
+  }
+}

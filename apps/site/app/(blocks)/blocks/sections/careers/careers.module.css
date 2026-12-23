@@ -1,0 +1,447 @@
+/* Careers section. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --sec-bg: #04252d;
+  --sec-fg: #0d3238;
+  --sec-muted: #5d7277;
+  --sec-accent: #0b5a63;
+  --sec-accent-fg: #ffffff;
+  --sec-accent-soft: #b7dadb;
+  --sec-highlight: #12907f;
+  --sec-paper-lit: #3f8f95;
+  --sec-paper-crease: #01161b;
+  --sec-sheet: #ffffff;
+  --sec-rule: #e6ecec;
+  --sec-shadow: 1 20 25;
+  --font-display: var(--font-careers-display), system-ui, sans-serif;
+  --font-body: var(--font-careers-body), system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --row: 58px;
+  --cols: 150px minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 0.8fr) 40px;
+
+  position: relative;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 56px 20px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+/* ---------- folded paper ---------- */
+
+.paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lit {
+  fill: var(--sec-paper-lit);
+}
+
+.creaseDark {
+  stop-color: var(--sec-paper-crease);
+  stop-opacity: 0.5;
+}
+
+.creaseClear {
+  stop-color: var(--sec-paper-crease);
+  stop-opacity: 0;
+}
+
+/* ---------- sheet ---------- */
+
+.sheet {
+  position: relative;
+  width: min(100%, 1160px);
+  box-sizing: border-box;
+  padding: 64px 72px 36px;
+  border-radius: 14px;
+  background: var(--sec-sheet);
+  box-shadow:
+    0 2px 4px rgb(var(--sec-shadow) / 0.2),
+    0 40px 80px -20px rgb(var(--sec-shadow) / 0.55);
+  /* The sheet gets shorter with the list; the margin keeps its top edge, and the filters, in place. */
+  margin-bottom: calc((var(--count) - var(--shown)) * var(--row));
+  transition: margin-bottom 0.6s var(--ease);
+  animation: settle 1.1s var(--ease) both;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 24px;
+  padding-left: 170px;
+  margin-bottom: 34px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 58px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.title span {
+  color: var(--sec-highlight);
+}
+
+.intro {
+  margin: 18px 0 0;
+  max-width: 310px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--sec-muted);
+}
+
+.filter {
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.filter button {
+  position: relative;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--sec-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.filter button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 1.5px;
+  background: var(--sec-highlight);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease);
+}
+
+.filter button:hover,
+.filter button[aria-pressed="true"] {
+  color: var(--sec-fg);
+}
+
+.filter button[aria-pressed="true"]::after {
+  transform: none;
+  transform-origin: left;
+}
+
+.filter button:focus-visible,
+.other a:focus-visible {
+  outline: 2px solid var(--sec-highlight);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ---------- list ---------- */
+
+.list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: calc((var(--shown) + 1) * var(--row));
+  transition: height 0.6s var(--ease);
+}
+
+.item,
+.other {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--row);
+  transform: translateY(calc(var(--at) * var(--row)));
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.35s 0.08s,
+    visibility 0s;
+}
+
+.item[data-out] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.16s,
+    visibility 0s 0.16s;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 0 20px;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 3px;
+  color: var(--sec-fg);
+  text-decoration: none;
+  font-size: 15px;
+  box-shadow: inset 0 -1px var(--sec-rule);
+  outline: none;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--sec-accent);
+  transform: translate(0, 101%);
+  transition: transform 0.5s var(--ease);
+}
+
+.team,
+.role,
+.place,
+.pay {
+  position: relative;
+  transition:
+    color 0.22s,
+    transform 0.5s var(--ease);
+}
+
+.team,
+.place,
+.pay {
+  color: var(--sec-muted);
+}
+
+.pay {
+  font-variant-numeric: tabular-nums;
+}
+
+.role {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.role::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--sec-accent);
+}
+
+.row[data-on] .team {
+  transform: translateX(18px);
+}
+
+.row[data-on] .team,
+.row[data-on] .place,
+.row[data-on] .pay {
+  color: var(--sec-accent-soft);
+}
+
+.row[data-on] .role {
+  color: var(--sec-accent-fg);
+}
+
+.go {
+  position: relative;
+  width: 40px;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.5s var(--ease);
+}
+
+.go svg {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  stroke-width: 1.6;
+  transition:
+    transform 0.5s var(--ease),
+    color 0.2s;
+}
+
+.go svg:first-child {
+  transform: translateX(-42px);
+}
+
+.row[data-on] .go {
+  transform: translateX(-12px);
+}
+
+.row[data-on] .go svg {
+  color: var(--sec-accent-fg);
+  transform: translateX(42px);
+}
+
+.row[data-on] .go svg:first-child {
+  transform: none;
+}
+
+.other {
+  display: flex;
+  align-items: center;
+  padding-left: 170px;
+  box-sizing: border-box;
+  font-size: 15px;
+  color: var(--sec-muted);
+}
+
+.other a {
+  color: var(--sec-fg);
+  text-underline-offset: 4px;
+  text-decoration-color: var(--sec-highlight);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .sheet {
+    padding: 48px 36px 24px;
+  }
+
+  .head {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+  }
+
+  .other {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .root {
+    --row: 82px;
+    padding: 44px 12px 72px;
+  }
+
+  .sheet {
+    padding: 34px 20px 10px;
+    border-radius: 12px;
+  }
+
+  .title {
+    font-size: 44px;
+  }
+
+  .head {
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .filter {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .filter button {
+    height: 44px;
+  }
+
+  .row {
+    grid-template-columns: auto auto 1fr 40px;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 3px 14px;
+  }
+
+  .team {
+    display: none;
+  }
+
+  .role {
+    grid-column: 1 / 4;
+    height: auto;
+  }
+
+  .role::after {
+    display: none;
+  }
+
+  .place,
+  .pay {
+    grid-row: 2;
+  }
+
+  .go {
+    grid-area: 1 / 4 / 3 / 5;
+    height: 40px;
+  }
+
+  .row[data-on] .role,
+  .row[data-on] .place,
+  .row[data-on] .pay {
+    transform: translateX(12px);
+  }
+
+  .other span {
+    line-height: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+
+  .sheet,
+  .item[data-out],
+  .list,
+  .item,
+  .other,
+  .fill,
+  .team,
+  .role,
+  .place,
+  .pay,
+  .go,
+  .go svg,
+  .filter button::after {
+    transition: none;
+  }
+}

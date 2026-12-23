@@ -1,0 +1,404 @@
+/* Awards section. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --sec-bg: #080808;
+  --sec-fg: #f6f4f0;
+  --sec-muted: #9b9892;
+  --sec-accent: #e2552d;
+  --sec-accent-fg: #ffffff;
+  --sec-button: #f6f4f0;
+  --sec-button-fg: #17140f;
+  --sec-strap: #26241f;
+  --sec-strap-edge: #3a3730;
+  --sec-strap-ink: #a8a398;
+  --sec-metal-1: #f2f1ee;
+  --sec-metal-2: #83817c;
+  --sec-metal-3: #3b3a37;
+  --sec-badge-1: #d9481f;
+  --sec-badge-1-ink: #fff4ec;
+  --sec-badge-1-seal: #f0703f;
+  --sec-badge-2: #e8b23a;
+  --sec-badge-2-ink: #2b1d02;
+  --sec-badge-2-seal: #cf9517;
+  --sec-badge-3: #1d5c57;
+  --sec-badge-3-ink: #eaf6f1;
+  --sec-badge-3-seal: #318077;
+  --sec-badge-4: #e9e3d7;
+  --sec-badge-4-ink: #24201a;
+  --sec-badge-4-seal: #cfc5b2;
+  --sec-light: 255 255 255;
+  --font-display: var(--font-awards), system-ui, sans-serif;
+  --font-body: var(--font-awards), system-ui, sans-serif;
+
+  --card-w: clamp(280px, 37svh, 344px);
+
+  position: relative;
+  min-height: 100svh;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr calc(var(--card-w) + 120px) 1fr;
+  align-items: center;
+  padding: 0 clamp(24px, 6.2vw, 90px);
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+/* ---------- left ---------- */
+
+.intro {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 4.3vw, 66px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+.years {
+  display: flex;
+  gap: 26px;
+  margin-top: 30px;
+}
+
+.years button {
+  position: relative;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 17px;
+  color: var(--sec-muted);
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.years button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 2px;
+  background: var(--sec-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.years button:hover,
+.years button[aria-selected="true"] {
+  color: var(--sec-fg);
+}
+
+.years button[aria-selected="true"]::after {
+  transform: none;
+  transform-origin: left;
+}
+
+.years button:focus-visible,
+.visit:focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 4px;
+}
+
+/* ---------- lanyard ---------- */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  pointer-events: none;
+  perspective: 1200px;
+}
+
+.stage[data-ready] {
+  visibility: visible;
+}
+
+.strap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.strap path {
+  fill: none;
+}
+
+.strapEdge {
+  stroke: var(--sec-strap-edge);
+  stroke-width: 34;
+}
+
+.strapBand {
+  stroke: var(--sec-strap);
+  stroke-width: 30;
+}
+
+.strapLine {
+  stroke: none;
+}
+
+.strap text {
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  fill: var(--sec-strap-ink);
+}
+
+.hang {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--card-w);
+  padding-top: 52px;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.crimp {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 42px;
+  height: 20px;
+  margin-left: -21px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--sec-metal-3),
+    var(--sec-metal-1) 38%,
+    var(--sec-metal-2) 62%,
+    var(--sec-metal-3)
+  );
+}
+
+.hook {
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  left: 50%;
+  width: 22px;
+  height: 72px;
+  margin-left: -11px;
+  box-sizing: border-box;
+  border: 5px solid var(--sec-metal-2);
+  border-top-color: var(--sec-metal-3);
+  border-left-color: var(--sec-metal-1);
+  border-radius: 6px 6px 11px 11px;
+}
+
+.badge {
+  position: relative;
+  height: calc(var(--card-w) * 1.32);
+  box-sizing: border-box;
+  padding: calc(var(--card-w) * 0.19) calc(var(--card-w) * 0.08) 0;
+  border-radius: calc(var(--card-w) * 0.075);
+  overflow: hidden;
+  background: var(--tone);
+  color: var(--ink);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.hang[data-held] .badge {
+  cursor: grabbing;
+}
+
+.toneA {
+  --tone: var(--sec-badge-1);
+  --ink: var(--sec-badge-1-ink);
+  --seal: var(--sec-badge-1-seal);
+}
+
+.toneB {
+  --tone: var(--sec-badge-2);
+  --ink: var(--sec-badge-2-ink);
+  --seal: var(--sec-badge-2-seal);
+}
+
+.toneC {
+  --tone: var(--sec-badge-3);
+  --ink: var(--sec-badge-3-ink);
+  --seal: var(--sec-badge-3-seal);
+}
+
+.toneD {
+  --tone: var(--sec-badge-4);
+  --ink: var(--sec-badge-4-ink);
+  --seal: var(--sec-badge-4-seal);
+}
+
+.slot {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 62px;
+  height: 13px;
+  margin-left: -31px;
+  border-radius: 8px;
+  background: var(--sec-bg);
+}
+
+.issuer {
+  margin: 0;
+  font-size: calc(var(--card-w) * 0.046);
+}
+
+.lines {
+  margin: calc(var(--card-w) * 0.045) 0 0;
+  font-size: calc(var(--card-w) * 0.098);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.lines span {
+  display: block;
+  opacity: 0.62;
+}
+
+.seal {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  color: var(--seal);
+}
+
+.sheen {
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(
+    105deg,
+    rgb(var(--sec-light) / 0) 40%,
+    rgb(var(--sec-light) / 0.2) 50%,
+    rgb(var(--sec-light) / 0) 60%
+  );
+  transform: translateX(calc(-14% + var(--sheen, 0%)));
+}
+
+/* ---------- right ---------- */
+
+.detail {
+  position: relative;
+  z-index: 1;
+  grid-column: 3;
+  justify-self: end;
+  width: min(100%, 330px);
+}
+
+.detail > div {
+  animation: show 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.detail p {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--sec-muted);
+}
+
+.detail b {
+  display: block;
+  font-weight: 500;
+  color: var(--sec-fg);
+}
+
+.visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  margin-top: 26px;
+  padding: 0 20px 0 22px;
+  border-radius: 24px;
+  background: var(--sec-button);
+  color: var(--sec-button-fg);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.visit svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.visit:hover svg {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 960px) {
+  .root {
+    --card-w: 248px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0 24px 76px;
+  }
+
+  .stage {
+    order: -1;
+    position: relative;
+    inset: auto;
+    height: 500px;
+    margin: 0 -24px;
+  }
+
+  .title {
+    font-size: 42px;
+  }
+
+  .years {
+    margin-top: 10px;
+  }
+
+  .detail {
+    justify-self: start;
+    margin-top: 16px;
+    min-height: 168px;
+  }
+
+  .detail p {
+    font-size: 17px;
+  }
+
+  .visit {
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail > div {
+    animation: none;
+  }
+
+  .years button::after,
+  .visit svg {
+    transition: none;
+  }
+}

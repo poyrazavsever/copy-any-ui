@@ -1,0 +1,289 @@
+/*
+ * Menu section. A fat slab wordmark on olive with round plates rolling in front of it on a large
+ * wheel whose hub is far below the screen. The wheel itself is moved in dish-wheel.tsx.
+ */
+
+.section {
+  --sec-bg: #b0a85c;
+  --sec-fg: #20280f;
+  --sec-muted: #3a4220;
+  --sec-accent: #20280f;
+  --sec-accent-fg: #f3eecb;
+  --sec-shadow: rgb(38 42 12 / 0.42);
+  --font-display: var(--font-menu-display), "Cooper Black", serif;
+  --font-body: var(--font-menu-body), "Hanken Grotesk", sans-serif;
+
+  --plate: min(64svh, 40vw, 720px);
+  --plate-y: 67%;
+
+  position: relative;
+  height: 100svh;
+  min-height: 680px;
+  overflow: hidden;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.word {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  margin: 0;
+  color: var(--sec-fg);
+  font-family: var(--font-display);
+  font-size: min(26.8vw, 56svh);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- wheel ---------- */
+
+.stage {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  cursor: grab;
+  opacity: 0;
+  touch-action: pan-y;
+  transition: opacity 0.35s;
+  user-select: none;
+}
+
+.stage[data-ready="true"] {
+  opacity: 1;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.plate {
+  position: absolute;
+  top: calc(var(--plate-y) - var(--plate) / 2);
+  left: calc(50% - var(--plate) / 2);
+  width: var(--plate);
+  height: var(--plate);
+  border-radius: 50%;
+  box-shadow:
+    0 6px 14px -4px var(--sec-shadow),
+    0 34px 60px -14px var(--sec-shadow);
+  will-change: transform;
+}
+
+.plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ---------- name and price ---------- */
+
+.info {
+  pointer-events: none;
+}
+
+.about,
+.price {
+  position: absolute;
+  top: 46%;
+  margin: 0;
+}
+
+.about {
+  left: clamp(32px, 4vw, 80px);
+  width: 280px;
+}
+
+.about h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+.about p {
+  max-width: 250px;
+  margin: 10px 0 0;
+  color: var(--sec-muted);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.price {
+  right: clamp(32px, 4vw, 80px);
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 0.8;
+}
+
+.price span {
+  display: inline-block;
+}
+
+.swap {
+  animation: from-right 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.about p.swap {
+  animation-delay: 0.06s;
+}
+
+.info[data-way="back"] .swap {
+  animation-name: from-left;
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+
+/* ---------- arrows ---------- */
+
+.prev,
+.next {
+  position: absolute;
+  z-index: 2;
+  top: 86%;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.prev {
+  right: calc(50% + var(--plate) / 2 + 12px);
+}
+
+.next {
+  left: calc(50% + var(--plate) / 2 + 12px);
+}
+
+.prev svg,
+.next svg {
+  width: 22px;
+  height: 22px;
+}
+
+.prev:hover {
+  transform: translateX(-4px);
+}
+
+.next:hover {
+  transform: translateX(4px);
+}
+
+.prev:active,
+.next:active {
+  transform: scale(0.94);
+}
+
+.prev:focus-visible,
+.next:focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 860px) {
+  .section {
+    --plate: min(84vw, 45svh);
+    --plate-y: 36%;
+  }
+
+  .word {
+    top: 48px;
+    font-size: 27vw;
+  }
+
+  .about,
+  .price {
+    right: 24px;
+    left: 24px;
+    width: auto;
+    text-align: center;
+  }
+
+  .about {
+    top: calc(var(--plate-y) + var(--plate) / 2 + 40px);
+  }
+
+  .about h3 {
+    font-size: 36px;
+  }
+
+  .about p {
+    max-width: 280px;
+    margin-inline: auto;
+  }
+
+  .price {
+    top: auto;
+    bottom: 88px;
+    font-size: 44px;
+    line-height: 56px;
+  }
+
+  .prev,
+  .next {
+    top: auto;
+    bottom: 88px;
+  }
+
+  .prev {
+    right: auto;
+    left: 24px;
+  }
+
+  .next {
+    right: 24px;
+    left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .prev,
+  .next {
+    transition: none;
+  }
+
+  .swap {
+    animation: none;
+  }
+}

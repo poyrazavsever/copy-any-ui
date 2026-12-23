@@ -1,0 +1,237 @@
+.root {
+  position: relative;
+  overflow: hidden;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  position: relative;
+  min-height: max(100svh, 760px);
+  display: grid;
+  grid-template-rows: auto minmax(200px, 1fr) auto;
+  /* Holds the mood until the canvas has drawn, and without WebGL. */
+  background:
+    radial-gradient(
+      60% 50% at 0% 48%,
+      color-mix(in srgb, var(--sec-warm) 70%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      60% 50% at 100% 48%,
+      color-mix(in srgb, var(--sec-cool) 70%, transparent),
+      transparent
+    );
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.copy {
+  position: relative;
+  padding: clamp(40px, 5.6svh, 60px) 20px 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(6rem, 10.4vw, 11.5rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.lede {
+  margin: 18px auto 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--sec-fg);
+  text-wrap: balance;
+}
+
+/* ---------- the gap ---------- */
+
+.arena {
+  position: relative;
+  margin-top: 34px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.handle {
+  position: absolute;
+  left: var(--split);
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 136px;
+  height: 84px;
+  margin: -42px 0 0 -68px;
+  border-radius: 16px;
+  outline: none;
+  color: var(--sec-accent);
+  animation: spark 0.7s cubic-bezier(0.22, 1, 0.3, 1) 1.2s backwards;
+}
+
+.handle span {
+  font-family: var(--font-display), sans-serif;
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-shadow: 0 0 22px color-mix(in srgb, var(--sec-bg) 80%, transparent);
+  transition: scale 0.35s cubic-bezier(0.22, 1, 0.3, 1);
+}
+
+.handle svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0 -1px;
+  stroke-width: 2.5;
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.3, 1);
+}
+
+.arena:hover .handle svg:first-child {
+  translate: -5px 0;
+}
+
+.arena:hover .handle svg:last-child {
+  translate: 5px 0;
+}
+
+.arena:active .handle span {
+  scale: 0.92;
+}
+
+.handle:focus-visible {
+  box-shadow: 0 0 0 2px var(--sec-accent);
+}
+
+@keyframes spark {
+  from {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+/* ---------- comparison ---------- */
+
+.table {
+  position: relative;
+  width: 100%;
+  margin: 34px 0 clamp(30px, 4.6svh, 48px);
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.themCol {
+  width: var(--split);
+}
+
+.table th,
+.table td {
+  padding: 5px 40px;
+  font-weight: 400;
+  text-align: left;
+  text-wrap: balance;
+  vertical-align: top;
+}
+
+.table th {
+  padding-bottom: 8px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.table tr > :first-child {
+  text-align: right;
+  opacity: var(--them);
+}
+
+.table tr > :last-child {
+  opacity: var(--us);
+}
+
+.table th:first-child {
+  color: var(--sec-warm-text);
+}
+
+.table th:last-child {
+  color: var(--sec-cool-text);
+}
+
+@media (max-width: 720px) {
+  .title {
+    font-size: 27vw;
+  }
+
+  .lede {
+    max-width: 17rem;
+    margin-top: 14px;
+    font-size: 1.125rem;
+  }
+
+  .arena {
+    margin-top: 24px;
+  }
+
+  .handle {
+    width: 72px;
+    margin-left: -36px;
+  }
+
+  .handle span {
+    font-size: 2.5rem;
+  }
+
+  .handle svg {
+    width: 14px;
+  }
+
+  /* Too narrow to reflow while dragging: the planets move, the words stay put. */
+  .themCol {
+    width: 50%;
+  }
+
+  .table {
+    margin: 24px 0 72px;
+    font-size: 1rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 6px 16px;
+  }
+
+  .table th {
+    font-size: 1.1875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handle {
+    animation: none;
+  }
+
+  .handle span,
+  .handle svg {
+    transition: none;
+  }
+}

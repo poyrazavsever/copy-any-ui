@@ -1,0 +1,434 @@
+/*
+ * Schedule section. Flat mint, one huge condensed title and a ruled list. Days sit side by side like
+ * strips of a departure board: each row slides in its own slot, a beat after the row above it.
+ */
+
+.section {
+  --sec-bg: #58f0b4;
+  --sec-fg: #0b2a20;
+  --sec-muted: #1d5a45;
+  --sec-accent: #0b2a20;
+  --sec-accent-fg: #58f0b4;
+  --sec-now: #d8301a;
+  --sec-now-fg: #ffffff;
+  --font-display: var(--font-sch-display), "League Gothic", "Arial Narrow", sans-serif;
+  --font-body: var(--font-sch-body), "Familjen Grotesk", sans-serif;
+
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.frame {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 44px 40px 72px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.head h2,
+.head p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.9;
+}
+
+.head h2 {
+  font-size: 168px;
+  letter-spacing: -0.012em;
+}
+
+.head p {
+  font-size: 72px;
+}
+
+/* ---------- day tabs ---------- */
+
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  margin-top: 26px;
+  border: 1.5px solid var(--sec-fg);
+}
+
+.block {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / var(--count));
+  background: var(--sec-accent);
+  transform: translateX(calc(var(--day) * 100%));
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.15, 1);
+}
+
+.tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 0 22px;
+  border: 0;
+  background: none;
+  color: var(--sec-fg);
+  cursor: pointer;
+  font: inherit;
+  font-size: 20px;
+  transition: color 0.3s 0.15s;
+}
+
+.tabs button + button {
+  border-left: 1.5px solid var(--sec-fg);
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--sec-accent-fg);
+}
+
+.tabs button:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.tabs small {
+  font-size: 14px;
+}
+
+.tabs button:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 4px;
+}
+
+/* ---------- days ---------- */
+
+.days {
+  display: grid;
+}
+
+.day {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  border-bottom: 1.5px solid var(--sec-fg);
+}
+
+.slide {
+  transform: translateX(var(--shift));
+  transition: transform 0.72s cubic-bezier(0.65, 0, 0.15, 1);
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+.day[data-side="here"] {
+  --shift: 0vw;
+}
+
+.day[data-side="before"] {
+  --shift: -100vw;
+}
+
+.day[data-side="after"] {
+  --shift: 100vw;
+}
+
+/* Waiting days take no space and are hidden, except the one still sliding out. */
+.day:not([data-side="here"]) {
+  height: 0;
+  visibility: hidden;
+}
+
+.day[data-leaving="true"]:not([data-side="here"]) {
+  animation: leave 1s linear both;
+}
+
+.day:not([data-side="here"]) .row {
+  border-color: transparent;
+}
+
+@keyframes leave {
+  from,
+  99% {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ---------- rows ---------- */
+
+.row h3 {
+  margin: 0;
+  font-weight: 400;
+}
+
+.row button {
+  display: grid;
+  grid-template-columns: 1fr 1fr 40px;
+  align-items: start;
+  width: 100%;
+  min-height: 87px;
+  padding: 17px 0 0 22px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.row button:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: -6px;
+}
+
+.time {
+  padding-top: 5px;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  display: grid;
+  gap: 1px;
+  padding-left: 22px;
+}
+
+.title {
+  font-size: 28px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.by {
+  color: var(--sec-muted);
+  font-size: 16px;
+}
+
+.plus {
+  position: relative;
+  justify-self: end;
+  width: 20px;
+  height: 20px;
+  margin-top: 7px;
+}
+
+.plus::before,
+.plus::after {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  content: "";
+  transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.4, 1);
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.row[data-open="false"] button:hover .plus::before {
+  transform: rotate(90deg);
+}
+
+.row[data-open="false"] button:hover .plus::after {
+  transform: rotate(180deg);
+}
+
+.row[data-open="true"] .plus::before,
+.row[data-open="true"] .plus::after {
+  transform: rotate(180deg);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+
+.row[data-open="true"] .panel {
+  grid-template-rows: 1fr;
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr 40px;
+  padding: 2px 0 26px 22px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.25s,
+    transform 0.5s cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+
+.row[data-open="true"] .detail {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.1s;
+}
+
+.detail span {
+  font-size: 16px;
+}
+
+.detail p {
+  max-width: 46ch;
+  margin: 0;
+  padding-left: 22px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* ---------- now ---------- */
+
+.now {
+  position: absolute;
+  z-index: 1;
+  top: -2.5px;
+  right: 0;
+  left: 0;
+  height: 3px;
+  margin: 0;
+  background: var(--sec-now);
+  transform-origin: 0 50%;
+  transition: transform 0.6s 0.45s cubic-bezier(0.65, 0, 0.15, 1);
+  animation: draw 0.9s 0.5s cubic-bezier(0.65, 0, 0.15, 1) backwards;
+}
+
+.now span {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  padding: 4px 9px 5px;
+  background: var(--sec-now);
+  color: var(--sec-now-fg);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.day:not([data-side="here"]) .now {
+  transform: scaleX(0);
+  transition-delay: 0s;
+  transition-duration: 0.35s;
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 760px) {
+  .frame {
+    padding: 28px 20px 88px;
+  }
+
+  .head {
+    display: block;
+  }
+
+  .head h2 {
+    font-size: 116px;
+  }
+
+  .head p {
+    margin-top: 8px;
+    font-size: 40px;
+  }
+
+  .tabs {
+    margin-top: 22px;
+  }
+
+  .tabs button {
+    display: grid;
+    align-content: center;
+    justify-content: start;
+    min-height: 58px;
+    padding: 0 12px;
+    font-size: 17px;
+    line-height: 1.25;
+    text-align: left;
+  }
+
+  .tabs small {
+    font-size: 13px;
+  }
+
+  .row button {
+    grid-template-columns: 1fr 32px;
+    min-height: 108px;
+    padding: 14px 0 14px;
+  }
+
+  .time {
+    grid-column: 1 / -1;
+    padding: 0;
+    font-size: 15px;
+  }
+
+  .name {
+    padding: 0;
+  }
+
+  .title {
+    font-size: 23px;
+  }
+
+  .detail {
+    display: block;
+    padding: 0 32px 22px 0;
+  }
+
+  .detail p {
+    margin-top: 6px;
+    padding: 0;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block,
+  .slide,
+  .panel,
+  .detail,
+  .now,
+  .plus::before,
+  .plus::after,
+  .tabs button {
+    transition: none;
+    animation: none;
+  }
+
+  .day[data-leaving="true"]:not([data-side="here"]) {
+    animation: none;
+  }
+}

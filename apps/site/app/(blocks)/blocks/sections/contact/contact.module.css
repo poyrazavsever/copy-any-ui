@@ -1,0 +1,273 @@
+/* Contact section. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  display: grid;
+  min-height: 100svh;
+  padding: clamp(1rem, 5vw, 4.75rem) clamp(1rem, 6.2vw, 7rem);
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 47% 1fr;
+  width: 100%;
+  max-width: 88rem;
+  min-height: 44rem;
+  margin: 0 auto;
+  border-radius: 2rem;
+  background: radial-gradient(
+    90% 90% at 62% 40%,
+    var(--sec-surface) 40%,
+    var(--sec-surface-shade) 100%
+  );
+  box-shadow: 0 2.5rem 4rem -1.5rem var(--sec-shadow);
+}
+
+/* ---------- handset ---------- */
+.hang {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+}
+
+.hang[data-ready="true"] {
+  opacity: 1;
+}
+
+.cord {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cord path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 6;
+}
+
+.cord .cordBack {
+  stroke: var(--sec-cord-back);
+}
+
+.cord .cordFront {
+  stroke: var(--sec-cord);
+}
+
+.cord .cordShine {
+  stroke: var(--sec-cord-shine);
+  stroke-width: 1.6;
+}
+
+.handset {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: min(58%, 29rem);
+  aspect-ratio: 421 / 1278;
+  transform-origin: 64.5% 0.6%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+}
+
+.handset[data-held="true"] {
+  cursor: grabbing;
+}
+
+.handset img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* The same photo, blurred: a red shadow on the white wall. */
+.handset .cast {
+  opacity: 0.34;
+  filter: blur(26px);
+  transform: translate(48%, 5%) skewX(-3deg);
+}
+
+/* ---------- form ---------- */
+.side {
+  display: grid;
+  align-items: center;
+  padding: 3.5rem 12% 3.5rem 0;
+}
+
+.form {
+  display: grid;
+}
+
+.side h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.2vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--sec-accent);
+}
+
+.side p {
+  margin: 0.9rem 0 1.4rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--sec-muted);
+}
+
+.form label {
+  margin: 1rem 0 0.45rem;
+  font-size: 0.9375rem;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--sec-field);
+  color: var(--sec-fg);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition:
+    outline-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.form textarea {
+  resize: none;
+}
+
+.form input:focus,
+.form textarea:focus {
+  background: var(--sec-surface);
+  outline-color: var(--sec-accent);
+}
+
+.send {
+  justify-self: end;
+  min-width: 8.5rem;
+  height: 3.25rem;
+  margin-top: 1.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    transform 0.15s ease;
+}
+
+.send:hover {
+  background: color-mix(in srgb, var(--sec-accent) 86%, var(--sec-fg));
+}
+
+.send:active {
+  transform: scale(0.96);
+}
+
+.send:focus-visible,
+.again:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.done {
+  outline: none;
+  animation: answer 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.done p {
+  max-width: 24rem;
+}
+
+.done .again {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sec-fg);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+@keyframes answer {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 860px) {
+  .root {
+    padding: 0.875rem 0.875rem 4.5rem;
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: 21rem 1fr;
+    min-height: 0;
+    border-radius: 1.5rem;
+  }
+
+  .handset {
+    height: 70%;
+  }
+
+  .cord path {
+    stroke-width: 4;
+  }
+
+  .cord .cordShine {
+    stroke-width: 1.1;
+  }
+
+  .side {
+    align-items: start;
+    padding: 1.25rem 1.375rem 1.5rem;
+  }
+
+  .side p {
+    margin-bottom: 0.5rem;
+  }
+
+  .send {
+    justify-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done {
+    animation: none;
+  }
+
+  .handset {
+    cursor: default;
+  }
+}
