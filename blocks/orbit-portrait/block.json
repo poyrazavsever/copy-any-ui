@@ -1,0 +1,30 @@
+{
+  "name": "orbit-portrait",
+  "title": "Orbit portrait: Hero section",
+  "about": "A brand studio hero with a black and white portrait in the middle and five service labels that sway along a ring around it.",
+  "kind": "heroes",
+  "component": "OrbitPortraitHero",
+  "reference": "https://www.pinterest.com/pin/1090293391089406645/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "orbit.module.css",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "orbit-portrait",
+      "files": [
+        "portrait.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "portrait",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    }
+  ]
+}

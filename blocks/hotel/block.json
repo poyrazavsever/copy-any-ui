@@ -1,0 +1,91 @@
+{
+  "name": "hotel",
+  "title": "Boutique hotel landing page",
+  "about": "A lakeside hotel page in olive and cream, with rooms to leaf through and a calendar that adds up your nights.",
+  "kind": "pages",
+  "component": "HotelPage",
+  "reference": "https://www.pinterest.com/pin/15270086235175090/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "calendar.tsx",
+    "data.ts",
+    "desk.tsx",
+    "doors.tsx",
+    "finder.tsx",
+    "hotel.module.css",
+    "house.tsx",
+    "nav.tsx",
+    "index.tsx",
+    "rooms.tsx",
+    "stay.tsx",
+    "thread.tsx",
+    "use-anchors.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "hotel",
+      "files": [
+        "bar.webp",
+        "bath.webp",
+        "bed.webp",
+        "chair.webp",
+        "hall.webp",
+        "lake.webp",
+        "lounge.webp",
+        "stair.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stair",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1526573059328-179b147e1b42"
+    },
+    {
+      "what": "hall",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1583769925968-19a0ccef4158"
+    },
+    {
+      "what": "lounge",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1758931156918-b1671900a864"
+    },
+    {
+      "what": "bar",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1775324537644-ec90f40d7d35"
+    },
+    {
+      "what": "bath",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1671497601148-bc2375e45a74"
+    },
+    {
+      "what": "bed",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1710388663701-8c4aad200795"
+    },
+    {
+      "what": "chair",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1698864551605-fab9fed03af5"
+    },
+    {
+      "what": "lake",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1668757751861-ef0d6fbfe5c6"
+    }
+  ]
+}

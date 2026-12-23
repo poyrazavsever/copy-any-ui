@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest something drapeui should do.
+description: Suggest something copy-any-ui should do.
 labels: ["enhancement", "needs-triage"]
 body:
   - type: textarea

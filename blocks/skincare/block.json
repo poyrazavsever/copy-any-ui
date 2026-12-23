@@ -1,0 +1,67 @@
+{
+  "name": "skincare",
+  "title": "Skincare landing page",
+  "about": "A skincare page with a cream surface you can smear, a jar that opens as you scroll and a three-step routine to build.",
+  "kind": "pages",
+  "component": "SkincarePage",
+  "reference": "https://www.pinterest.com/pin/1082271354223641864/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bag.tsx",
+    "cream.tsx",
+    "data.ts",
+    "jar.tsx",
+    "index.tsx",
+    "routine.tsx",
+    "skincare.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "skincare",
+      "files": [
+        "amber.webp",
+        "balm.webp",
+        "cleanser.webp",
+        "cream.webp",
+        "hero.webp",
+        "jar/00.webp",
+        "jar/01.webp",
+        "jar/02.webp",
+        "jar/03.webp",
+        "jar/04.webp",
+        "jar/05.webp",
+        "jar/06.webp",
+        "jar/07.webp",
+        "jar/08.webp",
+        "jar/09.webp",
+        "jar/10.webp",
+        "jar/11.webp",
+        "jar/12.webp",
+        "jar/13.webp",
+        "jar/14.webp",
+        "jar/15.webp",
+        "jar/16.webp",
+        "jar/17.webp",
+        "jar/18.webp",
+        "jar/19.webp",
+        "mask.webp",
+        "matte.webp",
+        "mist.webp",
+        "pump.webp",
+        "serum.webp",
+        "toner.webp",
+        "tube.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "all bottles, jar frames and the cream swirl",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

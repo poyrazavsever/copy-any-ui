@@ -1,0 +1,131 @@
+{
+  "name": "architect",
+  "title": "Architecture studio landing page",
+  "about": "An architecture studio page in stone and rust, with a sample wall whose light follows the hour you choose.",
+  "kind": "pages",
+  "component": "ArchitectPage",
+  "reference": "https://www.pinterest.com/pin/266134659227465427/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "architect.module.css",
+    "commission.tsx",
+    "daylight.tsx",
+    "materials.ts",
+    "nav.tsx",
+    "index.tsx",
+    "sketches.ts",
+    "wall.ts",
+    "works.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "architect",
+      "files": [
+        "basalt-chip.webp",
+        "basalt-height.webp",
+        "basalt.webp",
+        "black-oak-chip.webp",
+        "black-oak-height.webp",
+        "black-oak.webp",
+        "boucle-chip.webp",
+        "boucle-height.webp",
+        "boucle.webp",
+        "fossil-chip.webp",
+        "fossil-height.webp",
+        "fossil.webp",
+        "hero.webp",
+        "herringbone-chip.webp",
+        "herringbone-height.webp",
+        "herringbone.webp",
+        "joint.webp",
+        "limestone-chip.webp",
+        "limestone-height.webp",
+        "limestone.webp",
+        "linen-chip.webp",
+        "linen-height.webp",
+        "linen.webp",
+        "oak-chip.webp",
+        "oak-height.webp",
+        "oak.webp",
+        "pale-table.webp",
+        "passage.webp",
+        "sandstone-chip.webp",
+        "sandstone-height.webp",
+        "sandstone.webp",
+        "sun-wall.webp",
+        "walnut-chip.webp",
+        "walnut-height.webp",
+        "walnut.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "hero",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1592236121023-66ce1a30fe80"
+    },
+    {
+      "what": "passage",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1741524915518-3ee884ae7928"
+    },
+    {
+      "what": "sun-wall",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1790513266187-9e79b9fb848c"
+    },
+    {
+      "what": "joint",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1684846100473-f08fc22f5286"
+    },
+    {
+      "what": "pale-table",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1633856858940-42229cb53dd3"
+    },
+    {
+      "what": "sandstone",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "Rob Tuytel",
+      "ref": "sandstone_cracks"
+    },
+    {
+      "what": "limestone, fossil",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "Amal Kumar",
+      "ref": "marble_rock_02, marble_rock_01"
+    },
+    {
+      "what": "basalt",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "Charlotte Baglioni",
+      "ref": "granite_tile"
+    },
+    {
+      "what": "oak, walnut, black-oak",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "Jenelle van Heerden",
+      "ref": "white_oak_veneer, smoked_walnut_veneer, black_oak_veneer"
+    },
+    {
+      "what": "boucle, linen, herringbone",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "colormass, Rico Cilliers",
+      "ref": "curly_teddy_natural, rough_linen, poly_wool_herringbone"
+    }
+  ]
+}

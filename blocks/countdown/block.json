@@ -1,0 +1,64 @@
+{
+  "name": "countdown",
+  "title": "Tear-off countdown: Countdown section",
+  "about": "An event countdown on tear-off paper. Every second the top sheet peels away.",
+  "kind": "sections",
+  "component": "CountdownSection",
+  "reference": "https://www.pinterest.com/pin/384143043235817039/",
+  "dependencies": [],
+  "files": [
+    "countdown.module.css",
+    "countdown.tsx",
+    "index.tsx",
+    "sheets.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "countdown",
+      "files": [
+        "bass.webp",
+        "drums.webp",
+        "stage.webp",
+        "synth.webp",
+        "vinyl.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "synth",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ryunosuke Kikuno",
+      "ref": "photo-1600148272607-7bbf03a40d3b"
+    },
+    {
+      "what": "bass",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "The Metropolitan Museum of Art",
+      "ref": "photo-1787074191744-98b91b5c973d"
+    },
+    {
+      "what": "vinyl",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Konstantinos Hasandras",
+      "ref": "photo-1542395118-9d95347995bc"
+    },
+    {
+      "what": "stage",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ivan Lom",
+      "ref": "photo-1631903234610-c25aed8d104c"
+    },
+    {
+      "what": "drums",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Vitalii Khodzinskyi",
+      "ref": "photo-1708961465136-e24550f3acd5"
+    }
+  ]
+}

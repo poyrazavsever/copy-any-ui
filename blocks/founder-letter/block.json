@@ -1,0 +1,17 @@
+{
+  "name": "founder-letter",
+  "title": "Sealed letter: Founder note section",
+  "about": "A folded letter from the founder, held shut by a wax seal. Break the wax and it unfolds and signs itself.",
+  "kind": "sections",
+  "component": "FounderLetterSection",
+  "reference": "https://www.pinterest.com/pin/1138073768369215674/",
+  "dependencies": [],
+  "files": [
+    "founder-letter.module.css",
+    "letter.tsx",
+    "index.tsx",
+    "wax.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

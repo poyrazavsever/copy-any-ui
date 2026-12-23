@@ -1,0 +1,20 @@
+{
+  "name": "speed-chart",
+  "title": "Metric tiles: Analytics section",
+  "about": "Fitness numbers in bright tiles: bars, a gauge and a pulse line that redraw for the week or the month.",
+  "kind": "sections",
+  "component": "SpeedChartSection",
+  "reference": "https://www.pinterest.com/pin/1148277236265119136/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "data.ts",
+    "index.tsx",
+    "speed-chart.module.css",
+    "springs.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

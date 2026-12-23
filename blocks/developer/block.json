@@ -1,0 +1,19 @@
+{
+  "name": "developer",
+  "title": "Tilted editor: Developers section",
+  "about": "A tilted code editor for an API, with a printed shipping label sliding out as the result of the call.",
+  "kind": "sections",
+  "component": "DeveloperSection",
+  "reference": "https://www.pinterest.com/pin/576320083583672858/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "developer.module.css",
+    "editor.tsx",
+    "index.tsx",
+    "samples.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

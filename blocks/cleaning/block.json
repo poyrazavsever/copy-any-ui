@@ -1,0 +1,74 @@
+{
+  "name": "cleaning",
+  "title": "Home cleaning landing page",
+  "about": "A home cleaning page with a price calculator and before and after sliders. A cloth wipes the dust off the first photo, or follows your pointer.",
+  "kind": "pages",
+  "component": "CleaningPage",
+  "reference": "https://www.pinterest.com/pin/974818281866221894/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cleaning.module.css",
+    "nav.tsx",
+    "index.tsx",
+    "planner.tsx",
+    "prices.ts",
+    "rub.tsx",
+    "wipe.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "cleaning",
+      "files": [
+        "chrome-before.webp",
+        "chrome.webp",
+        "cloth.webp",
+        "dust.webp",
+        "glass-before.webp",
+        "glass.webp",
+        "hob-before.webp",
+        "hob.webp",
+        "room.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "room, dust",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1631510390389-c1e4fb20ff31"
+    },
+    {
+      "what": "hob, hob-before",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1728976224749-f50c07a48603"
+    },
+    {
+      "what": "chrome, chrome-before",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1761353855019-05f2f3ed9c43"
+    },
+    {
+      "what": "glass, glass-before",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1630699144565-a42d8db6da02"
+    },
+    {
+      "what": "cloth",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1643313025610-38b568df7d7e"
+    },
+    {
+      "what": "the dirt painted on the before pictures and on dust",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

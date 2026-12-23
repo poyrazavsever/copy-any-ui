@@ -1,0 +1,16 @@
+{
+  "name": "changelog",
+  "title": "Step roadmap: Roadmap section",
+  "about": "A product roadmap as a staircase of four dark metal steps. The step you choose glows red hot, and the heat walks over to it.",
+  "kind": "sections",
+  "component": "ChangelogSection",
+  "reference": "https://www.pinterest.com/pin/419397784070656878/",
+  "dependencies": [],
+  "files": [
+    "changelog.module.css",
+    "index.tsx",
+    "steps.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

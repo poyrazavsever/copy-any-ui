@@ -1,0 +1,19 @@
+{
+  "name": "before-after",
+  "title": "Versus: Comparison section",
+  "about": "A versus section that sets two products against each other as an orange and a blue sphere, fact by fact.",
+  "kind": "sections",
+  "component": "BeforeAfterSection",
+  "reference": "https://www.pinterest.com/pin/1020628334309327475/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "before-after.module.css",
+    "index.tsx",
+    "versus.tsx",
+    "worlds.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

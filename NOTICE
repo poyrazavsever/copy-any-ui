@@ -1,0 +1,10 @@
+copy-any-ui
+Copyright (c) 2026 Poyraz Avsever
+
+The DESIGN.md linter in src/lint follows the format, the rules and the messages of
+@google/design.md (https://github.com/google-labs-code/design.md),
+Copyright 2026 Google LLC, licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0). It was rewritten in Rust and changed.
+
+The font list in src/fonts/catalog.txt comes from Fontsource (https://fontsource.org).
+The pictures in blocks/ are credited one by one in each block's block.json.

@@ -1,0 +1,19 @@
+{
+  "name": "workflow",
+  "title": "Live workflow: Automation section",
+  "about": "An automation shown as connected boxes. Run it and the active path lights up step by step.",
+  "kind": "sections",
+  "component": "WorkflowSection",
+  "reference": "https://www.pinterest.com/pin/89649848824483779/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "flow.tsx",
+    "graph.ts",
+    "index.tsx",
+    "workflow.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

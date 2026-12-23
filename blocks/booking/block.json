@@ -1,0 +1,42 @@
+{
+  "name": "booking",
+  "title": "Stay picker: Booking section",
+  "about": "A stay picker: choose dates on a calendar and the price of each room rolls to the new total.",
+  "kind": "sections",
+  "component": "BookingSection",
+  "reference": "https://www.pinterest.com/pin/1123788913290144898/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.module.css",
+    "data.ts",
+    "index.tsx",
+    "rolling.tsx",
+    "stay-picker.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "booking",
+      "files": [
+        "kitchen.jpg",
+        "stove.jpg",
+        "wicker.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stove, kitchen",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Clay Banks"
+    },
+    {
+      "what": "wicker",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "shche_ team"
+    }
+  ]
+}

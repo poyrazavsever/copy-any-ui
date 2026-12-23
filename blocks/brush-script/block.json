@@ -1,0 +1,17 @@
+{
+  "name": "brush-script",
+  "title": "Brush script: Hero section",
+  "about": "An agency hero in heavy orange capitals on black, with white brush lettering written across it.",
+  "kind": "heroes",
+  "component": "BrushScriptHero",
+  "reference": "https://www.pinterest.com/pin/296182113018481830/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "brush.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

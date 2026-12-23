@@ -1,0 +1,20 @@
+{
+  "name": "dock-nav",
+  "title": "Glass dock: Navigation section",
+  "about": "A navigation dock in milky glass with two-tone icons, a sliding highlight and a plus button that opens.",
+  "kind": "sections",
+  "component": "DockNavSection",
+  "reference": "https://www.pinterest.com/pin/1130262837776161498/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dock-nav.module.css",
+    "dock.tsx",
+    "icons.tsx",
+    "liquid.ts",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,19 @@
+{
+  "name": "careers",
+  "title": "Open roles: Careers section",
+  "about": "Open roles in a plain, filterable list on a sheet of folded card that catches the light.",
+  "kind": "sections",
+  "component": "CareersSection",
+  "reference": "https://www.pinterest.com/pin/1133359062481291853/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "careers.module.css",
+    "folded-paper.tsx",
+    "index.tsx",
+    "roles.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

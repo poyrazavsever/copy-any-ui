@@ -1,0 +1,95 @@
+{
+  "name": "gallery",
+  "title": "Floating gallery: Gallery section",
+  "about": "Travel photos floating at different depths around a title. Click one and it flies up to full size.",
+  "kind": "sections",
+  "component": "GallerySection",
+  "reference": "https://www.pinterest.com/pin/1107181889678086725/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "floating-gallery.tsx",
+    "gallery.module.css",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "gallery",
+      "files": [
+        "cabin.jpg",
+        "dune.jpg",
+        "falls.jpg",
+        "fog.jpg",
+        "harbour.jpg",
+        "light.jpg",
+        "poppies.jpg",
+        "salt.jpg",
+        "shore.jpg",
+        "tea.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "dune",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fernando Paredes Murillo"
+    },
+    {
+      "what": "shore",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Shifaaz Shamoon"
+    },
+    {
+      "what": "cabin",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ian Keefe"
+    },
+    {
+      "what": "harbour",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Joshua Kettle"
+    },
+    {
+      "what": "falls",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Robert Lukeman"
+    },
+    {
+      "what": "light",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Paulius Dragunas"
+    },
+    {
+      "what": "tea",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Vivek Kumar"
+    },
+    {
+      "what": "salt",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sifan Liu"
+    },
+    {
+      "what": "fog",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Kyle Glenn"
+    },
+    {
+      "what": "poppies",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Alexandr Hovhannisyan"
+    }
+  ]
+}

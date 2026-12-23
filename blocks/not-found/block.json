@@ -1,0 +1,17 @@
+{
+  "name": "not-found",
+  "title": "Lost page: 404 section",
+  "about": "A 404 page made of giant numbers that fill the screen and shift around as you move.",
+  "kind": "sections",
+  "component": "NotFoundSection",
+  "reference": "https://www.pinterest.com/pin/1107181889668213222/",
+  "dependencies": [],
+  "files": [
+    "nav.tsx",
+    "not-found.module.css",
+    "index.tsx",
+    "wall.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

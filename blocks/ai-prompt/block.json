@@ -1,0 +1,19 @@
+{
+  "name": "ai-prompt",
+  "title": "Prompt box: AI section",
+  "about": "A prompt box with a soft moving glow. Click a ready-made question and it types itself in, then send it to get an answer.",
+  "kind": "sections",
+  "component": "AiPromptSection",
+  "reference": "https://www.pinterest.com/pin/642959284345382593/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "ai-prompt.module.css",
+    "answers.ts",
+    "index.tsx",
+    "prompt.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

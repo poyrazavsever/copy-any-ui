@@ -1,0 +1,48 @@
+{
+  "name": "dentist",
+  "title": "Dental clinic landing page",
+  "about": "A dental clinic page in pale blue with an implant shown in parts, treatments and prices, a family plan and booking.",
+  "kind": "pages",
+  "component": "DentistPage",
+  "reference": "https://www.pinterest.com/pin/1035124295785020594/",
+  "dependencies": [],
+  "files": [
+    "booking.tsx",
+    "dentist.module.css",
+    "nav.tsx",
+    "index.tsx",
+    "plan.tsx",
+    "tooth-model.ts",
+    "tooth.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "dentist",
+      "files": [
+        "braces.webp",
+        "brushes.webp",
+        "mirror.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "mirror",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1698749778813-ad5f2814e50f"
+    },
+    {
+      "what": "brushes",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1777446523856-e7acffa844a7"
+    },
+    {
+      "what": "braces",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1777446899714-c26de766dffd"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "name": "grocer",
+  "title": "Grocery store landing page",
+  "about": "A grocery page with shelves to walk through, a crate you fill for Thursday pickup and a weekly farm box in sizes you can compare.",
+  "kind": "pages",
+  "component": "GrocerPage",
+  "reference": "https://www.pinterest.com/pin/1100989440159226179/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "around.tsx",
+    "data.ts",
+    "greengage.tsx",
+    "grocer.module.css",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "grocer",
+      "files": [
+        "aub-sh.webp",
+        "aub.webp",
+        "beet-sh.webp",
+        "beet.webp",
+        "brocc-sh.webp",
+        "brocc.webp",
+        "broccleaf-sh.webp",
+        "broccleaf.webp",
+        "c-beans.webp",
+        "c-eggs.webp",
+        "c-fruit.webp",
+        "c-leaf.webp",
+        "c-veg.webp",
+        "carrot-sh.webp",
+        "carrot.webp",
+        "corn-sh.webp",
+        "corn.webp",
+        "courg-sh.webp",
+        "courg.webp",
+        "cuke-sh.webp",
+        "cuke.webp",
+        "eggs.webp",
+        "kale-sh.webp",
+        "kale.webp",
+        "leaf-sh.webp",
+        "leaf.webp",
+        "lemon-sh.webp",
+        "lemon.webp",
+        "lentil.webp",
+        "marrow.webp",
+        "mung.webp",
+        "onion-sh.webp",
+        "onion.webp",
+        "onions.webp",
+        "orpep-sh.webp",
+        "orpep.webp",
+        "pea-sh.webp",
+        "pea.webp",
+        "peach.webp",
+        "pear.webp",
+        "plum.webp",
+        "pod-sh.webp",
+        "pod.webp",
+        "potato.webp",
+        "pumpkin.webp",
+        "radish-sh.webp",
+        "radish.webp",
+        "redp2-sh.webp",
+        "redp2.webp",
+        "squash-sh.webp",
+        "squash.webp",
+        "stall.webp",
+        "straw.webp",
+        "tomato-sh.webp",
+        "tomato.webp",
+        "vine-sh.webp",
+        "vine.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "kale",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Monika Borys",
+      "ref": "photo-1702487993412-3328f996b765"
+    },
+    {
+      "what": "broccleaf, brocc, onion, aub, pod, pea, vine, squash, corn, courg, beet, cuke, lemon, tomato, radish, leaf, plum, lentil, eggs, marrow, potato, peach, straw, onions, mung, pear, pumpkin",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mockup Graphics",
+      "ref": "photo-1615485021022-dec8994adeba, photo-1615485291234-9d694218aeb3, photo-1587735243474-5426387356db, photo-1615484477201-9f4953340fab, photo-1587411768345-867e228218c8, photo-1587735243475-46f39636076a, photo-1587411768515-eeac0647deed, photo-1615485020845-601a6d2971a5, photo-1615485291262-eee9f6529056, photo-1583118208563-1654aa5caa31, photo-1587486912758-4367d2015d6c, photo-1587411768638-ec71f8e33b78, photo-1587049300929-3d2195b7e5f8, photo-1587049668380-64cc7ede130b, photo-1615486171756-90eed2c26961, photo-1587131766835-e5dfaf70ea20, photo-1587334274535-5f82e7e55dc0, photo-1615485500551-a968b29b07fa, photo-1587486913049-53fc88980cfc, photo-1615485499978-1279c3d6302f, photo-1587334274084-2def9f57bd27, photo-1615484477915-040a4c70c0cd, photo-1576561601677-ac33c580a70b, photo-1587049633312-d628ae50a8ae, photo-1615485500710-aa71300612aa, photo-1615484477778-ca3b77940c25, photo-1615485290885-c7273a06c79e"
+    },
+    {
+      "what": "orpep, redp2",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Irene Kredenets",
+      "ref": "photo-1563565375-f3fdfdbefa83"
+    },
+    {
+      "what": "carrot",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Armando Arauz",
+      "ref": "photo-1589927986089-35812388d1f4"
+    },
+    {
+      "what": "c-veg",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Peter Wendt",
+      "ref": "photo-1471193945509-9ad0617afabf"
+    },
+    {
+      "what": "c-beans",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ivan Dostál",
+      "ref": "photo-1599249478506-ae175f801b1e"
+    },
+    {
+      "what": "c-fruit",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Eric Prouzet",
+      "ref": "photo-1568584711611-4dfa4cd196f1"
+    },
+    {
+      "what": "c-leaf",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Bailey Heedick",
+      "ref": "photo-1549736624-81a2ca809ad7"
+    },
+    {
+      "what": "c-eggs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Monika Grabkowska",
+      "ref": "photo-1701252776710-d81bfd7a5806"
+    },
+    {
+      "what": "stall",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Shelley Pauls",
+      "ref": "photo-1591586116988-62fe65164f8d"
+    }
+  ]
+}

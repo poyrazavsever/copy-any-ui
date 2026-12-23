@@ -1,0 +1,17 @@
+{
+  "name": "waitlist",
+  "title": "Waitlist section",
+  "about": "A waitlist page before dawn, with a slow ribbon of light and your place in line after you join.",
+  "kind": "sections",
+  "component": "WaitlistSection",
+  "reference": "https://www.pinterest.com/pin/1101130177690842055/",
+  "dependencies": [],
+  "files": [
+    "index.tsx",
+    "ribbon.ts",
+    "waitlist.module.css",
+    "waitlist.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

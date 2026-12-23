@@ -1,0 +1,17 @@
+{
+  "name": "giant-saas",
+  "title": "Giant SaaS: Hero section",
+  "about": "A team software hero with the word SYNC in page-wide black letters and a tilted tablet showing the app dashboard in front of them.",
+  "kind": "heroes",
+  "component": "GiantSaasHero",
+  "reference": "https://www.pinterest.com/pin/1041176007736204637/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "giant-saas.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

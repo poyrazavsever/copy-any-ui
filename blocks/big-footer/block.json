@@ -1,0 +1,17 @@
+{
+  "name": "big-footer",
+  "title": "Loud footer: Footer section",
+  "about": "A loud footer for a hot sauce brand: a page-wide name, moving flames and a cat that ducks when your pointer comes close.",
+  "kind": "sections",
+  "component": "BigFooterSection",
+  "reference": "https://www.pinterest.com/pin/92253492363225232/",
+  "dependencies": [],
+  "files": [
+    "big-footer.module.css",
+    "blaze.tsx",
+    "cat.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

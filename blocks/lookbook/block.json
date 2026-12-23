@@ -1,0 +1,58 @@
+{
+  "name": "lookbook",
+  "title": "Lookbook stack: Lookbook section",
+  "about": "Fashion photos as five stacked strips. Point at one and it opens while the others close up.",
+  "kind": "sections",
+  "component": "LookbookSection",
+  "reference": "https://www.pinterest.com/pin/1150458667345664227/",
+  "dependencies": [],
+  "files": [
+    "look-stack.tsx",
+    "lookbook.module.css",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "lookbook",
+      "files": [
+        "boots.webp",
+        "coat.webp",
+        "heel.webp",
+        "leather.webp",
+        "linen.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "linen",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Pew Nguyen"
+    },
+    {
+      "what": "heel",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Chidy Young"
+    },
+    {
+      "what": "coat",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Connie de Vries"
+    },
+    {
+      "what": "boots",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Noah Smith"
+    },
+    {
+      "what": "leather",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Derick McKinney"
+    }
+  ]
+}

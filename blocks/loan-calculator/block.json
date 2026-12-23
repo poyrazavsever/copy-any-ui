@@ -1,0 +1,21 @@
+{
+  "name": "loan-calculator",
+  "title": "Loan calculator: Calculator section",
+  "about": "A mortgage calculator with price, deposit and years, and a chart that splits each payment into loan and interest.",
+  "kind": "sections",
+  "component": "LoanCalculatorSection",
+  "reference": "https://www.pinterest.com/pin/868913321882480012/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "amortisation.tsx",
+    "calculator.tsx",
+    "loan-calculator.module.css",
+    "mark.tsx",
+    "odometer.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

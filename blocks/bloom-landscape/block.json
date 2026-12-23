@@ -1,0 +1,24 @@
+{
+  "name": "bloom-landscape",
+  "title": "Bloom landscape: Hero section",
+  "about": "A wellness hero over a sunlit alpine meadow, with a soft serif headline and three small feature tiles.",
+  "kind": "heroes",
+  "component": "BloomLandscapeHero",
+  "reference": "https://www.pinterest.com/pin/1107322627157538830/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bloom.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "hero photo",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1434725039720-aaad6dd32dfe"
+    }
+  ]
+}

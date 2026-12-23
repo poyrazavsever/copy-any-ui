@@ -1,0 +1,16 @@
+{
+  "name": "stats",
+  "title": "Number blocks: Stats section",
+  "about": "Big numbers in colour blocks that fit together like a puzzle, with digits that roll into place like an odometer.",
+  "kind": "sections",
+  "component": "StatsSection",
+  "reference": "https://www.pinterest.com/pin/509540145354507767/",
+  "dependencies": [],
+  "files": [
+    "mosaic.tsx",
+    "index.tsx",
+    "stats.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

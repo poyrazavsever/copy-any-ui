@@ -13,44 +13,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
-    name: Lint, types, tests, build
-    runs-on: ubuntu-latest
+  test:
+    name: Test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm build
-
-  designs:
-    name: Designs on the showcase app
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm turbo run build --filter drapeui
-      - run: pnpm --filter @drapeui/showcase sync-recipes --check
-      # The runner image ships a Microsoft apt source that can answer 403, which makes
-      # `apt-get update` (run by --with-deps) fail. Playwright needs nothing from it.
-      - name: Drop the Microsoft apt source
-        run: sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources
-      - run: pnpm --filter @drapeui/showcase exec playwright install --with-deps chromium
-      - run: pnpm --filter @drapeui/showcase try-designs
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: design-screenshots
-          path: apps/showcase/screenshots/
-          if-no-files-found: ignore
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+        if: runner.os == 'Linux'
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - name: Run it through the npm launcher
+        run: |
+          cargo build --locked
+          node npm/pack.mjs target/debug
+          node npm/dist/bin/copy-any-ui.js --version
+        shell: bash

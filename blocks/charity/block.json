@@ -1,0 +1,81 @@
+{
+  "name": "charity",
+  "title": "Nonprofit landing page",
+  "about": "A well-repair charity page with what each gift pays for, a well that fills as you give and a way to report a dry one.",
+  "kind": "pages",
+  "component": "CharityPage",
+  "reference": "https://www.pinterest.com/pin/633107660162618606/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "charity.module.css",
+    "give.tsx",
+    "header.tsx",
+    "history.tsx",
+    "opening.tsx",
+    "index.tsx",
+    "report.tsx",
+    "villages.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "charity",
+      "files": [
+        "bucket.webp",
+        "gear.webp",
+        "handpump.webp",
+        "pulley.webp",
+        "pump.webp",
+        "tools.webp",
+        "winch-wide.webp",
+        "winch.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "pump",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1604981338911-b7e37bcd3899"
+    },
+    {
+      "what": "winch, winch-wide",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1638863444828-de11f874886c"
+    },
+    {
+      "what": "tools",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Matt Artz",
+      "ref": "photo-1503789146722-cf137a3c0fea"
+    },
+    {
+      "what": "gear",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1583723708994-a4a9d2173b54"
+    },
+    {
+      "what": "pulley",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1631475606351-7091f30c42b8"
+    },
+    {
+      "what": "bucket",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1732191943171-55e663434f5c"
+    },
+    {
+      "what": "handpump",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1643790451164-42f1d8272941"
+    }
+  ]
+}

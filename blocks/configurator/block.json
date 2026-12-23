@@ -1,0 +1,40 @@
+{
+  "name": "configurator",
+  "title": "Colour picker: Configurator section",
+  "about": "A cap you can recolour, patch and letter, with the dyes on a curved wire of beads.",
+  "kind": "sections",
+  "component": "ConfiguratorSection",
+  "reference": "https://www.pinterest.com/pin/588071663857332326/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cap-studio.tsx",
+    "configurator.module.css",
+    "dye.ts",
+    "index.tsx",
+    "patch.tsx",
+    "stitch.ts",
+    "wire.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "configurator",
+      "files": [
+        "corduroy.webp",
+        "linen.webp",
+        "suede.webp",
+        "twill.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "cap in four cloths (twill, linen, corduroy, suede)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "personalgraphic.com",
+      "ref": "photo-1691256676359-20e5c6d4bc92"
+    }
+  ]
+}

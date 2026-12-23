@@ -1,0 +1,74 @@
+{
+  "name": "spa",
+  "title": "Yoga and spa landing page",
+  "about": "A yoga and sound bath studio page in sand and rust, with a breathing guide, a class timetable and prices.",
+  "kind": "pages",
+  "component": "SpaPage",
+  "reference": "https://www.pinterest.com/pin/1114359501574668936/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "breath.tsx",
+    "data.ts",
+    "day.tsx",
+    "nav.tsx",
+    "index.tsx",
+    "practice.tsx",
+    "prices.tsx",
+    "spa.module.css",
+    "use-anchors.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "spa",
+      "files": [
+        "blocks.webp",
+        "bowl.webp",
+        "incense.webp",
+        "linen.webp",
+        "sound.webp",
+        "studio.webp",
+        "wall.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "wall, bowl",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1639390167093-9c62311fe84d"
+    },
+    {
+      "what": "blocks",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1646239646963-b0b9be56d6b5"
+    },
+    {
+      "what": "sound",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1619968747226-67769140323a"
+    },
+    {
+      "what": "studio",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1797675767988-93289d815339"
+    },
+    {
+      "what": "linen",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1757382603782-839864de55d7"
+    },
+    {
+      "what": "incense",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1617954095840-0427f79be4cf"
+    }
+  ]
+}

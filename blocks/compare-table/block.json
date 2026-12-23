@@ -1,0 +1,16 @@
+{
+  "name": "compare-table",
+  "title": "Plan table: Pricing section",
+  "about": "A plan comparison table in soft colours. The column under the pointer lights up all the way down.",
+  "kind": "sections",
+  "component": "CompareTableSection",
+  "reference": "https://www.pinterest.com/pin/841891724128763925/",
+  "dependencies": [],
+  "files": [
+    "compare.module.css",
+    "compare.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

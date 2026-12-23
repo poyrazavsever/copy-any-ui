@@ -1,0 +1,33 @@
+{
+  "name": "chat-reviews",
+  "title": "Chat reviews: Testimonials section",
+  "about": "Reviews as a chat. Ask one of the questions, typing dots appear, and then an owner's answer pops in.",
+  "kind": "sections",
+  "component": "ChatReviewsSection",
+  "reference": "https://www.pinterest.com/pin/440086194863174932/",
+  "dependencies": [],
+  "files": [
+    "chat-reviews.module.css",
+    "index.tsx",
+    "talk.ts",
+    "thread.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "big-quote",
+      "files": [
+        "person-1.jpg",
+        "person-2.jpg",
+        "person-3.jpg",
+        "person-4.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "four portraits, shared with big-quote",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "profile-letters",
+  "title": "Profile letters: Hero section",
+  "about": "A beauty hero with a profile portrait standing in front of a pale, page-wide word.",
+  "kind": "heroes",
+  "component": "ProfileLettersHero",
+  "reference": "https://www.pinterest.com/pin/926052742136039550/",
+  "dependencies": [],
+  "files": [
+    "index.tsx",
+    "profile.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "profile-letters",
+      "files": [
+        "profile.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "side profile portrait",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    }
+  ]
+}

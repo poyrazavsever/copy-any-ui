@@ -1,0 +1,65 @@
+{
+  "name": "furniture",
+  "title": "Furniture store landing page",
+  "about": "An armchair maker's page in sage green, with chairs that drop in behind the brand name and change fabric.",
+  "kind": "pages",
+  "component": "FurniturePage",
+  "reference": "https://www.pinterest.com/pin/1134625699910276466/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "chair.tsx",
+    "data.ts",
+    "evening.tsx",
+    "furniture.module.css",
+    "glyphs.ts",
+    "hero.tsx",
+    "index.tsx",
+    "rooms.tsx",
+    "shop.tsx",
+    "soft-word.tsx",
+    "visit.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "furniture",
+      "files": [
+        "armchairs.webp",
+        "banner.webp",
+        "block-mask.webp",
+        "block-shadow.webp",
+        "block.webp",
+        "chairs.webp",
+        "drum-mask.webp",
+        "drum-shadow.webp",
+        "drum.webp",
+        "evening.webp",
+        "loaf-mask.webp",
+        "loaf-shadow.webp",
+        "loaf.webp",
+        "pebble-mask.webp",
+        "pebble-shadow.webp",
+        "pebble.webp",
+        "pod-mask.webp",
+        "pod-shadow.webp",
+        "pod.webp",
+        "ring-mask.webp",
+        "ring-shadow.webp",
+        "ring.webp",
+        "sofas.webp",
+        "tub-mask.webp",
+        "tub-shadow.webp",
+        "tub.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "all chairs and rooms",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

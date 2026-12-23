@@ -1,0 +1,19 @@
+{
+  "name": "awards",
+  "title": "Swinging badge: Awards section",
+  "about": "Awards shown on a badge hanging from a lanyard. Pick a year and the badge swings and changes.",
+  "kind": "sections",
+  "component": "AwardsSection",
+  "reference": "https://www.pinterest.com/pin/673710425527219219/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "awards.module.css",
+    "awards.tsx",
+    "index.tsx",
+    "use-lanyard.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

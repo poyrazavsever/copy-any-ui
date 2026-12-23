@@ -1,0 +1,18 @@
+{
+  "name": "single-plan",
+  "title": "One plan: One-time price section",
+  "about": "Two licences on dark cards in an orange folder. Switch between solo and team and the cards trade places.",
+  "kind": "sections",
+  "component": "SinglePlanSection",
+  "reference": "https://www.pinterest.com/pin/700169073351378864/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "folder.tsx",
+    "index.tsx",
+    "single-plan.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

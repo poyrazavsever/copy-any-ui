@@ -1,0 +1,16 @@
+{
+  "name": "faq",
+  "title": "Ember FAQ: FAQ section",
+  "about": "Questions on dark rows with an ember glow that spreads along the one you open.",
+  "kind": "sections",
+  "component": "FaqSection",
+  "reference": "https://www.pinterest.com/pin/380483868543057240/",
+  "dependencies": [],
+  "files": [
+    "ember-rows.tsx",
+    "faq.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

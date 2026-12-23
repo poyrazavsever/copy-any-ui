@@ -1,0 +1,77 @@
+{
+  "name": "product-carousel",
+  "title": "Focus carousel: Products section",
+  "about": "Ceramics in a carousel where the centre piece is sharp and the rest fall out of focus.",
+  "kind": "sections",
+  "component": "ProductCarouselSection",
+  "reference": "https://www.pinterest.com/pin/889038782672612456/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "carousel.tsx",
+    "data.ts",
+    "index.tsx",
+    "product-carousel.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "product-carousel",
+      "files": [
+        "blush.webp",
+        "dot.webp",
+        "dune.webp",
+        "milk.webp",
+        "moss.webp",
+        "ochre.webp",
+        "stack.webp",
+        "stem.webp",
+        "tide.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "moss, dune",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mark Huang"
+    },
+    {
+      "what": "stem",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "ORIENTO"
+    },
+    {
+      "what": "dot",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Pascal Bullan"
+    },
+    {
+      "what": "ochre",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Allec Gomes"
+    },
+    {
+      "what": "blush",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Clayton Robbins"
+    },
+    {
+      "what": "stack",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Peaky Frames"
+    },
+    {
+      "what": "tide, milk",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Md Ishak Rahman"
+    }
+  ]
+}

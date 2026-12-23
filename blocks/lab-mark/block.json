@@ -1,0 +1,30 @@
+{
+  "name": "lab-mark",
+  "title": "Lab mark: Hero section",
+  "about": "A fashion label hero in cool grey, with a lowercase wordmark, a figure in black and vertical type.",
+  "kind": "heroes",
+  "component": "LabMarkHero",
+  "reference": "https://www.pinterest.com/pin/788904059745946076/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "lab-mark.module.css",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "lab-mark",
+      "files": [
+        "figure.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "hero figure (figure.jpg)",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    }
+  ]
+}

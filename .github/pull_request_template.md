@@ -4,6 +4,5 @@
 
 ## How you checked it
 
-- [ ] `pnpm check`, `pnpm typecheck` and `pnpm test` pass
+- [ ] `cargo fmt --check`, `cargo clippy --all-targets` and `cargo test` pass
 - [ ] For a visual change: a before/after screenshot below
-- [ ] A changeset, if a published package changed (`pnpm changeset`)

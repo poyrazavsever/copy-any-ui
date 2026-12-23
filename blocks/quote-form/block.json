@@ -1,0 +1,19 @@
+{
+  "name": "quote-form",
+  "title": "Step by step: Quote form section",
+  "about": "A painter's quote form in steps. Paint rises in the side panel with each step, and the estimate counts as you answer.",
+  "kind": "sections",
+  "component": "QuoteFormSection",
+  "reference": "https://www.pinterest.com/pin/836473330836229008/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "index.tsx",
+    "paint.tsx",
+    "quote-form.module.css",
+    "quote-form.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

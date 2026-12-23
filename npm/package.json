@@ -1,0 +1,39 @@
+{
+  "name": "copy-any-ui",
+  "version": "0.0.0",
+  "description": "Copy any design into your app. Apply a DESIGN.md to shadcn/ui, Tailwind, daisyUI, MUI, Mantine, Bootstrap and more in one command.",
+  "keywords": [
+    "design",
+    "design-md",
+    "theme",
+    "ui",
+    "landing-page",
+    "shadcn",
+    "tailwindcss",
+    "daisyui",
+    "mui",
+    "mantine",
+    "bootstrap",
+    "cli"
+  ],
+  "homepage": "https://github.com/poyrazavsever/copy-any-ui#readme",
+  "bugs": "https://github.com/poyrazavsever/copy-any-ui/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/poyrazavsever/copy-any-ui.git",
+    "directory": "npm"
+  },
+  "license": "MIT",
+  "author": "Poyraz Avsever",
+  "type": "commonjs",
+  "bin": {
+    "copy-any-ui": "bin/copy-any-ui.js"
+  },
+  "files": [
+    "bin",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

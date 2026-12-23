@@ -1,0 +1,69 @@
+{
+  "name": "logistics",
+  "title": "Shipping and logistics landing page",
+  "about": "A shipping line's page with a crane that stacks your order and prices it, and a ship that sails its route as you scroll.",
+  "kind": "pages",
+  "component": "LogisticsPage",
+  "reference": "https://www.pinterest.com/pin/904731012659304512/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "crane.tsx",
+    "data.ts",
+    "fairlead.tsx",
+    "logistics.module.css",
+    "map-data.ts",
+    "index.tsx",
+    "voyage.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "logistics",
+      "files": [
+        "cranes.webp",
+        "hero.webp",
+        "horizon.webp",
+        "sea.webp",
+        "wake.webp",
+        "yard.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "hero, horizon, sea",
+      "source": "Wikimedia Commons",
+      "licence": "CC0",
+      "author": "Arizonaman1",
+      "ref": "File:CMA CGM Seine au port du Havre.jpg"
+    },
+    {
+      "what": "yard",
+      "source": "Wikimedia Commons",
+      "licence": "Public domain",
+      "author": "Canuckle",
+      "ref": "File:Roberts Bank Superport aerial view 2014.jpg"
+    },
+    {
+      "what": "wake",
+      "source": "Wikimedia Commons",
+      "licence": "Public domain",
+      "author": "NOAA",
+      "ref": "File:Container ships President Truman (IMO 8616283) and President Kennedy (IMO 8616295) at San Francisco.jpg"
+    },
+    {
+      "what": "cranes",
+      "source": "Wikimedia Commons",
+      "licence": "CC0",
+      "author": "Tvabutzku1234",
+      "ref": "File:Ship Empire.jpg"
+    },
+    {
+      "what": "coastlines on the route map",
+      "source": "Natural Earth",
+      "licence": "Public domain",
+      "ref": "1:50m land"
+    }
+  ]
+}

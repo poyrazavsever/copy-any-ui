@@ -1,13 +1,15 @@
-node_modules/
-dist/
-.turbo/
-coverage/
-*.log
+/target
+/npm/dist
+/copy-any-ui-*.tgz
+
+# Backups the program makes when it is tried here
+.copy-any-ui/
+
+# Environment and editors
 .env
 .env.*
-!.env.example
+node_modules/
 .DS_Store
 Thumbs.db
-.vscode/*
-!.vscode/extensions.json
 .idea/
+.vscode/

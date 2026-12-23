@@ -1,13 +1,13 @@
 {
-  "name": "drapeui",
-  "description": "drapeui: apply a DESIGN.md to your app, from your coding agent.",
+  "name": "copy-any-ui",
+  "description": "copy-any-ui: apply a DESIGN.md to your app, from your coding agent.",
   "owner": {
     "name": "Poyraz Avsever",
     "url": "https://github.com/poyrazavsever"
   },
   "plugins": [
     {
-      "name": "drapeui",
+      "name": "copy-any-ui",
       "source": "./",
       "description": "Restyle an app from a DESIGN.md: colours, motion and fonts, for shadcn/ui, Tailwind, daisyUI, MUI, Mantine, Bootstrap and more."
     }

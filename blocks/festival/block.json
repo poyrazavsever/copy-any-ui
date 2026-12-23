@@ -1,0 +1,40 @@
+{
+  "name": "festival",
+  "title": "Music festival landing page",
+  "about": "A forest festival page. Tap the sun to set it, and the line-up, the tickets and the colours turn to night.",
+  "kind": "pages",
+  "component": "FestivalPage",
+  "reference": "https://www.pinterest.com/pin/1020628334322976330/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bill.tsx",
+    "data.ts",
+    "festival.module.css",
+    "festival.tsx",
+    "index.tsx",
+    "tickets.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "festival",
+      "files": [
+        "phones-day.webp",
+        "phones-night.webp",
+        "speaker-day.webp",
+        "speaker-night.webp",
+        "tent-day.webp",
+        "tent-night.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "speaker, headphones and tent, day and night",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

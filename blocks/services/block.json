@@ -1,0 +1,23 @@
+{
+  "name": "services",
+  "title": "Opening services: Services section",
+  "about": "A numbered list of services where one row is always open, showing its photo and details.",
+  "kind": "sections",
+  "component": "ServicesSection",
+  "reference": "https://www.pinterest.com/pin/1124422231994288173/",
+  "dependencies": [],
+  "files": [
+    "index.tsx",
+    "service-list.tsx",
+    "services.module.css"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "four service photos",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1618221195710-dd6b41faaea6, photo-1600585152220-90363fe7e115, photo-1502005229762-cf1b2da7c5d6, photo-1600585154340-be6161a56a0c"
+    }
+  ]
+}

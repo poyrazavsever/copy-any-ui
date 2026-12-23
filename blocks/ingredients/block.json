@@ -1,0 +1,60 @@
+{
+  "name": "ingredients",
+  "title": "Flavour switch: Flavours section",
+  "about": "A smoothie with fruit floating round it. Switch the flavour and the drink, the fruit and the page change colour.",
+  "kind": "sections",
+  "component": "IngredientsSection",
+  "reference": "https://www.pinterest.com/pin/1082693566764248421/",
+  "dependencies": [],
+  "files": [
+    "flavour-switch.tsx",
+    "ingredients.module.css",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "ingredients",
+      "files": [
+        "cherry-1.webp",
+        "cherry-2.webp",
+        "cup-cherry.webp",
+        "cup-kiwi.webp",
+        "cup-mango.webp",
+        "kiwi-1.webp",
+        "kiwi-2.webp",
+        "mango-1.webp",
+        "mango-2.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "three cups (kiwi is a recolour)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Doug Bagg",
+      "ref": "photo-1575159249868-df58bf5e09ec, photo-1575159240102-4331f59433ac"
+    },
+    {
+      "what": "cherries",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Bermix Studio",
+      "ref": "photo-1675584357946-005bfd9442cf, photo-1675584362304-1db534ecb5ce"
+    },
+    {
+      "what": "mangoes",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mockup Graphics",
+      "ref": "photo-1587486936739-78df7470c7e0, photo-1587131808575-655697d61a4e"
+    },
+    {
+      "what": "kiwis",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Stacy",
+      "ref": "photo-1662303645991-185042acc773"
+    }
+  ]
+}

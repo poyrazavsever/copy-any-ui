@@ -1,0 +1,37 @@
+{
+  "name": "law",
+  "title": "Law firm landing page",
+  "about": "A law firm page in navy with an engraved statue of Justice, papers that sort themselves into folders and a clear list of fees.",
+  "kind": "pages",
+  "component": "LawPage",
+  "reference": "https://www.pinterest.com/pin/985232856006223893/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "fees.tsx",
+    "first-hour.tsx",
+    "header.tsx",
+    "hero.tsx",
+    "law.module.css",
+    "letter.tsx",
+    "index.tsx",
+    "sorter.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "law",
+      "files": [
+        "statue.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "statue of Justice, engraved",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1721352794721-9a2f91f8dcbd"
+    }
+  ]
+}

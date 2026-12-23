@@ -1,0 +1,17 @@
+{
+  "name": "glow-star",
+  "title": "Glow star: Hero section",
+  "about": "A crypto and fintech hero in near-black and gold, with a glowing star and two small price cards.",
+  "kind": "heroes",
+  "component": "GlowStarHero",
+  "reference": "https://www.pinterest.com/pin/463378249180878768/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "glow-star.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

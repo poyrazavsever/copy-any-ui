@@ -1,0 +1,91 @@
+{
+  "name": "coffee",
+  "title": "Coffee shop landing page",
+  "about": "A coffee bar page with chunky type and loose beans, a drinks list, a table request and a stamp card.",
+  "kind": "pages",
+  "component": "CoffeePage",
+  "reference": "https://www.pinterest.com/pin/1099722802797889250/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "beans.tsx",
+    "bobbin.tsx",
+    "coffee.module.css",
+    "data.ts",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "coffee",
+      "files": [
+        "bar.webp",
+        "beans.webp",
+        "butter.webp",
+        "counter.webp",
+        "cup.webp",
+        "latte.webp",
+        "sugar.webp",
+        "tray.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "cup",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Andrew Valdivia",
+      "ref": "photo-1549652127-2e5e59e86a7a"
+    },
+    {
+      "what": "beans",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mockup Graphics",
+      "ref": "photo-1587049016823-69ef9d68bd44"
+    },
+    {
+      "what": "latte",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Lex Sirikiat",
+      "ref": "photo-1506188044630-210826194885"
+    },
+    {
+      "what": "bar",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Jay lee",
+      "ref": "photo-1767973198381-ad489dc8f351"
+    },
+    {
+      "what": "counter",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Allen Boguslavsky",
+      "ref": "photo-1796315550320-bf55e227b732"
+    },
+    {
+      "what": "sugar croissant (sugar)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ксения Лапшина",
+      "ref": "photo-1661750646636-d9a565c6c55c"
+    },
+    {
+      "what": "butter croissant (butter)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Anto Meneghini",
+      "ref": "photo-1633998908137-d50f3d02e498"
+    },
+    {
+      "what": "tray",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Olga Petnyunene",
+      "ref": "photo-1712262583546-8caaeb0e4761"
+    }
+  ]
+}

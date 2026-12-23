@@ -1,0 +1,39 @@
+{
+  "name": "devtool",
+  "title": "Software maker landing page",
+  "about": "A page for a small software maker in pixel type on dark navy, with 3D cubes that build the word you type.",
+  "kind": "pages",
+  "component": "DevtoolPage",
+  "reference": "https://www.pinterest.com/pin/817333032421390137/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "build.tsx",
+    "devtool.module.css",
+    "glyphs.ts",
+    "hiss.tsx",
+    "metaballs.tsx",
+    "nav.tsx",
+    "index.tsx",
+    "pixel-text.tsx",
+    "scene.ts",
+    "shelf.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "devtool",
+      "files": [
+        "cassettes.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "cassettes, relabelled",
+      "source": "rawpixel",
+      "licence": "CC0",
+      "ref": "rawpixel 5907587"
+    }
+  ]
+}

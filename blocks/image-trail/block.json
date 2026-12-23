@@ -1,0 +1,74 @@
+{
+  "name": "image-trail",
+  "title": "Falling portfolio: Portfolio section",
+  "about": "Project cards standing on a wheel. Turn it and each one clicks into place with its title.",
+  "kind": "sections",
+  "component": "ImageTrailSection",
+  "reference": "https://www.pinterest.com/pin/677088125275224567/",
+  "dependencies": [],
+  "files": [
+    "dial.tsx",
+    "image-trail.module.css",
+    "index.tsx",
+    "projects.ts",
+    "word-drum.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "image-trail",
+      "files": [
+        "archway.webp",
+        "balcony.webp",
+        "hollow.webp",
+        "lantern.webp",
+        "nocturne.webp",
+        "pressing.webp",
+        "recline.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "lantern",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Phil Desforges"
+    },
+    {
+      "what": "balcony",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Juan Carlos Becerra"
+    },
+    {
+      "what": "recline",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ed Parker"
+    },
+    {
+      "what": "archway",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "준영 박"
+    },
+    {
+      "what": "nocturne",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "HARSHIT PR"
+    },
+    {
+      "what": "pressing",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Andras Vas"
+    },
+    {
+      "what": "hollow",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Jocelyn Morales"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions and ideas
-    url: https://github.com/poyrazavsever/drapeui/discussions
+    url: https://github.com/poyrazavsever/copy-any-ui/discussions
     about: Ask a question or share an idea in Discussions.
   - name: Security problem
-    url: https://github.com/poyrazavsever/drapeui/security/advisories/new
+    url: https://github.com/poyrazavsever/copy-any-ui/security/advisories/new
     about: Report vulnerabilities privately, not in a public issue.

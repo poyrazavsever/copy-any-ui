@@ -1,0 +1,119 @@
+{
+  "name": "horizontal-gallery",
+  "title": "Museum strip: Gallery section",
+  "about": "Public-domain paintings from The Met in one long row, with the painter's years changing under the centred one.",
+  "kind": "sections",
+  "component": "HorizontalGallerySection",
+  "reference": "https://www.pinterest.com/pin/1060245937244442262/",
+  "dependencies": [],
+  "files": [
+    "horizontal-gallery.module.css",
+    "index.tsx",
+    "painting-strip.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "horizontal-gallery",
+      "files": [
+        "bronzino.webp",
+        "degas.webp",
+        "goya.webp",
+        "hals.webp",
+        "holbein.webp",
+        "ingres.webp",
+        "manet.webp",
+        "rembrandt.webp",
+        "sargent.webp",
+        "van-dyck.webp",
+        "vermeer.webp",
+        "vigee-le-brun.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "bronzino: Portrait of a Young Man",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Bronzino",
+      "ref": "Met object 435802"
+    },
+    {
+      "what": "holbein: Hermann von Wedigh III",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Hans Holbein the Younger",
+      "ref": "Met object 436658"
+    },
+    {
+      "what": "hals: Merrymakers at Shrovetide",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Frans Hals",
+      "ref": "Met object 436622"
+    },
+    {
+      "what": "van-dyck: Queen Henrietta Maria",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Anthony van Dyck",
+      "ref": "Met object 438112"
+    },
+    {
+      "what": "rembrandt: Self-Portrait",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Rembrandt van Rijn",
+      "ref": "Met object 437397"
+    },
+    {
+      "what": "vermeer: Young Woman with a Water Pitcher",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Johannes Vermeer",
+      "ref": "Met object 437881"
+    },
+    {
+      "what": "goya: Manuel Osorio Manrique de Zuñiga",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Francisco de Goya",
+      "ref": "Met object 436545"
+    },
+    {
+      "what": "vigee-le-brun: Comtesse de la Châtre",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Elisabeth Louise Vigée Le Brun",
+      "ref": "Met object 437900"
+    },
+    {
+      "what": "ingres: Princesse de Broglie",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Jean Auguste Dominique Ingres",
+      "ref": "Met object 459106"
+    },
+    {
+      "what": "manet: Young Lady in 1866",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Edouard Manet",
+      "ref": "Met object 436964"
+    },
+    {
+      "what": "degas: The Dance Class",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Edgar Degas",
+      "ref": "Met object 438817"
+    },
+    {
+      "what": "sargent: Madame X",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "John Singer Sargent",
+      "ref": "Met object 12127"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "product-detail",
+  "title": "Product detail: Shop section",
+  "about": "A product page for one bottle: turn it to read the label, choose a scent and size, and add it to the bag.",
+  "kind": "sections",
+  "component": "ProductDetailSection",
+  "reference": "https://www.pinterest.com/pin/884746289440046899/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bottle.tsx",
+    "data.ts",
+    "index.tsx",
+    "product-detail.module.css",
+    "product.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "product-detail",
+      "files": [
+        "fig.webp",
+        "iris.webp",
+        "neroli.webp",
+        "pump.webp",
+        "salt.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "bottle in four colours and its pump",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Camille Brodard"
+    }
+  ]
+}

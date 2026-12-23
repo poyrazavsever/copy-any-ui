@@ -1,0 +1,134 @@
+{
+  "name": "restaurant",
+  "title": "Restaurant landing page",
+  "about": "A burger restaurant page in dark red with a page-wide title, the grill menu and a lunch deal.",
+  "kind": "pages",
+  "component": "RestaurantPage",
+  "reference": "https://www.pinterest.com/pin/1070941986413686598/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "burger.tsx",
+    "data.ts",
+    "lowboy.tsx",
+    "index.tsx",
+    "restaurant.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "restaurant",
+      "files": [
+        "bacon.webp",
+        "bag.webp",
+        "basket.webp",
+        "bun.webp",
+        "buns.webp",
+        "chocolate.webp",
+        "fries.webp",
+        "heel.webp",
+        "house.webp",
+        "lemonade.webp",
+        "loaded.webp",
+        "onion.webp",
+        "patty.webp",
+        "salted.webp",
+        "strawberry.webp",
+        "tomato.webp",
+        "triple.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "hero burger layers (bun, heel, patty, onion, tomato)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1625813506062-0aeb1d7a094b"
+    },
+    {
+      "what": "house",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "amirali mirhashemian",
+      "ref": "photo-1568901346375-23c9450c58cd"
+    },
+    {
+      "what": "bacon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Carlos Davila Cepeda",
+      "ref": "photo-1595531172949-30922c28a240"
+    },
+    {
+      "what": "triple",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "amirali mirhashemian",
+      "ref": "photo-1572802419224-296b0aeee0d9"
+    },
+    {
+      "what": "basket",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "ABHISHEK HAJARE",
+      "ref": "photo-1676566399758-51b0d3927d48"
+    },
+    {
+      "what": "loaded",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Jonathan Borba",
+      "ref": "photo-1700835880456-2e5519fa54d6"
+    },
+    {
+      "what": "salted",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Michael Navarro",
+      "ref": "photo-1792409446389-9010a01a9379"
+    },
+    {
+      "what": "lemonade",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Hogir saeed",
+      "ref": "photo-1676159434854-2f7f860a18cd"
+    },
+    {
+      "what": "strawberry",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "ikhsan baihaqi",
+      "ref": "photo-1611928237590-087afc90c6fd"
+    },
+    {
+      "what": "chocolate",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Clarissa Carbungco",
+      "ref": "photo-1577805947697-89e18249d767"
+    },
+    {
+      "what": "buns",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Saile Ilyas",
+      "ref": "photo-1588861472194-6883d8b5e552"
+    },
+    {
+      "what": "bag",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "With Mahdy",
+      "ref": "photo-1695245503558-5cdb37f49092"
+    },
+    {
+      "what": "fries",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mockup Graphics",
+      "ref": "photo-1615485290836-4ebcebf44aaf"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "name": "course",
+  "title": "Online course landing page",
+  "about": "An evening school page for drawing, lettering, photo and print, with six courses you can try in small exercises before you buy.",
+  "kind": "pages",
+  "component": "CoursePage",
+  "reference": "https://www.pinterest.com/pin/4599653065623296320/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "course.module.css",
+    "data.ts",
+    "lessons.tsx",
+    "marks.tsx",
+    "index.tsx",
+    "school.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "course",
+      "files": [
+        "brush.webp",
+        "cameras.webp",
+        "colour.webp",
+        "crop.webp",
+        "drawing.webp",
+        "hero.webp",
+        "letters.webp",
+        "lino.webp",
+        "pad.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "hero",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1605007623898-004a09c1142a"
+    },
+    {
+      "what": "drawing",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1785142876895-6485ed682f61"
+    },
+    {
+      "what": "letters",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1515795552677-45e64de6dbca"
+    },
+    {
+      "what": "cameras",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1618634304352-d22a42f7265b"
+    },
+    {
+      "what": "crop",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1633099158471-c8979101cffa"
+    },
+    {
+      "what": "colour",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1582812495630-f4ff7a8ad55c"
+    },
+    {
+      "what": "lino",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1587925420649-89760ff7baab"
+    },
+    {
+      "what": "brush",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1688846413539-ad1e4a67f392"
+    },
+    {
+      "what": "pad",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1776762249715-525ae7025e0a"
+    }
+  ]
+}

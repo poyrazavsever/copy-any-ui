@@ -1,0 +1,100 @@
+{
+  "name": "travel",
+  "title": "Small-group travel landing page",
+  "about": "A small-group travel page with trips to filter, and a van you drag along one day's road.",
+  "kind": "pages",
+  "component": "TravelPage",
+  "reference": "https://www.pinterest.com/pin/232709505743605625/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "day.tsx",
+    "hero.tsx",
+    "journeys.tsx",
+    "index.tsx",
+    "plan-context.tsx",
+    "plan.tsx",
+    "travel.module.css",
+    "trips.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "travel",
+      "files": [
+        "barn.webp",
+        "cabins.webp",
+        "cliffs.webp",
+        "fells.webp",
+        "head.webp",
+        "lake.webp",
+        "red.webp",
+        "skye.webp",
+        "tarn.webp",
+        "wadi.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "skye",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1451337516015-6b6e9a44a8a3"
+    },
+    {
+      "what": "fells",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1581180810571-ffea85f10809"
+    },
+    {
+      "what": "cliffs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1772080393375-9697f573e206"
+    },
+    {
+      "what": "head",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1719456490989-acd23c816cf8"
+    },
+    {
+      "what": "red",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1574681366672-266160df263c"
+    },
+    {
+      "what": "wadi",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1568323993228-2e26982287a0"
+    },
+    {
+      "what": "cabins",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1779279307459-d6df7aecc388"
+    },
+    {
+      "what": "barn",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1792698315148-163a6955af30"
+    },
+    {
+      "what": "tarn",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1536522615366-2e2899b59348"
+    },
+    {
+      "what": "lake",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1513969003778-41135bb6713d"
+    }
+  ]
+}

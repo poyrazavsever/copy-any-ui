@@ -1,0 +1,38 @@
+{
+  "name": "studio-strip",
+  "title": "Studio strip: Hero section",
+  "about": "An architecture studio hero: a very large grotesk title on warm white, with a strip of project photos rising along the bottom.",
+  "kind": "heroes",
+  "component": "StudioStripHero",
+  "reference": "https://www.pinterest.com/pin/395261304820508005/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "index.tsx",
+    "studio-strip.module.css"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "timber house, open living room, dark timber house",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "R ARCHITECTURE",
+      "ref": "photo-1600047509807-ba8f99d2cdde, photo-1600607687939-ce8a6c25118c, photo-1600585154340-be6161a56a0c"
+    },
+    {
+      "what": "warm living room",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Spacejoy",
+      "ref": "photo-1618221195710-dd6b41faaea6"
+    },
+    {
+      "what": "white house with pool, yellow armchair",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1613490493576-7fde63acd811, photo-1586023492125-27b2c045efd7"
+    }
+  ]
+}

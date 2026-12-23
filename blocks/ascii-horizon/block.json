@@ -1,0 +1,18 @@
+{
+  "name": "ascii-horizon",
+  "title": "ASCII horizon: Hero section",
+  "about": "An AI platform hero with a pastel sky of shifting ASCII characters above the dark curve of a planet, and four product figures.",
+  "kind": "heroes",
+  "component": "AsciiHorizonHero",
+  "reference": "https://www.pinterest.com/pin/1144688430322379122/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "ascii-field.tsx",
+    "ascii.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

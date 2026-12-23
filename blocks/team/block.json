@@ -1,0 +1,33 @@
+{
+  "name": "team",
+  "title": "Shape team: Team section",
+  "about": "Team portraits in bold pink shapes that turn and change form as you point at each person.",
+  "kind": "sections",
+  "component": "TeamSection",
+  "reference": "https://www.pinterest.com/pin/633811347580057792/",
+  "dependencies": [],
+  "files": [
+    "members.tsx",
+    "index.tsx",
+    "shapes.ts",
+    "team.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "team",
+      "files": [
+        "person-1.webp",
+        "person-2.webp",
+        "person-3.webp",
+        "person-4.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "four portraits",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    }
+  ]
+}

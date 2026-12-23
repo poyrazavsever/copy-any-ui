@@ -1,0 +1,18 @@
+{
+  "name": "card-stack",
+  "title": "Stacking cards: Services section",
+  "about": "Large service cards that slide over each other as you scroll, each resting a moment before the next.",
+  "kind": "sections",
+  "component": "CardStackSection",
+  "reference": "https://www.pinterest.com/pin/1107181889666217535/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "card-stack.module.css",
+    "index.tsx",
+    "stack.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

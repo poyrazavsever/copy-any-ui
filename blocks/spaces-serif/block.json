@@ -1,0 +1,25 @@
+{
+  "name": "spaces-serif",
+  "title": "Spaces serif: Hero section",
+  "about": "A property hero with a tall serif headline running behind a modern house.",
+  "kind": "heroes",
+  "component": "SpacesSerifHero",
+  "reference": "https://www.pinterest.com/pin/821625525816334595/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "index.tsx",
+    "spaces-serif.module.css"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "house photo",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "R ARCHITECTURE",
+      "ref": "photo-1600047509807-ba8f99d2cdde"
+    }
+  ]
+}

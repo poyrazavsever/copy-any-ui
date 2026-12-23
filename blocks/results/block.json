@@ -1,0 +1,17 @@
+{
+  "name": "results",
+  "title": "Glowing bars: Results section",
+  "about": "Four glowing blue bars with the results of a project, which regrow when you switch client.",
+  "kind": "sections",
+  "component": "ResultsSection",
+  "reference": "https://www.pinterest.com/pin/1109011477026663526/",
+  "dependencies": [],
+  "files": [
+    "liquid.ts",
+    "index.tsx",
+    "pour.tsx",
+    "results.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,17 @@
+{
+  "name": "creative-word",
+  "title": "Creative word: Hero section",
+  "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
+  "kind": "heroes",
+  "component": "CreativeWordHero",
+  "reference": "https://www.pinterest.com/pin/677228862757201159/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "hero.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

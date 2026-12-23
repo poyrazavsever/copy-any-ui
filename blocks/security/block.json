@@ -1,0 +1,17 @@
+{
+  "name": "security",
+  "title": "Guarded cube: Security section",
+  "about": "A security section with a guarded glass cube that turns bots away and lets people through.",
+  "kind": "sections",
+  "component": "SecuritySection",
+  "reference": "https://www.pinterest.com/pin/737183032790531550/",
+  "dependencies": [],
+  "files": [
+    "guard.tsx",
+    "index.tsx",
+    "scene.ts",
+    "security.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

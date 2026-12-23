@@ -1,0 +1,75 @@
+{
+  "name": "location",
+  "title": "Dot map: Locations section",
+  "about": "Places on a dotted map of Europe. Choose one and the map moves to it and opens its card.",
+  "kind": "sections",
+  "component": "LocationSection",
+  "reference": "https://www.pinterest.com/pin/764697211772876923/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dots.ts",
+    "location.module.css",
+    "index.tsx",
+    "regions.ts",
+    "trail-map.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "location",
+      "files": [
+        "alps.jpg",
+        "cappadocia.jpg",
+        "carpathians.jpg",
+        "douro.jpg",
+        "fjords.jpg",
+        "highlands.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "alps",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Daniel J. Schwarz"
+    },
+    {
+      "what": "fjords",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Seth Kane"
+    },
+    {
+      "what": "highlands",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Salim"
+    },
+    {
+      "what": "douro",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Maksym Kaharlytskyi"
+    },
+    {
+      "what": "carpathians",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "David Iordan"
+    },
+    {
+      "what": "cappadocia",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Doga Dogan"
+    },
+    {
+      "what": "map of Europe in dots",
+      "source": "Natural Earth",
+      "licence": "Public domain",
+      "ref": "1:110m land"
+    }
+  ]
+}

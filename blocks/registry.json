@@ -1,0 +1,782 @@
+[
+  {
+    "name": "barber",
+    "title": "Barbershop landing page",
+    "about": "A barbershop page with a price list, a booking calendar and a turning pole. Booking a chair stamps a paper ticket.",
+    "kind": "pages"
+  },
+  {
+    "name": "bakery",
+    "title": "Bakery landing page",
+    "about": "A bakery page in deep red with croissants you can bite, and pastries that fly into a box of six to collect.",
+    "kind": "pages"
+  },
+  {
+    "name": "florist",
+    "title": "Flower shop landing page",
+    "about": "A flower shop page where you pick stems one by one, watch the jar fill up and have the bunch tied in kraft paper.",
+    "kind": "pages"
+  },
+  {
+    "name": "coffee",
+    "title": "Coffee shop landing page",
+    "about": "A coffee bar page with chunky type and loose beans, a drinks list, a table request and a stamp card.",
+    "kind": "pages"
+  },
+  {
+    "name": "restaurant",
+    "title": "Restaurant landing page",
+    "about": "A burger restaurant page in dark red with a page-wide title, the grill menu and a lunch deal.",
+    "kind": "pages"
+  },
+  {
+    "name": "grocer",
+    "title": "Grocery store landing page",
+    "about": "A grocery page with shelves to walk through, a crate you fill for Thursday pickup and a weekly farm box in sizes you can compare.",
+    "kind": "pages"
+  },
+  {
+    "name": "tailor",
+    "title": "Bespoke tailoring landing page",
+    "about": "A bespoke tailor's page where lapel, buttons, pockets, lining and cloth redraw the jacket in front of you.",
+    "kind": "pages"
+  },
+  {
+    "name": "garage",
+    "title": "Car repair landing page",
+    "about": "A tyre and car repair page in black and acid yellow, with a wheel that rolls as you scroll and prices for each wheel size.",
+    "kind": "pages"
+  },
+  {
+    "name": "plumber",
+    "title": "Plumbing and heating landing page",
+    "about": "A plumber's page with a copper pipe that is laid as you scroll. Turn the last valve and the booking form opens.",
+    "kind": "pages"
+  },
+  {
+    "name": "cleaning",
+    "title": "Home cleaning landing page",
+    "about": "A home cleaning page with a price calculator and before and after sliders. A cloth wipes the dust off the first photo, or follows your pointer.",
+    "kind": "pages"
+  },
+  {
+    "name": "dentist",
+    "title": "Dental clinic landing page",
+    "about": "A dental clinic page in pale blue with an implant shown in parts, treatments and prices, a family plan and booking.",
+    "kind": "pages"
+  },
+  {
+    "name": "vet",
+    "title": "Animal clinic landing page",
+    "about": "An animal clinic page with separate waiting rooms for dogs and cats, prices for common visits and questions to ask.",
+    "kind": "pages"
+  },
+  {
+    "name": "gym",
+    "title": "Strength training landing page",
+    "about": "A barbell gym page in black and grey. Choosing classes loads plates onto the bar and adds up the monthly price.",
+    "kind": "pages"
+  },
+  {
+    "name": "spa",
+    "title": "Yoga and spa landing page",
+    "about": "A yoga and sound bath studio page in sand and rust, with a breathing guide, a class timetable and prices.",
+    "kind": "pages"
+  },
+  {
+    "name": "hotel",
+    "title": "Boutique hotel landing page",
+    "about": "A lakeside hotel page in olive and cream, with rooms to leaf through and a calendar that adds up your nights.",
+    "kind": "pages"
+  },
+  {
+    "name": "realestate",
+    "title": "Real estate landing page",
+    "about": "An estate agent's page for houses seen after sunset. Move the evening along and the sky and windows change.",
+    "kind": "pages"
+  },
+  {
+    "name": "architect",
+    "title": "Architecture studio landing page",
+    "about": "An architecture studio page in stone and rust, with a sample wall whose light follows the hour you choose.",
+    "kind": "pages"
+  },
+  {
+    "name": "travel",
+    "title": "Small-group travel landing page",
+    "about": "A small-group travel page with trips to filter, and a van you drag along one day's road.",
+    "kind": "pages"
+  },
+  {
+    "name": "fintech",
+    "title": "Fintech landing page",
+    "about": "A bank card page in cobalt and amber, where the card breaks into squares as you scroll and some of them fly to the till when you pay.",
+    "kind": "pages"
+  },
+  {
+    "name": "saas",
+    "title": "SaaS landing page",
+    "about": "A page for club membership software with a live sign-up demo, a price by member count and hand-drawn scenes.",
+    "kind": "pages"
+  },
+  {
+    "name": "devtool",
+    "title": "Software maker landing page",
+    "about": "A page for a small software maker in pixel type on dark navy, with 3D cubes that build the word you type.",
+    "kind": "pages"
+  },
+  {
+    "name": "ai",
+    "title": "AI product landing page",
+    "about": "A page for an AI day assistant in amber on near-black. Loose notes sort themselves into a day you can use.",
+    "kind": "pages"
+  },
+  {
+    "name": "logistics",
+    "title": "Shipping and logistics landing page",
+    "about": "A shipping line's page with a crane that stacks your order and prices it, and a ship that sails its route as you scroll.",
+    "kind": "pages"
+  },
+  {
+    "name": "fashion",
+    "title": "Fashion landing page",
+    "about": "An outerwear shop page where the temperature you choose changes the jacket, the snow and the light.",
+    "kind": "pages"
+  },
+  {
+    "name": "furniture",
+    "title": "Furniture store landing page",
+    "about": "An armchair maker's page in sage green, with chairs that drop in behind the brand name and change fabric.",
+    "kind": "pages"
+  },
+  {
+    "name": "skincare",
+    "title": "Skincare landing page",
+    "about": "A skincare page with a cream surface you can smear, a jar that opens as you scroll and a three-step routine to build.",
+    "kind": "pages"
+  },
+  {
+    "name": "festival",
+    "title": "Music festival landing page",
+    "about": "A forest festival page. Tap the sun to set it, and the line-up, the tickets and the colours turn to night.",
+    "kind": "pages"
+  },
+  {
+    "name": "course",
+    "title": "Online course landing page",
+    "about": "An evening school page for drawing, lettering, photo and print, with six courses you can try in small exercises before you buy.",
+    "kind": "pages"
+  },
+  {
+    "name": "charity",
+    "title": "Nonprofit landing page",
+    "about": "A well-repair charity page with what each gift pays for, a well that fills as you give and a way to report a dry one.",
+    "kind": "pages"
+  },
+  {
+    "name": "law",
+    "title": "Law firm landing page",
+    "about": "A law firm page in navy with an engraved statue of Justice, papers that sort themselves into folders and a clear list of fees.",
+    "kind": "pages"
+  },
+  {
+    "name": "creative-word",
+    "title": "Creative word: Hero section",
+    "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
+    "kind": "heroes"
+  },
+  {
+    "name": "studio-strip",
+    "title": "Studio strip: Hero section",
+    "about": "An architecture studio hero: a very large grotesk title on warm white, with a strip of project photos rising along the bottom.",
+    "kind": "heroes"
+  },
+  {
+    "name": "giant-word",
+    "title": "Giant word: Hero section",
+    "about": "A black timber cabin standing in front of the giant word UMBRA, with two marker dots on the building and a card of project facts.",
+    "kind": "heroes"
+  },
+  {
+    "name": "landscape-app",
+    "title": "Landscape app: Hero section",
+    "about": "A finance app hero: a phone and its cards floating over dark green hills, with a centred headline and one button.",
+    "kind": "heroes"
+  },
+  {
+    "name": "spaced-ring",
+    "title": "Spaced ring: Hero section",
+    "about": "A deep blue hero with a glowing ring and a brand name spaced across the full width, for a VPN or a tech product.",
+    "kind": "heroes"
+  },
+  {
+    "name": "orbit-portrait",
+    "title": "Orbit portrait: Hero section",
+    "about": "A brand studio hero with a black and white portrait in the middle and five service labels that sway along a ring around it.",
+    "kind": "heroes"
+  },
+  {
+    "name": "word-window",
+    "title": "Word window: Hero section",
+    "about": "A quiet hero where the letter O of the word Grove is a tall window that opens onto a photo of a waterfall in a green gorge.",
+    "kind": "heroes"
+  },
+  {
+    "name": "serif-cards",
+    "title": "Serif cards: Hero section",
+    "about": "A SaaS hero with a serif headline, a portrait and small product cards joined by thin lines.",
+    "kind": "heroes"
+  },
+  {
+    "name": "keycap",
+    "title": "Keycap: Hero section",
+    "about": "A B2B hero built around one glossy orange key. Click it, or hold Ctrl on your keyboard, and it goes down.",
+    "kind": "heroes"
+  },
+  {
+    "name": "bloom-landscape",
+    "title": "Bloom landscape: Hero section",
+    "about": "A wellness hero over a sunlit alpine meadow, with a soft serif headline and three small feature tiles.",
+    "kind": "heroes"
+  },
+  {
+    "name": "brush-script",
+    "title": "Brush script: Hero section",
+    "about": "An agency hero in heavy orange capitals on black, with white brush lettering written across it.",
+    "kind": "heroes"
+  },
+  {
+    "name": "sunset-heroes",
+    "title": "Sunset heroes: Hero section",
+    "about": "A brand studio hero: figures against a red sunset, a full-width condensed title and pen marks drawn around single words.",
+    "kind": "heroes"
+  },
+  {
+    "name": "profile-letters",
+    "title": "Profile letters: Hero section",
+    "about": "A beauty hero with a profile portrait standing in front of a pale, page-wide word.",
+    "kind": "heroes"
+  },
+  {
+    "name": "lab-mark",
+    "title": "Lab mark: Hero section",
+    "about": "A fashion label hero in cool grey, with a lowercase wordmark, a figure in black and vertical type.",
+    "kind": "heroes"
+  },
+  {
+    "name": "portrait-card",
+    "title": "Portrait card: Hero section",
+    "about": "A freelancer hero on one card: a portrait that breaks out of the frame, a two-tone headline and three short numbers.",
+    "kind": "heroes"
+  },
+  {
+    "name": "curved-gallery",
+    "title": "Curved gallery: Hero section",
+    "about": "An architecture hero with project photos drifting along a curve under a small, quiet title.",
+    "kind": "heroes"
+  },
+  {
+    "name": "spaces-serif",
+    "title": "Spaces serif: Hero section",
+    "about": "A property hero with a tall serif headline running behind a modern house.",
+    "kind": "heroes"
+  },
+  {
+    "name": "ascii-horizon",
+    "title": "ASCII horizon: Hero section",
+    "about": "An AI platform hero with a pastel sky of shifting ASCII characters above the dark curve of a planet, and four product figures.",
+    "kind": "heroes"
+  },
+  {
+    "name": "glow-star",
+    "title": "Glow star: Hero section",
+    "about": "A crypto and fintech hero in near-black and gold, with a glowing star and two small price cards.",
+    "kind": "heroes"
+  },
+  {
+    "name": "giant-saas",
+    "title": "Giant SaaS: Hero section",
+    "about": "A team software hero with the word SYNC in page-wide black letters and a tilted tablet showing the app dashboard in front of them.",
+    "kind": "heroes"
+  },
+  {
+    "name": "mega-menu",
+    "title": "Mega menu: Navigation section",
+    "about": "A furniture shop mega menu with photo tiles and short lists. The panel slides between topics, and goes three levels deep on a phone.",
+    "kind": "sections"
+  },
+  {
+    "name": "logo-wall",
+    "title": "Logo wall: Social proof section",
+    "about": "Client logos as round discs that fall in, bump into each other and settle. You can push them around.",
+    "kind": "sections"
+  },
+  {
+    "name": "bento",
+    "title": "Bento grid: Features section",
+    "about": "Four feature tiles around a round turbine badge: drifting chips, a needle gauge, a line that draws itself and a price figure that counts up.",
+    "kind": "sections"
+  },
+  {
+    "name": "feature-tabs",
+    "title": "Feature tabs: Features section",
+    "about": "A horizontal accordion of photos. Opening a column widens the view onto a scene instead of stretching the picture.",
+    "kind": "sections"
+  },
+  {
+    "name": "steps",
+    "title": "Curved steps: How it works section",
+    "about": "Three steps along one curved line that draws itself when it comes into view. Click a step to move the line to that stop.",
+    "kind": "sections"
+  },
+  {
+    "name": "stats",
+    "title": "Number blocks: Stats section",
+    "about": "Big numbers in colour blocks that fit together like a puzzle, with digits that roll into place like an odometer.",
+    "kind": "sections"
+  },
+  {
+    "name": "pricing",
+    "title": "Glass pricing: Pricing section",
+    "about": "Three plans on dark glass that bends the word behind it, with a monthly and yearly switch that rolls the prices.",
+    "kind": "sections"
+  },
+  {
+    "name": "compare-table",
+    "title": "Plan table: Pricing section",
+    "about": "A plan comparison table in soft colours. The column under the pointer lights up all the way down.",
+    "kind": "sections"
+  },
+  {
+    "name": "reviews-wall",
+    "title": "Sticky reviews: Testimonials section",
+    "about": "Customer reviews as sticky notes thrown onto a pile. Drag one away or deal the next.",
+    "kind": "sections"
+  },
+  {
+    "name": "big-quote",
+    "title": "Speaker quote: Testimonials section",
+    "about": "One long customer quote with a portrait beside it, and small faces to switch between speakers.",
+    "kind": "sections"
+  },
+  {
+    "name": "faq",
+    "title": "Ember FAQ: FAQ section",
+    "about": "Questions on dark rows with an ember glow that spreads along the one you open.",
+    "kind": "sections"
+  },
+  {
+    "name": "cta",
+    "title": "Spotlight CTA: Call to action section",
+    "about": "A closing call to action on a dark stage, lit by a single spotlight that swings in and settles on the words.",
+    "kind": "sections"
+  },
+  {
+    "name": "newsletter",
+    "title": "Dispatch signup: Newsletter section",
+    "about": "A newsletter signup with a dog who follows the pointer, and a paper plane that flies off when you subscribe.",
+    "kind": "sections"
+  },
+  {
+    "name": "footer",
+    "title": "Meadow footer: Footer section",
+    "about": "A footer where the brand name grows out of a green meadow under a drifting sky.",
+    "kind": "sections"
+  },
+  {
+    "name": "contact",
+    "title": "Phone contact: Contact section",
+    "about": "A contact form beside a red telephone handset hanging on a springy cord you can pull.",
+    "kind": "sections"
+  },
+  {
+    "name": "team",
+    "title": "Shape team: Team section",
+    "about": "Team portraits in bold pink shapes that turn and change form as you point at each person.",
+    "kind": "sections"
+  },
+  {
+    "name": "manifesto",
+    "title": "Lit manifesto: About section",
+    "about": "A short statement that lights up word by word as you scroll, with small photos set in the line like words.",
+    "kind": "sections"
+  },
+  {
+    "name": "timeline",
+    "title": "Year dial: Timeline section",
+    "about": "A company history on a large dial. Turn it past the fixed needle and the big year rolls over while the story changes with it.",
+    "kind": "sections"
+  },
+  {
+    "name": "services",
+    "title": "Opening services: Services section",
+    "about": "A numbered list of services where one row is always open, showing its photo and details.",
+    "kind": "sections"
+  },
+  {
+    "name": "work-index",
+    "title": "Work index: Portfolio section",
+    "about": "A list of project names in heavy capitals. The one you point at turns black and its photo follows the cursor.",
+    "kind": "sections"
+  },
+  {
+    "name": "case-study",
+    "title": "Case cards: Case studies section",
+    "about": "Case studies as tall photo cards with the results on them. Click a card to flip it and read the story, or use the arrows to move along.",
+    "kind": "sections"
+  },
+  {
+    "name": "journal",
+    "title": "Journal grid: Blog section",
+    "about": "A magazine-style blog grid with one lead story, filters by type and photos that move a little on hover.",
+    "kind": "sections"
+  },
+  {
+    "name": "shop-grid",
+    "title": "Chair shop: Shop section",
+    "about": "A small chair shop with filters. Adding a chair throws a copy of it into the bag.",
+    "kind": "sections"
+  },
+  {
+    "name": "product-detail",
+    "title": "Product detail: Shop section",
+    "about": "A product page for one bottle: turn it to read the label, choose a scent and size, and add it to the bag.",
+    "kind": "sections"
+  },
+  {
+    "name": "gallery",
+    "title": "Floating gallery: Gallery section",
+    "about": "Travel photos floating at different depths around a title. Click one and it flies up to full size.",
+    "kind": "sections"
+  },
+  {
+    "name": "video",
+    "title": "Film orbit: Video section",
+    "about": "Short films on a spiral of bent frames that winds out of a point of light. Drag to spin it, and click a frame to play.",
+    "kind": "sections"
+  },
+  {
+    "name": "integrations",
+    "title": "App shelf: Integrations section",
+    "about": "App icons lined up on shelves that fade into the dark, with a search that brings the right one forward.",
+    "kind": "sections"
+  },
+  {
+    "name": "before-after",
+    "title": "Versus: Comparison section",
+    "about": "A versus section that sets two products against each other as an orange and a blue sphere, fact by fact.",
+    "kind": "sections"
+  },
+  {
+    "name": "location",
+    "title": "Dot map: Locations section",
+    "about": "Places on a dotted map of Europe. Choose one and the map moves to it and opens its card.",
+    "kind": "sections"
+  },
+  {
+    "name": "schedule",
+    "title": "Day schedule: Schedule section",
+    "about": "A three-day conference programme on mint green, with day tabs and talks that open in place.",
+    "kind": "sections"
+  },
+  {
+    "name": "menu",
+    "title": "Turning menu: Menu section",
+    "about": "A restaurant menu as a wheel of plates. Turn it and the dish, its name and its price change.",
+    "kind": "sections"
+  },
+  {
+    "name": "booking",
+    "title": "Stay picker: Booking section",
+    "about": "A stay picker: choose dates on a calendar and the price of each room rolls to the new total.",
+    "kind": "sections"
+  },
+  {
+    "name": "app-download",
+    "title": "App rise: App download section",
+    "about": "A tide app shown on a tilted phone whose cards rise off the glass, with store buttons and a QR drawing.",
+    "kind": "sections"
+  },
+  {
+    "name": "careers",
+    "title": "Open roles: Careers section",
+    "about": "Open roles in a plain, filterable list on a sheet of folded card that catches the light.",
+    "kind": "sections"
+  },
+  {
+    "name": "awards",
+    "title": "Swinging badge: Awards section",
+    "about": "Awards shown on a badge hanging from a lanyard. Pick a year and the badge swings and changes.",
+    "kind": "sections"
+  },
+  {
+    "name": "security",
+    "title": "Guarded cube: Security section",
+    "about": "A security section with a guarded glass cube that turns bots away and lets people through.",
+    "kind": "sections"
+  },
+  {
+    "name": "changelog",
+    "title": "Step roadmap: Roadmap section",
+    "about": "A product roadmap as a staircase of four dark metal steps. The step you choose glows red hot, and the heat walks over to it.",
+    "kind": "sections"
+  },
+  {
+    "name": "developer",
+    "title": "Tilted editor: Developers section",
+    "about": "A tilted code editor for an API, with a printed shipping label sliding out as the result of the call.",
+    "kind": "sections"
+  },
+  {
+    "name": "globe",
+    "title": "Dotted globe: Global reach section",
+    "about": "A dotted globe you can drag, with routes that arc between six ports. Pick a city and it turns there and shows its label.",
+    "kind": "sections"
+  },
+  {
+    "name": "ai-prompt",
+    "title": "Prompt box: AI section",
+    "about": "A prompt box with a soft moving glow. Click a ready-made question and it types itself in, then send it to get an answer.",
+    "kind": "sections"
+  },
+  {
+    "name": "full-menu",
+    "title": "Full-screen menu: Menu section",
+    "about": "A full-screen menu in heavy capitals, where a small photo opens inside the line you point at.",
+    "kind": "sections"
+  },
+  {
+    "name": "big-footer",
+    "title": "Loud footer: Footer section",
+    "about": "A loud footer for a hot sauce brand: a page-wide name, moving flames and a cat that ducks when your pointer comes close.",
+    "kind": "sections"
+  },
+  {
+    "name": "search-overlay",
+    "title": "Search palette: Search section",
+    "about": "A search palette over a quiet dashboard, with results grouped and highlighted as you type, all from the keyboard.",
+    "kind": "sections"
+  },
+  {
+    "name": "not-found",
+    "title": "Lost page: 404 section",
+    "about": "A 404 page made of giant numbers that fill the screen and shift around as you move.",
+    "kind": "sections"
+  },
+  {
+    "name": "dock-nav",
+    "title": "Glass dock: Navigation section",
+    "about": "A navigation dock in milky glass with two-tone icons, a sliding highlight and a plus button that opens.",
+    "kind": "sections"
+  },
+  {
+    "name": "sticky-story",
+    "title": "Bookshelf: Collection section",
+    "about": "A shelf of cloth-bound books. Pick one and it slides out to show its cover while its neighbours lean into the gap.",
+    "kind": "sections"
+  },
+  {
+    "name": "exploded",
+    "title": "Exploded view: Product parts section",
+    "about": "A lantern that comes apart into seven labelled pieces as you scroll, drawn in thin lines.",
+    "kind": "sections"
+  },
+  {
+    "name": "dashboard-peek",
+    "title": "Tilted dashboard: Product tour section",
+    "about": "A water-quality dashboard laid out on a tilted plane, with cards that lift as you reach them.",
+    "kind": "sections"
+  },
+  {
+    "name": "workflow",
+    "title": "Live workflow: Automation section",
+    "about": "An automation shown as connected boxes. Run it and the active path lights up step by step.",
+    "kind": "sections"
+  },
+  {
+    "name": "card-stack",
+    "title": "Stacking cards: Services section",
+    "about": "Large service cards that slide over each other as you scroll, each resting a moment before the next.",
+    "kind": "sections"
+  },
+  {
+    "name": "speed-chart",
+    "title": "Metric tiles: Analytics section",
+    "about": "Fitness numbers in bright tiles: bars, a gauge and a pulse line that redraw for the week or the month.",
+    "kind": "sections"
+  },
+  {
+    "name": "chat-reviews",
+    "title": "Chat reviews: Testimonials section",
+    "about": "Reviews as a chat. Ask one of the questions, typing dots appear, and then an owner's answer pops in.",
+    "kind": "sections"
+  },
+  {
+    "name": "press",
+    "title": "Front page: Press section",
+    "about": "Press coverage as folded newspapers thrown onto a pile, one front page for each mention.",
+    "kind": "sections"
+  },
+  {
+    "name": "community",
+    "title": "Community orbit: Community section",
+    "about": "Members, pets and a cactus circling a join form. Add your name and your initial drops into the ring.",
+    "kind": "sections"
+  },
+  {
+    "name": "results",
+    "title": "Glowing bars: Results section",
+    "about": "Four glowing blue bars with the results of a project, which regrow when you switch client.",
+    "kind": "sections"
+  },
+  {
+    "name": "impact",
+    "title": "Impact board: Impact section",
+    "about": "Impact numbers and nature photos on a split-flap board. Pick forest, river or soil and it turns over tile by tile.",
+    "kind": "sections"
+  },
+  {
+    "name": "price-slider",
+    "title": "Receipt pricing: Usage pricing section",
+    "about": "Usage pricing on a paper receipt. Move the slider and the total rolls while the lines are recalculated.",
+    "kind": "sections"
+  },
+  {
+    "name": "single-plan",
+    "title": "One plan: One-time price section",
+    "about": "Two licences on dark cards in an orange folder. Switch between solo and team and the cards trade places.",
+    "kind": "sections"
+  },
+  {
+    "name": "loan-calculator",
+    "title": "Loan calculator: Calculator section",
+    "about": "A mortgage calculator with price, deposit and years, and a chart that splits each payment into loan and interest.",
+    "kind": "sections"
+  },
+  {
+    "name": "membership-card",
+    "title": "Foil card: Membership section",
+    "about": "A metal membership card that tilts and catches the light as you move. Click or drag it to turn it over.",
+    "kind": "sections"
+  },
+  {
+    "name": "about-split",
+    "title": "Editorial about: About section",
+    "about": "An about page in deep red on cream, with an editorial layout and rows of large type sliding against each other.",
+    "kind": "sections"
+  },
+  {
+    "name": "values",
+    "title": "Quiet values: Values section",
+    "about": "Six company values in green on pale yellow, each with a small plant that grows when you read it.",
+    "kind": "sections"
+  },
+  {
+    "name": "founder-letter",
+    "title": "Sealed letter: Founder note section",
+    "about": "A folded letter from the founder, held shut by a wax seal. Break the wax and it unfolds and signs itself.",
+    "kind": "sections"
+  },
+  {
+    "name": "culture",
+    "title": "Scrapbook: Culture section",
+    "about": "A wall of taped photos with yellow doodles. Pull one off to look at it, and the tape sticks again.",
+    "kind": "sections"
+  },
+  {
+    "name": "horizontal-gallery",
+    "title": "Museum strip: Gallery section",
+    "about": "Public-domain paintings from The Met in one long row, with the painter's years changing under the centred one.",
+    "kind": "sections"
+  },
+  {
+    "name": "project-stack",
+    "title": "Curved gallery: Portfolio section",
+    "about": "Posters on a curved wall that seems to go around you. Drag it to look along six years of work.",
+    "kind": "sections"
+  },
+  {
+    "name": "image-trail",
+    "title": "Falling portfolio: Portfolio section",
+    "about": "Project cards standing on a wheel. Turn it and each one clicks into place with its title.",
+    "kind": "sections"
+  },
+  {
+    "name": "lookbook",
+    "title": "Lookbook stack: Lookbook section",
+    "about": "Fashion photos as five stacked strips. Point at one and it opens while the others close up.",
+    "kind": "sections"
+  },
+  {
+    "name": "podcast",
+    "title": "Podcast shelf: Podcast section",
+    "about": "Four podcast shows with hand-drawn animal hosts who move while they talk, and a working player.",
+    "kind": "sections"
+  },
+  {
+    "name": "magazine",
+    "title": "Turning spread: Editorial section",
+    "about": "An open magazine with vertical headlines. Drag a corner and the page turns.",
+    "kind": "sections"
+  },
+  {
+    "name": "product-carousel",
+    "title": "Focus carousel: Products section",
+    "about": "Ceramics in a carousel where the centre piece is sharp and the rest fall out of focus.",
+    "kind": "sections"
+  },
+  {
+    "name": "hotspots",
+    "title": "Shop the room: Shop the look section",
+    "about": "A living room photo with points on the furniture. Choose one and the camera moves in and opens its price.",
+    "kind": "sections"
+  },
+  {
+    "name": "configurator",
+    "title": "Colour picker: Configurator section",
+    "about": "A cap you can recolour, patch and letter, with the dyes on a curved wire of beads.",
+    "kind": "sections"
+  },
+  {
+    "name": "ingredients",
+    "title": "Flavour switch: Flavours section",
+    "about": "A smoothie with fruit floating round it. Switch the flavour and the drink, the fruit and the page change colour.",
+    "kind": "sections"
+  },
+  {
+    "name": "gift-card",
+    "title": "Gift card section",
+    "about": "A gift card that shows the amount and note you choose, then slides into a red envelope and gets tied with a ribbon.",
+    "kind": "sections"
+  },
+  {
+    "name": "quote-form",
+    "title": "Step by step: Quote form section",
+    "about": "A painter's quote form in steps. Paint rises in the side panel with each step, and the estimate counts as you answer.",
+    "kind": "sections"
+  },
+  {
+    "name": "sign-in",
+    "title": "Dithered sign-in: Sign in section",
+    "about": "A sign-in page with a plain form on one side and a dithered black and white landscape on the other.",
+    "kind": "sections"
+  },
+  {
+    "name": "waitlist",
+    "title": "Waitlist section",
+    "about": "A waitlist page before dawn, with a slow ribbon of light and your place in line after you join.",
+    "kind": "sections"
+  },
+  {
+    "name": "countdown",
+    "title": "Tear-off countdown: Countdown section",
+    "about": "An event countdown on tear-off paper. Every second the top sheet peels away.",
+    "kind": "sections"
+  },
+  {
+    "name": "donate",
+    "title": "Donate panel: Donation section",
+    "about": "A donation panel over a two-tone forest photo. The more you give, the more line-drawn trees grow on the hill.",
+    "kind": "sections"
+  }
+]

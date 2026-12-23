@@ -1,0 +1,100 @@
+{
+  "name": "plumber",
+  "title": "Plumbing and heating landing page",
+  "about": "A plumber's page with a copper pipe that is laid as you scroll. Turn the last valve and the booking form opens.",
+  "kind": "pages",
+  "component": "PlumberPage",
+  "reference": "https://www.pinterest.com/pin/1132514637580406377/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.tsx",
+    "data.ts",
+    "jobs.tsx",
+    "nav.tsx",
+    "index.tsx",
+    "pipe.tsx",
+    "plumber.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "plumber",
+      "files": [
+        "bigpipe.webp",
+        "boiler.webp",
+        "cV.webp",
+        "cloth.webp",
+        "coupling.webp",
+        "cross.webp",
+        "drain.webp",
+        "eBR.webp",
+        "eTL.webp",
+        "eTR.webp",
+        "elbow.webp",
+        "gauge.webp",
+        "hand.webp",
+        "job-basin.webp",
+        "job-bath.webp",
+        "job-shower.webp",
+        "job-tap.webp",
+        "job-wall.webp",
+        "nut.webp",
+        "pH.webp",
+        "pV.webp",
+        "redH.webp",
+        "ring.webp",
+        "spanner.webp",
+        "tap.webp",
+        "thinpipe.webp",
+        "trap.webp",
+        "vH.webp",
+        "valve.webp",
+        "wrench.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "all tools, taps, pipes and fittings",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    },
+    {
+      "what": "job-bath",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ela De Pure",
+      "ref": "photo-1760749124145-8ceea3f541b5"
+    },
+    {
+      "what": "job-tap",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "micheile henderson",
+      "ref": "photo-1564518823660-8dc28fa58f21"
+    },
+    {
+      "what": "job-wall",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "LKHTK",
+      "ref": "photo-1697047925927-7a686c7de27e"
+    },
+    {
+      "what": "job-shower",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Clay Banks",
+      "ref": "photo-1769356814886-abdadde25ea7"
+    },
+    {
+      "what": "job-basin",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Clay Banks",
+      "ref": "photo-1771682390082-eb3f9821efd7"
+    }
+  ]
+}

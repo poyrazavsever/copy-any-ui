@@ -1,0 +1,97 @@
+{
+  "name": "gym",
+  "title": "Strength training landing page",
+  "about": "A barbell gym page in black and grey. Choosing classes loads plates onto the bar and adds up the monthly price.",
+  "kind": "pages",
+  "component": "GymPage",
+  "reference": "https://www.pinterest.com/pin/229542912255547998/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "barbell.tsx",
+    "classes.tsx",
+    "data.ts",
+    "first-form.tsx",
+    "gym.module.css",
+    "journal.tsx",
+    "loader.tsx",
+    "marquee.tsx",
+    "nav.tsx",
+    "index.tsx",
+    "plan.tsx",
+    "use-anchors.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "gym",
+      "files": [
+        "bar.webp",
+        "chain.webp",
+        "dumbbells.webp",
+        "kettlebell.webp",
+        "kettlebells.webp",
+        "morning.webp",
+        "plates.webp",
+        "rack.webp",
+        "ring.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "bar",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1681474188070-09dae89b0b0a"
+    },
+    {
+      "what": "rack",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1784798228092-659924b1a15b"
+    },
+    {
+      "what": "plates",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1580794888179-8e1cc4470978"
+    },
+    {
+      "what": "kettlebell",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1653647358769-c0465db60293"
+    },
+    {
+      "what": "ring",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1573858129038-6f98c3cb2ac7"
+    },
+    {
+      "what": "dumbbells",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1544033527-b192daee1f5b"
+    },
+    {
+      "what": "kettlebells",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1632077804406-188472f1a810"
+    },
+    {
+      "what": "morning",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1754839004013-0276d56bc0e7"
+    },
+    {
+      "what": "chain",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1628496864224-58a605abf208"
+    }
+  ]
+}
