@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img alt="Landing pages from copy-any-ui rising one over the other, each with the command that copies it: furniture, restaurant, spaced-ring, florist, dentist, law, coffee and vet" src="assets/demo/blocks.webp" width="880">
+  <img alt="Eight heroes from copy-any-ui opening one over the other, each with the command that copies it: furniture, restaurant, dentist, florist, law, coffee, festival and vet" src="assets/demo/blocks.webp" width="880">
 </p>
 
 Copy a whole landing page into your project, or dress the app you already have in a design you love. Two commands:
