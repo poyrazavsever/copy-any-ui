@@ -1,0 +1,938 @@
+/* Hollis & Marsh. Every colour and font comes from the custom properties set on .root. */
+.root {
+  --edge: clamp(20px, 5vw, 72px);
+  position: relative;
+  overflow-x: clip;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font: 400 18px / 1.55 var(--font-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+:global(html):has(.root) {
+  scroll-behavior: smooth;
+}
+.root :where(h1, h2, h3, p, ul, ol, li, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.root h2 {
+  font: 400 clamp(40px, 5vw, 72px) / 1.04 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.root :is(a, button, input, textarea):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.root button {
+  cursor: pointer;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- folder-tab header ---------- */
+.header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  height: 100px;
+  padding: 0 var(--edge);
+  border-bottom: 1px solid var(--rule);
+}
+.logoTab,
+.writeTab {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--page-accent-fg);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+:is(.logoTab, .writeTab, .folder)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--paper);
+  transform: perspective(90px) rotateX(7deg);
+  transform-origin: 50% 100%;
+}
+.logoTab {
+  gap: 12px;
+  height: 74px;
+  padding: 0 26px;
+  font: 700 25px / 1 var(--font-display);
+  letter-spacing: 0.04em;
+}
+.logoTab small {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.logoTab svg {
+  width: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.logoTab [data-fill] {
+  fill: currentColor;
+}
+.header nav {
+  display: flex;
+  gap: 34px;
+  margin: 0 auto;
+}
+.header nav a {
+  padding: 14px 0 18px;
+  color: var(--page-muted);
+  font-size: 17px;
+  transition: color 0.2s;
+}
+.header nav a:hover {
+  color: var(--page-accent);
+}
+.root .writeTab {
+  height: 54px;
+  padding: 0 28px;
+  color: var(--page-accent);
+  font: 600 16px / 1 var(--font-body);
+  letter-spacing: 0.12em;
+}
+.writeTab::before {
+  background: var(--tab);
+}
+.writeTab:hover::before {
+  background: color-mix(in srgb, var(--tab) 82%, var(--paper));
+}
+.menu {
+  display: none;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  height: max(720px, calc(100svh - 100px));
+  max-height: 940px;
+  border-bottom: 1px solid var(--rule);
+}
+.heroText {
+  position: relative;
+  z-index: 3;
+  width: min(48%, 660px);
+  margin-left: var(--edge);
+  padding-top: clamp(36px, 6.4svh, 72px);
+}
+.hero h1 {
+  font: 400 clamp(40px, 4.7vw, 72px) / 1.08 var(--font-display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.root .lede {
+  max-width: 31em;
+  margin-top: 24px;
+  color: var(--page-muted);
+  font-size: 19px;
+}
+.root .heroAct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 26px;
+  color: var(--page-muted);
+}
+.button {
+  display: inline-grid;
+  place-items: center;
+  height: 58px;
+  padding: 0 32px;
+  border-radius: 4px;
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+  font: 600 16px / 1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.button:hover {
+  background: var(--paper-shade);
+}
+.tray {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 30px;
+}
+.tray p {
+  max-width: 17em;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.35;
+}
+.tray p span {
+  display: block;
+  animation: say 0.5s ease both;
+}
+@keyframes say {
+  from {
+    opacity: 0;
+  }
+}
+.slips {
+  display: flex;
+  flex: none;
+}
+.slip {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  width: 82px;
+  height: 100px;
+  padding: 9px;
+  border: 0;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(var(--ink-rule) 0 1.5px, transparent 1.5px 9px) 9px 36px /
+    calc(100% - 18px) 52px no-repeat,
+    var(--paper);
+  color: var(--ink);
+  font: 600 14px / 1.2 var(--font-body);
+  text-align: left;
+  box-shadow: 0 8px 18px -6px var(--shade);
+  transform: rotate(-5deg);
+  touch-action: none;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 1.3, 0.4, 1),
+    opacity 0.3s;
+}
+.root .slip {
+  cursor: grab;
+}
+.slip:nth-child(2) {
+  margin-left: -6px;
+  transform: translateY(5px) rotate(3deg);
+}
+.slip:nth-child(3) {
+  margin-left: -4px;
+  transform: rotate(-2deg);
+}
+.slip:hover {
+  transform: translateY(-8px);
+}
+.root .slip:active {
+  cursor: grabbing;
+}
+.slip[data-gone] {
+  opacity: 0;
+  transition: none;
+}
+.slip[data-gone]:focus-visible {
+  opacity: 0.35;
+}
+.stand {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.giant {
+  position: absolute;
+  inset: auto var(--edge) 0;
+  display: flex;
+  justify-content: space-between;
+  color: var(--paper);
+  font: 700 min(24.6vw, 400px) / 0.68 var(--font-display);
+  letter-spacing: -0.012em;
+  transform: translate(-0.035em, 0.012em);
+}
+.statue {
+  position: absolute;
+  right: calc(var(--edge) + 20px);
+  bottom: 0;
+  height: 97%;
+  aspect-ratio: 1331 / 1560;
+}
+.statue img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.scales {
+  position: absolute;
+  top: 30%;
+  left: 92%;
+  width: 37%;
+  overflow: visible;
+  transform: translateX(-50%);
+  stroke-linejoin: round;
+}
+.rod,
+.cord {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 3;
+}
+.cord {
+  stroke-width: 1.4;
+  stroke-dasharray: 3.5 1.2;
+}
+.brass,
+.boss,
+.weight {
+  fill: var(--paper);
+  stroke: var(--page-bg);
+  stroke-width: 1.2;
+}
+.boss {
+  stroke-width: 3;
+}
+.dish,
+.rim {
+  fill: var(--page-bg);
+  stroke: var(--paper);
+  stroke-width: 1.8;
+}
+.hatch {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.6;
+}
+.score {
+  fill: none;
+  stroke: var(--page-bg);
+}
+.sheet {
+  fill: var(--paper);
+  stroke: var(--page-bg);
+}
+.sheetLines {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.load {
+  animation: land 0.35s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+
+/* ---------- the pile ---------- */
+.sorter {
+  height: 185vh;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 620px;
+  padding: clamp(36px, 7vh, 76px) var(--edge) 0;
+  overflow: clip;
+}
+.sorterHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 60px;
+}
+.sorterHead p {
+  max-width: 27em;
+  color: var(--page-muted);
+}
+.stage {
+  position: relative;
+  flex: 1;
+  margin-top: 28px;
+}
+.root .stage ul {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.sheetCard {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: clamp(104px, 12.5vw, 180px);
+  aspect-ratio: 0.76;
+  padding: 0.8em 0.85em;
+  background:
+    repeating-linear-gradient(var(--ink-rule) 0 1.5px, transparent 1.5px 12px) 0.85em 4em /
+    calc(100% - 1.7em) 52% no-repeat,
+    var(--paper);
+  color: var(--ink);
+  font: 600 clamp(13px, 1.25vw, 18px) / 1.15 var(--font-body);
+  box-shadow: 0 14px 26px -12px var(--shade);
+  will-change: transform;
+  /* Shown by the script once each sheet has its place in the pile. */
+  visibility: hidden;
+}
+.folder {
+  position: relative;
+}
+.folder::before {
+  z-index: 1;
+  inset: -46px 44% auto 0;
+  height: 60px;
+  background: color-mix(in srgb, var(--tab) 78%, var(--page-bg));
+}
+.front {
+  position: relative;
+  z-index: 3;
+  min-height: 252px;
+  padding: 24px 26px 28px;
+  border-radius: 0 12px 0 0;
+  background: var(--tab);
+  box-shadow: 0 -10px 22px -10px var(--shade);
+}
+.root .front h3 {
+  margin-bottom: 14px;
+  color: var(--paper);
+  font: 400 clamp(26px, 2.8vw, 40px) / 1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.root .front p {
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 17px;
+}
+
+/* ---------- the first hour ---------- */
+.hour {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(40px, 7vw, 110px);
+  padding: clamp(72px, 9vw, 130px) var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+}
+.hourSide {
+  position: sticky;
+  top: 60px;
+  align-self: start;
+}
+.clock {
+  display: block;
+  width: min(100%, 420px);
+  margin-top: 44px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.wedge {
+  fill: var(--tab);
+  stroke: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.wedge[data-on] {
+  opacity: 1;
+}
+.hand {
+  fill: var(--ink);
+  stroke: var(--paper);
+  transform-origin: 200px 200px;
+  transition: transform 0.8s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+.pin2 {
+  fill: var(--ink);
+}
+.root .hour li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  align-items: baseline;
+  padding: clamp(28px, 3.6vw, 48px) 0;
+  border-top: 1px solid var(--ink-rule);
+}
+.root .hour li:last-child {
+  border-bottom: 1px solid var(--ink-rule);
+}
+.minute {
+  font: 400 clamp(56px, 6.2vw, 90px) / 0.8 var(--font-display);
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+}
+.minute small {
+  margin-left: 6px;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.hour h3 {
+  font: 600 25px / 1.2 var(--font-display);
+}
+.root .hour li p {
+  max-width: 25em;
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+/* ---------- fees ---------- */
+.fees {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 0 clamp(40px, 6vw, 96px);
+  padding: clamp(80px, 10vw, 150px) var(--edge);
+}
+.root .feesHead p {
+  max-width: 22em;
+  margin-top: 22px;
+  color: var(--page-muted);
+}
+.fee {
+  display: grid;
+  grid-template-columns: 26px auto 1fr auto;
+  align-items: baseline;
+  column-gap: 16px;
+  padding: 17px 0;
+  cursor: pointer;
+}
+.fee input {
+  position: relative;
+  align-self: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  appearance: none;
+  border: 1.5px solid var(--page-muted);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.fee input::after {
+  content: "";
+  position: absolute;
+  inset: 2px 7px 6px;
+  border: solid var(--page-accent-fg);
+  border-width: 0 2.5px 2.5px 0;
+  opacity: 0;
+  transform: rotate(42deg) scale(0.4);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.fee input:checked {
+  border-color: var(--page-accent);
+  background: var(--page-accent);
+}
+.fee input:checked::after {
+  opacity: 1;
+  transform: rotate(42deg);
+}
+.feeName,
+.price {
+  font: 400 clamp(23px, 2.3vw, 32px) / 1.15 var(--font-display);
+  font-variant-numeric: lining-nums;
+}
+.dots {
+  border-bottom: 2px dotted var(--page-muted);
+  opacity: 0.5;
+}
+.fee:hover .dots {
+  opacity: 1;
+}
+.feeNote {
+  grid-column: 2 / -1;
+  color: var(--page-muted);
+  font-size: 16px;
+}
+.root .total {
+  grid-column: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 26px;
+  border-top: 1px solid var(--page-fg);
+  font-size: 22px;
+}
+.total strong {
+  color: var(--page-accent);
+  font: 600 clamp(56px, 6.5vw, 96px) / 0.9 var(--font-display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ---------- lawyers ---------- */
+.people {
+  padding: clamp(72px, 8vw, 120px) var(--edge) clamp(56px, 6vw, 90px);
+  background: var(--tab);
+}
+.root .people h2 {
+  max-width: 17em;
+  font-size: clamp(28px, 2.9vw, 42px);
+  line-height: 1.15;
+}
+.root .people ul {
+  margin-top: clamp(36px, 4vw, 60px);
+}
+.root .people li {
+  display: grid;
+  grid-template-columns: 1fr 17em;
+  align-items: end;
+  gap: 8px 40px;
+  padding: 26px 0 30px;
+  border-top: 1px solid var(--rule);
+}
+.people h3 {
+  color: var(--paper);
+  font: 700 clamp(46px, 9.4vw, 140px) / 0.95 var(--font-display);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.root .people li p {
+  padding-bottom: 0.7em;
+}
+
+/* ---------- ask ---------- */
+.write {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 620px);
+  overflow: clip;
+  padding: clamp(72px, 8vw, 120px) var(--edge) 0;
+}
+.detail {
+  position: absolute;
+  inset: 0 45% 0 0;
+  background: url("/pages/law/statue.webp") 34% 4% / auto 205% no-repeat;
+}
+.letter {
+  position: relative;
+  grid-column: 2;
+  padding: clamp(28px, 4vw, 60px) clamp(28px, 4vw, 60px) 64px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.letter form {
+  display: grid;
+  gap: 24px;
+  margin-top: 34px;
+}
+.letter label {
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+.letter :is(input, textarea) {
+  display: block;
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink-rule);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 22px / 1.65 var(--font-body);
+  resize: none;
+}
+.letter textarea {
+  padding: 0;
+  border: 0;
+  background: repeating-linear-gradient(transparent 0 37px, var(--ink-rule) 37px 38px);
+  line-height: 38px;
+}
+.root .letter :is(input, textarea):focus-visible {
+  outline: 0;
+  border-color: var(--tab);
+  box-shadow: 0 2px 0 var(--tab);
+}
+.send,
+.sent button {
+  justify-self: start;
+  height: 58px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--tab);
+  color: var(--paper);
+  font: 600 16px / 1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.send:hover,
+.sent button:hover {
+  background: var(--ink);
+}
+.sent {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-height: 380px;
+  margin-top: 34px;
+  outline: 0;
+  font-size: 26px;
+  line-height: 1.4;
+  animation: say 0.6s ease both;
+}
+.sent button {
+  margin-top: 14px;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.6fr 1.2fr 1fr 1.2fr;
+  gap: 28px 40px;
+  padding: 56px var(--edge) 96px;
+  background: var(--tab);
+  font-size: 17px;
+}
+.footer address {
+  font-style: normal;
+}
+.footName {
+  font: 700 30px / 1 var(--font-display);
+}
+.footer a {
+  display: inline-block;
+  padding: 2px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 1080px) {
+  .header nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: 0;
+    padding: 8px var(--edge) 18px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--page-bg);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .header nav[data-open] {
+    visibility: visible;
+    opacity: 1;
+  }
+  .header nav a {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--page-fg);
+    font-size: 22px;
+  }
+  .menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 6px auto;
+    border: 0;
+    background: none;
+    color: var(--page-fg);
+  }
+  .hero {
+    height: auto;
+    max-height: none;
+  }
+  .heroText {
+    width: auto;
+    max-width: 640px;
+    margin-right: var(--edge);
+    padding-top: 56px;
+  }
+  .stand {
+    position: relative;
+    margin-top: 20px;
+  }
+  /* Narrow screens: she stands on the name instead of in front of it. */
+  .stand {
+    height: auto;
+    padding-bottom: 19.4vw;
+  }
+  .statue {
+    position: relative;
+    right: auto;
+    width: 84vw;
+    height: auto;
+    margin-left: 3vw;
+  }
+  .giant {
+    justify-content: center;
+    font-size: 29.4vw;
+  }
+  .root .stage ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 62px 18px;
+  }
+  .front {
+    min-height: 0;
+    padding: 18px 20px 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    gap: 8px;
+    height: 84px;
+  }
+  .logoTab {
+    gap: 9px;
+    height: 60px;
+    padding: 0 16px;
+    font-size: 20px;
+  }
+  .logoTab small {
+    display: none;
+  }
+  .logoTab svg {
+    width: 27px;
+  }
+  .root .writeTab {
+    height: 46px;
+    padding: 0 14px;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+  .heroText {
+    padding-top: 40px;
+  }
+  .hero h1 {
+    font-size: min(10.2vw, 60px);
+  }
+  .root .lede {
+    font-size: 18px;
+  }
+  .tray {
+    gap: 16px;
+  }
+  .tray p {
+    font-size: 17px;
+  }
+  .slip {
+    width: 66px;
+    height: 84px;
+    padding: 8px 7px;
+    font-size: 13px;
+    background-size:
+      calc(100% - 18px) 38px,
+      auto;
+  }
+  .pin {
+    height: 100svh;
+    padding-top: 28px;
+  }
+  .sorterHead {
+    display: block;
+  }
+  .root .sorterHead p {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .stage {
+    margin-top: 14px;
+  }
+  .root .stage ul {
+    inset-inline: -10px;
+    gap: 52px 10px;
+  }
+  .folder::before {
+    inset: -32px 40% auto 0;
+    height: 44px;
+  }
+  .front {
+    padding: 12px 14px 14px;
+  }
+  .root .front h3 {
+    margin-bottom: 7px;
+  }
+  .root .front p {
+    padding: 4px 0;
+    border: 0;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .hour,
+  .fees,
+  .write {
+    grid-template-columns: 1fr;
+  }
+  .hourSide {
+    position: static;
+  }
+  .clock {
+    width: 62%;
+    margin: 28px auto 0;
+  }
+  .root .hour li {
+    grid-template-columns: 6.4rem 1fr;
+  }
+  .feesHead {
+    margin-bottom: 26px;
+  }
+  .fee {
+    column-gap: 12px;
+  }
+  .root .total {
+    grid-column: 1;
+  }
+  .root .people li {
+    grid-template-columns: 1fr;
+  }
+  .people h3 {
+    font-size: 13.4vw;
+  }
+  .write {
+    padding: 0;
+  }
+  .detail {
+    position: relative;
+    inset: auto;
+    height: 78vw;
+    background-position: 22% 5%;
+    background-size: auto 270%;
+  }
+  .letter {
+    grid-column: 1;
+  }
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html):has(.root) {
+    scroll-behavior: auto;
+  }
+  .sorter {
+    height: auto;
+  }
+  .pin {
+    position: relative;
+    height: 720px;
+  }
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

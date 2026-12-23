@@ -1,0 +1,1416 @@
+/* Bramble & Twine. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  position: relative;
+  overflow-x: clip;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  --side: max(4rem, calc(50vw - 41rem));
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root h1,
+.root h2,
+.root h3,
+.root p,
+.root ul,
+.root fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root img {
+  display: block;
+  max-width: none;
+}
+
+.root button,
+.root input {
+  font: inherit;
+}
+
+.root :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.root h1,
+.root h2,
+.root h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.root h2 {
+  font-size: clamp(2.6rem, 4.5vw, 4.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: 9rem;
+  background: var(--page-green);
+  color: var(--page-green-fg) !important;
+  font: 500 1rem var(--font-mono) !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+
+.button:hover {
+  background: var(--page-green-light);
+}
+
+.button:active {
+  transform: scale(0.96);
+}
+
+.button[data-red] {
+  background: var(--page-accent);
+  color: var(--page-accent-fg) !important;
+}
+
+.button[data-red]:hover {
+  background: color-mix(in srgb, var(--page-accent) 85%, var(--page-red-deep));
+}
+
+/* ---------- a bunch: 600 by 770 units, measured in cqw so it scales as one ---------- */
+.bunch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 770;
+  container-type: inline-size;
+}
+
+.bunch > * {
+  --u: calc(100cqw / 600);
+}
+
+.back,
+.front,
+.shade {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+
+.front {
+  z-index: 30;
+  pointer-events: none;
+}
+
+.shade {
+  opacity: 0.34;
+  filter: blur(0.55cqw);
+  transform: translate(19cqw, 7cqw) skewX(-7deg);
+  color: var(--page-shade);
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 7;
+}
+
+.shade image {
+  filter: none;
+}
+
+.shadeBody {
+  opacity: 0.7;
+}
+
+.stem {
+  position: absolute;
+  top: calc(505 * var(--u));
+  left: calc((300 + var(--n)) * var(--u));
+  width: 0;
+  height: 0;
+  rotate: var(--a);
+  transition: rotate 0.9s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.sway {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.stalk {
+  position: absolute;
+  bottom: 0;
+  left: calc(-10 * var(--u));
+  width: calc(20 * var(--u));
+  height: calc(var(--l) * var(--u));
+  overflow: visible;
+}
+
+.stalk path {
+  fill: none;
+  stroke: var(--page-stalk-dark);
+  stroke-width: calc(7.5 * var(--u));
+  vector-effect: non-scaling-stroke;
+}
+
+.stalk path + path {
+  stroke: var(--page-stalk);
+  stroke-width: calc(4 * var(--u));
+}
+
+.stem[data-bloom="poppy"] .stalk path {
+  stroke-width: calc(5 * var(--u));
+}
+
+.stem[data-bloom="poppy"] .stalk path + path {
+  stroke-width: calc(2.4 * var(--u));
+}
+
+.stem img {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: auto;
+}
+
+/* Only the big swaying bunches get a shadow per flower: it is not visible on the small ones. */
+.bunch[data-sway] .stem img:not([data-leaf]) {
+  filter: drop-shadow(
+    calc(3 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u)) rgb(from var(--page-shade) r g b / 0.4)
+  );
+}
+
+.bunch[data-sway] .stem {
+  animation: arrive 0.75s cubic-bezier(0.25, 1.25, 0.45, 1) backwards;
+}
+
+.heroArt .stem {
+  animation-delay: calc(0.15s + var(--i) * 0.06s) !important;
+}
+
+.bunch[data-near] .sway {
+  animation: sway var(--pace) ease-in-out infinite alternate;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 calc(-330 * var(--u));
+    rotate: calc(var(--a) * 0.2);
+  }
+
+  45% {
+    opacity: 1;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.1deg);
+  }
+
+  to {
+    transform: rotate(1.3deg);
+  }
+}
+
+/* jar */
+.jarBack > path:first-child {
+  fill: var(--page-glass);
+  opacity: 0.34;
+}
+
+.water {
+  fill: var(--page-glass);
+  opacity: 0.3;
+}
+
+.foot {
+  fill: none;
+  stroke: var(--page-stalk);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.foot:nth-child(even) {
+  stroke: color-mix(in srgb, var(--page-stalk) 60%, var(--page-stalk-dark));
+}
+
+.glass {
+  fill: var(--page-glass);
+  fill-opacity: 0.1;
+  stroke: var(--page-glass);
+  stroke-opacity: 0.5;
+  stroke-width: 1.5;
+}
+
+.rim {
+  fill: var(--page-glass);
+  fill-opacity: 0.32;
+  stroke: var(--page-glass);
+  stroke-opacity: 0.7;
+  stroke-width: 1.2;
+}
+
+.shine {
+  fill: var(--page-card);
+  opacity: 0.55;
+  filter: blur(1.6px);
+}
+
+.gloss {
+  fill: var(--page-glass);
+  opacity: 0.34;
+  filter: blur(5px);
+}
+
+.level,
+.thread {
+  fill: none;
+  stroke: var(--page-card);
+  stroke-width: 1.6;
+  opacity: 0.6;
+}
+
+/* kraft paper and twine */
+.bunch[data-holder="kraft"] .stem {
+  rotate: calc(var(--a) * 0.62);
+}
+
+.bunch[data-holder="kraft"] .shade {
+  opacity: 0.24;
+  transform: translate(15cqw, 9cqw) scaleX(0.72);
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  background: var(--page-kraft) url("/pages/florist/kraft.webp") center / 60%;
+  transform-origin: 50% 79%;
+}
+
+.sheetBack {
+  z-index: 0;
+  filter: brightness(0.86);
+  clip-path: polygon(50% 80%, 17% 34%, 27% 25%, 41% 29%, 57% 23%, 72% 27%, 84% 35%);
+  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.sheetLeft,
+.sheetRight {
+  z-index: 26;
+}
+
+.sheetLeft {
+  clip-path: polygon(16% 34.5%, 38% 45%, 62% 62%, 58% 79%, 63% 92%, 39% 93.5%, 43% 79%);
+  filter: drop-shadow(0 0 0 transparent);
+  animation: foldLeft 0.65s 0.2s cubic-bezier(0.3, 1.2, 0.5, 1) both;
+}
+
+.sheetLeft::after,
+.sheetRight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(from var(--page-shade) r g b / 0.26) 58%,
+    transparent 60%
+  );
+}
+
+.sheetRight {
+  clip-path: polygon(85% 35%, 64% 46%, 39.5% 66%, 42.5% 79%, 37.5% 91%, 60% 93%, 57.5% 79%);
+  filter: brightness(1.05);
+  animation: foldRight 0.65s 0.42s cubic-bezier(0.3, 1.2, 0.5, 1) both;
+}
+
+.sheetRight::after {
+  background: linear-gradient(
+    104deg,
+    rgb(from var(--page-shade) r g b / 0.3) 44%,
+    transparent 56%,
+    transparent 74%,
+    rgb(from var(--page-shade) r g b / 0.16)
+  );
+}
+
+.string {
+  fill: none;
+  stroke: var(--page-green);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: draw 0.7s 0.95s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22%);
+  }
+}
+
+@keyframes foldLeft {
+  from {
+    opacity: 0;
+    transform: rotate(-42deg) scaleX(0.7);
+  }
+}
+
+@keyframes foldRight {
+  from {
+    opacity: 0;
+    transform: rotate(42deg) scaleX(0.7);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+}
+
+.ribbon {
+  fill: var(--page-green-light);
+}
+
+.ribbonDark {
+  fill: var(--page-green);
+}
+
+.ribbonLine {
+  fill: none;
+  stroke: var(--page-green);
+  stroke-width: 3;
+}
+
+/* ---------- header ---------- */
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--side);
+  color: var(--page-accent-fg);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  white-space: nowrap;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav {
+  display: flex;
+  gap: 2rem;
+  font: 500 1rem var(--font-mono);
+}
+
+.nav a {
+  padding: 0.7rem 0;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.root .basketButton {
+  min-height: 2.85rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 9rem;
+  background: var(--page-green);
+  color: var(--page-green-fg);
+  font: 500 1rem var(--font-mono);
+  cursor: pointer;
+}
+
+.basketButton {
+  white-space: nowrap;
+}
+
+.basketButton span {
+  display: inline-block;
+  margin-left: 0.35rem;
+  color: var(--page-butter);
+  animation: hop 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes hop {
+  from {
+    transform: translateY(-0.7rem);
+  }
+}
+
+.menuButton {
+  display: none;
+}
+
+.basket {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  width: min(22rem, 100vw - 2rem);
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--page-card);
+  color: var(--page-fg);
+  box-shadow: 0 1.5rem 3rem -1rem rgb(from var(--page-shade) r g b / 0.5);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition:
+    opacity 0.2s,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 0.25s;
+}
+
+.basket[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.basket ul {
+  margin-bottom: 1rem;
+}
+
+.basket li {
+  display: grid;
+  grid-template-columns: 1fr auto 2.5rem;
+  align-items: center;
+  border-bottom: 1px solid var(--page-sand);
+}
+
+.basket li button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.basket li svg {
+  width: 1.1rem;
+}
+
+.basket .button {
+  width: 100%;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem;
+  min-height: min(100svh, 60rem);
+  padding: 7rem var(--side) 0;
+  background: var(--page-red);
+  color: var(--page-accent-fg);
+}
+
+.heroText {
+  align-self: center;
+  padding-bottom: 5rem;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero h1 {
+  font-size: clamp(3.6rem, 7.3vw, 7.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  max-width: 28rem;
+  margin: 1.75rem 0 2rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.heroArt {
+  width: min(100%, 82svh);
+  justify-self: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Bands are cut with pinking shears: teeth of one colour bite into the band above. */
+.market::before,
+.weeklyBand::before,
+.weddingBand::before,
+.footer::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 1.05rem;
+  background: inherit;
+  mask:
+    conic-gradient(from 135deg at 50% 0, transparent, black 1deg 89deg, transparent 90deg) 50% 0 /
+    2.1rem 100%;
+}
+
+/* ---------- market bunches ---------- */
+.market {
+  position: relative;
+  padding: 5.5rem var(--side) 7.5rem;
+  background: var(--page-bg);
+}
+
+.bunches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-top: 2.5rem !important;
+}
+
+.bunches li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1rem;
+  align-items: center;
+  padding: 0.85rem 0.85rem 1.25rem;
+  border-radius: 0.4rem;
+  background: var(--page-card);
+}
+
+.photo {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  margin-bottom: 1.1rem;
+  border-radius: 0.25rem;
+  background: var(--page-butter);
+  aspect-ratio: 1 / 1.155;
+  content-visibility: auto;
+}
+
+.photo .bunch {
+  width: 90%;
+  margin: 3% 0 -3% -5%;
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.bunches li:hover .bunch {
+  transform: scale(1.04) rotate(-1.2deg);
+}
+
+.photo[data-tone="red"] {
+  background: var(--page-red);
+}
+
+.photo[data-tone="green"] {
+  background: var(--page-green-light);
+}
+
+.bunches h3 {
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.bunches p {
+  grid-column: 1;
+  color: var(--page-muted);
+  font-size: 1rem;
+}
+
+.price {
+  grid-area: 2 / 2;
+  justify-self: end;
+  color: var(--page-accent);
+  font: 500 1.25rem var(--font-mono);
+}
+
+.bunches .button {
+  grid-area: 3 / 2;
+  min-width: 5.4rem;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  padding: 0 1.1rem;
+}
+
+/* ---------- stem picker ---------- */
+.pick {
+  position: relative;
+  padding: 5.5rem var(--side) 7rem;
+  background: var(--page-sand);
+}
+
+.wave {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: 2.75rem;
+  fill: var(--page-sand);
+}
+
+.pickHead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.pickHead p {
+  font: 400 1rem / 1.6 var(--font-mono);
+  text-align: right;
+}
+
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 0.77fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 1.1rem 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.vase {
+  position: relative;
+  grid-row: 1 / 3;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--page-red);
+}
+
+/* Fetches the paper before it is needed. */
+.vase::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  background: url("/pages/florist/kraft.webp");
+  opacity: 0;
+}
+
+.vase .bunch {
+  width: 96%;
+  margin: 5rem 0 1rem -2%;
+}
+
+.tag {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 32;
+  padding: 0.8rem 1.1rem !important;
+  border-radius: 0.25rem;
+  background: var(--page-card);
+  font: 400 0.95rem var(--font-mono);
+}
+
+.tag b {
+  display: block;
+  font: 400 1.6rem / 1.2 var(--font-display);
+  animation: hop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  transition: opacity 0.3s;
+}
+
+.shelf[inert] {
+  opacity: 0.45;
+}
+
+.shelf li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0.6rem 0.6rem 0.75rem;
+  border-radius: 0.4rem;
+  background: var(--page-card);
+}
+
+.tile {
+  position: relative;
+  grid-column: 1 / -1;
+  height: clamp(10rem, 14.5vw, 14rem);
+  overflow: hidden;
+  border-radius: 0.2rem;
+  background: var(--page-butter);
+}
+
+.tile img {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: auto;
+  height: 46%;
+  translate: -50% 0;
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.tile[data-bloom="orange-tulip"] img {
+  top: 13%;
+  height: 40%;
+  rotate: -34deg;
+}
+
+.tile[data-bloom="eucalyptus"] img {
+  top: 7%;
+  height: 100%;
+}
+
+.tileStalk {
+  position: absolute;
+  top: 30%;
+  bottom: -20%;
+  left: calc(50% - 0.6rem);
+  width: 1.2rem;
+  border-left: 0.32rem solid var(--page-stalk);
+  border-radius: 100% 0 0 100% / 50%;
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.tile[data-bloom="eucalyptus"] .tileStalk {
+  display: none;
+}
+
+.shelf li:hover .tile img,
+.shelf li:hover .tileStalk {
+  transform: translateY(-5%);
+}
+
+.shelf h3 {
+  grid-column: 1 / -1;
+  margin: 0.7rem 0 0.4rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.each {
+  color: var(--page-accent);
+  font: 500 1.0625rem var(--font-mono);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--page-green);
+  border-radius: 9rem;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--page-butter);
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.stepper svg {
+  width: 1rem;
+}
+
+.stepper output {
+  min-width: 1.4rem;
+  font: 500 1.0625rem var(--font-mono);
+  text-align: center;
+}
+
+.till {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem 1.1rem 1.5rem;
+  border-radius: 0.4rem;
+  background: var(--page-green);
+  color: var(--page-green-fg);
+}
+
+.till p {
+  font: 400 1rem var(--font-mono);
+}
+
+.till b {
+  display: block;
+  color: var(--page-butter);
+  font: 400 2rem / 1.15 var(--font-display);
+}
+
+.till .button {
+  min-width: 9.5rem;
+}
+
+.till .button:not([data-red]) {
+  background: var(--page-green-fg);
+  color: var(--page-green) !important;
+}
+
+.till .button[aria-disabled="true"] {
+  background: var(--page-green-light);
+  cursor: default;
+}
+
+/* ---------- weekly ---------- */
+.weeklyBand,
+.weddingBand {
+  position: relative;
+  padding: 7rem var(--side) 7.5rem;
+  background: var(--page-butter);
+}
+
+.weekly,
+.weddings {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5.5vw, 5rem);
+  align-items: center;
+}
+
+.weekly p,
+.weddings p {
+  max-width: 32rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.weeklyArt {
+  width: 88%;
+  margin: -3rem 0 -4rem;
+  justify-self: center;
+}
+
+.weeklyArt .shade {
+  opacity: 0.2;
+  transform: translate(10cqw, 6cqw) skewX(-4deg);
+}
+
+.weeklyArt .stem,
+.weddingArt .stem {
+  animation: arrive 0.6s calc(var(--i) * 0.025s) cubic-bezier(0.25, 1.2, 0.45, 1) backwards;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.plans label {
+  position: relative;
+}
+
+.plans input {
+  position: absolute;
+  opacity: 0;
+}
+
+.plans span {
+  display: block;
+  height: 100%;
+  padding: 1rem;
+  border: 2px solid transparent;
+  border-radius: 0.4rem;
+  background: var(--page-card);
+  font: 400 1rem / 1.4 var(--font-mono);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.plans b {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--page-accent);
+  font-weight: 500;
+}
+
+.plans span:hover {
+  transform: translateY(-3px);
+}
+
+.plans input:checked + span {
+  border-color: var(--page-accent);
+}
+
+.plans input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.mail {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.mail label {
+  grid-column: 1 / -1;
+  font: 500 1rem var(--font-mono);
+}
+
+.mail input {
+  min-width: 0;
+  height: 3.25rem;
+  padding: 0 1.25rem;
+  border: 2px solid var(--page-green);
+  border-radius: 9rem;
+  background: var(--page-card);
+  color: var(--page-fg);
+}
+
+.weekly .hint {
+  min-height: 1.75rem;
+  margin: 0.4rem 0 -1.75rem;
+  color: var(--page-red-deep);
+}
+
+.weekly .sent {
+  padding: 1.25rem;
+  border-radius: 0.4rem;
+  background: var(--page-card);
+}
+
+.sent b {
+  display: block;
+  font: 400 1.5rem var(--font-display);
+}
+
+/* ---------- weddings ---------- */
+.weddingBand {
+  background: var(--page-green);
+  color: var(--page-green-fg);
+}
+
+.weddingArt {
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  height: clamp(24rem, 46vw, 41rem);
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--page-red);
+}
+
+.weddingArt .bunch {
+  flex: none;
+  width: min(92%, 32rem);
+}
+
+.weddingArt[data-many="true"] .bunch {
+  width: 46%;
+  margin: 0 -7% 12%;
+}
+
+.weddingArt[data-many="true"] .bunch:nth-child(2) {
+  z-index: 1;
+  margin-bottom: 4%;
+}
+
+.weddingArt[data-piece="buttonholes"] .bunch {
+  width: 58%;
+  margin: 0 -14% 14%;
+}
+
+.weddingBand .plans {
+  margin-bottom: 1.75rem !important;
+  color: var(--page-fg);
+}
+
+.weddingBand .plans input:checked + span {
+  border-color: var(--page-butter);
+  background: var(--page-butter);
+}
+
+.weddingBand .plans input:checked + span b {
+  color: var(--page-red-deep);
+}
+
+/* ---------- footer ---------- */
+.footer {
+  position: relative;
+  padding: 5.5rem var(--side) 5rem;
+  background: var(--page-red);
+  color: var(--page-accent-fg);
+}
+
+.footLine {
+  font: 400 clamp(3.2rem, 8.1vw, 7.9rem) / 0.98 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.footer div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: 3rem;
+}
+
+.footer a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) {
+  .root {
+    --side: 2rem;
+  }
+
+  .nav {
+    gap: 1.25rem;
+  }
+
+  .bar {
+    gap: 1.25rem;
+  }
+
+  .stepper button {
+    width: 2.5rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: -1;
+    flex-direction: column;
+    gap: 0;
+    padding: 5.5rem 2rem 1.5rem;
+    background: var(--page-green);
+    color: var(--page-green-fg);
+    font: 400 2rem var(--font-display);
+    visibility: hidden;
+    clip-path: inset(0 0 100%);
+    transition:
+      clip-path 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s 0.4s;
+  }
+
+  .nav[data-open="true"] {
+    visibility: visible;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+
+  .bar {
+    position: static;
+    gap: 0.25rem;
+  }
+
+  .header {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .brand,
+  .basketButton,
+  .menuButton {
+    position: relative;
+    z-index: 1;
+  }
+
+  .basket {
+    right: 1rem;
+    z-index: 2;
+  }
+
+  .menuButton {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .nav[data-open="true"] ~ .basketButton {
+    background: var(--page-green-light);
+  }
+
+  .bench,
+  .weekly,
+  .weddings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bench {
+    grid-template-rows: none;
+  }
+
+  .vase {
+    grid-row: auto;
+  }
+
+  .vase .bunch,
+  .weeklyArt .bunch {
+    max-width: 34rem;
+  }
+
+  .vase,
+  .weeklyArt {
+    justify-items: center;
+  }
+}
+
+@media (max-width: 960px) {
+  .weeklyArt {
+    margin: -3rem 0 0;
+  }
+
+  .weddingArt {
+    height: auto;
+    padding-top: 2rem;
+  }
+
+  .bunches {
+    gap: 1rem;
+  }
+
+  .bunches p {
+    grid-column: 1 / -1;
+  }
+
+  .bunches .button {
+    grid-area: 4 / 1 / auto / -1;
+    margin-top: 0.85rem;
+  }
+
+  .bunches h3 {
+    font-size: 1.45rem;
+  }
+
+  .pickHead p {
+    flex: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .root {
+    --side: 1.25rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-top: 6rem;
+  }
+
+  .hero h1 {
+    font-size: 15.5vw;
+  }
+
+  .hero p {
+    margin: 1.1rem 0 1.4rem;
+    font-size: 1.125rem;
+  }
+
+  .heroText {
+    padding: 0;
+  }
+
+  .heroArt {
+    width: 100%;
+    margin: -1rem 0 1.5rem;
+  }
+
+  .market,
+  .pick,
+  .weeklyBand,
+  .weddingBand {
+    padding-top: 4rem;
+    padding-bottom: 5rem;
+  }
+
+  .bunches {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pickHead {
+    display: block;
+  }
+
+  .pickHead p {
+    margin-top: 1rem;
+    text-align: left;
+  }
+
+  /* The jar stays in sight while you go through the shelf below it. */
+  .vase {
+    position: sticky;
+    top: 0;
+    z-index: 34;
+    height: min(46svh, 25rem);
+    margin: 0 -1.25rem;
+    border-radius: 0;
+  }
+
+  .vase .bunch {
+    width: min(33svh, 18rem);
+    margin: 0 0 0.5rem 24%;
+  }
+
+  .tag {
+    top: 0.75rem;
+    left: 1.25rem;
+    padding: 0.6rem 0.8rem !important;
+  }
+
+  .tag b {
+    font-size: 1.3rem;
+  }
+
+  .root .basketButton {
+    padding: 0 0.9rem;
+  }
+
+  .brand {
+    font-size: 1.4rem;
+  }
+
+  .weeklyArt {
+    width: 100%;
+  }
+
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .shelf h3 {
+    font-size: 1.15rem;
+  }
+
+  .stepper output {
+    min-width: 1rem;
+  }
+
+  .till p {
+    font-size: 0.9375rem;
+  }
+
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plans span {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .plans b {
+    margin: 0;
+  }
+
+  .mail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .weeklyArt {
+    margin: -1rem 0;
+  }
+
+  .footer {
+    padding-bottom: 6rem;
+  }
+
+  .footer div {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
