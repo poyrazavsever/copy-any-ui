@@ -1,0 +1,40 @@
+{
+  "name": "sticky-story",
+  "title": "Bookshelf: Collection section",
+  "about": "A shelf of cloth-bound books. Pick one and it slides out to show its cover while its neighbours lean into the gap.",
+  "kind": "sections",
+  "component": "BookshelfSection",
+  "reference": "https://www.pinterest.com/pin/931189660502246084/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "books.tsx",
+    "index.tsx",
+    "shelf.tsx",
+    "sticky-story.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "sticky-story",
+      "files": [
+        "wall.webp",
+        "wood.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "wall",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Zeynep S."
+    },
+    {
+      "what": "wood",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Nathan Dumlao"
+    }
+  ]
+}

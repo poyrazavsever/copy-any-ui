@@ -1,0 +1,17 @@
+{
+  "name": "price-slider",
+  "title": "Receipt pricing: Usage pricing section",
+  "about": "Usage pricing on a paper receipt. Move the slider and the total rolls while the lines are recalculated.",
+  "kind": "sections",
+  "component": "PriceSliderSection",
+  "reference": "https://www.pinterest.com/pin/350577152264300650/",
+  "dependencies": [],
+  "files": [
+    "calculator.tsx",
+    "odometer.tsx",
+    "index.tsx",
+    "price-slider.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

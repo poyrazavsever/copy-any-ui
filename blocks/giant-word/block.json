@@ -1,0 +1,25 @@
+{
+  "name": "giant-word",
+  "title": "Giant word: Hero section",
+  "about": "A black timber cabin standing in front of the giant word UMBRA, with two marker dots on the building and a card of project facts.",
+  "kind": "heroes",
+  "component": "GiantWordHero",
+  "reference": "https://www.pinterest.com/pin/216595063323768270/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "giant-word.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "hero photo",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Karsten Winegeart",
+      "ref": "photo-1790302798119-49a36639e529"
+    }
+  ]
+}

@@ -1,3 +1,9 @@
 * text=auto eol=lf
 *.png binary
-apps/site/public/benchmarks/live/** -text -diff linguist-generated
+*.webp binary
+*.gif binary
+*.mp4 binary
+
+# The program is what's in src/. Blocks are what it copies.
+blocks/** linguist-vendored
+npm/** linguist-vendored

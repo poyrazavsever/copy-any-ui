@@ -1,0 +1,28 @@
+{
+  "name": "sunset-heroes",
+  "title": "Sunset heroes: Hero section",
+  "about": "A brand studio hero: figures against a red sunset, a full-width condensed title and pen marks drawn around single words.",
+  "kind": "heroes",
+  "component": "SunsetHeroesHero",
+  "reference": "https://www.pinterest.com/pin/1026398571328505726/",
+  "dependencies": [],
+  "files": [
+    "index.tsx",
+    "sunset.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "sunset-heroes",
+      "files": [
+        "field.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "three figures running through a field (field.jpg)",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    }
+  ]
+}

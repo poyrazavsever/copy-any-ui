@@ -1,0 +1,18 @@
+{
+  "name": "keycap",
+  "title": "Keycap: Hero section",
+  "about": "A B2B hero built around one glossy orange key. Click it, or hold Ctrl on your keyboard, and it goes down.",
+  "kind": "heroes",
+  "component": "KeycapHero",
+  "reference": "https://www.pinterest.com/pin/796574252887519900/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "keycap.module.css",
+    "keycap.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

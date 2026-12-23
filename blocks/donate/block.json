@@ -1,0 +1,32 @@
+{
+  "name": "donate",
+  "title": "Donate panel: Donation section",
+  "about": "A donation panel over a two-tone forest photo. The more you give, the more line-drawn trees grow on the hill.",
+  "kind": "sections",
+  "component": "DonateSection",
+  "reference": "https://www.pinterest.com/pin/345299496427901859/",
+  "dependencies": [],
+  "files": [
+    "donate.module.css",
+    "donate.tsx",
+    "grove.ts",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "donate",
+      "files": [
+        "forest.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "forest photo",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Marita Kavelashvili",
+      "ref": "photo-1542273917363-3b1817f69a2d"
+    }
+  ]
+}

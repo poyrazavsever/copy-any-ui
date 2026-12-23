@@ -1,0 +1,46 @@
+{
+  "name": "serif-cards",
+  "title": "Serif cards: Hero section",
+  "about": "A SaaS hero with a serif headline, a portrait and small product cards joined by thin lines.",
+  "kind": "heroes",
+  "component": "SerifCardsHero",
+  "reference": "https://www.pinterest.com/pin/520025088247216830/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "hero.module.css",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "serif-cards",
+      "files": [
+        "avatar-1.jpg",
+        "avatar-2.jpg",
+        "avatar-3.jpg",
+        "avatar-4.jpg",
+        "portrait.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "portrait and four avatars",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    },
+    {
+      "what": "mountain",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1464822759023-fed622ff2c3b"
+    },
+    {
+      "what": "moon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1446941611757-91d2c3bd3d45"
+    }
+  ]
+}

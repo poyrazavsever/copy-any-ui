@@ -1,0 +1,57 @@
+{
+  "name": "footer",
+  "title": "Meadow footer: Footer section",
+  "about": "A footer where the brand name grows out of a green meadow under a drifting sky.",
+  "kind": "sections",
+  "component": "FooterSection",
+  "reference": "https://www.pinterest.com/pin/1107181889671048685/",
+  "dependencies": [],
+  "files": [
+    "footer.module.css",
+    "meadow.tsx",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "footer",
+      "files": [
+        "cloud-a.webp",
+        "cloud-b.webp",
+        "cloud-c.webp",
+        "hill-back.webp",
+        "hill-front.webp",
+        "hill-main.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "three clouds",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Spencer DeMera",
+      "ref": "photo-1743220879718-cf018157e48b"
+    },
+    {
+      "what": "back hill",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Chris Barbalis",
+      "ref": "photo-1518717202715-9fa9d099f58a"
+    },
+    {
+      "what": "middle hill (hill-main)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Massimiliano Morosinotto",
+      "ref": "photo-1650647526661-5dee44d4b62a"
+    },
+    {
+      "what": "front hill",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Peter Muscutt",
+      "ref": "photo-1622972238561-ea0352ecb300"
+    }
+  ]
+}

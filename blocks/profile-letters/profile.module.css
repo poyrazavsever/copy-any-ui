@@ -1,0 +1,259 @@
+.root {
+  --hero-bg: #d6d8cf;
+  --hero-fg: #232620;
+  --hero-muted: #4a4e45;
+  --hero-accent: #232620;
+  --hero-accent-fg: #eef0e8;
+  --hero-line: rgba(35, 38, 32, 0.14);
+  --hero-word: #c9ccc1;
+  --font-display: var(--font-profile-display), "Arial Narrow", sans-serif;
+  --font-body: var(--font-profile-body), system-ui, sans-serif;
+
+  --pad: clamp(1.25rem, 2.6vw, 2.75rem);
+  --nav-h: clamp(3.5rem, 7.4vh, 4.5rem);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  font-family: var(--font-body);
+}
+
+/* Nav */
+.nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4.2vw, 4rem);
+  height: var(--nav-h);
+  flex-shrink: 0;
+  padding: 0 calc(var(--pad) + 0.4rem) 0 var(--pad);
+  border-bottom: 1px solid var(--hero-line);
+  animation: fade 0.9s ease-out both;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.05vw, 1.9rem);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--hero-fg);
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  gap: clamp(1.75rem, 4.1vw, 3.9rem);
+}
+
+.link,
+.book {
+  color: var(--hero-muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link[aria-current="page"] {
+  color: var(--hero-fg);
+  font-weight: 600;
+}
+
+.book {
+  margin-left: auto;
+  padding: 0.55rem 0.9rem 0.55rem 1.32rem;
+  border: 1px solid var(--hero-fg);
+  border-radius: 999px;
+  color: var(--hero-fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--hero-fg);
+}
+
+.book:hover {
+  background: var(--hero-accent);
+  color: var(--hero-accent-fg);
+}
+
+.link:focus-visible,
+.book:focus-visible,
+.wordmark:focus-visible {
+  outline: 2px solid var(--hero-fg);
+  outline-offset: 4px;
+}
+
+/*
+ * Stage. The photo box (2:3) is described once in container units so the
+ * image and the word's mask line up exactly:
+ *   --ph height, --pw width, --pl left edge, --pt top edge.
+ */
+.stage {
+  --ph: 112cqh;
+  --pw: calc(var(--ph) * 1328 / 1760);
+  --pc: 55cqw;
+  --pl: calc(var(--pc) - var(--pw) / 2);
+  --pt: 1cqh;
+  --photo: url("/blocks/profile-letters/profile.jpg");
+
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  container-type: size;
+}
+
+/* White studio backdrop melts into the page through multiply. */
+.photo {
+  position: absolute;
+  z-index: 1;
+  top: var(--pt);
+  left: var(--pl);
+  width: var(--pw);
+  height: var(--ph);
+  max-width: none;
+  mix-blend-mode: multiply;
+  /* lift the off-white backdrop (230-243) to pure white so multiply leaves the page untouched */
+  filter: brightness(1.08) contrast(1.08);
+  /* fade the outer columns so the frame edge never shows */
+  -webkit-mask-image: linear-gradient(90deg, transparent 1%, #000 9%, #000 91%, transparent 99%);
+  mask-image: linear-gradient(90deg, transparent 1%, #000 9%, #000 91%, transparent 99%);
+  animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/*
+ * Word layer: drawn above the photo but only where the photo is near white.
+ * Luminance mask of the photo, intersected with itself to steepen it (L^3),
+ * plus everything outside the photo box. darken blend mops up the remainder.
+ */
+.wordLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  mix-blend-mode: darken;
+  pointer-events: none;
+  --m: var(--photo) var(--pl) var(--pt) / var(--pw) var(--ph) no-repeat;
+  mask:
+    linear-gradient(180deg, #fff calc(var(--pt) + 0.5cqh), transparent calc(var(--pt) + 1.5cqh)) add
+    luminance,
+    linear-gradient(
+      90deg,
+      #fff calc(var(--pl) + var(--pw) * 0.08),
+      transparent calc(var(--pl) + var(--pw) * 0.12) calc(var(--pl) + var(--pw) * 0.9),
+      #fff calc(var(--pl) + var(--pw) * 0.94)
+    )
+    add luminance,
+    var(--m) intersect luminance,
+    var(--m) intersect luminance,
+    var(--m) add luminance;
+}
+
+.word {
+  position: absolute;
+  top: 25%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  font-size: min(33.4cqw, 58cqh);
+}
+
+.letters {
+  display: block;
+  margin-top: -0.06em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1em;
+  line-height: 0.86;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--hero-word);
+  animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6%);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+}
+
+@media (max-width: 640px) {
+  .nav {
+    gap: 1.1rem;
+  }
+
+  .links {
+    gap: 1rem;
+  }
+
+  .book {
+    padding: 0.45rem 0.7rem 0.45rem 1.05rem;
+    font-size: 0.6875rem;
+  }
+
+  .link {
+    font-size: 0.6875rem;
+  }
+
+  .link:not([aria-current]) {
+    display: none;
+  }
+
+  .stage {
+    --ph: 80cqh;
+    --pc: 50cqw;
+    --pt: 21cqh;
+  }
+
+  .word {
+    top: 12%;
+    font-size: 47cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .letters,
+  .photo {
+    animation: none;
+  }
+}

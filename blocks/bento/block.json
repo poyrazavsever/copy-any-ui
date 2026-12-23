@@ -1,0 +1,16 @@
+{
+  "name": "bento",
+  "title": "Bento grid: Features section",
+  "about": "Four feature tiles around a round turbine badge: drifting chips, a needle gauge, a line that draws itself and a price figure that counts up.",
+  "kind": "sections",
+  "component": "BentoSection",
+  "reference": "https://www.pinterest.com/pin/4591490317923892800/",
+  "dependencies": [],
+  "files": [
+    "bento-tiles.tsx",
+    "bento.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,21 @@
+{
+  "name": "ai",
+  "title": "AI product landing page",
+  "about": "A page for an AI day assistant in amber on near-black. Loose notes sort themselves into a day you can use.",
+  "kind": "pages",
+  "component": "AiPage",
+  "reference": "https://www.pinterest.com/pin/951878071268219194/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "ai.module.css",
+    "data.ts",
+    "day.tsx",
+    "light.tsx",
+    "oriel.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

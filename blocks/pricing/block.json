@@ -1,0 +1,18 @@
+{
+  "name": "pricing",
+  "title": "Glass pricing: Pricing section",
+  "about": "Three plans on dark glass that bends the word behind it, with a monthly and yearly switch that rolls the prices.",
+  "kind": "sections",
+  "component": "PricingSection",
+  "reference": "https://www.pinterest.com/pin/950681802583138402/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "glass.tsx",
+    "index.tsx",
+    "pricing.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

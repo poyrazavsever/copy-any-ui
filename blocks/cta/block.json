@@ -1,0 +1,16 @@
+{
+  "name": "cta",
+  "title": "Spotlight CTA: Call to action section",
+  "about": "A closing call to action on a dark stage, lit by a single spotlight that swings in and settles on the words.",
+  "kind": "sections",
+  "component": "CtaSection",
+  "reference": "https://www.pinterest.com/pin/1011198922590771529/",
+  "dependencies": [],
+  "files": [
+    "cta.module.css",
+    "index.tsx",
+    "spotlight.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,20 @@
+{
+  "name": "magazine",
+  "title": "Turning spread: Editorial section",
+  "about": "An open magazine with vertical headlines. Drag a corner and the page turns.",
+  "kind": "sections",
+  "component": "MagazineSection",
+  "reference": "https://www.pinterest.com/pin/580753314449685885/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "book.tsx",
+    "data.ts",
+    "fold.ts",
+    "magazine.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

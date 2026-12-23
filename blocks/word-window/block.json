@@ -1,0 +1,22 @@
+{
+  "name": "word-window",
+  "title": "Word window: Hero section",
+  "about": "A quiet hero where the letter O of the word Grove is a tall window that opens onto a photo of a waterfall in a green gorge.",
+  "kind": "heroes",
+  "component": "WordWindowHero",
+  "reference": "https://www.pinterest.com/pin/656258976996092606/",
+  "dependencies": [],
+  "files": [
+    "hero.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "waterfall photo",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1433086966358-54859d0ed716"
+    }
+  ]
+}

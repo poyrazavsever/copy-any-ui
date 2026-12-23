@@ -1,0 +1,23 @@
+{
+  "name": "feature-tabs",
+  "title": "Feature tabs: Features section",
+  "about": "A horizontal accordion of photos. Opening a column widens the view onto a scene instead of stretching the picture.",
+  "kind": "sections",
+  "component": "FeatureTabsSection",
+  "reference": "https://www.pinterest.com/pin/1143562530412193088/",
+  "dependencies": [],
+  "files": [
+    "columns.tsx",
+    "feature-tabs.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "four cabin photos",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1449158743715-0a90ebb6d2d8, photo-1482192505345-5655af888cc4, photo-1518780664697-55e3ad937233, photo-1510798831971-661eb04b3739"
+    }
+  ]
+}

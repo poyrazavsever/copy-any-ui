@@ -1,0 +1,17 @@
+{
+  "name": "dashboard-peek",
+  "title": "Tilted dashboard: Product tour section",
+  "about": "A water-quality dashboard laid out on a tilted plane, with cards that lift as you reach them.",
+  "kind": "sections",
+  "component": "DashboardPeekSection",
+  "reference": "https://www.pinterest.com/pin/1092052609680107775/",
+  "dependencies": [],
+  "files": [
+    "board.tsx",
+    "charts.tsx",
+    "dashboard-peek.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,68 @@
+{
+  "name": "menu",
+  "title": "Turning menu: Menu section",
+  "about": "A restaurant menu as a wheel of plates. Turn it and the dish, its name and its price change.",
+  "kind": "sections",
+  "component": "MenuSection",
+  "reference": "https://www.pinterest.com/pin/1082693566762263769/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dish-wheel.tsx",
+    "dishes.ts",
+    "menu.module.css",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "menu",
+      "files": [
+        "caesar.webp",
+        "clams.webp",
+        "cod.webp",
+        "garden.webp",
+        "saffron.webp",
+        "salmon.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "salmon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ella Olsson"
+    },
+    {
+      "what": "garden",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Md Shohan Ridoy"
+    },
+    {
+      "what": "cod",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "mk. s"
+    },
+    {
+      "what": "saffron",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ionut Vlad"
+    },
+    {
+      "what": "caesar",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Frames For Your Heart"
+    },
+    {
+      "what": "clams",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Jessie Maxwell"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "saas",
+  "title": "SaaS landing page",
+  "about": "A page for club membership software with a live sign-up demo, a price by member count and hand-drawn scenes.",
+  "kind": "pages",
+  "component": "SaasPage",
+  "reference": "https://www.pinterest.com/pin/965881451326094432/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "door.tsx",
+    "icons.tsx",
+    "nav.tsx",
+    "office.tsx",
+    "index.tsx",
+    "price.tsx",
+    "saas.module.css",
+    "sign-up.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

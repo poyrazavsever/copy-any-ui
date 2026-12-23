@@ -1,0 +1,17 @@
+{
+  "name": "logo-wall",
+  "title": "Logo wall: Social proof section",
+  "about": "Client logos as round discs that fall in, bump into each other and settle. You can push them around.",
+  "kind": "sections",
+  "component": "LogoWallSection",
+  "reference": "https://www.pinterest.com/pin/973340538208041320/",
+  "dependencies": [],
+  "files": [
+    "disc-pile.tsx",
+    "logo-wall.module.css",
+    "marks.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

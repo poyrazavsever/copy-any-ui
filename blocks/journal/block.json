@@ -1,0 +1,110 @@
+{
+  "name": "journal",
+  "title": "Journal grid: Blog section",
+  "about": "A magazine-style blog grid with one lead story, filters by type and photos that move a little on hover.",
+  "kind": "sections",
+  "component": "JournalSection",
+  "reference": "https://www.pinterest.com/pin/880453795928174946/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "journal-grid.tsx",
+    "journal.module.css",
+    "index.tsx",
+    "posts.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "journal",
+      "files": [
+        "aperture.jpg",
+        "dark-lens.jpg",
+        "glass.jpg",
+        "keys.jpg",
+        "knobs.jpg",
+        "lens.jpg",
+        "patch.jpg",
+        "toggles.jpg",
+        "turntable.jpg",
+        "typecase.jpg",
+        "typewriter.jpg",
+        "woodtype.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "lens",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "ShareGrid"
+    },
+    {
+      "what": "knobs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Egor Komarov"
+    },
+    {
+      "what": "woodtype",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Bruno Martins"
+    },
+    {
+      "what": "aperture",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Wan San Yip"
+    },
+    {
+      "what": "typewriter",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Alex Zaj"
+    },
+    {
+      "what": "turntable",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Stephen Harlan"
+    },
+    {
+      "what": "keys",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Chris J. Davis"
+    },
+    {
+      "what": "patch",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Coppa Cover"
+    },
+    {
+      "what": "typecase",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Curtis Thornton"
+    },
+    {
+      "what": "toggles",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "GVZ 42"
+    },
+    {
+      "what": "glass",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Colin Lloyd"
+    },
+    {
+      "what": "dark-lens",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Yael Yañez"
+    }
+  ]
+}

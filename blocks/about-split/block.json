@@ -1,0 +1,16 @@
+{
+  "name": "about-split",
+  "title": "Editorial about: About section",
+  "about": "An about page in deep red on cream, with an editorial layout and rows of large type sliding against each other.",
+  "kind": "sections",
+  "component": "AboutSplitSection",
+  "reference": "https://www.pinterest.com/pin/826973550348789755/",
+  "dependencies": [],
+  "files": [
+    "about-split.module.css",
+    "bands.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

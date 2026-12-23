@@ -1,0 +1,97 @@
+{
+  "name": "video",
+  "title": "Film orbit: Video section",
+  "about": "Short films on a spiral of bent frames that winds out of a point of light. Drag to spin it, and click a frame to play.",
+  "kind": "sections",
+  "component": "VideoSection",
+  "reference": "https://www.pinterest.com/pin/926052742156534858/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "film-orbit.tsx",
+    "orbit-scene.ts",
+    "index.tsx",
+    "player.tsx",
+    "video.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "video",
+      "files": [
+        "car.jpg",
+        "desert.jpg",
+        "fire.jpg",
+        "hooves.jpg",
+        "house.jpg",
+        "moon.jpg",
+        "motel.jpg",
+        "orange.jpg",
+        "pint.jpg",
+        "pool.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "orange",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Alexandre Daoust"
+    },
+    {
+      "what": "motel",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Jon Tyson"
+    },
+    {
+      "what": "pint",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Domagoj Horak"
+    },
+    {
+      "what": "house",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Nathan Anderson"
+    },
+    {
+      "what": "pool",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Vinícius Müller"
+    },
+    {
+      "what": "car",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Keegan Houser"
+    },
+    {
+      "what": "moon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "NASA"
+    },
+    {
+      "what": "fire",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Luke Porter"
+    },
+    {
+      "what": "desert",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Rita"
+    },
+    {
+      "what": "hooves",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Philippe Oursel"
+    }
+  ]
+}

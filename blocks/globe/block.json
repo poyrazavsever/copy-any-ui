@@ -1,0 +1,24 @@
+{
+  "name": "globe",
+  "title": "Dotted globe: Global reach section",
+  "about": "A dotted globe you can drag, with routes that arc between six ports. Pick a city and it turns there and shows its label.",
+  "kind": "sections",
+  "component": "GlobeSection",
+  "reference": "https://www.pinterest.com/pin/863776403534332040/",
+  "dependencies": [],
+  "files": [
+    "globe.module.css",
+    "globe.tsx",
+    "land.ts",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "land dots",
+      "source": "Natural Earth",
+      "licence": "Public domain",
+      "ref": "1:110m land"
+    }
+  ]
+}

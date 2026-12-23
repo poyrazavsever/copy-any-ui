@@ -1,0 +1,17 @@
+{
+  "name": "spaced-ring",
+  "title": "Spaced ring: Hero section",
+  "about": "A deep blue hero with a glowing ring and a brand name spaced across the full width, for a VPN or a tech product.",
+  "kind": "heroes",
+  "component": "SpacedRingHero",
+  "reference": "https://www.pinterest.com/pin/551761391865383743/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "index.tsx",
+    "spaced-ring.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

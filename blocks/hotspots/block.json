@@ -1,0 +1,39 @@
+{
+  "name": "hotspots",
+  "title": "Shop the room: Shop the look section",
+  "about": "A living room photo with points on the furniture. Choose one and the camera moves in and opens its price.",
+  "kind": "sections",
+  "component": "HotspotsSection",
+  "reference": "https://www.pinterest.com/pin/1113937289122254447/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "hotspots.module.css",
+    "index.tsx",
+    "room.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "hotspots",
+      "files": [
+        "chair.webp",
+        "cushion.webp",
+        "lamp.webp",
+        "room.webp",
+        "sofa.webp",
+        "table.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "living room and the five objects cut from it",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fujiphilm",
+      "ref": "photo-1634954156587-45fcb6564120"
+    }
+  ]
+}

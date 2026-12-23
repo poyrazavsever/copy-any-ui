@@ -1,0 +1,23 @@
+{
+  "name": "work-index",
+  "title": "Work index: Portfolio section",
+  "about": "A list of project names in heavy capitals. The one you point at turns black and its photo follows the cursor.",
+  "kind": "sections",
+  "component": "WorkIndexSection",
+  "reference": "https://www.pinterest.com/pin/1107181889665299662/",
+  "dependencies": [],
+  "files": [
+    "index.tsx",
+    "work-index.module.css",
+    "work-index.tsx"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "timber-clad house",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1600047509807-ba8f99d2cdde"
+    }
+  ]
+}

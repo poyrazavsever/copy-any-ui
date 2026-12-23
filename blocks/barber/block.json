@@ -1,0 +1,61 @@
+{
+  "name": "barber",
+  "title": "Barbershop landing page",
+  "about": "A barbershop page with a price list, a booking calendar and a turning pole. Booking a chair stamps a paper ticket.",
+  "kind": "pages",
+  "component": "BarberPage",
+  "reference": "https://www.pinterest.com/pin/974818281866221812/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "barber.module.css",
+    "booking.tsx",
+    "choose-service.tsx",
+    "nav.tsx",
+    "ornaments.tsx",
+    "index.tsx",
+    "pole.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "barber",
+      "files": [
+        "chair.webp",
+        "clipper.webp",
+        "razor.webp",
+        "scissors.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "chair",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "André Reis",
+      "ref": "photo-1592647420148-bfcc177e2117"
+    },
+    {
+      "what": "razor, engraved",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Erik Mclean",
+      "ref": "photo-1630869789997-ca4188f40718"
+    },
+    {
+      "what": "clipper, engraved",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Andrea Donato",
+      "ref": "photo-1621607512022-6aecc4fed814"
+    },
+    {
+      "what": "scissors, engraved",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Markus Winkler",
+      "ref": "photo-1589876518759-5b460cabcc4c"
+    }
+  ]
+}

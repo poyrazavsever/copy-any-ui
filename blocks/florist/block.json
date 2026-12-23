@@ -1,0 +1,111 @@
+{
+  "name": "florist",
+  "title": "Flower shop landing page",
+  "about": "A flower shop page where you pick stems one by one, watch the jar fill up and have the bunch tied in kraft paper.",
+  "kind": "pages",
+  "component": "FloristPage",
+  "reference": "https://www.pinterest.com/pin/279082508156374491/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "basket.tsx",
+    "bunch.tsx",
+    "florist.module.css",
+    "market.tsx",
+    "index.tsx",
+    "picker.tsx",
+    "stems.ts",
+    "weddings.tsx",
+    "weekly.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "florist",
+      "files": [
+        "anemone-shade.webp",
+        "anemone.webp",
+        "butter-ranunculus-shade.webp",
+        "butter-ranunculus.webp",
+        "eucalyptus-shade.webp",
+        "eucalyptus.webp",
+        "kraft.webp",
+        "orange-tulip-shade.webp",
+        "orange-tulip.webp",
+        "poppy-shade.webp",
+        "poppy.webp",
+        "ranunculus-shade.webp",
+        "ranunculus.webp",
+        "red-tulip-shade.webp",
+        "red-tulip.webp",
+        "yellow-tulip-shade.webp",
+        "yellow-tulip.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "poppy",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Eduardo Goody",
+      "ref": "photo-1606952460999-3478d2d51a47"
+    },
+    {
+      "what": "butter-ranunculus",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Pedro Vit",
+      "ref": "photo-1773378803695-f66d5db78128"
+    },
+    {
+      "what": "orange-tulip",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "laura adai",
+      "ref": "photo-1680199188772-9fd5947b44fa"
+    },
+    {
+      "what": "anemone",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sebastian Schuster",
+      "ref": "photo-1757635964096-9633f45c9e14"
+    },
+    {
+      "what": "ranunculus",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Leonie Clough",
+      "ref": "photo-1677637666633-fc3d2d52e648"
+    },
+    {
+      "what": "yellow-tulip",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Alina Lutskovska",
+      "ref": "photo-1715611918585-b320a0574fed"
+    },
+    {
+      "what": "red-tulip",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "laura adai",
+      "ref": "photo-1649892231169-8c54be4b9a79"
+    },
+    {
+      "what": "eucalyptus",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Annie Spratt",
+      "ref": "photo-1533038590840-1cde6e668a91"
+    },
+    {
+      "what": "kraft paper",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Slava",
+      "ref": "photo-1615385639736-362b69696227"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "schedule",
+  "title": "Day schedule: Schedule section",
+  "about": "A three-day conference programme on mint green, with day tabs and talks that open in place.",
+  "kind": "sections",
+  "component": "ScheduleSection",
+  "reference": "https://www.pinterest.com/pin/863776403534043974/",
+  "dependencies": [],
+  "files": [
+    "days.ts",
+    "index.tsx",
+    "program.tsx",
+    "schedule.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,73 @@
+{
+  "name": "realestate",
+  "title": "Real estate landing page",
+  "about": "An estate agent's page for houses seen after sunset. Move the evening along and the sky and windows change.",
+  "kind": "pages",
+  "component": "RealEstatePage",
+  "reference": "https://www.pinterest.com/pin/1035124295781702715/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dusk.tsx",
+    "houses.ts",
+    "listings.tsx",
+    "night.tsx",
+    "index.tsx",
+    "realestate.module.css",
+    "viewing.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "realestate",
+      "files": [
+        "eaves.webp",
+        "glasshouse.webp",
+        "house.webp",
+        "kitchen.webp",
+        "lamp.webp",
+        "lit-down.webp",
+        "lit-garden.webp",
+        "lit-up.webp",
+        "lodge.webp",
+        "long.webp",
+        "pond.webp",
+        "ridge.webp",
+        "sky.webp",
+        "street.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "sky",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1775589805702-1bc62e544d9b"
+    },
+    {
+      "what": "house, lit-up, lit-down, lit-garden",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1748063578185-3d68121b11ff"
+    },
+    {
+      "what": "the five other houses (eaves, glasshouse, lodge, pond, ridge)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1728721529009-bfaab6fcc8e6, photo-1571168538867-ad36fe110cc4, photo-1699965583636-4c9ee0aa317a, photo-1568605114967-8130f3a36994, photo-1679364297777-1db77b6199be"
+    },
+    {
+      "what": "kitchen, lamp, street",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1596247838521-8b2294dd2b8b, photo-1685735852762-e1325a20da68, photo-1685095897415-5855eea5f39a"
+    },
+    {
+      "what": "long",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1733836851111-656a85e676ce"
+    }
+  ]
+}

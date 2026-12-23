@@ -1,0 +1,17 @@
+{
+  "name": "app-download",
+  "title": "App rise: App download section",
+  "about": "A tide app shown on a tilted phone whose cards rise off the glass, with store buttons and a QR drawing.",
+  "kind": "sections",
+  "component": "AppDownloadSection",
+  "reference": "https://www.pinterest.com/pin/961377851726842093/",
+  "dependencies": [],
+  "files": [
+    "app-download.module.css",
+    "index.tsx",
+    "phone.tsx",
+    "showcase.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,67 @@
+{
+  "name": "case-study",
+  "title": "Case cards: Case studies section",
+  "about": "Case studies as tall photo cards with the results on them. Click a card to flip it and read the story, or use the arrows to move along.",
+  "kind": "sections",
+  "component": "CaseStudySection",
+  "reference": "https://www.pinterest.com/pin/591027151147195155/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "case-row.tsx",
+    "case-study.module.css",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "case-study",
+      "files": [
+        "aisle.jpg",
+        "bottles.jpg",
+        "boxes.jpg",
+        "brewery.jpg",
+        "greenhouse.jpg",
+        "pallets.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "aisle",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ashley"
+    },
+    {
+      "what": "bottles",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Taylor Friehl"
+    },
+    {
+      "what": "greenhouse",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "9am herday"
+    },
+    {
+      "what": "pallets",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "T"
+    },
+    {
+      "what": "brewery",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Beaumont Yun"
+    },
+    {
+      "what": "boxes",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Kadarius Seegars"
+    }
+  ]
+}

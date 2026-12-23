@@ -1,0 +1,32 @@
+{
+  "name": "contact",
+  "title": "Phone contact: Contact section",
+  "about": "A contact form beside a red telephone handset hanging on a springy cord you can pull.",
+  "kind": "sections",
+  "component": "ContactSection",
+  "reference": "https://www.pinterest.com/pin/437623288811927670/",
+  "dependencies": [],
+  "files": [
+    "contact.module.css",
+    "handset.tsx",
+    "index.tsx",
+    "phone-form.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "contact",
+      "files": [
+        "handset.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "telephone handset",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Jason Leung",
+      "ref": "photo-1772374999216-5d85f79dba25"
+    }
+  ]
+}

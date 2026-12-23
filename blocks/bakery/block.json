@@ -1,0 +1,115 @@
+{
+  "name": "bakery",
+  "title": "Bakery landing page",
+  "about": "A bakery page in deep red with croissants you can bite, and pastries that fly into a box of six to collect.",
+  "kind": "pages",
+  "component": "BakeryPage",
+  "reference": "https://www.pinterest.com/pin/659144095507646844/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bakery.module.css",
+    "box-context.tsx",
+    "collect.tsx",
+    "croissant-row.tsx",
+    "dock.tsx",
+    "nav.tsx",
+    "index.tsx",
+    "sellers.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "bakery",
+      "files": [
+        "croissant.webp",
+        "crumb.webp",
+        "cut-butter.webp",
+        "cut-choc.webp",
+        "cut-knot.webp",
+        "cut-loaf.webp",
+        "ink-croissant.webp",
+        "ink-knot.webp",
+        "ink-loaf.webp",
+        "macro-butter.webp",
+        "macro-croissant.webp",
+        "paper-croissant.webp",
+        "paper-knot.webp",
+        "paper-loaf.webp",
+        "plinth.webp",
+        "proof.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "hero croissant (croissant)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "personalgraphic.com",
+      "ref": "photo-1691480162735-9b91238080f6"
+    },
+    {
+      "what": "cut-butter, ink-croissant, paper-croissant",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Vicky Nguyen",
+      "ref": "photo-1681218079567-35aef7c8e7e4"
+    },
+    {
+      "what": "cut-choc",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Vicky Nguyen",
+      "ref": "photo-1681218424681-b4f8228ecea9"
+    },
+    {
+      "what": "cut-knot, ink-knot, paper-knot",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Chris Curry",
+      "ref": "photo-1633785587635-a5c1df91fa90"
+    },
+    {
+      "what": "cut-loaf, ink-loaf, paper-loaf",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sergio Arze",
+      "ref": "photo-1586444248902-2f64eddc13df"
+    },
+    {
+      "what": "proof",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Beth Macdonald",
+      "ref": "photo-1609126979532-0f514232d1a8"
+    },
+    {
+      "what": "macro-butter",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Pawel Czerwinski",
+      "ref": "photo-1659007747376-3811b34e458f"
+    },
+    {
+      "what": "macro-croissant",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Conor Brown",
+      "ref": "photo-1623334044303-241021148842"
+    },
+    {
+      "what": "crumb",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "kimia kazemi",
+      "ref": "photo-1658740877404-4ec982e2ac8f"
+    },
+    {
+      "what": "plinth",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

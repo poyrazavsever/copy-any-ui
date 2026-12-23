@@ -1,0 +1,54 @@
+{
+  "name": "impact",
+  "title": "Impact board: Impact section",
+  "about": "Impact numbers and nature photos on a split-flap board. Pick forest, river or soil and it turns over tile by tile.",
+  "kind": "sections",
+  "component": "ImpactSection",
+  "reference": "https://www.pinterest.com/pin/987132812078328924/",
+  "dependencies": [],
+  "files": [
+    "flip-board.tsx",
+    "impact.module.css",
+    "index.tsx",
+    "topics.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "impact",
+      "files": [
+        "forest-1.webp",
+        "forest-2.webp",
+        "forest-3.webp",
+        "forest-4.webp",
+        "river-1.webp",
+        "river-2.webp",
+        "river-3.webp",
+        "river-4.webp",
+        "soil-1.webp",
+        "soil-2.webp",
+        "soil-3.webp",
+        "soil-4.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "four forest photos",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1506452305024-9d3f02d1c9b5, photo-1421789665209-c9b2a435e3dc, photo-1544039161-b0c20826c6f6, photo-1580873317794-1e8b7816efbb"
+    },
+    {
+      "what": "four river photos",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1628268656182-e765dfeab298, photo-1688799401080-a4e6fe51a861, photo-1565574509383-0d36da087afd, photo-1768232707549-3127f283efab"
+    },
+    {
+      "what": "four soil photos",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1689658855445-b1b2d50ee618, photo-1690374033238-d3b8941048f8, photo-1774526380611-d056d8c946dc, photo-1615836671404-f73edb831725"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "membership-card",
+  "title": "Foil card: Membership section",
+  "about": "A metal membership card that tilts and catches the light as you move. Click or drag it to turn it over.",
+  "kind": "sections",
+  "component": "MembershipCardSection",
+  "reference": "https://www.pinterest.com/pin/352969689567259833/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.ts",
+    "join.tsx",
+    "membership-card.module.css",
+    "metal-card.tsx",
+    "index.tsx",
+    "shader.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

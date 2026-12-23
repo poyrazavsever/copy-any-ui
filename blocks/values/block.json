@@ -1,0 +1,17 @@
+{
+  "name": "values",
+  "title": "Quiet values: Values section",
+  "about": "Six company values in green on pale yellow, each with a small plant that grows when you read it.",
+  "kind": "sections",
+  "component": "ValuesSection",
+  "reference": "https://www.pinterest.com/pin/781163497916986499/",
+  "dependencies": [],
+  "files": [
+    "garden.tsx",
+    "index.tsx",
+    "plants.ts",
+    "values.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

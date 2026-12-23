@@ -6,12 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for sharing a design! Read [the gallery rules](https://github.com/poyrazavsever/drapeui/tree/main/designs#add-a-design) first; it takes two minutes.
+        Thanks for sharing a design! Read [the gallery rules](https://github.com/poyrazavsever/copy-any-ui/blob/main/CONTRIBUTING.md#add-a-design) first; it takes two minutes.
   - type: input
     id: name
     attributes:
       label: Name
-      description: Lower-case kebab case. This is what people type in `drapeui apply <name>`.
+      description: Lower-case kebab case. This is what people type in `copy-any-ui apply <name>`.
       placeholder: "sea-glass"
     validations:
       required: true

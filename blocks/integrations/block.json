@@ -1,0 +1,19 @@
+{
+  "name": "integrations",
+  "title": "App shelf: Integrations section",
+  "about": "App icons lined up on shelves that fade into the dark, with a search that brings the right one forward.",
+  "kind": "sections",
+  "component": "IntegrationsSection",
+  "reference": "https://www.pinterest.com/pin/1145532855390653392/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "app-shelf.tsx",
+    "apps.tsx",
+    "integrations.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

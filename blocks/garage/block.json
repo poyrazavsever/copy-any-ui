@@ -1,0 +1,65 @@
+{
+  "name": "garage",
+  "title": "Car repair landing page",
+  "about": "A tyre and car repair page in black and acid yellow, with a wheel that rolls as you scroll and prices for each wheel size.",
+  "kind": "pages",
+  "component": "GaragePage",
+  "reference": "https://www.pinterest.com/pin/1123296332098171594/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "call-form.tsx",
+    "garage.module.css",
+    "nav.tsx",
+    "index.tsx",
+    "prices.tsx",
+    "rolling.tsx",
+    "shapes.tsx",
+    "wheel.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "garage",
+      "files": [
+        "bay.webp",
+        "bolt.webp",
+        "caliper.webp",
+        "disc.webp",
+        "fleet.webp",
+        "hub.webp",
+        "rim.webp",
+        "tyre.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "workshop (bay)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Steffen Lemmerzahl",
+      "ref": "photo-1691840204491-f5c608613b68"
+    },
+    {
+      "what": "hub",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Gian Gomez",
+      "ref": "photo-1609511583488-e13c95c04aa0"
+    },
+    {
+      "what": "car park (fleet)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Haberdoedas",
+      "ref": "photo-1771931108199-012bede25cee"
+    },
+    {
+      "what": "wheel: tyre, rim, disc, caliper, bolt",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

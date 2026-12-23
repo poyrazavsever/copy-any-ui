@@ -1,0 +1,18 @@
+{
+  "name": "timeline",
+  "title": "Year dial: Timeline section",
+  "about": "A company history on a large dial. Turn it past the fixed needle and the big year rolls over while the story changes with it.",
+  "kind": "sections",
+  "component": "TimelineSection",
+  "reference": "https://www.pinterest.com/pin/983895849819384103/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dial.tsx",
+    "index.tsx",
+    "timeline.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

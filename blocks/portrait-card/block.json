@@ -1,0 +1,30 @@
+{
+  "name": "portrait-card",
+  "title": "Portrait card: Hero section",
+  "about": "A freelancer hero on one card: a portrait that breaks out of the frame, a two-tone headline and three short numbers.",
+  "kind": "heroes",
+  "component": "PortraitCardHero",
+  "reference": "https://www.pinterest.com/pin/464363411602643168/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "index.tsx",
+    "portrait-card.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "portrait-card",
+      "files": [
+        "portrait.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "portrait",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    }
+  ]
+}

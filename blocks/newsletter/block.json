@@ -1,0 +1,32 @@
+{
+  "name": "newsletter",
+  "title": "Dispatch signup: Newsletter section",
+  "about": "A newsletter signup with a dog who follows the pointer, and a paper plane that flies off when you subscribe.",
+  "kind": "sections",
+  "component": "NewsletterSection",
+  "reference": "https://www.pinterest.com/pin/934356253966770507/",
+  "dependencies": [],
+  "files": [
+    "newsletter.module.css",
+    "index.tsx",
+    "zoomies.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "newsletter",
+      "files": [
+        "body.webp",
+        "head.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "dog, cut into head and body",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "S J",
+      "ref": "photo-1633835080106-0832760e904b"
+    }
+  ]
+}

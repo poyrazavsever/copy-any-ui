@@ -1,0 +1,21 @@
+{
+  "name": "podcast",
+  "title": "Podcast shelf: Podcast section",
+  "about": "Four podcast shows with hand-drawn animal hosts who move while they talk, and a working player.",
+  "kind": "sections",
+  "component": "PodcastSection",
+  "reference": "https://www.pinterest.com/pin/875176140100972297/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "hosts.tsx",
+    "index.tsx",
+    "podcast.module.css",
+    "shows.tsx",
+    "voice.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

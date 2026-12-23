@@ -1,0 +1,25 @@
+{
+  "name": "fintech",
+  "title": "Fintech landing page",
+  "about": "A bank card page in cobalt and amber, where the card breaks into squares as you scroll and some of them fly to the till when you pay.",
+  "kind": "pages",
+  "component": "FintechPage",
+  "reference": "https://www.pinterest.com/pin/102738435243564477/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "accounts.tsx",
+    "card-engine.ts",
+    "control.tsx",
+    "fintech.module.css",
+    "hero.tsx",
+    "nav.tsx",
+    "order.tsx",
+    "index.tsx",
+    "services.tsx",
+    "use-card.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

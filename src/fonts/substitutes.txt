@@ -1,0 +1,83 @@
+# Proprietary or platform fonts and the open font closest to each in shape and feel.
+# lower-case name without spaces, dashes and quotes | open font
+helvetica|Inter
+helveticaneue|Inter
+arial|Inter
+sfpro|Inter
+sfprodisplay|Inter
+sfprotext|Inter
+applesystem|Inter
+segoeui|Inter
+sohne|Inter
+söhne|Inter
+graphik|Inter
+neuehaasgrotesk|Inter
+neuehaasunica|Inter
+suisseintl|Inter
+aktivgrotesk|Inter
+gtamerica|Inter
+akkurat|Inter
+untitledsans|Inter
+twklausanne|Inter
+lausanne|Inter
+abcdiatype|Inter
+diatype|Inter
+saans|Inter
+athauss|Inter
+neuemontreal|Inter
+ppneuemontreal|Inter
+haas|Inter
+haasgroot|Inter
+unica|Inter
+gtstandard|Inter
+apercu|Inter
+roobert|Space Grotesk
+roobertpro|Space Grotesk
+gtplanar|Space Grotesk
+circular|DM Sans
+circularstd|DM Sans
+airbnbcereal|DM Sans
+euclidcirculara|DM Sans
+euclidcircularb|DM Sans
+cerebrisans|DM Sans
+avenir|Nunito Sans
+avenirnext|Nunito Sans
+gotham|Montserrat
+proximanova|Montserrat
+futura|Jost
+futurapt|Jost
+gtwalsheim|Plus Jakarta Sans
+gilroy|Plus Jakarta Sans
+averta|Plus Jakarta Sans
+avertacy|Plus Jakarta Sans
+sofiapro|Outfit
+satoshi|Manrope
+generalsans|Manrope
+ppmori|Manrope
+aeonik|Manrope
+garnett|Manrope
+productsans|Google Sans
+georgia|Source Serif 4
+times|Source Serif 4
+timesnewroman|Source Serif 4
+tiempos|Source Serif 4
+tiempostext|Source Serif 4
+tiemposheadline|Fraunces
+lyon|Source Serif 4
+publico|Source Serif 4
+signifier|Source Serif 4
+freighttext|Source Serif 4
+canela|Fraunces
+gtsectra|Fraunces
+editorialnew|Instrument Serif
+ppeditorialnew|Instrument Serif
+sfmono|JetBrains Mono
+sfmonoregular|JetBrains Mono
+menlo|JetBrains Mono
+monaco|JetBrains Mono
+consolas|JetBrains Mono
+berkeleymono|JetBrains Mono
+sohnemono|JetBrains Mono
+gtamericamono|JetBrains Mono
+courier|JetBrains Mono
+couriernew|JetBrains Mono

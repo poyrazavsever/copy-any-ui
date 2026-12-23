@@ -1,0 +1,33 @@
+{
+  "name": "sign-in",
+  "title": "Dithered sign-in: Sign in section",
+  "about": "A sign-in page with a plain form on one side and a dithered black and white landscape on the other.",
+  "kind": "sections",
+  "component": "SignInSection",
+  "reference": "https://www.pinterest.com/pin/1136314549764093151/",
+  "dependencies": [],
+  "files": [
+    "index.tsx",
+    "scene.ts",
+    "sign-in.module.css",
+    "sign-in.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "sign-in",
+      "files": [
+        "masks.webp",
+        "scene.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "lake cabin photo and the masks made from it",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Matthew Sichkaruk",
+      "ref": "photo-1583878594798-c31409c8ab4a"
+    }
+  ]
+}

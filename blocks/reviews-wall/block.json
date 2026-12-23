@@ -1,0 +1,16 @@
+{
+  "name": "reviews-wall",
+  "title": "Sticky reviews: Testimonials section",
+  "about": "Customer reviews as sticky notes thrown onto a pile. Drag one away or deal the next.",
+  "kind": "sections",
+  "component": "ReviewsWallSection",
+  "reference": "https://www.pinterest.com/pin/751256781625636980/",
+  "dependencies": [],
+  "files": [
+    "index.tsx",
+    "review-pile.tsx",
+    "reviews-wall.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

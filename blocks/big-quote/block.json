@@ -1,0 +1,32 @@
+{
+  "name": "big-quote",
+  "title": "Speaker quote: Testimonials section",
+  "about": "One long customer quote with a portrait beside it, and small faces to switch between speakers.",
+  "kind": "sections",
+  "component": "BigQuoteSection",
+  "reference": "https://www.pinterest.com/pin/817895982349604115/",
+  "dependencies": [],
+  "files": [
+    "big-quote.module.css",
+    "index.tsx",
+    "speakers.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "big-quote",
+      "files": [
+        "person-1.jpg",
+        "person-2.jpg",
+        "person-3.jpg",
+        "person-4.jpg"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "four portraits",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    }
+  ]
+}

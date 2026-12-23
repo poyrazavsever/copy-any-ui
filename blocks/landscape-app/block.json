@@ -1,0 +1,25 @@
+{
+  "name": "landscape-app",
+  "title": "Landscape app: Hero section",
+  "about": "A finance app hero: a phone and its cards floating over dark green hills, with a centred headline and one button.",
+  "kind": "heroes",
+  "component": "LandscapeAppHero",
+  "reference": "https://www.pinterest.com/pin/1078119598320249969/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "hero.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "hero photo",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Qingbao Meng",
+      "ref": "photo-1501854140801-50d01698950b"
+    }
+  ]
+}

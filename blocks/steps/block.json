@@ -1,0 +1,18 @@
+{
+  "name": "steps",
+  "title": "Curved steps: How it works section",
+  "about": "Three steps along one curved line that draws itself when it comes into view. Click a step to move the line to that stop.",
+  "kind": "sections",
+  "component": "StepsSection",
+  "reference": "https://www.pinterest.com/pin/164099980168274532/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "journey.tsx",
+    "index.tsx",
+    "steps.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

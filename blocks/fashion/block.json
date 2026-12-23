@@ -1,0 +1,67 @@
+{
+  "name": "fashion",
+  "title": "Fashion landing page",
+  "about": "An outerwear shop page where the temperature you choose changes the jacket, the snow and the light.",
+  "kind": "pages",
+  "component": "FashionPage",
+  "reference": "https://www.pinterest.com/pin/380483868541472747/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "fashion.module.css",
+    "index.tsx",
+    "skarv.tsx",
+    "snow.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "fashion",
+      "files": [
+        "jacket-navy.webp",
+        "jacket-silver.webp",
+        "jacket-steel.webp",
+        "long-steel.webp",
+        "long-white.webp",
+        "quilt.webp",
+        "ridge.webp",
+        "shell-mist.webp",
+        "shell-navy.webp",
+        "tag.webp",
+        "vest-ice.webp",
+        "vest-navy.webp",
+        "zip.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "puffer: vest-ice, vest-navy, jacket-navy, jacket-silver, jacket-steel, long-steel, long-white, quilt, zip",
+      "source": "Wikimedia Commons",
+      "licence": "Public domain",
+      "author": "sand",
+      "ref": "File:Anorak01.jpg"
+    },
+    {
+      "what": "shell-mist, shell-navy",
+      "source": "Wikimedia Commons",
+      "licence": "Public domain",
+      "author": "Ingolfson",
+      "ref": "File:Windbreaker Jacket, Hood Outside.jpg"
+    },
+    {
+      "what": "mountain ridge",
+      "source": "Wikimedia Commons",
+      "licence": "CC0",
+      "author": "DimiTalen",
+      "ref": "File:Looking down the ridge towards Pic de l'Herpie from Pic Blanc, Oz, 2026.jpg"
+    },
+    {
+      "what": "sprayed name (tag)",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

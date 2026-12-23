@@ -1,0 +1,75 @@
+{
+  "name": "culture",
+  "title": "Scrapbook: Culture section",
+  "about": "A wall of taped photos with yellow doodles. Pull one off to look at it, and the tape sticks again.",
+  "kind": "sections",
+  "component": "CultureSection",
+  "reference": "https://www.pinterest.com/pin/779333910551162589/",
+  "dependencies": [],
+  "files": [
+    "culture.module.css",
+    "doodles.ts",
+    "index.tsx",
+    "wall.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "culture",
+      "files": [
+        "brushes.webp",
+        "desk.webp",
+        "dogs-cut.webp",
+        "dogs.webp",
+        "pizza.webp",
+        "pug.webp",
+        "tent.webp",
+        "tools.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "dogs, dogs-cut",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1548199973-03cce0bbc87b"
+    },
+    {
+      "what": "desk",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1452860606245-08befc0ff44b"
+    },
+    {
+      "what": "tools",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1426927308491-6380b6a9936f"
+    },
+    {
+      "what": "pizza",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1513104890138-7c749659a591"
+    },
+    {
+      "what": "tent",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1504280390367-361c6d9f38f4"
+    },
+    {
+      "what": "brushes",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1460661419201-fd4cecdf8a8b"
+    },
+    {
+      "what": "pug",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Clay Banks",
+      "ref": "photo-1629818711606-8fcc2c42a422"
+    }
+  ]
+}

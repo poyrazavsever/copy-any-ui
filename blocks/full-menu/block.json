@@ -1,0 +1,79 @@
+{
+  "name": "full-menu",
+  "title": "Full-screen menu: Menu section",
+  "about": "A full-screen menu in heavy capitals, where a small photo opens inside the line you point at.",
+  "kind": "sections",
+  "component": "FullMenuSection",
+  "reference": "https://www.pinterest.com/pin/1107181889665299405/",
+  "dependencies": [],
+  "files": [
+    "full-menu.module.css",
+    "full-menu.tsx",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "full-menu",
+      "files": [
+        "furniture-small.webp",
+        "furniture.webp",
+        "home-small.webp",
+        "home.webp",
+        "houses-small.webp",
+        "houses.webp",
+        "interiors-small.webp",
+        "interiors.webp",
+        "journal-small.webp",
+        "journal.webp",
+        "models-small.webp",
+        "models.webp",
+        "practice-small.webp",
+        "practice.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "home",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1724931282671-2d3bcd6de8f2"
+    },
+    {
+      "what": "houses",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1776893471287-5a88c2e0743c"
+    },
+    {
+      "what": "interiors",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1526573059328-179b147e1b42"
+    },
+    {
+      "what": "furniture",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1658211312038-4293c7bdd37e"
+    },
+    {
+      "what": "practice",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1631454965644-00510875561f"
+    },
+    {
+      "what": "models",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1653164579768-ea97833b3b03"
+    },
+    {
+      "what": "journal",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1524434870396-0d752e20692f"
+    }
+  ]
+}

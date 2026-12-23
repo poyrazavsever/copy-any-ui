@@ -1,0 +1,35 @@
+{
+  "name": "press",
+  "title": "Front page: Press section",
+  "about": "Press coverage as folded newspapers thrown onto a pile, one front page for each mention.",
+  "kind": "sections",
+  "component": "PressSection",
+  "reference": "https://www.pinterest.com/pin/1143140317943948877/",
+  "dependencies": [],
+  "files": [
+    "news-pile.tsx",
+    "index.tsx",
+    "papers.ts",
+    "press.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "press",
+      "files": [
+        "coast.webp",
+        "night.webp",
+        "sea.webp",
+        "stripes.webp",
+        "tower.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "five lighthouse photos, as halftone prints",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1526970498195-e45b3ea092b1, photo-1502073360-e9d7f21d79f3, photo-1486357641016-fe5bb6e043b4, photo-1599582386002-a10937f7d4a8, photo-1540056145750-91179d279b66"
+    }
+  ]
+}

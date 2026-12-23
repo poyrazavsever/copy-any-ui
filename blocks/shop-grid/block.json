@@ -1,0 +1,72 @@
+{
+  "name": "shop-grid",
+  "title": "Chair shop: Shop section",
+  "about": "A small chair shop with filters. Adding a chair throws a copy of it into the bag.",
+  "kind": "sections",
+  "component": "ShopGridSection",
+  "reference": "https://www.pinterest.com/pin/971370213370075373/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "chairs.ts",
+    "index.tsx",
+    "shop-grid.module.css",
+    "shop.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "shop-grid",
+      "files": [
+        "drum-alt.webp",
+        "drum.webp",
+        "pebble-alt.webp",
+        "pebble.webp",
+        "perch-alt.webp",
+        "perch.webp",
+        "ring-alt.webp",
+        "ring.webp",
+        "rung-alt.webp",
+        "rung.webp",
+        "spoon-alt.webp",
+        "spoon.webp",
+        "tub-alt.webp",
+        "tub.webp",
+        "wing-alt.webp",
+        "wing.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "spoon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "ObjectType RAW"
+    },
+    {
+      "what": "wing",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sam Moghadam"
+    },
+    {
+      "what": "perch",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Gahara Putra"
+    },
+    {
+      "what": "rung",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Rodrigo Rodrigues | WOLF Λ R T"
+    },
+    {
+      "what": "ring, tub, pebble, drum",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

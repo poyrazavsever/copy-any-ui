@@ -1,0 +1,29 @@
+{
+  "name": "curved-gallery",
+  "title": "Curved gallery: Hero section",
+  "about": "An architecture hero with project photos drifting along a curve under a small, quiet title.",
+  "kind": "heroes",
+  "component": "CurvedGalleryHero",
+  "reference": "https://www.pinterest.com/pin/621567186117734417/",
+  "dependencies": [],
+  "files": [
+    "curved-gallery.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "two houses: black timber house, white and red cedar house",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "R ARCHITECTURE",
+      "ref": "photo-1600585154340-be6161a56a0c, photo-1600047509807-ba8f99d2cdde"
+    },
+    {
+      "what": "the other seven houses",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1544984243-ec57ea16fe25, photo-1523217582562-09d0def993a6, photo-1748063578185-3d68121b11ff, photo-1512917774080-9991f1c4c750, photo-1706164971309-fb4785fe6ceb, photo-1613977257363-707ba9348227, photo-1786550860403-4a58f184643e"
+    }
+  ]
+}

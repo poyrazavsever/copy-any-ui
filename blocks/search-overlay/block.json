@@ -1,0 +1,20 @@
+{
+  "name": "search-overlay",
+  "title": "Search palette: Search section",
+  "about": "A search palette over a quiet dashboard, with results grouped and highlighted as you type, all from the keyboard.",
+  "kind": "sections",
+  "component": "SearchOverlaySection",
+  "reference": "https://www.pinterest.com/pin/320248223520841001/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "commands.ts",
+    "overview.tsx",
+    "index.tsx",
+    "palette.tsx",
+    "search-overlay.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,25 @@
+{
+  "name": "manifesto",
+  "title": "Lit manifesto: About section",
+  "about": "A short statement that lights up word by word as you scroll, with small photos set in the line like words.",
+  "kind": "sections",
+  "component": "ManifestoSection",
+  "reference": "https://www.pinterest.com/pin/737183032783477625/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "manifesto.module.css",
+    "index.tsx",
+    "statement.tsx"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "three photos in the text",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1509440159596-0249088772ff, photo-1574323347407-f5e1ad6d020b, photo-1500382017468-9049fed747ef"
+    }
+  ]
+}

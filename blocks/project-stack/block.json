@@ -1,0 +1,52 @@
+{
+  "name": "project-stack",
+  "title": "Curved gallery: Portfolio section",
+  "about": "Posters on a curved wall that seems to go around you. Drag it to look along six years of work.",
+  "kind": "sections",
+  "component": "ProjectStackSection",
+  "reference": "https://www.pinterest.com/pin/1148488342520988192/",
+  "dependencies": [],
+  "files": [
+    "index.tsx",
+    "poster-room.tsx",
+    "posters.ts",
+    "project-stack.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "project-stack",
+      "files": [
+        "concrete.webp",
+        "petals.webp",
+        "ribs.webp",
+        "tulips.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "petals",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "mit kyo"
+    },
+    {
+      "what": "ribs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Dima Solomin"
+    },
+    {
+      "what": "tulips",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Alexander Startsev"
+    },
+    {
+      "what": "concrete",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Bjørn-Magnus Kristiansen"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "exploded",
+  "title": "Exploded view: Product parts section",
+  "about": "A lantern that comes apart into seven labelled pieces as you scroll, drawn in thin lines.",
+  "kind": "sections",
+  "component": "ExplodedSection",
+  "reference": "https://www.pinterest.com/pin/846113848753484211/",
+  "dependencies": [],
+  "files": [
+    "exploded-view.tsx",
+    "exploded.module.css",
+    "lantern.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

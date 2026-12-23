@@ -1,0 +1,149 @@
+{
+  "name": "vet",
+  "title": "Animal clinic landing page",
+  "about": "An animal clinic page with separate waiting rooms for dogs and cats, prices for common visits and questions to ask.",
+  "kind": "pages",
+  "component": "VetPage",
+  "reference": "https://www.pinterest.com/pin/692147036526525296/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "asks.tsx",
+    "hero-dog.tsx",
+    "nav.tsx",
+    "index.tsx",
+    "peek.tsx",
+    "services.tsx",
+    "vet.module.css",
+    "visit-form.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "vet",
+      "files": [
+        "collie.webp",
+        "dog.webp",
+        "lop.webp",
+        "peek-cat.webp",
+        "peek-puppy.webp",
+        "peek-shepherd.webp",
+        "room-cats.webp",
+        "room-dogs.webp",
+        "s-coat.webp",
+        "s-jabs.webp",
+        "s-surgery.webp",
+        "s-teeth.webp",
+        "s-tests.webp",
+        "tabby.webp",
+        "v-cats.webp",
+        "v-dogs.webp",
+        "v-small.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "dog",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1765817345131-fc0c44f1b89b"
+    },
+    {
+      "what": "collie",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1758126395835-a3ebb96b1142"
+    },
+    {
+      "what": "tabby",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1597838816882-4435b1977fbe"
+    },
+    {
+      "what": "lop",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1721996926079-3d517e12019a"
+    },
+    {
+      "what": "peek-cat",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1516139008210-96e45dccd83b"
+    },
+    {
+      "what": "peek-shepherd",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1589391225598-c7f9bddf7d72"
+    },
+    {
+      "what": "peek-puppy",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1630879543794-b5341dc02d99"
+    },
+    {
+      "what": "room-dogs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1743506444917-38047eabb60a"
+    },
+    {
+      "what": "room-cats",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1740841240708-0451c60fdbe7"
+    },
+    {
+      "what": "s-jabs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1786360336866-fff2d36cc055"
+    },
+    {
+      "what": "s-tests",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1601056317821-ecf6c33dc704"
+    },
+    {
+      "what": "s-teeth",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1658337921250-10578c1372fa"
+    },
+    {
+      "what": "s-surgery",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1568923322558-c1e45b32c888"
+    },
+    {
+      "what": "s-coat",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1664658857429-70483bd7ae82"
+    },
+    {
+      "what": "v-cats",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1579272462707-4532dc1a0a13"
+    },
+    {
+      "what": "v-dogs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1785757627682-89d0031d38bd"
+    },
+    {
+      "what": "v-small",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1689772133145-2925c98d7a35"
+    }
+  ]
+}

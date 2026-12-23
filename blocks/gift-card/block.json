@@ -1,0 +1,31 @@
+{
+  "name": "gift-card",
+  "title": "Gift card section",
+  "about": "A gift card that shows the amount and note you choose, then slides into a red envelope and gets tied with a ribbon.",
+  "kind": "sections",
+  "component": "GiftCardSection",
+  "reference": "https://www.pinterest.com/pin/823314375677461390/",
+  "dependencies": [],
+  "files": [
+    "gift-card.module.css",
+    "gift-form.tsx",
+    "index.tsx",
+    "ribbon.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "gift-card",
+      "files": [
+        "velvet.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "velvet texture",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

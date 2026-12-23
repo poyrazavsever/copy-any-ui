@@ -1,0 +1,123 @@
+{
+  "name": "tailor",
+  "title": "Bespoke tailoring landing page",
+  "about": "A bespoke tailor's page where lapel, buttons, pockets, lining and cloth redraw the jacket in front of you.",
+  "kind": "pages",
+  "component": "TailorPage",
+  "reference": "https://www.pinterest.com/pin/1058345981208521379/",
+  "dependencies": [],
+  "files": [
+    "atelier.tsx",
+    "chalk.tsx",
+    "data.ts",
+    "doors.tsx",
+    "jacket.tsx",
+    "nav.tsx",
+    "index.tsx",
+    "tailor.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "tailor",
+      "files": [
+        "cloth-camel.webp",
+        "cloth-charcoal.webp",
+        "cloth-check.webp",
+        "cloth-grey.webp",
+        "cloth-navy.webp",
+        "cloth-rust.webp",
+        "door-dinner.webp",
+        "door-overcoat.webp",
+        "door-suit.webp",
+        "door-ties.webp",
+        "hero-phone.webp",
+        "hero.webp",
+        "mill-camel.webp",
+        "mill-charcoal.webp",
+        "mill-check.webp",
+        "mill-grey.webp",
+        "mill-navy.webp",
+        "mill-rust.webp",
+        "shears.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "hero, hero-phone",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Yasamine June",
+      "ref": "photo-1633655442168-c6ef0ed2f984"
+    },
+    {
+      "what": "mill-rust, mill-camel",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Victor Volkov",
+      "ref": "photo-1705493254146-710211d851fa"
+    },
+    {
+      "what": "mill-grey, mill-check",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Victor Volkov",
+      "ref": "photo-1705493254703-0eb2b654d538"
+    },
+    {
+      "what": "mill-navy",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Victor Volkov",
+      "ref": "photo-1705493253575-e911888621ff"
+    },
+    {
+      "what": "mill-charcoal",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Victor Volkov",
+      "ref": "photo-1705493254173-7c2d7a7a83fe"
+    },
+    {
+      "what": "door-suit",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Max Titov",
+      "ref": "photo-1580568287125-ae9bad4f0eef"
+    },
+    {
+      "what": "door-dinner",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Vetrivel Viswanathar",
+      "ref": "photo-1667283831538-34bba5aeb094"
+    },
+    {
+      "what": "door-overcoat",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Lisa Anna",
+      "ref": "photo-1722858958066-97deb3471c89"
+    },
+    {
+      "what": "door-ties",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Bora",
+      "ref": "photo-1791658439713-95b3f0033e70"
+    },
+    {
+      "what": "shears",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Matt Artz",
+      "ref": "photo-1503792501406-2c40da09e1e2"
+    },
+    {
+      "what": "jacket weaves (cloth-camel, cloth-charcoal, cloth-check, cloth-grey, cloth-navy, cloth-rust)",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "community",
+  "title": "Community orbit: Community section",
+  "about": "Members, pets and a cactus circling a join form. Add your name and your initial drops into the ring.",
+  "kind": "sections",
+  "component": "CommunitySection",
+  "reference": "https://www.pinterest.com/pin/308004062021981456/",
+  "dependencies": [],
+  "files": [
+    "community.module.css",
+    "discs.ts",
+    "orbit.tsx",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "community",
+      "files": [
+        "a1.webp",
+        "a2.webp",
+        "a3.webp",
+        "a4.webp",
+        "b1.webp",
+        "b3.webp",
+        "bird.webp",
+        "black.webp",
+        "c1.webp",
+        "c2.webp",
+        "c3.webp",
+        "c4.webp",
+        "cactus.webp",
+        "cat.webp",
+        "dog.webp",
+        "t1.webp",
+        "t2.webp",
+        "t3.webp",
+        "t4.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "all fourteen people (a1 to a4, b1, b3, c1 to c4, t1 to t4)",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    },
+    {
+      "what": "cat",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1647806422508-0322f33e270b"
+    },
+    {
+      "what": "black cat",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1783091363288-2ad7fb267d23"
+    },
+    {
+      "what": "dog",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1607420376568-7751ff7971d2"
+    },
+    {
+      "what": "parrot (bird)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1504579264001-833438f93df2"
+    },
+    {
+      "what": "cactus",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1528476513691-07e6f563d97f"
+    }
+  ]
+}
