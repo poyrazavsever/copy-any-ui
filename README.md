@@ -24,6 +24,7 @@ npx copy-any-ui apply harbor    # a theme for your UI kit
 ```
 
 - **130 website blocks:** 30 landing pages, 20 heroes and 80 sections, each with a motion of its own.
+- **Any framework:** blocks drop straight into Next.js. Everywhere else your coding agent rebuilds them in Vue, Svelte, Astro, plain HTML or whatever your project is written in.
 - **90 themes** to start from, or any `DESIGN.md`: your own file, a link, or one of 130+ from awesome-design-md.
 - **Your UI kit:** shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap or plain CSS, found from your project by itself.
 - **Contrast checked** in light and dark mode, and **undo** is one command away.
@@ -45,7 +46,7 @@ cargo install --git https://github.com/poyrazavsever/copy-any-ui
 
 ## Add a block
 
-Copy a landing page, a hero or a section into a Next.js project, pictures included:
+Copy a landing page, a hero or a section into your project, pictures included:
 
 ```sh
 npx copy-any-ui add law          # a whole landing page
@@ -71,9 +72,17 @@ npx copy-any-ui add --list       # see every block
   </tr>
 </table>
 
-The code lands in `components/blocks/<name>/` and the pictures in `public/blocks/<name>/`. Both are yours to change. The command installs what the block needs and prints the import line.
+**In a Next.js project** the block is ready to use. The code lands in `components/blocks/<name>/` and the pictures in `public/blocks/<name>/`. The command installs what the block needs and prints the import line.
 
-Blocks are React components with CSS modules and `next/font`. The pictures are free for commercial use; each block's `block.json` says where they come from.
+**In any other project** your coding agent rebuilds it. The command puts the block's source and pictures in `.copy-any-ui/blocks/<name>/`, next to an `AGENT.md` that explains the job: write it in this project's own framework, keep the layout and the motion, and put your company in it. Then tell Claude Code, Cursor, Codex or any other agent:
+
+```text
+Read .copy-any-ui/blocks/law/AGENT.md and follow it.
+```
+
+Both ways, the command prints the sentence to give your agent. A `BRAND.md` or `DESIGN.md` with your name, texts, colours and fonts helps it a lot.
+
+Blocks are React components with CSS modules and `next/font`, and they are yours to change. The pictures are free for commercial use; each block's `block.json` says where they come from.
 
 <details>
 <summary><b>All 130 blocks</b></summary>

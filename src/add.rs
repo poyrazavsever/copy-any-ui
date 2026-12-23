@@ -4,8 +4,9 @@ use crate::error::{Error, Result};
 use crate::files::{self, read_json};
 use crate::lint::distance;
 use crate::project::dependencies_of;
-use crate::{NAME, http};
+use crate::{NAME, brief, http};
 use serde::Deserialize;
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 /// `blocks/<name>/block.json` in the repository.
@@ -13,6 +14,9 @@ use std::path::{Path, PathBuf};
 pub struct Block {
     pub name: String,
     pub title: String,
+    /// What it looks like, in a sentence or two.
+    #[serde(default)]
+    pub about: String,
     /// `pages`, `heroes` or `sections`.
     pub kind: String,
     /// The component `index.tsx` exports.
@@ -53,9 +57,19 @@ pub struct Added {
     pub pictures: Vec<String>,
     /// Packages the block needs that the project doesn't have.
     pub missing_packages: Vec<String>,
+    /// Where the pictures went, each with how many there are.
+    pub picture_folders: Vec<(String, usize)>,
+    pub ready: Ready,
+    /// What to tell a coding agent next.
+    pub prompt: String,
+}
+
+pub enum Ready {
+    /// In a Next.js app the block works as it is.
     /// `import LawPage from "@/components/blocks/law";`
-    pub import_line: String,
-    pub is_next: bool,
+    Import(String),
+    /// Anywhere else an agent rebuilds it from the source, in this framework.
+    Rebuild(&'static str),
 }
 
 /// Every block on offer.
@@ -67,19 +81,23 @@ pub fn list_blocks() -> Result<Vec<Summary>> {
     serde_json::from_slice(&response.body).map_err(|_| Error::new("The list of blocks couldn't be read."))
 }
 
-/// Copy a block's code and pictures into a project. `force` replaces files that are there.
+/// Copy a block's code and pictures into a project: ready to use in a Next.js app, and as source
+/// with a brief for a coding agent anywhere else. `force` replaces files that are there.
 pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> {
     let slug = name.trim().to_lowercase();
     if !re!(r"^[a-z0-9-]+$").is_match(&slug) {
         return Err(Error::new(format!("\"{name}\" isn't the name of a block.")));
     }
     let root = files::resolve(cwd, ".");
-    let Some(package) = read_json(&root.join("package.json"))? else {
-        return Err(Error::new(format!(
-            "There's no package.json in {}. Run {NAME} from your project folder.",
-            root.display()
-        )));
+    if !root.is_dir() {
+        return Err(Error::new(format!("There's no folder {}.", root.display())));
+    }
+    let installed = match read_json(&root.join("package.json"))? {
+        Some(package) => dependencies_of(&package),
+        None => HashSet::new(),
     };
+    let is_next = installed.contains("next");
+    let stack = brief::find_stack(&root, &installed);
 
     let blocks = format!("{}/blocks", http::home());
     let response = http::get(&format!("{blocks}/{slug}/block.json"))?;
@@ -94,15 +112,19 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
         .map_err(|_| Error::new(format!("{slug} couldn't be read. A newer {NAME} may be needed.")))?;
 
     let (folder, alias) = components_folder(&root)?;
-    let code = block
-        .files
-        .iter()
-        .map(|file| (format!("{folder}/blocks/{slug}/{file}"), format!("{blocks}/{slug}/{file}")));
+    let home = if is_next { format!("{folder}/blocks/{slug}") } else { brief::folder(&slug) };
+    let code = block.files.iter().map(|file| (format!("{home}/{file}"), format!("{blocks}/{slug}/{file}")));
     let mut downloads: Vec<(String, String)> = code.collect();
     let code_count = downloads.len();
-    for set in &block.pictures {
+    let mut picture_folders = Vec::new();
+    for set in block.pictures.iter().filter(|set| !set.files.is_empty()) {
         let from = format!("{blocks}/{}/pictures", set.folder);
-        let to = format!("public/blocks/{}", set.folder);
+        let to = if is_next {
+            format!("public/blocks/{}", set.folder)
+        } else {
+            format!("{home}/pictures/{}", set.folder)
+        };
+        picture_folders.push((to.clone(), set.files.len()));
         downloads.extend(set.files.iter().map(|file| (format!("{to}/{file}"), format!("{from}/{file}"))));
     }
 
@@ -114,7 +136,7 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
     let taken = downloads[..code_count].iter().any(|(path, _)| root.join(path).exists());
     if taken && !force && !dry_run {
         return Err(Error::new(format!(
-            "{folder}/blocks/{slug} is already there. Add --force to replace it; your changes to it would be lost."
+            "{home} is already there. Add --force to replace it; your changes to it would be lost."
         )));
     }
 
@@ -134,20 +156,43 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
                 ready.push((path, body?));
             }
         }
+        if !is_next {
+            let mut fonts: Vec<String> = Vec::new();
+            for (_, body) in ready.iter().filter(|(path, _)| path.ends_with(".tsx")) {
+                for font in brief::fonts_in(&String::from_utf8_lossy(body)) {
+                    if !fonts.contains(&font) {
+                        fonts.push(font);
+                    }
+                }
+            }
+            let text = brief::write_brief(&block, stack, &fonts);
+            files::write(&root.join(&home).join(brief::FILE), text)?;
+            // The source is there to be read and then thrown away, so git needn't see it.
+            files::write(&root.join(brief::folder(".gitignore")), "*\n")?;
+        }
         for (path, body) in ready {
             files::write(&root.join(path), body)?;
         }
     }
 
-    let installed = dependencies_of(&package);
+    let missing_packages = if is_next {
+        block.dependencies.iter().filter(|name| !installed.contains(*name)).cloned().collect()
+    } else {
+        Vec::new()
+    };
     let mut code: Vec<String> = downloads.into_iter().map(|(path, _)| path).collect();
     let pictures = code.split_off(code_count);
     Ok(Added {
         code,
         pictures,
-        missing_packages: block.dependencies.iter().filter(|d| !installed.contains(*d)).cloned().collect(),
-        import_line: format!("import {} from \"{alias}/blocks/{slug}\";", block.component),
-        is_next: installed.contains("next"),
+        missing_packages,
+        picture_folders,
+        prompt: if is_next { brief::prompt_for_ready(&home) } else { brief::prompt_for_source(&slug) },
+        ready: if is_next {
+            Ready::Import(format!("import {} from \"{alias}/blocks/{slug}\";", block.component))
+        } else {
+            Ready::Rebuild(stack)
+        },
         block,
         root,
     })
