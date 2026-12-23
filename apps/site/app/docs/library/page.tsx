@@ -24,11 +24,11 @@ export default function Page() {
       <CopyCommand command="npm install @drapeui/core" />
 
       <H2 id="example">Example</H2>
-      <Code title="theme.ts">{`import { loadDesign, mapToShadcn, renderShadcnCss, resolveDesign } from "@drapeui/core";
+      <Code title="theme.ts">{`import { loadDesign, mapToShadcn, renderKitCss, resolveDesign } from "@drapeui/core";
 
 const { content } = await loadDesign("harbor");
 const design = resolveDesign(content);
-const css = renderShadcnCss(mapToShadcn(design.system));`}</Code>
+const { css } = renderKitCss(mapToShadcn(design.system), "daisyui");`}</Code>
 
       <H2 id="api">What's in it</H2>
       <Table
@@ -37,6 +37,8 @@ const css = renderShadcnCss(mapToShadcn(design.system));`}</Code>
           ["loadDesign(source)", "Reads a gallery name, a file or a URL"],
           ["resolveDesign(content)", "Parses, repairs and validates a DESIGN.md"],
           ["mapToShadcn(system)", "Light and dark colour variables, with contrast checked"],
+          ["renderKitCss(theme, kit)", "Those colours as CSS, in a UI kit's own variables"],
+          ["KITS", "The UI kits, with their names and packages"],
           ["mapMotion(design)", "The motion preset and its tokens"],
           ["mapFonts(design)", "Sans, heading and mono families, with open stand-ins"],
           ["mapTypeScale(design)", "The type scale"],

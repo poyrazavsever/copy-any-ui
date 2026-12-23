@@ -37,10 +37,12 @@ export default function Page() {
 
       <H2 id="writes">What gets written</H2>
       <p>
-        One block, between drapeui's markers, in the stylesheet your <code>components.json</code>{" "}
-        names: the colour variables for <code>:root</code> and <code>.dark</code>, the radius, the
-        motion tokens and utilities, the type scale, the component rules and the font imports. The
-        fonts are installed with your package manager unless you pass <code>--no-install</code>.
+        One block, between drapeui's markers, in your stylesheet: the colour variables for light and
+        dark mode, the radius, the motion tokens and classes, and the font imports. Tailwind
+        projects also get the type scale, and shadcn/ui projects the component rules. drapeui finds
+        your <Link href="/docs/ui-kits">UI kit</Link> and stylesheet by itself; <code>--for</code>{" "}
+        and <code>--css</code> let you choose them. The fonts are installed with your package
+        manager unless you pass <code>--no-install</code>.
       </p>
 
       <H2 id="again">Run it again</H2>

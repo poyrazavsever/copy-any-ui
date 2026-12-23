@@ -235,16 +235,18 @@ function parseDuration(value: string | undefined): number | undefined {
 }
 
 /**
- * Render the motion layer for a Tailwind v4 `globals.css`:
+ * Render the motion layer for a Tailwind v4 `globals.css` (or, with `tailwind: false`, plain CSS):
  * - new defaults for every `transition` utility, so the app's existing hovers and focus states
  *   pick up the design's pace without touching a component;
  * - `--dui-*` variables and three utilities: `drape-hover`, `drape-press`, `drape-enter`;
  * - a reduced-motion block that turns movement off and keeps fades short.
  */
-export function renderMotionCss(motion: MotionTheme): string {
+export function renderMotionCss(motion: MotionTheme, options: { tailwind?: boolean } = {}): string {
   const v = motion.values;
-  return `/* Motion by drapeui: ${motion.preset.name} preset, because ${motion.preset.reason.replace(/\*\//g, "")}. */
-@theme {
+  // Without Tailwind there are no utilities to retune; the three effects become plain classes.
+  const tailwind = options.tailwind !== false;
+  const effect = (name: string) => (tailwind ? `@utility ${name}` : `.${name}`);
+  const defaults = `@theme {
   --default-transition-duration: ${v.durationBase}ms;
   --default-transition-timing-function: ${v.easeOut};
   --ease-drape: ${v.easeOut};
@@ -252,7 +254,9 @@ export function renderMotionCss(motion: MotionTheme): string {
   --ease-drape-spring: ${v.easeSpring};
 }
 
-:root {
+`;
+  return `/* Motion by drapeui: ${motion.preset.name} preset, because ${motion.preset.reason.replace(/\*\//g, "")}. */
+${tailwind ? defaults : ""}:root {
   --dui-duration-fast: ${v.durationFast}ms;
   --dui-duration-base: ${v.durationBase}ms;
   --dui-delay: ${v.delayBase}ms;
@@ -273,7 +277,7 @@ export function renderMotionCss(motion: MotionTheme): string {
   }
 }
 
-@utility drape-hover {
+${effect("drape-hover")} {
   transition-property: transform, box-shadow, background-color, border-color, color;
   transition-duration: var(--dui-duration-fast);
   transition-timing-function: var(--dui-ease-out);
@@ -282,7 +286,7 @@ export function renderMotionCss(motion: MotionTheme): string {
   }
 }
 
-@utility drape-press {
+${effect("drape-press")} {
   transition-property: transform, background-color, color;
   transition-duration: var(--dui-duration-fast);
   transition-timing-function: var(--dui-ease-spring);
@@ -291,7 +295,7 @@ export function renderMotionCss(motion: MotionTheme): string {
   }
 }
 
-@utility drape-enter {
+${effect("drape-enter")} {
   animation: drape-enter var(--dui-duration-slow) var(--dui-ease-spring) both;
   animation-delay: calc(var(--dui-delay) + var(--drape-index, 0) * var(--dui-stagger));
 }

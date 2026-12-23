@@ -1,5 +1,5 @@
 import { styleText } from "node:util";
-import type { FontChoice } from "@drapeui/core";
+import { type FontChoice, KITS } from "@drapeui/core";
 import type { ApplyResult } from "./apply.js";
 import { installCommand } from "./install.js";
 
@@ -33,6 +33,8 @@ export function summarize(r: ApplyResult, options: SummaryOptions = {}): string 
         : `${green("✓")} ${bold(r.file)} already wears ${bold(name)}. Nothing to change.`,
   );
 
+  lines.push(`  ${dim("For    ")}  ${KITS[r.kit].label}`);
+
   const repairs = r.design.repairs;
   if (repairs.length > 0) {
     const kinds = [...new Set(repairs.map((x) => x.message.replace(/^[\w.-]+: /, "")))];
@@ -56,10 +58,16 @@ export function summarize(r: ApplyResult, options: SummaryOptions = {}): string 
   ];
   lines.push(`  ${dim("Fonts  ")}  ${fonts.join(" · ")} ${dim(`· ${loader}`)}`);
 
-  const type = typeLine(r);
+  const type = KITS[r.kit].tailwind ? typeLine(r) : undefined;
   if (type) lines.push(`  ${dim("Type   ")}  ${type}`);
-  const parts = componentLine(r);
+  const parts = r.kit === "shadcn" ? componentLine(r) : undefined;
   if (parts) lines.push(`  ${dim("Parts  ")}  ${parts}`);
+
+  const note = KITS[r.kit].note;
+  if (note) lines.push("", `  ${note}`);
+  if (!KITS[r.kit].tailwind && r.kit !== "css" && r.before === "") {
+    lines.push("", `  Import ${bold(r.file)} after ${KITS[r.kit].label}'s own CSS.`);
+  }
 
   if (r.fontLoader === "google" && r.missingPackages.length > 0) {
     lines.push(

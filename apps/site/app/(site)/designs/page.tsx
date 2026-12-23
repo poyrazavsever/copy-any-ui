@@ -15,8 +15,8 @@ import { sectionGroups, sections } from "@/lib/sections";
 import { blocks, breadcrumbLd, itemListLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Website blocks, landing pages and shadcn/ui themes",
-  description: `${landingPages.length} landing pages, ${heroes.length} hero sections, ${sections.length} website sections and ${designs.length} DESIGN.md themes for shadcn/ui. Every block is live, with one motion of its own.`,
+  title: "Website blocks, landing pages and UI themes",
+  description: `${landingPages.length} landing pages, ${heroes.length} hero sections, ${sections.length} website sections and ${designs.length} DESIGN.md themes for shadcn/ui, Tailwind and more. Every block is live, with one motion of its own.`,
   path: "/designs",
   image: "designs",
 });
@@ -41,7 +41,7 @@ const topics = [
   {
     key: "themes",
     name: "Themes",
-    blurb: "DESIGN.md files that dress a shadcn/ui app: light and dark, with motion.",
+    blurb: "DESIGN.md files that dress the app you have: light and dark, with motion.",
     count: designs.length,
   },
 ];

@@ -38,7 +38,7 @@ export default function Page() {
         rows={[
           [
             "drapeui",
-            "Restyle a shadcn/ui app from a DESIGN.md: dry-run, apply, read the report, write a DESIGN.md",
+            "Restyle an app from a DESIGN.md: dry-run, apply, read the report, write a DESIGN.md",
           ],
           ["drapeui-motion", `${facts.recipes} motion recipes, in the design's own pace`],
           [

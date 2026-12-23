@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CopyCommand } from "@/components/copy-command";
 import { Callout, Doc, H2 } from "@/components/docs/doc";
 import { docMetadata } from "@/lib/doc-seo";
@@ -17,11 +18,11 @@ export default function Page() {
       <H2 id="requirements">Requirements</H2>
       <ul>
         <li>
-          A <strong>shadcn/ui</strong> project with a <code>components.json</code>. drapeui finds
-          your stylesheet through it.
+          A project with a stylesheet. drapeui works with{" "}
+          <Link href="/docs/ui-kits">eleven UI kits</Link>, and with plain CSS if you use none.
         </li>
         <li>
-          <strong>Tailwind CSS v4</strong>.
+          <strong>Tailwind CSS v4</strong>, if the project uses Tailwind.
         </li>
         <li>
           <strong>Node.js 22</strong> or newer.

@@ -1,6 +1,6 @@
 {
   "name": "drapeui",
-  "description": "drapeui: apply a DESIGN.md to your shadcn/ui app, from your coding agent.",
+  "description": "drapeui: apply a DESIGN.md to your app, from your coding agent.",
   "owner": {
     "name": "Poyraz Avsever",
     "url": "https://github.com/poyrazavsever"
@@ -9,7 +9,7 @@
     {
       "name": "drapeui",
       "source": "./",
-      "description": "Restyle a shadcn/ui + Tailwind v4 app from a DESIGN.md: colours, motion, fonts, type and component depth."
+      "description": "Restyle an app from a DESIGN.md: colours, motion and fonts, for shadcn/ui, Tailwind, daisyUI, MUI, Mantine, Bootstrap and more."
     }
   ]
 }

@@ -1,12 +1,16 @@
 import { existsSync } from "node:fs";
-import { readFile, writeFile } from "node:fs/promises";
-import { join, relative } from "node:path";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join, relative } from "node:path";
 import {
   type ComponentPlan,
+  type DarkMode,
   type DesignSource,
+  detectDarkMode,
   type Finding,
   type FontLoader,
   type FontPlan,
+  KITS,
+  type KitId,
   loadDesign,
   type MotionTheme,
   mapComponents,
@@ -18,8 +22,8 @@ import {
   readButtonSizes,
   renderComponentCss,
   renderFontCss,
+  renderKitCss,
   renderMotionCss,
-  renderShadcnCss,
   renderTypeScaleCss,
   resolveDesign,
   SHADCN_COLOR_VARS,
@@ -33,6 +37,12 @@ import { writeDrapeCss } from "./stylesheet.js";
 
 export interface ApplyOptions {
   cwd?: string;
+  /** The UI kit to dress; worked out from the project when left out. */
+  kit?: KitId;
+  /** The stylesheet to write to, relative to the project. */
+  css?: string;
+  /** Whether dark mode follows the system (`media`) or a class or attribute (`class`). */
+  dark?: "media" | "class";
   /**
    * `auto` self-hosts with Fontsource (the CLI installs the packages), and uses Google Fonts
    * only for a folder with no package.json to install into.
@@ -47,6 +57,9 @@ export interface ApplyResult {
   design: ResolvedDesign;
   source: DesignSource;
   project: Project;
+  kit: KitId;
+  /** How the theme switches to dark mode. */
+  dark: DarkMode;
   /** Stylesheet path relative to the project root. */
   file: string;
   before: string;
@@ -82,7 +95,9 @@ export class InvalidDesignError extends CliError {
 
 export async function apply(input: string, options: ApplyOptions = {}): Promise<ApplyResult> {
   const cwd = options.cwd ?? process.cwd();
-  const project = await findProject(cwd);
+  const project = await findProject(cwd, { kit: options.kit, css: options.css });
+  const { kit } = project;
+  const { tailwind } = KITS[kit];
   const loaded = await loadDesign(input, {
     cwd,
     ...(options.fetch ? { fetch: options.fetch } : {}),
@@ -116,26 +131,36 @@ export async function apply(input: string, options: ApplyOptions = {}): Promise<
         ? "fontsource"
         : "google"
       : requested;
-  const fontCss = renderFontCss(fonts, fontLoader);
+  const fontCss = renderFontCss(fonts, fontLoader, { tailwind });
 
-  const before = await readFile(project.stylesheet, "utf8");
+  const isNew = !existsSync(project.stylesheet);
+  const before = isNew ? "" : await readFile(project.stylesheet, "utf8");
+  const detected = detectDarkMode(kit, before);
+  const dark = options.dark ? { ...detected, media: options.dark === "media" } : detected;
+  const themeCss = renderKitCss(theme, kit, dark);
   const result = writeDrapeCss(before, {
     imports: fontCss.imports,
     css: [
-      renderShadcnCss(theme),
-      renderMotionCss(motion),
+      themeCss.css,
+      renderMotionCss(motion, { tailwind }),
       fontCss.css,
-      renderTypeScaleCss(typeScale),
-      renderComponentCss(components, { buttonSizes }),
+      // The type scale retunes Tailwind's text sizes; component rules aim at shadcn/ui's data-slot.
+      tailwind ? renderTypeScaleCss(typeScale) : "",
+      kit === "shadcn" ? renderComponentCss(components, { buttonSizes }) : "",
     ]
       .filter(Boolean)
       .join("\n"),
-    variables: [...SHADCN_COLOR_VARS, "radius"],
+    variables: themeCss.variables,
+    themeVariables: themeCss.themeVariables,
   });
 
   const written = options.write !== false && result.content !== before;
   let saved: HistoryEntry | undefined;
   if (written) {
+    if (isNew) {
+      await mkdir(dirname(project.stylesheet), { recursive: true });
+      await writeFile(project.stylesheet, "", "utf8");
+    }
     saved = await backup(project.root, project.stylesheet, design.name ?? input);
     await writeFile(project.stylesheet, result.content, "utf8");
   }
@@ -149,6 +174,8 @@ export async function apply(input: string, options: ApplyOptions = {}): Promise<
     design,
     source: loaded.source,
     project,
+    kit,
+    dark,
     file: relative(project.root, project.stylesheet).replace(/\\/g, "/"),
     before,
     after: result.content,

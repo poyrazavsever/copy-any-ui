@@ -20,7 +20,7 @@ const home = pageMetadata({
   description: SITE_DESCRIPTION,
   path: "/",
   image: "home",
-  imageAlt: "drapeui: drape any design over your shadcn/ui app",
+  imageAlt: "drapeui: drape any design over your app",
 });
 
 /** What a page gets when it sets nothing itself. Canonical links are per page, so none is set here. */

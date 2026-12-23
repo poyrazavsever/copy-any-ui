@@ -1,7 +1,15 @@
 #!/usr/bin/env node
+import { resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { parseArgs, styleText } from "node:util";
-import { DrapeError, type FontLoader, loadDesign, resolveDesign } from "@drapeui/core";
+import {
+  DrapeError,
+  type FontLoader,
+  KIT_IDS,
+  type KitId,
+  loadDesign,
+  resolveDesign,
+} from "@drapeui/core";
 import pkg from "../package.json" with { type: "json" };
 import { add, type BlockSummary, listBlocks } from "./add.js";
 import { apply, InvalidDesignError } from "./apply.js";
@@ -12,7 +20,6 @@ import { addToGitignore, isIgnored, markGitignoreAsked, readHistory, undo } from
 import { installCommand, installPackages } from "./install.js";
 import { formatLint } from "./lint.js";
 import { summarize } from "./output.js";
-import { findProject } from "./project.js";
 
 const HELP = `${styleText("bold", "drapeui")} ${pkg.version} · Drape any design over your app.
 
@@ -27,6 +34,10 @@ Usage
 Options
   --dry-run          Show what would change, without writing anything
   --explain          Say where every value came from and what was adjusted
+  --for <kit>        shadcn, tailwind, daisyui, heroui, nuxt-ui, radix-themes, mantine,
+                     mui, chakra, bootstrap or css (default: found from your project)
+  --css <file>       The stylesheet to write to (default: found from your project)
+  --dark <how>       media follows the system setting, class waits for your app's switch
   --fonts <loader>   auto (default), fontsource, google or none
   --no-install       Print the install command instead of running it
   --force            Let add replace a block that is already there
@@ -36,6 +47,7 @@ Options
 
 Examples
   drapeui apply harbor
+  drapeui apply harbor --for daisyui
   drapeui add law
   drapeui apply ./DESIGN.md --dry-run
   drapeui apply https://example.com/DESIGN.md --fonts google
@@ -50,6 +62,9 @@ export async function main(argv: string[]): Promise<number> {
     allowPositionals: true,
     options: {
       fonts: { type: "string" },
+      for: { type: "string" },
+      css: { type: "string" },
+      dark: { type: "string" },
       cwd: { type: "string" },
       "dry-run": { type: "boolean" },
       explain: { type: "boolean" },
@@ -88,10 +103,21 @@ export async function main(argv: string[]): Promise<number> {
     throw new CliError(`--fonts takes ${LOADERS.join(", ")}.`);
   }
 
+  const kit = values.for?.toLowerCase();
+  if (kit !== undefined && !KIT_IDS.includes(kit as KitId)) {
+    throw new CliError(`--for takes one of: ${KIT_IDS.join(", ")}.`);
+  }
+  if (values.dark !== undefined && values.dark !== "media" && values.dark !== "class") {
+    throw new CliError("--dark takes media or class.");
+  }
+
   const dryRun = values["dry-run"] === true;
   const result = await apply(design, {
     cwd,
     write: !dryRun,
+    ...(kit ? { kit: kit as KitId } : {}),
+    ...(values.css ? { css: values.css } : {}),
+    ...(values.dark ? { dark: values.dark } : {}),
     ...(values.fonts ? { fonts: values.fonts as FontLoader | "auto" } : {}),
   });
 
@@ -224,7 +250,7 @@ async function runLint(cwd: string, design: string | undefined): Promise<number>
 }
 
 async function runUndo(cwd: string, list: boolean): Promise<number> {
-  const { root } = await findProject(cwd);
+  const root = resolve(cwd);
   if (list) {
     const { entries } = await readHistory(root);
     if (entries.length === 0) {

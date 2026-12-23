@@ -14,7 +14,7 @@ Got a look you love? Share it.
 
 1. **Propose it** with the [design submission form](https://github.com/poyrazavsever/drapeui/issues/new?template=design_submission.yml). This step is optional, but it's the fastest way to get feedback before you write the whole file.
 2. **Add a folder** `designs/<name>/` with a `DESIGN.md`. A `preview.png` of an app wearing the design is welcome too.
-3. **Try it** on [the showcase app](../apps/showcase): `pnpm --filter @drapeui/showcase try-designs <name>` builds it with your design and saves light and dark screenshots. Or apply it to your own shadcn/ui app with `npx drapeui apply ./designs/<name>/DESIGN.md`.
+3. **Try it** on [the showcase app](../apps/showcase): `pnpm --filter @drapeui/showcase try-designs <name>` builds it with your design and saves light and dark screenshots. Or apply it to your own app with `npx drapeui apply ./designs/<name>/DESIGN.md`.
 4. **Open a pull request.** CI checks the design (see below).
 
 ### The folder
@@ -43,7 +43,7 @@ It follows [the DESIGN.md format](https://github.com/google-labs-code/design.md)
 
 ### Components
 
-Component tokens change the parts of the app, not only its colours. drapeui applies these to the matching shadcn/ui components:
+Component tokens change the parts of the app, not only its colours. with shadcn/ui, drapeui applies these to the matching components:
 
 | Token                                   | What it changes                                                      |
 | --------------------------------------- | -------------------------------------------------------------------- |

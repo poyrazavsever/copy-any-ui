@@ -15,8 +15,8 @@ export function Showcase() {
           <h2 className="text-[clamp(1.9rem,4.2vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-balance">
             Any look, on the app you already have.{" "}
             <span className="text-white/50">
-              Colours, contrast, motion and fonts from one DESIGN.md, onto your shadcn/ui
-              components. <span className="serif text-white/80">Untouched.</span>
+              Colours, contrast, motion and fonts from one DESIGN.md, onto your own components.{" "}
+              <span className="serif text-white/80">Untouched.</span>
             </span>
           </h2>
         </RevealOnScroll>

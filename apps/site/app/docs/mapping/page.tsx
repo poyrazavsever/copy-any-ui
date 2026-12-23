@@ -21,6 +21,10 @@ export default function Page() {
         Colours are set for light and dark mode. When the design names a colour for a role, drapeui
         uses it; when it doesn't, it derives one from the design's own palette.
       </p>
+      <p>
+        These are the names with shadcn/ui, Tailwind and plain CSS. Other{" "}
+        <Link href="/docs/ui-kits">UI kits</Link> get the same values under their own names.
+      </p>
       <Table
         head={["In your DESIGN.md", "In your app"]}
         rows={[
@@ -47,8 +51,8 @@ export default function Page() {
       <H2 id="motion">Motion</H2>
       <p>
         drapeui uses the design's motion tokens when it has them, and otherwise picks a calm, lively
-        or springy feel from how the design describes itself. Tailwind's default transition timing
-        is retuned, and three utilities, <code>drape-hover</code>, <code>drape-press</code> and{" "}
+        or springy feel from how the design describes itself. With Tailwind, the default transition
+        timing is retuned. Three classes, <code>drape-hover</code>, <code>drape-press</code> and{" "}
         <code>drape-enter</code>, add more where you want it. Reduced-motion settings are respected.
         For more, see the <Link href="/motion">motion recipes</Link>.
       </p>
@@ -62,7 +66,7 @@ export default function Page() {
 
       <H2 id="components">Components</H2>
       <p>
-        Heights, corners and depth reach buttons, inputs, cards and badges through{" "}
+        With shadcn/ui, heights, corners and depth reach buttons, inputs, cards and badges through{" "}
         <code>[data-slot]</code> rules, the hooks shadcn/ui already puts on its components. Your
         component files never change.
       </p>

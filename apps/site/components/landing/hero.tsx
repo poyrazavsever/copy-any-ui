@@ -50,8 +50,8 @@ export function Hero() {
           />
 
           <p className="mt-7 max-w-xl text-pretty text-base text-white/60 sm:text-lg">
-            drapeui reads a DESIGN.md and dresses your shadcn/ui app in it: colours for light and
-            dark mode, corner radius, motion and fonts. One command. It just fits.
+            drapeui reads a DESIGN.md and dresses your app in it: colours, motion and fonts, in
+            light and dark. shadcn/ui, Tailwind, daisyUI, MUI, Bootstrap and more. It just fits.
           </p>
 
           <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
