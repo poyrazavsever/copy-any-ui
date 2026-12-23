@@ -104,7 +104,7 @@ export default function PortraitCardHero() {
           </div>
         </div>
 
-        {/* biome-ignore lint/performance/noImgElement: the brief asks for a plain <img> */}
+        {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
         <img
           src={portrait}
           alt="Black-and-white portrait of Mara Venn in a dark turtleneck"

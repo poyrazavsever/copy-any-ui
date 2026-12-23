@@ -3,6 +3,7 @@ import { createInterface } from "node:readline/promises";
 import { parseArgs, styleText } from "node:util";
 import { DrapeError, type FontLoader, loadDesign, resolveDesign } from "@drapeui/core";
 import pkg from "../package.json" with { type: "json" };
+import { add, type BlockSummary, listBlocks } from "./add.js";
 import { apply, InvalidDesignError } from "./apply.js";
 import { unifiedDiff } from "./diff.js";
 import { CliError } from "./errors.js";
@@ -17,21 +18,25 @@ const HELP = `${styleText("bold", "drapeui")} ${pkg.version} · Drape any design
 
 Usage
   drapeui apply <design>     Apply a gallery design, a DESIGN.md file or an https URL
+  drapeui add <block>        Copy a landing page, hero or section into your project
+  drapeui add --list         Show every block
   drapeui undo               Put the stylesheet back the way it was before the last apply
   drapeui undo --list        Show what drapeui has changed
   drapeui lint <design>      Check a DESIGN.md and list its problems
 
 Options
-  --dry-run          Show what apply would change, without writing anything
+  --dry-run          Show what would change, without writing anything
   --explain          Say where every value came from and what was adjusted
   --fonts <loader>   auto (default), fontsource, google or none
-  --no-install       Print the font install command instead of running it
+  --no-install       Print the install command instead of running it
+  --force            Let add replace a block that is already there
   --cwd <dir>        Project folder (default: current folder)
   -h, --help         Show this help
   -v, --version      Show the version
 
 Examples
   drapeui apply harbor
+  drapeui add law
   drapeui apply ./DESIGN.md --dry-run
   drapeui apply https://example.com/DESIGN.md --fonts google
   drapeui lint ./DESIGN.md
@@ -50,6 +55,7 @@ export async function main(argv: string[]): Promise<number> {
       explain: { type: "boolean" },
       "no-install": { type: "boolean" },
       list: { type: "boolean" },
+      force: { type: "boolean" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
     },
@@ -67,6 +73,14 @@ export async function main(argv: string[]): Promise<number> {
   const cwd = values.cwd ?? process.cwd();
   if (command === "undo") return runUndo(cwd, values.list === true);
   if (command === "lint") return runLint(cwd, design);
+  if (command === "add") {
+    if (values.list) return runList();
+    return runAdd(cwd, positionals.slice(1), {
+      dryRun: values["dry-run"] === true,
+      force: values.force === true,
+      install: values["no-install"] !== true,
+    });
+  }
   if (command !== "apply")
     throw new CliError(`Unknown command "${command}". Run drapeui --help to see what's available.`);
   if (!design) throw new CliError("Which design? Try: drapeui apply harbor");
@@ -115,6 +129,86 @@ export async function main(argv: string[]): Promise<number> {
     console.log(styleText("dim", "  Changed your mind? drapeui undo"));
     await offerGitignore(result.project.root);
   }
+  return 0;
+}
+
+async function runList(): Promise<number> {
+  const blocks = await listBlocks();
+  const width = Math.max(...blocks.map((b) => b.name.length));
+  const groups: [string, string][] = [
+    ["pages", "Landing pages"],
+    ["heroes", "Hero sections"],
+    ["sections", "Sections"],
+  ];
+  const line = (b: BlockSummary) =>
+    `  ${styleText("bold", b.name.padEnd(width))}  ${styleText("dim", b.title)}`;
+  for (const [key, title] of groups) {
+    console.log(`${title}\n`);
+    console.log(
+      `${blocks
+        .filter((b) => b.categories.includes(key))
+        .map(line)
+        .join("\n")}\n`,
+    );
+  }
+  console.log("Add one with drapeui add <name>.");
+  return 0;
+}
+
+async function runAdd(
+  cwd: string,
+  names: string[],
+  options: { dryRun: boolean; force: boolean; install: boolean },
+): Promise<number> {
+  if (names.length === 0)
+    throw new CliError(
+      "Which block? Try: drapeui add law, or see them all with drapeui add --list",
+    );
+  const packages = new Set<string>();
+  let root = cwd;
+  for (const name of names) {
+    const result = await add(name, { cwd, write: !options.dryRun, force: options.force });
+    root = result.root;
+    for (const p of result.missingPackages) packages.add(p);
+    const { block } = result;
+    console.log(
+      `${styleText("green", options.dryRun ? "·" : "✓")} ${options.dryRun ? "Would add" : "Added"} ${styleText("bold", block.title)}`,
+    );
+    for (const file of result.code) console.log(`  ${file}`);
+    if (result.pictures.length > 0) {
+      const folders = new Set(result.pictures.map((p) => p.split("/").slice(0, 3).join("/")));
+      console.log(
+        `  ${[...folders].join(", ")} · ${result.pictures.length} ${result.pictures.length === 1 ? "picture" : "pictures"}`,
+      );
+    }
+    console.log(`\n  Use it:   ${styleText("cyan", result.importLine)}`);
+    const licences = new Set(block.meta.credits.map((c) => c.licence));
+    if (licences.size > 0) console.log(`  Pictures: ${[...licences].join(", ")}`);
+    console.log(styleText("dim", `  See it:   ${block.meta.page}\n`));
+    if (!result.isNext) {
+      console.log(
+        styleText(
+          "yellow",
+          "  ! Blocks load their fonts with next/font, which needs Next.js. Elsewhere, replace those imports.\n",
+        ),
+      );
+    }
+  }
+  if (packages.size > 0) {
+    const missing = [...packages];
+    const command = installCommand(root, missing);
+    if (options.dryRun || !options.install) console.log(`  Needs: ${command}`);
+    else {
+      console.log(styleText("dim", `  Installing: ${command}`));
+      if (!installPackages(root, missing)) {
+        console.error(
+          styleText("yellow", `  ! The install didn't finish. Run it yourself: ${command}`),
+        );
+      }
+    }
+  }
+  if (options.dryRun)
+    console.log(styleText("dim", "Dry run: nothing was written. Drop --dry-run to add it."));
   return 0;
 }
 

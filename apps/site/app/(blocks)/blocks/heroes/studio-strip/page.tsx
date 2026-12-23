@@ -86,7 +86,7 @@ export default function StudioStripHero() {
       <ul className={styles.strip}>
         {strip.map((p, i) => (
           <li key={p.id} className={styles.tile} data-h={p.h} style={{ "--i": i } as CSSProperties}>
-            {/* biome-ignore lint/performance/noImgElement: the brief asks for plain <img> from Unsplash */}
+            {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
             <img src={`https://images.unsplash.com/photo-${p.id}?w=2000&q=80`} alt={p.alt} />
           </li>
         ))}

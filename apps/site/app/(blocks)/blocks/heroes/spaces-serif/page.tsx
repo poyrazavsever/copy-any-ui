@@ -64,7 +64,7 @@ export default function SpacesSerifHero() {
       </h1>
 
       <div className={s.stage}>
-        {/* biome-ignore lint/performance/noImgElement: the brief asks for a plain <img> from Unsplash */}
+        {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
         <img
           src={PHOTO}
           alt="Modern two-storey house with a timber-clad upper volume, white render and a grey canopy over the entrance"

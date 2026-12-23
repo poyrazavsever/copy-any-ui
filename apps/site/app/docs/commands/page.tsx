@@ -18,6 +18,8 @@ export default function Page() {
         head={["Command", "What it does"]}
         rows={[
           ["drapeui apply <design>", "Apply a gallery design, a DESIGN.md file or an https URL"],
+          ["drapeui add <block>", "Copy a landing page, hero or section into your project"],
+          ["drapeui add --list", "Show every block"],
           ["drapeui undo", "Put the stylesheet back the way it was before the last apply"],
           ["drapeui undo --list", "Show what drapeui has changed"],
           ["drapeui lint <design>", "Check a DESIGN.md and list its problems"],
@@ -28,13 +30,14 @@ export default function Page() {
       <Table
         head={["Option", "What it does"]}
         rows={[
-          ["--dry-run", "Show what apply would change, without writing anything"],
+          ["--dry-run", "Show what would change, without writing anything"],
           ["--explain", "Say where every value came from and what was adjusted"],
           [
             "--fonts <loader>",
             "auto (the default: fontsource when there's a package.json, otherwise google), fontsource, google or none",
           ],
-          ["--no-install", "Print the font install command instead of running it"],
+          ["--no-install", "Print the install command instead of running it"],
+          ["--force", "Let add replace a block that is already there"],
           ["--cwd <dir>", "Project folder (default: the current folder)"],
           ["-h, --help", "Show the help"],
           ["-v, --version", "Show the version"],
@@ -45,7 +48,8 @@ export default function Page() {
       <Code title="Terminal">{`npx drapeui apply harbor
 npx drapeui apply ./DESIGN.md --dry-run
 npx drapeui apply https://example.com/DESIGN.md --fonts google
-npx drapeui lint ./DESIGN.md`}</Code>
+npx drapeui lint ./DESIGN.md
+npx drapeui add law`}</Code>
     </Doc>
   );
 }

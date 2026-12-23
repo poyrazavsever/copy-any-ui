@@ -36,6 +36,7 @@ npx drapeui apply kern
 - **90 designs** to start from, each shown live in light and dark at [drapeui.com/designs](https://drapeui.com/designs).
 - **Any DESIGN.md** works too: your own file, a link, or one of 130+ from awesome-design-md.
 - **110 motion recipes** your coding agent can copy, tuned to the design, with over 250 live demos at [drapeui.com/motion](https://drapeui.com/motion).
+- **130 website blocks:** 30 landing pages, 20 heroes and 80 sections, each with a motion of its own. Copy one in with `npx drapeui add law`.
 - **Contrast checked** in both modes, and **undo** is one command away.
 
 ## Apply a design
@@ -57,6 +58,18 @@ Not sure yet? Look first, and step back any time:
 npx drapeui apply harbor --dry-run    # show the diff, change nothing
 npx drapeui undo                      # restore the previous stylesheet
 ```
+
+## Add a block
+
+Landing pages for 30 kinds of business, hero sections and website sections are live at [drapeui.com/designs](https://drapeui.com/designs). Copy one into a Next.js project, pictures included:
+
+```sh
+npx drapeui add law          # a whole landing page
+npx drapeui add globe faq    # a few sections
+npx drapeui add --list       # see every block
+```
+
+The code lands in `components/blocks/<name>/` and is yours to change. The pictures are free for commercial use; [see where each one comes from](https://drapeui.com/docs/image-credits). The shadcn CLI works too: `npx shadcn@latest add https://drapeui.com/r/law.json`.
 
 ## What changes
 
@@ -192,6 +205,7 @@ Or copy [`skills/drapeui`](skills/drapeui) into your project's `.agents/skills/`
 | `--explain`                | Say where every value came from and what was adjusted               |
 | `--fonts <loader>`         | `fontsource` (the default), `google` or `none`                      |
 | `--no-install`             | Print the font install command instead of running it                |
+| `drapeui add <block>`      | Copy a landing page, hero or section into your project              |
 | `drapeui undo`             | Restore the stylesheet from before the last apply                   |
 | `drapeui lint <design>`    | Check a DESIGN.md                                                   |
 

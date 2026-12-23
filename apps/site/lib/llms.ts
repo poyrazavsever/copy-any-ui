@@ -21,9 +21,10 @@ const intro = [
   "- Apply your own file or a link: `npx drapeui apply ./DESIGN.md`",
   "- Look first, change nothing: `npx drapeui apply harbor --dry-run`",
   "- Go back: `npx drapeui undo`",
+  "- Copy a block into a Next.js project: `npx drapeui add law` (`npx drapeui add --list` shows them all)",
   "",
   "It writes one marked block into the project's stylesheet and leaves component files alone.",
-  "The blocks (landing pages, hero sections and sections) are live examples whose React source is in the repository. The CLI applies themes; it does not install blocks.",
+  "Blocks are landing pages, hero sections and sections in React and CSS modules. The last part of a block's address is its name; its code is at https://drapeui.com/r/<name>.json, a shadcn registry item.",
 ];
 
 const docs = DOC_GROUPS.flatMap((g) => g.pages).map((p) => link(p.title, p.href, p.search));

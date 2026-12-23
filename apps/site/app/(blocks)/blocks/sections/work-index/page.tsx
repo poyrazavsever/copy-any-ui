@@ -13,10 +13,10 @@ const photo = (id: string) => `https://images.unsplash.com/photo-${id}?w=1000&h=
 
 const projects: Project[] = [
   {
-    name: "Fold Hall",
-    kind: "Wayfinding",
-    photo: photo("1487958449943-2429e8be8625"),
-    alt: "Angular white museum building against a pale sky",
+    name: "Fold House",
+    kind: "Architecture",
+    photo: photo("1600047509807-ba8f99d2cdde"),
+    alt: "Modern house with a timber-clad upper floor and a grey canopy",
   },
   {
     name: "Small Jungle",

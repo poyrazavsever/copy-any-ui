@@ -1,3 +1,12 @@
+export {
+  type AddOptions,
+  type AddResult,
+  add,
+  type BlockCredit,
+  type BlockItem,
+  type BlockSummary,
+  listBlocks,
+} from "./add.js";
 export { type ApplyOptions, type ApplyResult, apply, InvalidDesignError } from "./apply.js";
 export { unifiedDiff } from "./diff.js";
 export { CliError } from "./errors.js";

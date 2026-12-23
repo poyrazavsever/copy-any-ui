@@ -55,7 +55,7 @@ export default function WordWindowHero() {
           ))}
           <span className={styles.window}>
             {/* Multnomah Falls, Oregon. Unsplash photo-1433086966358-54859d0ed716 (credit: see unsplash.com/photos for this id) */}
-            {/* biome-ignore lint/performance/noImgElement: blocks load remote Unsplash photos with a plain img */}
+            {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
             <img
               src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=2000&q=80"
               alt="A tall waterfall dropping through a mossy green gorge under a stone bridge"

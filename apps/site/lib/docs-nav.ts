@@ -48,6 +48,25 @@ export const DOC_GROUPS: DocGroup[] = [
     ],
   },
   {
+    title: "Blocks",
+    pages: [
+      {
+        href: "/docs/blocks",
+        title: "Add a block",
+        description: "Copy a landing page, hero or section into your project.",
+        search:
+          "Copy a landing page, hero or website section into your Next.js project with npx drapeui add, code and pictures included, or with the shadcn CLI.",
+      },
+      {
+        href: "/docs/image-credits",
+        title: "Image credits",
+        description: "Where every picture comes from, and its licence.",
+        search:
+          "The source, author and licence of every picture in the drapeui landing pages, hero sections and sections, all free for commercial use.",
+      },
+    ],
+  },
+  {
     title: "Reference",
     pages: [
       {
@@ -55,7 +74,7 @@ export const DOC_GROUPS: DocGroup[] = [
         title: "Commands",
         description: "Every command and option of the CLI.",
         search:
-          "Every drapeui command and option: apply, undo and lint, with --dry-run, --explain, --fonts, --no-install and --cwd, plus examples to copy.",
+          "Every drapeui command and option: apply, add, undo and lint, with --dry-run, --explain, --fonts, --force and --cwd, plus examples to copy.",
       },
       {
         href: "/docs/mapping",

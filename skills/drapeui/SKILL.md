@@ -1,6 +1,6 @@
 ---
 name: drapeui
-description: Restyle a shadcn/ui + Tailwind CSS v4 app from a DESIGN.md with the drapeui CLI, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a drapeui gallery design (harbor, kern, cassette, splitflap or any other in the gallery table below), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine").
+description: Restyle a shadcn/ui + Tailwind CSS v4 app from a DESIGN.md with the drapeui CLI, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a drapeui gallery design (harbor, kern, cassette, splitflap or any other in the gallery table below), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine"). Also use when the user wants a ready-made landing page, hero or website section to start from.
 ---
 
 # drapeui
@@ -44,6 +44,15 @@ Check that the project fits:
    - `undo` restores the stylesheet byte for byte.
    - `npx drapeui undo --list` shows the history.
    - Applying another design on top is fine too: drapeui replaces its own regions.
+
+### Start from a block
+
+When the user wants a whole landing page, a hero or a section rather than a theme:
+
+1. Run `npx drapeui add --list` and pick the closest block. There are 130; each is live at `https://drapeui.com/designs`. If two fit, show the user both links and let them choose.
+2. Run `npx drapeui add <name>`. The code goes to `components/blocks/<name>/`, the pictures to `public/blocks/<name>/`, and the command prints the import line. It needs Next.js, because blocks load their fonts with `next/font`.
+3. Make it the user's own. Names, texts, prices and pictures in a block are made up: replace them all. Colours and fonts are CSS variables at the top of the block's CSS module; set them from the user's DESIGN.md or brand when there is one.
+4. Keep the composition and the motion. They are what makes the block good; don't add sections or decoration around them.
 
 ### Options
 

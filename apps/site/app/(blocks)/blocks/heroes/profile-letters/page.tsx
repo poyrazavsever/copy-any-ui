@@ -57,7 +57,7 @@ export default function ProfileLettersHero() {
             <span className={styles.srOnly}>Vaelle, a hair studio for natural texture</span>
           </h1>
         </div>
-        {/* biome-ignore lint/performance/noImgElement: the brief asks for a plain <img> from Unsplash */}
+        {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
         <img
           src={photo}
           alt="Side profile of a young man with tall natural curls in a cream knit sweater"
