@@ -16,9 +16,18 @@
     "mantine",
     "mui",
     "chakra-ui",
-    "bootstrap"
+    "bootstrap",
+    "design.md",
+    "shadcn-ui",
+    "tailwind",
+    "dark-mode",
+    "ui-blocks",
+    "landing-page",
+    "css-variables",
+    "fonts",
+    "motion"
   ],
-  "homepage": "https://github.com/poyrazavsever/drapeui#readme",
+  "homepage": "https://drapeui.com",
   "bugs": "https://github.com/poyrazavsever/drapeui/issues",
   "license": "MIT",
   "author": {
