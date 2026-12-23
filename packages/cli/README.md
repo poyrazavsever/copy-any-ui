@@ -6,7 +6,6 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/drapeui"><img alt="npm version" src="https://img.shields.io/npm/v/drapeui?color=1E6BF0"></a>
-  <a href="https://github.com/poyrazavsever/drapeui/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/poyrazavsever/drapeui/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/poyrazavsever/drapeui/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1E6BF0"></a>
 </p>
 
