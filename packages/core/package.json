@@ -1,6 +1,6 @@
 {
   "name": "@drapeui/core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Load, validate and map DESIGN.md files to working themes.",
   "keywords": [
     "design.md",
