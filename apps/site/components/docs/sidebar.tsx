@@ -15,6 +15,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { GitHubIcon } from "@/components/icons";
 import { REPO } from "@/lib/designs";
 import { DOC_GROUPS } from "@/lib/docs-nav";
+import facts from "@/lib/facts.generated.json";
 import { cn } from "@/lib/utils";
 
 const top = [
@@ -149,7 +150,9 @@ export function DocsSidebar() {
         </nav>
 
         <div className="mt-auto rounded-lg border bg-background p-3 text-xs text-muted-foreground">
-          <p className="font-medium text-foreground">drapeui 0.1</p>
+          <p className="font-medium text-foreground">
+            drapeui {facts.version.replace(/\.\d+$/, "")}
+          </p>
           <p className="mt-1">
             Questions or ideas?{" "}
             <a

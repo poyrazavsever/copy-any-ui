@@ -3,6 +3,7 @@ import { CountUp } from "@/components/motion/count-up";
 import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { StaggerList } from "@/components/motion/stagger-list";
 import { designs } from "@/lib/designs";
+import facts from "@/lib/facts.generated.json";
 import { type Feature, FeatureList } from "./feature-list";
 
 const sources = [
@@ -48,8 +49,8 @@ const sheet = [
 ];
 
 const stats = [
-  { value: designs.length, label: "Designs in the gallery" },
-  { value: 105, label: "Tested motion recipes" },
+  { value: designs.length, label: "Themes in the gallery" },
+  { value: facts.recipes, label: "Tested motion recipes" },
   { value: 2300, label: "Open font stand-ins" },
   { value: 4.5, decimals: 1, suffix: ":1", label: "Contrast, at least" },
 ];

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CopyCommand } from "@/components/copy-command";
 import { Doc, H2, Table } from "@/components/docs/doc";
 import { docMetadata } from "@/lib/doc-seo";
+import facts from "@/lib/facts.generated.json";
 
 export const metadata = docMetadata("/docs/agents");
 
@@ -39,7 +40,7 @@ export default function Page() {
             "drapeui",
             "Restyle a shadcn/ui app from a DESIGN.md: dry-run, apply, read the report, write a DESIGN.md",
           ],
-          ["drapeui-motion", "110 motion recipes, in the design's own pace"],
+          ["drapeui-motion", `${facts.recipes} motion recipes, in the design's own pace`],
           [
             "drapeui-brand",
             "Settle the brand with you first, step by step: references, colour, typography, wordmark, pictures",

@@ -5,13 +5,13 @@ import { ArrowNudge } from "@/components/motion/arrow-nudge";
 import { EnterLines } from "@/components/motion/enter-lines";
 import { PageDock } from "@/components/page-dock";
 import { RecipeLink } from "@/components/recipe-link";
+import facts from "@/lib/facts.generated.json";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { TOPICS } from "./topics";
+import { DEMO_COUNT, TOPICS } from "./topics";
 
 export const metadata = pageMetadata({
   title: "Motion recipes for shadcn/ui",
-  description:
-    "110 motion recipes for shadcn/ui and Tailwind that your coding agent can follow: buttons, text, cards, scroll, backgrounds, cursors and page transitions, all live.",
+  description: `${facts.recipes} motion recipes for shadcn/ui and Tailwind that your coding agent can follow: buttons, text, cards, scroll, backgrounds, cursors and page transitions, all live.`,
   path: "/motion",
   image: "motion",
 });
@@ -33,7 +33,6 @@ const blurbs: Record<string, string> = {
 
 export default function MotionIndex() {
   const topics = TOPICS.map((t) => ({ ...t, items: t.items.filter((i) => !i.anti) }));
-  const total = topics.reduce((n, t) => n + t.items.length, 0);
   return (
     <div className="dark bg-[var(--ink)] text-white">
       <JsonLd graph={[breadcrumbLd([["Motion", "/motion"]])]} />
@@ -44,9 +43,9 @@ export default function MotionIndex() {
           <EnterLines
             className="mt-6 text-[clamp(2.5rem,6vw,4.75rem)] leading-[1] tracking-[-0.035em]"
             lines={[
-              <>110 recipes.</>,
+              <>{facts.recipes} recipes.</>,
               <span key="demos" className="serif">
-                {total} live demos.
+                {DEMO_COUNT} live demos.
               </span>,
             ]}
           />

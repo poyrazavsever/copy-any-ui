@@ -3,25 +3,14 @@ import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { ScrollScale } from "@/components/motion/scroll-scale";
 import { designs } from "@/lib/designs";
 
-/** Under the horizon: the promise in one sentence, then the app itself changing designs. */
+/** The other half: your own app changing designs, live. */
 export function Showcase() {
   return (
-    <section id="try" className="dark relative scroll-mt-14 overflow-hidden text-white">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10"
-        style={{
-          background:
-            "linear-gradient(to bottom, #0b2a6b 0%, #071a45 22%, var(--ink) 62%), radial-gradient(ellipse 60% 30% at 50% 0%, rgb(86 175 248 / 0.35), transparent)",
-          backgroundBlendMode: "screen",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
-      />
-
-      <div className="mx-auto max-w-4xl px-5 pt-28 text-center">
+    <section
+      id="try"
+      className="dark relative scroll-mt-14 overflow-hidden bg-[var(--ink)] text-white"
+    >
+      <div className="mx-auto max-w-4xl px-5 pt-20 text-center">
         <RevealOnScroll>
           <h2 className="text-[clamp(1.9rem,4.2vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-balance">
             Any look, on the app you already have.{" "}
