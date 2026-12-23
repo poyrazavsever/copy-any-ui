@@ -218,10 +218,32 @@ fn adds_a_block() {
 
 #[test]
 fn puts_blocks_where_the_project_keeps_components() {
-    let app = App::new(&[("package.json", "{}"), ("src/app/page.tsx", "")]);
+    let app = App::new(&[("package.json", r#"{"dependencies":{"next":"16"}}"#), ("src/app/page.tsx", "")]);
     let report = app.ok(&["add", "law", "--dry-run"]);
     assert!(report.contains("src/components/blocks/law/index.tsx"), "{report}");
-    assert!(report.contains("needs Next.js"), "{report}");
+    assert!(report.contains("Make src/components/blocks/law ours"), "{report}");
     assert!(!app.path("src/components").exists());
-    App::new(&[]).fails(&["add", "law"], "There's no package.json");
+}
+
+#[test]
+fn hands_a_block_to_the_agent_outside_next() {
+    let app = App::new(&[("package.json", r#"{"dependencies":{"vue":"3"}}"#), ("src/App.vue", "")]);
+    let report = app.ok(&["add", "law"]);
+    assert!(report.contains("rebuilds it in Vue"), "{report}");
+    assert!(report.contains("Read .copy-any-ui/blocks/law/AGENT.md and follow it."), "{report}");
+    assert!(!report.contains("install"), "{report}");
+    let brief = app.read(".copy-any-ui/blocks/law/AGENT.md");
+    for part in ["Rebuild the block in Vue", "Google Fonts", "`pictures/law/`", "lucide-react", "`hero.tsx`"]
+    {
+        assert!(brief.contains(part), "{part} isn't in:\n{brief}");
+    }
+    assert!(app.path(".copy-any-ui/blocks/law/index.tsx").exists());
+    assert!(app.path(".copy-any-ui/blocks/law/pictures/law/statue.webp").exists());
+    assert_eq!(app.read(".copy-any-ui/blocks/.gitignore"), "*\n");
+    assert!(!app.path("components").exists() && !app.path("public").exists());
+    app.fails(&["add", "law"], "is already there");
+
+    // A project needs no package.json at all.
+    let site = App::new(&[("index.html", "")]);
+    assert!(site.ok(&["add", "globe"]).contains("rebuilds it in plain HTML"));
 }

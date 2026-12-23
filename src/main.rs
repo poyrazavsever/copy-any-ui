@@ -1,4 +1,4 @@
-use copy_any_ui::add::{Summary, add, list_blocks};
+use copy_any_ui::add::{Ready, Summary, add, list_blocks};
 use copy_any_ui::fonts::Loader;
 use copy_any_ui::history::{self, FOLDER};
 use copy_any_ui::install::{install_command, install_packages};
@@ -18,7 +18,8 @@ const HELP: &str = "Copy any design into your app.
 
 Usage
   copy-any-ui apply <design>   Apply a gallery design, a DESIGN.md file or an https URL
-  copy-any-ui add <block>      Copy a landing page, hero or section into your project
+  copy-any-ui add <block>      Copy a landing page, hero or section into your project: ready to
+                               use in Next.js, with a brief for your coding agent elsewhere
   copy-any-ui add --list       Show every block
   copy-any-ui undo             Put the stylesheet back the way it was before the last apply
   copy-any-ui undo --list      Show what has been changed
@@ -246,17 +247,27 @@ fn run_add(args: &Args, cwd: &Path) -> Result<bool> {
                 packages.push(package);
             }
         }
-        let (mark, verb) = if args.dry_run { ("·", "Would add") } else { ("✓", "Added") };
+        let (mark, verb) = match (&result.ready, args.dry_run) {
+            (Ready::Import(_), false) => ("✓", "Added"),
+            (Ready::Import(_), true) => ("·", "Would add"),
+            (Ready::Rebuild(_), false) => ("✓", "Copied the source of"),
+            (Ready::Rebuild(_), true) => ("·", "Would copy the source of"),
+        };
         say!("{} {verb} {}", green(mark), bold(&result.block.title));
         for file in &result.code {
             say!("  {file}");
         }
-        for set in result.block.pictures.iter().filter(|set| !set.files.is_empty()) {
-            let count = set.files.len();
-            let word = if count == 1 { "picture" } else { "pictures" };
-            say!("  public/blocks/{} · {count} {word}", set.folder);
+        for (folder, count) in &result.picture_folders {
+            let word = if *count == 1 { "picture" } else { "pictures" };
+            say!("  {folder} · {count} {word}");
         }
-        say!("\n  Use it:   {}", cyan(&result.import_line));
+        say!("");
+        match &result.ready {
+            Ready::Import(line) => say!("  Use it:   {}", cyan(line)),
+            Ready::Rebuild(stack) => {
+                say!("  Next:     your coding agent rebuilds it in {stack}, for your company.");
+            }
+        }
         let mut licences: Vec<&str> = Vec::new();
         for credit in &result.block.credits {
             if !licences.contains(&credit.licence.as_str()) {
@@ -266,15 +277,7 @@ fn run_add(args: &Args, cwd: &Path) -> Result<bool> {
         if !licences.is_empty() {
             say!("  Pictures: {}", licences.join(", "));
         }
-        say!("");
-        if !result.is_next {
-            say!(
-                "{}",
-                yellow(
-                    "  ! Blocks load their fonts with next/font, which needs Next.js. Elsewhere, replace those imports.\n"
-                )
-            );
-        }
+        say!("\n  Tell your agent:\n  {}\n", cyan(&result.prompt));
     }
     if !packages.is_empty() {
         let command = install_command(&root, &packages);
