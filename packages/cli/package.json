@@ -1,6 +1,6 @@
 {
   "name": "drapeui",
-  "version": "0.1.3",
+  "version": "1.0.0",
   "description": "Drape any design over your app. Apply a DESIGN.md to shadcn/ui, Tailwind, daisyUI, MUI, Mantine, Bootstrap and more in one command.",
   "keywords": [
     "design-md",
