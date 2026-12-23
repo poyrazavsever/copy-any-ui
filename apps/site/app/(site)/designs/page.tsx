@@ -1,11 +1,13 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { DesignCard } from "@/components/design-card";
+import { HeroCard } from "@/components/hero-card";
 import { CommandButton } from "@/components/landing/command-button";
 import { PixelField } from "@/components/landing/pixel-field";
 import { EnterLines } from "@/components/motion/enter-lines";
 import { StaggerList } from "@/components/motion/stagger-list";
 import { designs, REPO } from "@/lib/designs";
+import { heroes } from "@/lib/heroes";
 
 export const metadata: Metadata = {
   title: "Designs",
@@ -33,8 +35,14 @@ export default function DesignsPage() {
             Every one has motion tokens, passes the contrast checks and is MIT licensed. Each card
             shows real shadcn/ui components wearing it, in light and dark mode.
           </p>
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <CommandButton command="npx drapeui apply <name>" />
+            <a
+              href="#heroes"
+              className="label inline-flex h-10 items-center gap-2 rounded-md border border-white/15 px-4 text-white/75 transition-colors hover:border-white/35 hover:text-white"
+            >
+              {heroes.length} hero sections <ArrowDown className="size-3.5" />
+            </a>
           </div>
         </div>
       </section>
@@ -46,6 +54,23 @@ export default function DesignsPage() {
           ))}
         </StaggerList>
       </div>
+
+      <section id="heroes" className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-12 pb-20">
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.05] tracking-[-0.03em]">
+            {heroes.length} hero sections. <span className="serif">Open one.</span>
+          </h2>
+          <p className="max-w-md text-white/55 sm:text-right">
+            Each opens full screen, at desktop and phone width. Loosely rebuilt from public designs,
+            with the source credited on every one.
+          </p>
+        </div>
+        <StaggerList className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {heroes.map((h, i) => (
+            <HeroCard key={h.slug} hero={h} index={i} />
+          ))}
+        </StaggerList>
+      </section>
 
       <div className="mx-auto max-w-7xl px-5 pb-28">
         <div className="grid grid-cols-1 gap-6 rounded-xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">

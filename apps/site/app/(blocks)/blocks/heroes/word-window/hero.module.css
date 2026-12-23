@@ -1,0 +1,211 @@
+.root {
+  --hero-bg: #f7f5ef;
+  --hero-fg: #1f2b24;
+  --hero-muted: #7d8a80;
+  --hero-line: #cdd3c8;
+  --hero-ring: rgba(31, 43, 36, 0.04);
+  --hero-edge: #d9dccf;
+  --hero-accent: #1f2b24;
+  --hero-accent-fg: #f7f5ef;
+
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: var(--hero-bg);
+  /* faint sweeping arcs, like the reference's paper texture */
+  background-image: repeating-radial-gradient(
+    circle at -12% 118%,
+    transparent 0 46px,
+    var(--hero-ring) 46px 47px
+  );
+  border-top: 1px solid var(--hero-edge);
+  color: var(--hero-fg);
+  font-family: var(--font-body);
+}
+
+/* ---------- nav ---------- */
+.nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 40px;
+  animation: fade 900ms 200ms both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hero-fg);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.navLink {
+  color: var(--hero-muted);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  transition: color 200ms;
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  color: var(--hero-fg);
+}
+
+/* ---------- word ---------- */
+.stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 43.7%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+}
+
+.word {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: min(12.4vw, 17vh);
+  line-height: 0.8;
+  letter-spacing: -0.012em;
+  color: var(--hero-fg);
+}
+
+.letter {
+  display: inline-block;
+  animation: rise 900ms both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.window {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 0.84em;
+  height: 2.19em;
+  margin: 0 0.025em;
+  border-radius: 999px;
+  overflow: hidden;
+  animation: open 1400ms 250ms both cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.window img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  animation: settle 2200ms 250ms both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- line ---------- */
+.line {
+  position: absolute;
+  left: 50%;
+  top: 78%;
+  width: 15.6%;
+  translate: -50% 0;
+  height: 1px;
+  background: var(--hero-line);
+  overflow: hidden;
+  animation: fade 900ms 900ms both;
+}
+
+.line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 33%;
+  height: 100%;
+  background: var(--hero-fg);
+  opacity: 0.5;
+  animation: drift 6s 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes open {
+  from {
+    clip-path: inset(36% 0 36% 0 round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.18);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 640px) {
+  .nav {
+    padding: 22px 22px;
+  }
+  .word {
+    font-size: min(21vw, 16vh);
+  }
+  .stage {
+    top: 46%;
+  }
+  .line {
+    width: 34%;
+    top: 74%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .letter,
+  .window,
+  .window img,
+  .line,
+  .line::after {
+    animation: none;
+  }
+}

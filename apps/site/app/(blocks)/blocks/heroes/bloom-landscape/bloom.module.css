@@ -1,0 +1,451 @@
+.root {
+  --hero-bg: #f5ece3;
+  --hero-fg: #26392f;
+  --hero-muted: #495750;
+  --hero-accent: #3f6a5a;
+  --hero-accent-fg: #f8f4ee;
+  --hero-line: rgba(38, 57, 47, 0.4);
+  --hero-tile-bg: rgba(245, 236, 227, 0.45);
+  --hero-tile-border: rgba(255, 255, 255, 0.5);
+  --hero-tile-fg: #2c4237;
+  --hero-scroll-fg: #f7f5ee;
+  --hero-shade: rgba(20, 28, 16, 0.35);
+  --font-display: var(--font-bloom-display), Georgia, serif;
+  --font-body: var(--font-bloom-body), system-ui, sans-serif;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  font-family: var(--font-body);
+  --pad: clamp(1.25rem, 5.8vw, 6rem);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+  animation: settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Soft light wash over the left third (and the nav strip) so dark text reads; a little shade at the foot for the scroll hint. */
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--hero-bg) 90%, transparent) 0%,
+      color-mix(in srgb, var(--hero-bg) 78%, transparent) 26%,
+      color-mix(in srgb, var(--hero-bg) 35%, transparent) 44%,
+      transparent 62%
+    ),
+    linear-gradient(180deg, color-mix(in srgb, var(--hero-bg) 55%, transparent) 0%, transparent 22%),
+    linear-gradient(0deg, var(--hero-shade) 0%, transparent 28%);
+}
+
+/* Nav */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.25rem, 4vh, 2.5rem) clamp(1.25rem, 4.8vw, 5rem) 0;
+  animation: fade 1s ease-out both;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--hero-fg);
+  text-decoration: none;
+}
+
+.logoMark {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+.logoName {
+  line-height: 1;
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  letter-spacing: -0.01em;
+}
+
+.links {
+  display: flex;
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
+  padding: 0.55rem 1.9rem;
+  border: 1px solid var(--hero-tile-border);
+  border-radius: 999px;
+  background: var(--hero-tile-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.95rem;
+}
+
+.links a {
+  position: relative;
+  color: var(--hero-fg);
+  text-decoration: none;
+  padding-block: 0.4rem;
+}
+
+.links a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.1rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.links a:hover::after,
+.links a.active::after {
+  transform: scaleX(1);
+}
+
+.navCta,
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: 999px;
+  background: var(--hero-accent);
+  color: var(--hero-accent-fg);
+  text-decoration: none;
+  transition:
+    filter 0.25s ease,
+    transform 0.25s ease;
+}
+
+.navCta {
+  padding: 0.85rem 1.55rem;
+  font-size: 0.97rem;
+}
+
+/* Copy */
+.content {
+  position: absolute;
+  left: var(--pad);
+  top: 27%;
+  max-width: 46rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.7rem, 5.6vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--hero-fg);
+}
+
+.title > span {
+  display: block;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--hero-accent);
+}
+
+.lede {
+  max-width: 27rem;
+  margin: clamp(1.2rem, 4vh, 2.2rem) 0 0;
+  color: var(--hero-muted);
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin-top: clamp(1.4rem, 4vh, 2.4rem);
+}
+
+.primary,
+.secondary {
+  padding: 0.95rem 1.8rem;
+  font-size: 1.02rem;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  border: 1px solid var(--hero-line);
+  border-radius: 999px;
+  color: var(--hero-fg);
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+
+.secondary:hover {
+  background: var(--hero-tile-bg);
+}
+
+.navCta:hover,
+.primary:hover {
+  filter: brightness(1.1);
+}
+
+/* Frosted feature tiles */
+.tiles {
+  position: absolute;
+  left: var(--pad);
+  bottom: 11%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  width: min(24vw, 22rem);
+  min-width: 19rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.15rem 0 1rem;
+  border: 1px solid var(--hero-tile-border);
+  border-radius: 1.25rem 1.25rem 1.25rem 0.35rem;
+  background: var(--hero-tile-bg);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  color: var(--hero-tile-fg);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.tileIcon {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+/* Scroll hint */
+.scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  transform: translateX(-50%);
+  color: var(--hero-scroll-fg);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  animation-delay: 1s;
+}
+
+.scrollRing {
+  position: relative;
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.scrollRing::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 2rem;
+  background: currentColor;
+}
+
+.scrollDot {
+  position: absolute;
+  left: 50%;
+  top: 0.95rem;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: drift 2.2s ease-in-out infinite;
+}
+
+/* Motion */
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.fade {
+  animation: fade 1.2s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0.6;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(8px);
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .nav,
+  .rise,
+  .fade,
+  .scrollDot {
+    animation: none;
+  }
+}
+
+/* Tablet: fewer links */
+@media (max-width: 1024px) {
+  .links {
+    display: none;
+  }
+}
+
+/* Phone: everything flows top to bottom over a top-down wash */
+@media (max-width: 640px) {
+  .root {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photo {
+    object-position: 30% 50%;
+  }
+
+  .wash {
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--hero-bg) 88%, transparent) 0%,
+        color-mix(in srgb, var(--hero-bg) 75%, transparent) 50%,
+        color-mix(in srgb, var(--hero-bg) 20%, transparent) 72%,
+        transparent 85%
+      ),
+      linear-gradient(0deg, var(--hero-shade) 0%, transparent 25%);
+  }
+
+  .nav {
+    gap: 1rem;
+  }
+
+  .logoMark {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .logoName {
+    font-size: 1.6rem;
+  }
+
+  .navCta {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.88rem;
+  }
+
+  .content {
+    position: static;
+    padding: 4.5rem var(--pad) 0;
+  }
+
+  .title {
+    font-size: clamp(2.4rem, 11vw, 3rem);
+  }
+
+  .lede {
+    font-size: 1rem;
+  }
+
+  .actions {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+  }
+
+  .primary,
+  .secondary {
+    gap: 0.5rem;
+    padding: 0.75rem 1.05rem;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .tiles {
+    position: static;
+    width: auto;
+    min-width: 0;
+    margin: 2.25rem var(--pad) 0;
+    gap: 0.6rem;
+  }
+
+  .tile {
+    gap: 0.5rem;
+    font-size: 0.82rem;
+  }
+
+  .tileIcon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .scroll {
+    position: static;
+    margin: auto auto 0;
+    padding: 2rem 0 2.6rem;
+    transform: none;
+  }
+}
