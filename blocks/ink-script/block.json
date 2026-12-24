@@ -1,0 +1,20 @@
+{
+  "name": "ink-script",
+  "title": "Written in ink: Hero section",
+  "about": "A yellow hero with the name written across it in one thick black stroke. Hold the pen and draw your own ending.",
+  "kind": "heroes",
+  "component": "InkScriptHero",
+  "reference": "https://www.pinterest.com/pin/296182113018481824/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "ink-script.module.css",
+    "ink.ts",
+    "index.tsx",
+    "stroke.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

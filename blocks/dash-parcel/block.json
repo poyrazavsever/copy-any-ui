@@ -1,0 +1,22 @@
+{
+  "name": "dash-parcel",
+  "title": "Parcel route: Dashboard",
+  "about": "Parcels on the way across a hand-drawn city map. Pick one and its route is traced street by street to the door.",
+  "kind": "dashboards",
+  "component": "DashParcelPage",
+  "reference": "https://www.pinterest.com/pin/594897432065737030/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "city.ts",
+    "dash-parcel.module.css",
+    "data.ts",
+    "desk.tsx",
+    "map.tsx",
+    "index.tsx",
+    "path.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,25 @@
+{
+  "name": "bento-toys",
+  "title": "Gadget shelf: Features section",
+  "about": "A white grid of little gadgets with short bold lines. Every one of them works: keys click, dials turn, a screen says hello.",
+  "kind": "sections",
+  "component": "BentoToysPage",
+  "reference": "https://www.pinterest.com/pin/747175394476502574/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bento-toys.module.css",
+    "bento.tsx",
+    "camera.tsx",
+    "keyboard.tsx",
+    "motion.ts",
+    "index.tsx",
+    "pocket.tsx",
+    "robot.tsx",
+    "sound.ts",
+    "speaker.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

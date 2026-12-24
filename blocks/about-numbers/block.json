@@ -1,0 +1,35 @@
+{
+  "name": "about-numbers",
+  "title": "Counted out: About us section",
+  "about": "A black about page counted in huge thin numerals, each opening onto one part of the work.",
+  "kind": "sections",
+  "component": "AboutNumbersPage",
+  "reference": "https://www.pinterest.com/pin/218565388162832945/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "about-numbers.module.css",
+    "drawers.tsx",
+    "numeral.tsx",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "about-numbers",
+      "files": [
+        "enamel.webp",
+        "letters.webp",
+        "neon.webp",
+        "type.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the wood type, enamel, neon and cut letters inside the numbers",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

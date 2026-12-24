@@ -1,0 +1,32 @@
+{
+  "name": "fibre-optic",
+  "title": "Bundle of light: Hero section",
+  "about": "A light grey hero with a thick bundle of glass fibres whose tips glow and send light where you point.",
+  "kind": "heroes",
+  "component": "FibreOpticHero",
+  "reference": "https://www.pinterest.com/pin/510454939038274591/",
+  "dependencies": [],
+  "files": [
+    "bundle.ts",
+    "fibre-optic.module.css",
+    "fibres.tsx",
+    "index.tsx",
+    "shaders.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "fibre-optic",
+      "files": [
+        "bundle-tall.webp",
+        "bundle.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the still of the fibres shown before the scene starts",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

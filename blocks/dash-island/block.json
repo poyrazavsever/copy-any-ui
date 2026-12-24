@@ -1,0 +1,40 @@
+{
+  "name": "dash-island",
+  "title": "Floating island: Dashboard",
+  "about": "A trip planner around a floating piece of mountain land. Turn it, choose a trail and the path lights up on the ground.",
+  "kind": "dashboards",
+  "component": "DashIslandPage",
+  "reference": "https://www.pinterest.com/pin/825495806740347593/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-island.module.css",
+    "data.ts",
+    "land.ts",
+    "index.tsx",
+    "planner.tsx",
+    "scene.ts",
+    "shaders.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "dash-island",
+      "files": [
+        "brannock.webp",
+        "hale.webp",
+        "land.webp",
+        "low-fell.webp",
+        "orra.webp",
+        "tern-crag.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the island and its four peaks",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

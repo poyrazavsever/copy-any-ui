@@ -1,0 +1,19 @@
+{
+  "name": "login-parade",
+  "title": "Everyone in: Sign in section",
+  "about": "A quiet sign-in page with a line of drawn people walking past behind the form. They stop and look when you type.",
+  "kind": "sections",
+  "component": "LoginParadePage",
+  "reference": "https://www.pinterest.com/pin/994310423985388869/",
+  "dependencies": [],
+  "files": [
+    "cast.tsx",
+    "gate.tsx",
+    "login-parade.module.css",
+    "index.tsx",
+    "parade.tsx",
+    "rig.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

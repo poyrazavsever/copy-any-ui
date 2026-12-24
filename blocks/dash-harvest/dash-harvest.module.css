@@ -1,0 +1,688 @@
+/*
+ * A tea estate's day over its own hillside. The land is one fixed canvas; the panels are frosted
+ * and lie on it. The sun on the arc is the only control for the time.
+ */
+
+.root {
+  --sec-bg: #f4dcb8;
+  --sec-fg: #10291f;
+  --sec-muted: #3d5247;
+  --sec-accent: #17402f;
+  --sec-accent-fg: #ffffff;
+  --sec-sheet: rgb(253 253 250 / 0.93);
+  --sec-frost: rgb(238 243 234 / 0.76);
+  --sec-pick: #e3edcf;
+  --sec-line: rgb(16 41 31 / 0.11);
+  --sec-sun: #fffaf0;
+  --font-display: var(--font-harvest), sans-serif;
+  --font-body: var(--font-harvest), sans-serif;
+
+  min-height: 100svh;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: 500 16px / 1.4 var(--font-body);
+}
+
+.root :where(h1, h2, p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.root button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- land ---------- */
+
+.land {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(#f6dfb0, #f8cda6 42%, #e9d6ae);
+}
+
+.land img,
+.land canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.land img {
+  object-fit: cover;
+  object-position: 50% 0;
+  filter: hue-rotate(18deg) saturate(0.6);
+}
+
+.land canvas {
+  visibility: hidden;
+}
+
+.land canvas[data-on] {
+  visibility: visible;
+}
+
+/* ---------- page ---------- */
+
+.page {
+  position: relative;
+  display: grid;
+  grid-template: clamp(300px, 100svh - 484px, 760px) minmax(412px, auto) / 252px minmax(0, 1fr) clamp(
+      330px,
+      27vw,
+      460px
+    );
+  gap: 16px;
+  max-width: 1880px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.rail,
+.lots,
+.taste {
+  border-radius: 24px;
+  background: var(--sec-sheet);
+  box-shadow: 0 20px 50px -24px rgb(16 41 31 / 0.4);
+}
+
+/* ---------- rail ---------- */
+
+.rail {
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 12px 12px;
+  background: var(--sec-frost);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+  backdrop-filter: blur(26px) saturate(1.3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.brand svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.brand circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.gardens {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin: 36px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.gardens button {
+  display: grid;
+  gap: 1px;
+  padding: 11px 14px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  text-align: left;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s;
+}
+
+.gardens small,
+.me small {
+  color: var(--sec-muted);
+  font-size: 14px;
+}
+
+.gardens button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 6px 16px -10px rgb(16 41 31 / 0.5);
+}
+
+@media (hover: hover) {
+  .gardens button:not([aria-pressed="true"]):hover {
+    background: rgb(255 255 255 / 0.4);
+  }
+}
+
+.air {
+  display: grid;
+  gap: 10px;
+  margin: auto 14px 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sec-line);
+  font-size: 15px;
+}
+
+.air div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.air dt {
+  color: var(--sec-muted);
+}
+
+.air dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.me {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.5);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.me span {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.me b {
+  align-self: end;
+  font-weight: 600;
+}
+
+.me small {
+  align-self: start;
+}
+
+/* ---------- sky ---------- */
+
+.sky {
+  position: relative;
+  grid-column: 2 / 4;
+}
+
+.sky header {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 16px;
+  pointer-events: none;
+}
+
+.sky h1,
+.time {
+  font: 600 clamp(38px, 3.5vw, 64px) / 1.1 var(--font-display);
+  letter-spacing: -0.05em;
+}
+
+.sky header p {
+  margin-top: 6px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.sky .time {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.arc {
+  position: absolute;
+  bottom: 56px;
+  left: 17%;
+  width: 72%;
+  height: calc(100% - 172px);
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.arc svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.arc path {
+  fill: none;
+  stroke: var(--sec-sun);
+  stroke-width: 1.5;
+  opacity: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.arc path + path {
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.sun {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: -36px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sun:active {
+  cursor: grabbing;
+}
+
+.sun span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sec-sun);
+  box-shadow:
+    0 0 0 7px rgb(255 250 240 / 0.28),
+    0 0 44px 14px rgb(255 240 205 / 0.75);
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.sun:is(:hover, :active) span {
+  transform: scale(1.14);
+}
+
+/* ---------- lots ---------- */
+
+.lots {
+  align-self: end;
+  padding: 20px 8px 8px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.head h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.head p {
+  color: var(--sec-muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lots ul {
+  display: grid;
+  align-content: start;
+  margin-top: 10px;
+  list-style: none;
+}
+
+.lot {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.25fr) minmax(0, 1.2fr) 56px 64px;
+  column-gap: 14px;
+  align-items: center;
+  width: 100%;
+  height: 58px;
+  padding: 0 16px 0 8px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+
+.lot[aria-pressed="true"] {
+  background: var(--sec-pick);
+}
+
+@media (hover: hover) {
+  .lot:not([aria-pressed="true"]):hover {
+    background: rgb(16 41 31 / 0.045);
+  }
+}
+
+.leaf {
+  width: 44px;
+  height: 44px;
+}
+
+.name {
+  display: grid;
+  line-height: 1.32;
+}
+
+.name b {
+  overflow: hidden;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lot small {
+  color: var(--sec-muted);
+  font-size: 14px;
+}
+
+.stage {
+  display: grid;
+  gap: 7px;
+}
+
+.stage > i {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(16 41 31 / 0.1);
+}
+
+.stage i i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  transform-origin: 0 0;
+}
+
+.kilos,
+.score {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.kilos {
+  font-size: 15px;
+}
+
+.score b {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- taste ---------- */
+
+.taste {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 8px 8px;
+}
+
+.radar {
+  flex: 1;
+  width: 100%;
+  min-height: 210px;
+  max-height: 300px;
+  margin: 8px 0 2px;
+}
+
+.radar text {
+  fill: var(--sec-muted);
+  font-size: 13.5px;
+}
+
+.radar tspan {
+  fill: var(--sec-fg);
+  font-weight: 700;
+}
+
+.radar .total {
+  fill: var(--sec-fg);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-anchor: middle;
+}
+
+.web {
+  fill: none;
+  stroke: var(--sec-line);
+}
+
+.form {
+  fill: rgb(126 170 62 / 0);
+  stroke: var(--sec-muted);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+  transition: fill 0.5s;
+}
+
+.radar[data-on] .form {
+  fill: rgb(142 184 74 / 0.42);
+  stroke: #4d7a2c;
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+
+.note {
+  min-height: 2.8em;
+  padding: 0 16px;
+  text-wrap: pretty;
+}
+
+.root .pack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 50px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.pack svg {
+  width: 19px;
+  height: 19px;
+}
+
+.root .pack[aria-pressed="true"] {
+  background: var(--sec-pick);
+  color: var(--sec-fg);
+}
+
+.root .pack:disabled {
+  background: rgb(16 41 31 / 0.07);
+  color: var(--sec-muted);
+  cursor: default;
+}
+
+/* ---------- smaller ---------- */
+
+@media (max-width: 1160px) {
+  .page {
+    grid-template: auto clamp(360px, 42svh, 460px) auto / minmax(0, 1fr) minmax(0, 0.72fr);
+  }
+
+  .rail {
+    grid-row: auto;
+    grid-column: 1 / 3;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 12px;
+  }
+
+  .rail .air {
+    display: none;
+  }
+
+  .me {
+    background: none;
+    padding: 0 6px;
+  }
+
+  .gardens {
+    grid-row: 2;
+    grid-column: 1 / 3;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 12px;
+  }
+
+  .sky {
+    grid-column: 1 / 3;
+  }
+
+  .arc {
+    left: 14%;
+  }
+
+  .lots,
+  .taste {
+    grid-row: 3;
+  }
+
+  .lot {
+    grid-template-columns: 44px minmax(0, 1.2fr) minmax(0, 1fr) 56px;
+  }
+
+  .kilos {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .rail {
+    border-radius: 20px;
+  }
+
+  .me b,
+  .me small {
+    display: none;
+  }
+
+  .me {
+    display: block;
+    padding: 0;
+  }
+
+  .me span {
+    width: 42px;
+  }
+
+  .gardens {
+    display: flex;
+    margin: 10px -12px -12px;
+    padding: 0 12px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .gardens button {
+    flex: none;
+    padding: 9px 13px 10px;
+  }
+
+  .sky {
+    height: clamp(360px, 48svh, 420px);
+  }
+
+  .sky h1 {
+    font-size: clamp(27px, 8vw, 42px);
+  }
+
+  .sky header {
+    top: 8px;
+    left: 8px;
+  }
+
+  .sky .time {
+    top: 12px;
+    right: 8px;
+    font-size: clamp(22px, 6.4vw, 34px);
+  }
+
+  .arc {
+    right: 30px;
+    bottom: 60px;
+    left: 30px;
+    width: auto;
+    height: calc(100% - 180px);
+  }
+
+  .lots {
+    align-self: stretch;
+  }
+
+  .lot {
+    grid-template-columns: 40px minmax(0, 1fr) 52px;
+    grid-template-rows: auto auto;
+    row-gap: 2px;
+    height: auto;
+    padding: 10px 12px 13px 6px;
+  }
+
+  .leaf {
+    grid-row: 1 / 3;
+    width: 40px;
+  }
+
+  .name small {
+    display: none;
+  }
+
+  .stage {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  .score {
+    grid-row: 1 / 3;
+    grid-column: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+  }
+}

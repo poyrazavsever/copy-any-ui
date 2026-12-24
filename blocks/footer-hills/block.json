@@ -1,0 +1,18 @@
+{
+  "name": "footer-hills",
+  "title": "Wordmark in the grass: Footer section",
+  "about": "A footer with a sky, a green hill and the brand name standing in the grass, which bends in the wind.",
+  "kind": "sections",
+  "component": "FooterHillsPage",
+  "reference": "https://www.pinterest.com/pin/1107181889671048685/",
+  "dependencies": [],
+  "files": [
+    "footer-hills.module.css",
+    "gl.ts",
+    "hills.tsx",
+    "index.tsx",
+    "shape.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

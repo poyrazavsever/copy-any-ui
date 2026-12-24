@@ -318,6 +318,36 @@
     "kind": "heroes"
   },
   {
+    "name": "shape-words",
+    "title": "Words and shapes: Hero section",
+    "about": "A headline set among simple shapes on a sunset gradient. Each shape is a tiny machine that turns, opens or rolls when you come near.",
+    "kind": "heroes"
+  },
+  {
+    "name": "type-icons",
+    "title": "Letters and things: Hero section",
+    "about": "A wide black headline where some letters have been swapped for things you can press: a heart, a star, a pill, a waving flag.",
+    "kind": "heroes"
+  },
+  {
+    "name": "culture-snake",
+    "title": "Loose ribbon: Hero section",
+    "about": "A cream editorial hero with a bright ribbon that winds behind and in front of the words as you move.",
+    "kind": "heroes"
+  },
+  {
+    "name": "ink-script",
+    "title": "Written in ink: Hero section",
+    "about": "A yellow hero with the name written across it in one thick black stroke. Hold the pen and draw your own ending.",
+    "kind": "heroes"
+  },
+  {
+    "name": "fibre-optic",
+    "title": "Bundle of light: Hero section",
+    "about": "A light grey hero with a thick bundle of glass fibres whose tips glow and send light where you point.",
+    "kind": "heroes"
+  },
+  {
     "name": "mega-menu",
     "title": "Mega menu: Navigation section",
     "about": "A furniture shop mega menu with photo tiles and short lists. The panel slides between topics, and goes three levels deep on a phone.",
@@ -957,6 +987,222 @@
     "name": "seat-picker",
     "title": "Shady seat: Booking section",
     "about": "A train seat picker that knows where the sun is. Drag through the journey and see which seats stay in the shade.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-harvest",
+    "title": "Harvest overview: Dashboard",
+    "about": "A tea estate's morning on one screen: lots, tastings and weather laid over a misty hillside that changes with the hour.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "contact-ball",
+    "title": "Bouncing dot: Contact section",
+    "about": "A black contact page where a white ball hops along the giant letters and lands in the field you are filling in.",
+    "kind": "sections"
+  },
+  {
+    "name": "footer-hills",
+    "title": "Wordmark in the grass: Footer section",
+    "about": "A footer with a sky, a green hill and the brand name standing in the grass, which bends in the wind.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-market",
+    "title": "Flower auction: Dashboard",
+    "about": "Live prices at a flower auction in soft light: candles, bids and lots, with a clock that runs down until somebody buys.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "lost-plug",
+    "title": "Unplugged: 404 page",
+    "about": "A 404 page with a cable that has come loose. Drag the plug into the socket and the lights come back on.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-parcel",
+    "title": "Parcel route: Dashboard",
+    "about": "Parcels on the way across a hand-drawn city map. Pick one and its route is traced street by street to the door.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "team-shapes",
+    "title": "Members in shapes: Team section",
+    "about": "A red and white team page where every member stands in front of a shape of their own, and the shapes rearrange as you filter.",
+    "kind": "sections"
+  },
+  {
+    "name": "game-blocks",
+    "title": "Block tray: Game",
+    "about": "A small block puzzle you can really play: drag the three pieces onto the board, fill rows and columns, keep it empty.",
+    "kind": "games"
+  },
+  {
+    "name": "dash-trail",
+    "title": "Summit log: Dashboard",
+    "about": "A climbing log around a mountain drawn in contour lines. Turn it, follow the route and see how each camp felt.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "product-jar",
+    "title": "Chili jar: Product page section",
+    "about": "A shop page for a jar of chili crisp with a heat slider that warms the whole page from mild to very hot.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-payday",
+    "title": "Renewals desk: Dashboard",
+    "about": "Every subscription the office pays for, dark with lime. Drag a renewal date, switch one off and the year's total answers.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "team-badges",
+    "title": "Badges on a line: Team section",
+    "about": "The team as name badges clipped to a line. Give one a push and they all swing, or pull one down to read the back.",
+    "kind": "sections"
+  },
+  {
+    "name": "footer-half",
+    "title": "Half a wordmark: Footer section",
+    "about": "A footer with a wordmark that sinks behind the bottom edge and rises when you come near, letter by letter.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-moon",
+    "title": "Moon almanac: Dashboard",
+    "about": "A sky almanac with one huge date, the moon as it stands tonight and small instruments for planets, sunrise and tides.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "voices-fan",
+    "title": "Fan of voices: Testimonials section",
+    "about": "Customer words on cards held like a hand of playing cards. Fan them, draw one and it turns to face you.",
+    "kind": "sections"
+  },
+  {
+    "name": "weather-dots",
+    "title": "Dot weather: App screen",
+    "about": "Weather on black, drawn only with white dots. Clouds gather, rain falls and the sun burns through as you scrub the day.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "lost-glass",
+    "title": "Broken pane: 404 page",
+    "about": "A 404 page behind a pane of glass. Tap to crack it, and the message is in the hole you made.",
+    "kind": "sections"
+  },
+  {
+    "name": "bento-toys",
+    "title": "Gadget shelf: Features section",
+    "about": "A white grid of little gadgets with short bold lines. Every one of them works: keys click, dials turn, a screen says hello.",
+    "kind": "sections"
+  },
+  {
+    "name": "player-sides",
+    "title": "Side A, side B: App screen",
+    "about": "A record player split into a dark and a light half by a lightning line. Flip the record and the whole room changes sides.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "checkout-giant",
+    "title": "Giant checkout: Checkout section",
+    "about": "A checkout set like a fashion magazine, with one huge cropped word and a receipt that prints itself as you fill it in.",
+    "kind": "sections"
+  },
+  {
+    "name": "player-dial",
+    "title": "Hard dial: App screen",
+    "about": "A dark music player that feels like a machined object: a heavy dial, soft buttons and one orange light.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "contact-giant",
+    "title": "Contact in capitals: Contact section",
+    "about": "CONTACT in letters as tall as the page, with a green sheet sliding over them that holds the form.",
+    "kind": "sections"
+  },
+  {
+    "name": "bento-pastel",
+    "title": "Pastel kit: Features section",
+    "about": "Six pastel tiles for a card-making app, each showing one small job being done.",
+    "kind": "sections"
+  },
+  {
+    "name": "synth-deck",
+    "title": "Pocket sampler: App screen",
+    "about": "A pocket sampler you can play. Tap the pads, record a loop over sixteen steps and turn the knobs while it runs.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "login-parade",
+    "title": "Everyone in: Sign in section",
+    "about": "A quiet sign-in page with a line of drawn people walking past behind the form. They stop and look when you type.",
+    "kind": "sections"
+  },
+  {
+    "name": "chat-orb",
+    "title": "Voice orb: App screen",
+    "about": "A dark assistant with one glowing orb that listens, thinks and answers, and a conversation you can really start.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "onboarding-path",
+    "title": "Yellow path: Onboarding section",
+    "about": "A short questionnaire on black where one yellow line draws the way from question to question.",
+    "kind": "sections"
+  },
+  {
+    "name": "game-match",
+    "title": "Pairs: Game",
+    "about": "A calm memory game with sixteen drawn cards in blue, butter and white. Turn two, find the pairs, beat your own time.",
+    "kind": "games"
+  },
+  {
+    "name": "game-market",
+    "title": "Night market stall: Game",
+    "about": "A potion stall you can shop at. Weigh the coin, haggle once, and watch the shelf empty.",
+    "kind": "games"
+  },
+  {
+    "name": "game-quests",
+    "title": "Quest log: Game",
+    "about": "A traveller's log on worn paper: health, weather, goals and notes, stamped and crossed off by hand.",
+    "kind": "games"
+  },
+  {
+    "name": "dash-island",
+    "title": "Floating island: Dashboard",
+    "about": "A trip planner around a floating piece of mountain land. Turn it, choose a trail and the path lights up on the ground.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "login-cubes",
+    "title": "Zero gravity: Sign in section",
+    "about": "A sign-in card among black blocks floating in the air. They drift aside when you move and fall into place when you are in.",
+    "kind": "sections"
+  },
+  {
+    "name": "about-numbers",
+    "title": "Counted out: About us section",
+    "about": "A black about page counted in huge thin numerals, each opening onto one part of the work.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-breath",
+    "title": "Slow morning: Dashboard",
+    "about": "A wellbeing screen split into a light day and a dark night half, with a breathing exercise that moves everything at once.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "lost-monster",
+    "title": "Lost and fluffy: 404 page",
+    "about": "A 404 page with a fluffy creature standing in for the zero. Stroke it and it helps you find the way home.",
+    "kind": "sections"
+  },
+  {
+    "name": "footer-fire",
+    "title": "Campfire footer: Footer section",
+    "about": "An orange footer with cut-out flames and a small creature sitting behind the name, poking the fire.",
     "kind": "sections"
   }
 ]

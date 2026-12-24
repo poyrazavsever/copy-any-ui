@@ -1,0 +1,24 @@
+{
+  "name": "dash-moon",
+  "title": "Moon almanac: Dashboard",
+  "about": "A sky almanac with one huge date, the moon as it stands tonight and small instruments for planets, sunrise and tides.",
+  "kind": "dashboards",
+  "component": "DashMoonPage",
+  "reference": "https://www.pinterest.com/pin/1101059809025904757/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "almanac.tsx",
+    "clock.ts",
+    "dash-moon.module.css",
+    "flap.tsx",
+    "instruments.tsx",
+    "moon.ts",
+    "index.tsx",
+    "sky.ts",
+    "stars.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

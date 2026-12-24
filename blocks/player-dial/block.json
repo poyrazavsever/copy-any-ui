@@ -1,0 +1,21 @@
+{
+  "name": "player-dial",
+  "title": "Hard dial: App screen",
+  "about": "A dark music player that feels like a machined object: a heavy dial, soft buttons and one orange light.",
+  "kind": "dashboards",
+  "component": "PlayerDialPage",
+  "reference": "https://www.pinterest.com/pin/464855992805439702/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "album.ts",
+    "dial.ts",
+    "index.tsx",
+    "player-dial.module.css",
+    "player.tsx",
+    "sound.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

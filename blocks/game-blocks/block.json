@@ -1,0 +1,34 @@
+{
+  "name": "game-blocks",
+  "title": "Block tray: Game",
+  "about": "A small block puzzle you can really play: drag the three pieces onto the board, fill rows and columns, keep it empty.",
+  "kind": "games",
+  "component": "GameBlocksPage",
+  "reference": "https://www.pinterest.com/pin/1102044971296090589/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "game-blocks.module.css",
+    "game.tsx",
+    "index.tsx",
+    "rules.ts",
+    "use-carry.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "game-blocks",
+      "files": [
+        "board.webp",
+        "floor.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "The floor and board textures",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

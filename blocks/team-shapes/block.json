@@ -1,0 +1,21 @@
+{
+  "name": "team-shapes",
+  "title": "Members in shapes: Team section",
+  "about": "A red and white team page where every member stands in front of a shape of their own, and the shapes rearrange as you filter.",
+  "kind": "sections",
+  "component": "TeamShapesPage",
+  "reference": "https://www.pinterest.com/pin/633811347580057792/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "halftone.tsx",
+    "members.tsx",
+    "index.tsx",
+    "portraits.tsx",
+    "team-shapes.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

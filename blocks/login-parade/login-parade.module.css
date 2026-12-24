@@ -1,0 +1,339 @@
+/*
+ * A small form in the middle of an empty page, and a row of people walking past behind it.
+ * The row is measured from the middle of the card; --k is the size of everybody in it.
+ */
+
+.root {
+  --sec-bg: #ffffff;
+  --sec-fg: #1a191d;
+  --sec-muted: #5d5b63;
+  --sec-accent: #1a191d;
+  --sec-accent-fg: #ffffff;
+  --sec-line: #dddce1;
+  --sec-field: #8b8991;
+  --sec-error: #c0311f;
+  --font-display: var(--font-parade), sans-serif;
+  --font-body: var(--font-parade), sans-serif;
+
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.root :is(h1, p) {
+  margin: 0;
+}
+
+.gate {
+  --k: 1.04;
+  /* The card keeps its place when a message makes it longer. */
+  --above: max(4px, calc(50svh - 306px));
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  margin: 18px clamp(20px, 2.4vw, 48px);
+  color: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.scene {
+  position: relative;
+  display: grid;
+  place-content: start center;
+  padding: var(--above) 16px 56px;
+}
+
+/* ---------- the card ---------- */
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(400px, 100vw - 32px);
+  padding: 34px 36px 22px;
+  border: 1px solid var(--sec-line);
+  border-radius: 24px;
+  background: var(--sec-bg);
+}
+
+.card h1 {
+  margin-bottom: 24px;
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-align: center;
+  outline: none;
+}
+
+.card form {
+  display: grid;
+}
+
+.card label {
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.card input {
+  width: 100%;
+  height: 50px;
+  margin-bottom: 18px;
+  padding: 0 15px;
+  border: 1px solid var(--sec-field);
+  border-radius: 12px;
+  background: var(--sec-bg);
+  color: inherit;
+  font: inherit;
+  outline: none;
+  transition: box-shadow 0.15s;
+}
+
+.card input::-ms-reveal {
+  display: none;
+}
+
+.card input:focus {
+  border-color: var(--sec-fg);
+  box-shadow: 0 0 0 1.5px var(--sec-fg);
+}
+
+.card input[aria-invalid] {
+  border-color: var(--sec-error);
+}
+
+.card input[aria-invalid]:focus {
+  box-shadow: 0 0 0 1.5px var(--sec-error);
+}
+
+.error {
+  margin: -11px 0 16px !important;
+  color: var(--sec-error);
+  font-size: 15px;
+}
+
+.secret {
+  position: relative;
+}
+
+.secret input {
+  padding-right: 76px;
+}
+
+.secret button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  min-width: 60px;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--sec-muted);
+  font: 500 15px / 1 var(--font-body);
+  cursor: pointer;
+}
+
+.go {
+  height: 52px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font: 600 18px / 1 var(--font-body);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.go:active {
+  transform: scale(0.98);
+}
+
+.card :is(button, a):focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px !important;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sec-muted);
+  font-size: 16px;
+  text-decoration-color: var(--sec-line);
+  text-underline-offset: 4px;
+}
+
+.links a:hover {
+  color: var(--sec-fg);
+  text-decoration-color: currentColor;
+}
+
+.inside {
+  display: grid;
+  gap: 4px;
+  align-content: center;
+  min-height: 330px;
+  padding-bottom: 12px;
+  text-align: center;
+}
+
+.card .inside h1 {
+  margin-bottom: 10px;
+}
+
+.inside p {
+  margin-bottom: 20px;
+  color: var(--sec-muted);
+  font-size: 18px;
+  text-wrap: balance;
+}
+
+/* ---------- the row ---------- */
+
+.row {
+  position: absolute;
+  top: calc(var(--above) + 372px);
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: scale(var(--k));
+  pointer-events: none;
+}
+
+.walker {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.walker svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+}
+
+.walker svg :is(path, circle) {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line,
+.thin,
+.solid {
+  stroke: var(--sec-fg);
+  stroke-width: 2.6;
+}
+
+.bone,
+.cane {
+  stroke: var(--sec-fg);
+}
+
+.line {
+  fill: var(--sec-bg);
+}
+
+.thin,
+.bone,
+.flesh,
+.halo,
+.chalk,
+.stripe,
+.cane {
+  fill: none;
+}
+
+.solid {
+  fill: var(--sec-fg);
+}
+
+.dot {
+  fill: var(--sec-fg);
+}
+
+.flesh,
+.halo {
+  stroke: var(--sec-bg);
+}
+
+.chalk {
+  stroke: var(--sec-bg);
+  stroke-width: 2.2;
+}
+
+.stripe {
+  stroke: var(--sec-fg);
+  stroke-width: 6;
+  stroke-linecap: butt !important;
+}
+
+.cane {
+  stroke-width: 5;
+}
+
+@media (min-width: 1700px) {
+  .gate {
+    --k: 1.22;
+  }
+}
+
+@media (min-width: 2200px) {
+  .gate {
+    --k: 1.4;
+  }
+}
+
+/* ---------- narrow: the row passes under the card ---------- */
+
+@media (max-width: 719px) {
+  .gate {
+    --k: 0.66;
+  }
+
+  .brand {
+    margin: 10px 20px 4px;
+  }
+
+  .scene {
+    padding: 0 16px 262px;
+  }
+
+  .card {
+    padding: 28px 22px 14px;
+  }
+
+  .row {
+    top: auto;
+    bottom: 64px;
+  }
+}

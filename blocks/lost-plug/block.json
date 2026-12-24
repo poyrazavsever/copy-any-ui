@@ -1,0 +1,17 @@
+{
+  "name": "lost-plug",
+  "title": "Unplugged: 404 page",
+  "about": "A 404 page with a cable that has come loose. Drag the plug into the socket and the lights come back on.",
+  "kind": "sections",
+  "component": "LostPlugPage",
+  "reference": "https://www.pinterest.com/pin/356699233004846020/",
+  "dependencies": [],
+  "files": [
+    "cable.ts",
+    "lost-plug.module.css",
+    "index.tsx",
+    "room.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

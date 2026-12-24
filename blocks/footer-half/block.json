@@ -1,0 +1,17 @@
+{
+  "name": "footer-half",
+  "title": "Half a wordmark: Footer section",
+  "about": "A footer with a wordmark that sinks behind the bottom edge and rises when you come near, letter by letter.",
+  "kind": "sections",
+  "component": "FooterHalfPage",
+  "reference": "https://www.pinterest.com/pin/794533559298966549/",
+  "dependencies": [],
+  "files": [
+    "buoys.tsx",
+    "footer-half.module.css",
+    "index.tsx",
+    "water.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

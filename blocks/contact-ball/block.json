@@ -1,0 +1,20 @@
+{
+  "name": "contact-ball",
+  "title": "Bouncing dot: Contact section",
+  "about": "A black contact page where a white ball hops along the giant letters and lands in the field you are filling in.",
+  "kind": "sections",
+  "component": "ContactBallPage",
+  "reference": "https://www.pinterest.com/pin/1086352741344205739/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "ball.ts",
+    "contact-ball.module.css",
+    "ink.ts",
+    "letter.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

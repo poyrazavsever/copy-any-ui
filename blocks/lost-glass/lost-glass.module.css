@@ -1,0 +1,243 @@
+/*
+ * A white pane in front of a dark room. The page lives in the room; the glass, its cracks and the
+ * words printed on it are drawn above it in scene.ts, so what falls takes its words along.
+ */
+
+.root {
+  --sec-bg: #14211e;
+  --sec-fg: #eef5f1;
+  --sec-muted: #b4c4bd;
+  --sec-accent: #eef5f1;
+  --sec-accent-fg: #14211e;
+  --sec-pane: #fbfdfc;
+  --sec-pane-shade: #e6eeea;
+  --sec-pane-fg: #1c2926;
+  --sec-edge-deep: #0b2a22;
+  --sec-edge: #4c9c83;
+  --sec-edge-lit: #dcfff1;
+  --font-display: var(--font-lost), sans-serif;
+  --font-body: var(--font-lost), sans-serif;
+  --frame: clamp(10px, 1.7vw, 32px);
+
+  padding: var(--frame);
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.root :is(h1, p) {
+  margin: 0;
+}
+
+.root :is(a, button) {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.root :is(a, button):focus-visible {
+  outline: 2px solid var(--sec-edge);
+  outline-offset: 3px;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(max(100svh, 540px) - var(--frame) * 2);
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.head {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(14px, 2.6vw, 42px) clamp(14px, 3vw, 54px);
+}
+
+.head a {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 14px;
+}
+
+/* Under the pointer or the keyboard a link comes in front of the glass. */
+.head a:focus-visible {
+  z-index: 2;
+  background: var(--sec-pane-fg);
+  color: var(--sec-fg);
+}
+
+@media (hover: hover) {
+  .head a:hover {
+    z-index: 2;
+    background: var(--sec-pane-fg);
+    color: var(--sec-fg);
+  }
+}
+
+.head nav {
+  display: flex;
+  gap: clamp(0px, 0.6vw, 12px);
+}
+
+.root .brand {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.words {
+  width: min(400px, 68%);
+  margin: auto;
+  text-align: center;
+}
+
+.words h1 {
+  font-family: var(--font-display);
+  font-size: clamp(104px, min(13.4vw, 21svh), 216px);
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.025em;
+  text-indent: -0.025em;
+}
+
+.words p {
+  margin-top: 30px;
+  color: var(--sec-muted);
+  text-wrap: balance;
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.ways > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 20px;
+  border: 1.5px solid var(--sec-accent);
+  background: none;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.ways svg {
+  width: 18px;
+  height: 18px;
+  margin-left: -4px;
+}
+
+.root .ways > a {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+@media (hover: hover) {
+  .root .ways > a:hover {
+    background: none;
+    color: var(--sec-fg);
+  }
+
+  .root .ways > button:hover {
+    background: var(--sec-accent);
+    color: var(--sec-accent-fg);
+  }
+}
+
+.tools {
+  position: absolute;
+  bottom: clamp(14px, 2.6vw, 42px);
+  left: clamp(14px, 3vw, 54px);
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  color: var(--sec-pane-fg);
+}
+
+.tools button {
+  height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--sec-pane-fg);
+  background: var(--sec-pane);
+  font-size: 17px;
+  font-weight: 600;
+  transition: opacity 0.25s ease;
+}
+
+.root .tools button:last-child:not(:disabled) {
+  background: var(--sec-pane-fg);
+  color: var(--sec-pane);
+  box-shadow: 0 0 0 1px var(--sec-edge);
+}
+
+.tools button:disabled {
+  visibility: hidden;
+}
+
+.said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .root {
+    font-size: 17px;
+  }
+
+  .head a {
+    padding: 0 9px;
+  }
+
+  .ways {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .words p {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 370px) {
+  .head a {
+    padding: 0 5px;
+    font-size: 15px;
+  }
+
+  .root .brand {
+    font-size: 20px;
+  }
+}

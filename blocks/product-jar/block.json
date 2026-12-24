@@ -1,0 +1,22 @@
+{
+  "name": "product-jar",
+  "title": "Chili jar: Product page section",
+  "about": "A shop page for a jar of chili crisp with a heat slider that warms the whole page from mild to very hot.",
+  "kind": "sections",
+  "component": "ProductJarPage",
+  "reference": "https://www.pinterest.com/pin/1137510818418681776/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "broth.ts",
+    "data.ts",
+    "jar.tsx",
+    "index.tsx",
+    "product-jar.module.css",
+    "product.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,36 @@
+{
+  "name": "lost-monster",
+  "title": "Lost and fluffy: 404 page",
+  "about": "A 404 page with a fluffy creature standing in for the zero. Stroke it and it helps you find the way home.",
+  "kind": "sections",
+  "component": "LostMonsterPage",
+  "reference": "https://www.pinterest.com/pin/1124070388275113046/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "comb.ts",
+    "fur.ts",
+    "lost-monster.module.css",
+    "index.tsx",
+    "ruffle.tsx",
+    "shaders.ts",
+    "sky.png"
+  ],
+  "pictures": [
+    {
+      "folder": "lost-monster",
+      "files": [
+        "ruffle.webp",
+        "sky.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the sky, and the still of the creature",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

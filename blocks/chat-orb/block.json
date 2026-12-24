@@ -1,0 +1,22 @@
+{
+  "name": "chat-orb",
+  "title": "Voice orb: App screen",
+  "about": "A dark assistant with one glowing orb that listens, thinks and answers, and a conversation you can really start.",
+  "kind": "dashboards",
+  "component": "ChatOrbPage",
+  "reference": "https://www.pinterest.com/pin/134193263892521805/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "answers.ts",
+    "chat-orb.module.css",
+    "chat.tsx",
+    "figures.tsx",
+    "orb.ts",
+    "index.tsx",
+    "shader.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

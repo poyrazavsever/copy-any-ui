@@ -1,0 +1,230 @@
+/* One field of white dots on black. The words stay small so that the weather can be large. */
+
+.root {
+  --sec-bg: #0a0a0b;
+  --sec-fg: #f6f5f1;
+  --sec-muted: #97968f;
+  --sec-accent: #f6f5f1;
+  --sec-accent-fg: #0a0a0b;
+  --sec-line: #35352f;
+  --font-display: var(--font-weather-digits), monospace;
+  --font-body: var(--font-weather-sans), sans-serif;
+  --side: clamp(24px, 4.4vw, 88px);
+  --cell: clamp(104px, 10.6vw, 190px);
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.root :is(h1, p, fieldset) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.root legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.sky {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: max(100svh, 600px);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.head {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(26px, 5.4svh, 60px) var(--side) 0;
+}
+
+.temp {
+  margin-left: -0.05em !important;
+  font-family: var(--font-display);
+  font-size: clamp(84px, 9.6vw, 184px);
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.075em;
+}
+
+/* A ring as thin as the digits, which the font does not have. */
+.temp span {
+  display: inline-block;
+  width: 0.29em;
+  height: 0.29em;
+  margin-left: 0.13em;
+  border: 0.044em solid;
+  border-radius: 50%;
+  overflow: hidden;
+  text-indent: 2em;
+  vertical-align: 0.42em;
+}
+
+.tell {
+  font-size: clamp(24px, 2.7vw, 50px);
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+}
+
+.tell strong {
+  font-weight: 700;
+}
+
+.cities,
+.days {
+  display: flex;
+}
+
+.cities {
+  gap: 22px;
+  margin-top: 14px !important;
+}
+
+.root button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sec-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.root button[aria-pressed="true"] {
+  color: var(--sec-fg);
+}
+
+@media (hover: hover) {
+  .root button:hover {
+    color: var(--sec-fg);
+  }
+}
+
+.root :is(button, [role="slider"]):focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 4px;
+}
+
+.time {
+  position: relative;
+  padding-bottom: clamp(14px, 3svh, 32px);
+}
+
+.strip {
+  overflow: hidden;
+  padding-left: var(--side);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 var(--side), #000 58%, transparent 97%);
+}
+
+.strip[data-held] {
+  cursor: grabbing;
+}
+
+.strip:focus-visible {
+  outline-offset: -2px !important;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  font-family: var(--font-display);
+  will-change: transform;
+}
+
+.track > div {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  width: var(--cell);
+  padding: 4px 0;
+}
+
+.track > div + div::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--cell) * -0.16);
+  width: 1px;
+  background: var(--sec-line);
+  content: "";
+}
+
+.track span {
+  color: var(--sec-muted);
+  font-size: clamp(16px, 1.45vw, 25px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  transition: color 0.2s ease;
+}
+
+.track b {
+  font-size: clamp(28px, 2.5vw, 44px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.07em;
+}
+
+.track [data-now] span {
+  color: var(--sec-fg);
+}
+
+.days {
+  gap: 26px;
+  margin: clamp(10px, 2.4svh, 24px) var(--side) 0 !important;
+}
+
+@media (max-width: 700px) {
+  .head {
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 30px;
+  }
+
+  .tell {
+    order: -1;
+    margin-bottom: 18px !important;
+    font-size: clamp(25px, 7.4vw, 34px);
+  }
+
+  .days {
+    gap: 0;
+    margin-inline: calc(var(--side) - 10px) !important;
+  }
+
+  .days button {
+    flex: 1;
+    text-align: center;
+  }
+}

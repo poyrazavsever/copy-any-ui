@@ -1,0 +1,41 @@
+{
+  "name": "game-quests",
+  "title": "Quest log: Game",
+  "about": "A traveller's log on worn paper: health, weather, goals and notes, stamped and crossed off by hand.",
+  "kind": "games",
+  "component": "GameQuestsPage",
+  "reference": "https://www.pinterest.com/pin/874190977691550849/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "chart.tsx",
+    "game-quests.module.css",
+    "ink.tsx",
+    "log.tsx",
+    "index.tsx",
+    "pile.ts",
+    "quests.ts",
+    "sheet.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "game-quests",
+      "files": [
+        "cloth.webp",
+        "paper.webp",
+        "torn-map.webp",
+        "torn-scrap.webp",
+        "torn-sheet.webp",
+        "torn-tag.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the paper and cloth textures",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

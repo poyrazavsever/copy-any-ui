@@ -1,0 +1,300 @@
+/*
+ * A yellow sheet in a thin black frame. The name is not a font: ink.ts lays it down as one wet
+ * stroke, and whoever holds the pen goes on from where it ends.
+ */
+
+.root {
+  --sec-bg: #ffc31f;
+  --sec-fg: #17140f;
+  --sec-muted: #17140f;
+  --sec-accent: #fff6dc;
+  --sec-accent-fg: #17140f;
+  --sec-ink: #17140f;
+  --font-display: var(--font-ink), sans-serif;
+  --font-body: var(--font-ink), sans-serif;
+  --ease: cubic-bezier(0.2, 0.85, 0.25, 1);
+  --frame: clamp(8px, 0.84vw, 20px);
+
+  display: grid;
+  min-height: 100svh;
+  padding: var(--frame);
+  background: var(--sec-ink);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: clamp(16px, 0.6vw + 8.4px, 24px);
+  font-weight: 550;
+  line-height: 1.32;
+}
+
+.root :is(h1, p) {
+  margin: 0;
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template:
+    "who nav" auto
+    "name name" auto
+    "title title" 1fr
+    "draw offer" auto / 1fr 1fr;
+  padding: clamp(20px, 2.5vw, 56px) clamp(20px, 2.8vw, 64px);
+  overflow: hidden;
+  border-radius: clamp(16px, 1.5vw, 34px);
+  background: var(--sec-bg);
+  cursor: crosshair;
+  isolation: isolate;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ink {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.root :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-width: 40px;
+  min-height: 44px;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.root :is(a, button):focus-visible {
+  border-radius: 4px;
+  outline: 2.5px solid var(--sec-fg);
+  outline-offset: 5px;
+}
+
+.who {
+  grid-area: who;
+}
+
+.nav {
+  display: flex;
+  grid-area: nav;
+  gap: clamp(22px, 2.4vw, 52px);
+  justify-self: end;
+  margin-top: -11px;
+}
+
+/* ---------- the name ---------- */
+
+.name {
+  grid-area: name;
+  justify-self: center;
+  width: min(74vw, calc((100svh - 2 * var(--frame)) * 1.19));
+  margin-top: calc(-1 * clamp(20px, 4.2svh, 60px));
+  aspect-ratio: 1150 / 560;
+  pointer-events: none;
+}
+
+.plain {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: var(--sec-ink);
+  stroke-linecap: round;
+}
+
+/* ---------- what they do ---------- */
+
+.title {
+  z-index: 1;
+  display: grid;
+  grid-area: title;
+  align-self: start;
+  justify-content: center;
+  padding-top: clamp(4px, 1.4svh, 24px);
+  font-family: var(--font-display);
+  font-size: min(5.5vw, 8.7svh);
+  font-weight: 680;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.title span:nth-child(2) {
+  margin-left: 0.86em;
+}
+
+.title em {
+  position: relative;
+  font-style: normal;
+}
+
+.title svg {
+  position: absolute;
+  z-index: -1;
+  top: 58%;
+  left: -8%;
+  width: 116%;
+  height: 72%;
+  overflow: visible;
+}
+
+.title path {
+  fill: none;
+  stroke: var(--sec-accent);
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 13;
+  animation: swipe 0.8s 2.5s cubic-bezier(0.5, 0.1, 0.3, 1) backwards;
+}
+
+@keyframes swipe {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  1% {
+    opacity: 1;
+  }
+}
+
+/* ---------- lower corners ---------- */
+
+.draw {
+  display: flex;
+  flex-direction: column;
+  grid-area: draw;
+  align-items: flex-start;
+  align-self: end;
+  max-width: 15em;
+}
+
+.draw button {
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+.root svg:is([class*="lucide"]) {
+  width: 1.15em;
+  height: 1.15em;
+  transition: transform 0.6s var(--ease);
+}
+
+.offer {
+  grid-area: offer;
+  align-self: end;
+  justify-self: end;
+  max-width: 17em;
+  margin-bottom: 44px;
+}
+
+.offer a {
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  border-bottom: 2px solid;
+}
+
+@media (hover: hover) {
+  .nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  .draw button:hover svg {
+    transform: rotate(-360deg);
+  }
+
+  .offer a:hover svg {
+    transform: translateX(5px);
+  }
+}
+
+/* ---------- wide: the statement stands between the two corners ---------- */
+
+@media (min-width: 1000px) {
+  .title {
+    grid-row: 3 / 5;
+  }
+
+  .draw,
+  .offer {
+    grid-row: 4;
+    z-index: 1;
+  }
+}
+
+/* ---------- upright ---------- */
+
+@media (max-width: 999px) {
+  .name {
+    width: min(100%, 118svh);
+    margin-top: 5svh;
+  }
+
+  .title {
+    padding: 5svh 0 56px;
+    font-size: min(10.4vw, 9svh);
+  }
+}
+
+@media (max-width: 600px) {
+  .board {
+    grid-template:
+      "who nav" auto
+      "name name" auto
+      "title title" 1fr
+      "offer offer" auto
+      "draw draw" auto / auto auto;
+  }
+
+  .nav {
+    gap: 14px;
+  }
+
+  .who {
+    max-width: 6.6em;
+  }
+
+  .name {
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+  }
+
+  .title {
+    font-size: 10.7vw;
+  }
+
+  .title span:nth-child(2) {
+    margin-left: 0.4em;
+  }
+
+  .offer {
+    justify-self: stretch;
+    max-width: none;
+    margin-bottom: 20px;
+  }
+
+  .draw {
+    max-width: none;
+    padding-bottom: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

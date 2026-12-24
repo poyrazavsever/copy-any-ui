@@ -1,0 +1,20 @@
+{
+  "name": "team-badges",
+  "title": "Badges on a line: Team section",
+  "about": "The team as name badges clipped to a line. Give one a push and they all swing, or pull one down to read the back.",
+  "kind": "sections",
+  "component": "TeamBadgesPage",
+  "reference": "https://www.pinterest.com/pin/51158145762653040/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "line.tsx",
+    "index.tsx",
+    "people.tsx",
+    "physics.ts",
+    "team-badges.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

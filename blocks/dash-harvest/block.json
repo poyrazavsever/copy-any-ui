@@ -1,0 +1,35 @@
+{
+  "name": "dash-harvest",
+  "title": "Harvest overview: Dashboard",
+  "about": "A tea estate's morning on one screen: lots, tastings and weather laid over a misty hillside that changes with the hour.",
+  "kind": "dashboards",
+  "component": "DashHarvestPage",
+  "reference": "https://www.pinterest.com/pin/911204937135175921/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-harvest.module.css",
+    "data.ts",
+    "estate.tsx",
+    "light.ts",
+    "index.tsx",
+    "radar.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "dash-harvest",
+      "files": [
+        "hills.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "The tea hills at the top of the board",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "Amidst the Tea Gardens, JS_ohjocm00"
+    }
+  ]
+}

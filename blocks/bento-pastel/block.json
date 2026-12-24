@@ -1,0 +1,18 @@
+{
+  "name": "bento-pastel",
+  "title": "Pastel kit: Features section",
+  "about": "Six pastel tiles for a card-making app, each showing one small job being done.",
+  "kind": "sections",
+  "component": "BentoPastelPage",
+  "reference": "https://www.pinterest.com/pin/589619776258410782/",
+  "dependencies": [],
+  "files": [
+    "art.tsx",
+    "bento-pastel.module.css",
+    "kit.tsx",
+    "index.tsx",
+    "scenes.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

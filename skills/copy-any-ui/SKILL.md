@@ -51,7 +51,7 @@ Check that the project fits:
 
 When the user wants a whole landing page, a hero or a section rather than a theme:
 
-1. Run `npx copy-any-ui add --list` and pick the closest block. There are 160; the code and pictures of each are at `https://github.com/poyrazavsever/copy-any-ui/tree/main/blocks/<name>`. If two fit, describe both and let the user choose.
+1. Run `npx copy-any-ui add --list` and pick the closest block. There are 201; the code and pictures of each are at `https://github.com/poyrazavsever/copy-any-ui/tree/main/blocks/<name>`. If two fit, describe both and let the user choose.
 2. Run `npx copy-any-ui add <name>`.
    - In a Next.js project the block is ready: the code goes to `components/blocks/<name>/`, the pictures to `public/blocks/<name>/`, and the command prints the import line.
    - In any other project, whatever the framework or language, the source and pictures go to `.copy-any-ui/blocks/<name>/` with an `AGENT.md`. Read that file and follow it: you rebuild the block in the project's own framework. Don't add React or Next.js for it.
