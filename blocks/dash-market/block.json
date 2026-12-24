@@ -1,0 +1,21 @@
+{
+  "name": "dash-market",
+  "title": "Flower auction: Dashboard",
+  "about": "Live prices at a flower auction in soft light: candles, bids and lots, with a clock that runs down until somebody buys.",
+  "kind": "dashboards",
+  "component": "DashMarketPage",
+  "reference": "https://www.pinterest.com/pin/533676624615888564/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "chart.tsx",
+    "dash-market.module.css",
+    "data.ts",
+    "flowers.tsx",
+    "market.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

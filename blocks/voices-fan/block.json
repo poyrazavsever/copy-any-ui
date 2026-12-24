@@ -1,0 +1,19 @@
+{
+  "name": "voices-fan",
+  "title": "Fan of voices: Testimonials section",
+  "about": "Customer words on cards held like a hand of playing cards. Fan them, draw one and it turns to face you.",
+  "kind": "sections",
+  "component": "VoicesFanPage",
+  "reference": "https://www.pinterest.com/pin/1148206867526056468/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "fan.tsx",
+    "index.tsx",
+    "voices-fan.module.css",
+    "voices.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

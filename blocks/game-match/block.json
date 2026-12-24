@@ -1,0 +1,19 @@
+{
+  "name": "game-match",
+  "title": "Pairs: Game",
+  "about": "A calm memory game with sixteen drawn cards in blue, butter and white. Turn two, find the pairs, beat your own time.",
+  "kind": "games",
+  "component": "GameMatchPage",
+  "reference": "https://www.pinterest.com/pin/452471093828563024/",
+  "dependencies": [],
+  "files": [
+    "game-match.module.css",
+    "index.tsx",
+    "pairs.tsx",
+    "scenes.module.css",
+    "scenes.tsx",
+    "turn.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

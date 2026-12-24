@@ -1,0 +1,18 @@
+{
+  "name": "footer-fire",
+  "title": "Campfire footer: Footer section",
+  "about": "An orange footer with cut-out flames and a small creature sitting behind the name, poking the fire.",
+  "kind": "sections",
+  "component": "FooterFirePage",
+  "reference": "https://www.pinterest.com/pin/92253492363225232/",
+  "dependencies": [],
+  "files": [
+    "badger.tsx",
+    "campfire.tsx",
+    "flames.ts",
+    "footer-fire.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

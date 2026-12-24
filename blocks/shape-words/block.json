@@ -1,0 +1,19 @@
+{
+  "name": "shape-words",
+  "title": "Words and shapes: Hero section",
+  "about": "A headline set among simple shapes on a sunset gradient. Each shape is a tiny machine that turns, opens or rolls when you come near.",
+  "kind": "heroes",
+  "component": "ShapeWordsHero",
+  "reference": "https://www.pinterest.com/pin/671106781977375047/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "machines.tsx",
+    "index.tsx",
+    "shape-words.module.css",
+    "toys.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "dash-trail",
+  "title": "Summit log: Dashboard",
+  "about": "A climbing log around a mountain drawn in contour lines. Turn it, follow the route and see how each camp felt.",
+  "kind": "dashboards",
+  "component": "DashTrailPage",
+  "reference": "https://www.pinterest.com/pin/1138425612104882485/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "charts.tsx",
+    "climb.ts",
+    "dash-trail.module.css",
+    "index.tsx",
+    "painter.ts",
+    "terrain.ts",
+    "trail.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

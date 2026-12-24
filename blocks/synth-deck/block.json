@@ -1,0 +1,21 @@
+{
+  "name": "synth-deck",
+  "title": "Pocket sampler: App screen",
+  "about": "A pocket sampler you can play. Tap the pads, record a loop over sixteen steps and turn the knobs while it runs.",
+  "kind": "dashboards",
+  "component": "SynthDeckPage",
+  "reference": "https://www.pinterest.com/pin/301670875057620670/",
+  "dependencies": [],
+  "files": [
+    "deck.tsx",
+    "display.tsx",
+    "engine.ts",
+    "knob.tsx",
+    "index.tsx",
+    "segments.ts",
+    "sounds.ts",
+    "synth-deck.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

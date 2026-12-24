@@ -1,0 +1,449 @@
+/*
+ * A line across the page, four strings, four name badges. Everything hangs on small physics: pull
+ * one, flick one, or scroll past and make some wind. The backs are foil and follow the light.
+ */
+
+.root {
+  --sec-bg: #ffffff;
+  --sec-floor: #e9e9ec;
+  --sec-fg: #1a1a20;
+  --sec-muted: #5f5f69;
+  --sec-accent: #6c63d9;
+  --sec-accent-fg: #ffffff;
+  --sec-card: #f4f4f5;
+  --sec-line: #dcdce0;
+  --sec-rope: #8e8e96;
+  --sec-metal: #b9bac2;
+  --sec-metal-dark: #85868f;
+  --sec-shadow: 30 28 52;
+  --font-display: var(--font-badges), sans-serif;
+  --font-body: var(--font-badges), sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: clip;
+  background: linear-gradient(var(--sec-bg) 62%, var(--sec-floor));
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.root :is(h1, h2, p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: clamp(40px, 7.4vh, 104px) clamp(20px, 5.4vw, 140px) 0;
+}
+
+.head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, min(4.9vw, 8.4vh), 104px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.head h1 span {
+  display: block;
+  color: var(--sec-accent);
+}
+
+.head p {
+  max-width: 19.5em;
+  font-size: clamp(17px, 1.15vw, 28px);
+  padding-bottom: 0.4em;
+  color: var(--sec-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- the line ---------- */
+
+.stage {
+  --bw: clamp(196px, min(19vw, 30svh), 420px);
+  --drop: 0.2;
+
+  position: relative;
+  flex: 1;
+  min-height: calc(var(--bw) * 2.12 + 48px);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--sec-rope);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.stage ul {
+  list-style: none;
+}
+
+/* Where each badge hangs before the script takes over; the script reads the layout from here. */
+.badge {
+  --x: 18;
+  --y: 0.2;
+  --turn: 9deg;
+
+  position: absolute;
+  top: calc(24px + var(--bw) * var(--y));
+  left: calc(var(--x) * 1% - var(--bw) / 2);
+  width: var(--bw);
+  height: calc(var(--bw) * 1.42);
+  perspective: calc(var(--bw) * 3.6);
+  transform-origin: 50% 0;
+  cursor: grab;
+  container-type: inline-size;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.badge:active {
+  z-index: 1;
+  cursor: grabbing;
+}
+
+.badge:nth-child(2) {
+  --x: 39.4;
+  --y: 0.42;
+  --turn: -13deg;
+}
+
+.badge:nth-child(3) {
+  --x: 60.6;
+  --y: 0.27;
+  --turn: 165deg;
+}
+
+.badge:nth-child(4) {
+  --x: 82;
+  --y: 0.47;
+  --turn: 12deg;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(var(--turn));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6.5cqw;
+  border-radius: 8.5cqw;
+  background: var(--sec-card);
+  box-shadow:
+    0 1px 2px rgb(var(--sec-shadow) / 0.1),
+    0 18px 36px -14px rgb(var(--sec-shadow) / 0.2);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.front::before,
+.back::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.75);
+  content: "";
+  pointer-events: none;
+}
+
+.badge h2 {
+  font-size: max(18px, 9cqw);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.badge p {
+  color: var(--sec-muted);
+  font-size: max(14px, 5.9cqw);
+  line-height: 1.35;
+}
+
+.badge button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 max(14px, 5.4cqw) / 1.2 var(--font-body);
+  cursor: pointer;
+}
+
+.badge button svg {
+  box-sizing: border-box;
+  width: max(30px, 11.5cqw);
+  height: max(30px, 11.5cqw);
+  padding: max(7px, 2.8cqw);
+  border-radius: 50%;
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+  stroke-width: 2.4;
+}
+
+.front > svg {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  margin: 4.5cqw 0 5cqw;
+  border-radius: 6cqw;
+}
+
+.front > svg [data-look] {
+  transform: translateX(var(--look, 0));
+}
+
+.front button {
+  margin-top: 4cqw;
+  padding-top: 3cqw;
+  border-top: 1px solid var(--sec-line);
+}
+
+/* ---------- foil ---------- */
+
+.back {
+  overflow: hidden;
+  background: #d9e6fb;
+  transform: rotateY(180deg);
+}
+
+.back > :not(i) {
+  position: relative;
+}
+
+.back p {
+  color: var(--sec-fg);
+}
+
+.foil,
+.sheen {
+  position: absolute;
+  inset: -125%;
+  pointer-events: none;
+}
+
+.foil {
+  background: repeating-linear-gradient(
+    118deg,
+    #b9ddfb 0%,
+    #cdeee4 5%,
+    #f3f5bd 9%,
+    #ffdccb 13%,
+    #f6c9ea 17%,
+    #cbbcfb 21%,
+    #b9ddfb 26%
+  );
+  transform: translate(calc(var(--lx, 0) * 17%), calc(var(--ly, 0) * 12%));
+}
+
+.sheen {
+  background:
+    radial-gradient(closest-side, rgb(255 255 255 / 0.85), transparent) 56% 45% / 26% 24% no-repeat,
+    linear-gradient(
+      104deg,
+      transparent 43%,
+      rgb(255 255 255 / 0.65) 48%,
+      transparent 51.5%,
+      transparent 54%,
+      rgb(255 255 255 / 0.4) 55.5%,
+      transparent 57.5%
+    );
+  transform: translate(calc(var(--lx, 0) * -17%), calc(var(--ly, 0) * -14%));
+}
+
+.back h2 {
+  margin: 15cqw 14cqw 2.5cqw 0;
+}
+
+.back dl {
+  margin-top: auto;
+}
+
+.back dl div {
+  padding: 2.6cqw 0;
+  border-top: 1px solid rgb(var(--sec-shadow) / 0.16);
+  font-size: max(14px, 5.4cqw);
+  line-height: 1.3;
+}
+
+.back dt {
+  color: #4b4b5c;
+}
+
+.back dd {
+  font-weight: 500;
+}
+
+.back a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-top: 1cqw;
+  border-top: 1px solid rgb(var(--sec-shadow) / 0.16);
+  color: inherit;
+  font-size: max(13px, 5.4cqw);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.back a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.back > button {
+  position: absolute;
+  top: 5cqw;
+  right: 5cqw;
+  justify-content: flex-end;
+  min-width: 40px;
+}
+
+.clip {
+  position: absolute;
+  top: calc(var(--bw) * -0.052);
+  left: calc(50% - var(--bw) * 0.062);
+  width: calc(var(--bw) * 0.124);
+  fill: var(--sec-metal);
+  pointer-events: none;
+}
+
+.clip circle:first-child {
+  fill: none;
+  stroke: var(--sec-metal-dark);
+  stroke-width: 3;
+}
+
+.clip circle:last-child {
+  fill: var(--sec-metal-dark);
+}
+
+/* ---------- two lines, two badges each ---------- */
+
+@media (max-width: 1000px) {
+  .stage {
+    --bw: min(38vw, 320px);
+    --drop: 0.24;
+
+    flex: none;
+    height: calc(var(--bw) * 4.2 + 84px);
+    margin-top: 28px;
+  }
+
+  .badge {
+    --x: 27;
+    --y: 0.24;
+  }
+
+  .badge:nth-child(2) {
+    --x: 73;
+    --y: 0.44;
+  }
+
+  .badge:nth-child(3) {
+    --x: 27;
+    --y: 2.5;
+  }
+
+  .badge:nth-child(4) {
+    --x: 73;
+    --y: 2.32;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1000px) {
+  .head h1 {
+    white-space: nowrap;
+  }
+
+  .head p {
+    max-width: 270px;
+  }
+}
+
+@media (max-width: 720px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .head h1 {
+    font-size: clamp(34px, 10.6vw, 64px);
+  }
+
+  .stage {
+    --bw: calc(50vw - 20px);
+
+    height: calc(var(--bw) * 4.5 + 72px);
+    margin-top: 16px;
+  }
+
+  .badge {
+    --x: 25.6;
+
+    height: calc(var(--bw) * 1.56);
+  }
+
+  .badge:nth-child(2) {
+    --x: 74.4;
+  }
+
+  .badge:nth-child(3) {
+    --x: 25.6;
+    --y: 2.66;
+  }
+
+  .badge:nth-child(4) {
+    --x: 74.4;
+    --y: 2.46;
+  }
+}
+
+/* Small badges keep the sentence and the address. */
+@container (max-width: 215px) {
+  .back dl div:last-child {
+    display: none;
+  }
+
+  .back p,
+  .back dl div {
+    font-size: 13px;
+  }
+
+  .back h2 {
+    margin-top: 40px;
+    margin-right: 0;
+  }
+}

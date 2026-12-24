@@ -1,0 +1,977 @@
+/*
+ * Five dots, one question and a yellow line. On Next the line leaves its dot, runs through what you
+ * chose (every icon is a single stroke, so the line can draw it), climbs to the next dot and is
+ * pulled straight. The last question lets the whole line go, and it lands as the walk.
+ */
+
+.root {
+  --sec-bg: #1a1916;
+  --sec-fg: #f7f4ec;
+  --sec-muted: #aaa598;
+  --sec-accent: #ffc72e;
+  --sec-accent-fg: #231d0c;
+  --sec-card: #272520;
+  --sec-soft: #35322b;
+  --sec-hill: #1f1e1a;
+  --font-display: var(--font-path), sans-serif;
+  --font-body: var(--font-path), sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.root :is(h1, p, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  outline: none;
+  text-wrap: balance;
+}
+
+.root button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root button:disabled {
+  cursor: default;
+}
+
+.root button:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 4px;
+}
+
+.stage {
+  --dot: clamp(48px, 8svh, 72px);
+  --gap: clamp(26px, 6.4svh, 60px);
+
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  padding: 84px 20px 64px;
+  overflow: hidden;
+  isolation: isolate;
+  place-items: center;
+}
+
+.brand {
+  position: absolute;
+  top: 28px;
+  left: 40px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hills {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--sec-hill);
+  transition: opacity 1s;
+}
+
+.stage[data-done] .hills {
+  opacity: 0;
+}
+
+.line {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.line path {
+  fill: none;
+  stroke: var(--sec-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.panel {
+  display: grid;
+  gap: var(--gap);
+  width: min(680px, 100%);
+}
+
+/* ---------- five dots ---------- */
+
+.steps {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.steps li {
+  position: relative;
+  display: flex;
+}
+
+.steps li:not(:last-child) {
+  flex: 1;
+}
+
+.steps li:not(:last-child)::before,
+.steps li:not(:last-child)::after {
+  position: absolute;
+  z-index: -2;
+  top: calc(50% - 3px);
+  left: calc(var(--dot) / 2);
+  width: 100%;
+  height: 6px;
+  background: var(--sec-card);
+  content: "";
+}
+
+.steps li:not(:last-child)::after {
+  z-index: -1;
+  background: var(--sec-accent);
+  opacity: 0;
+}
+
+.steps li[data-joined]::after {
+  opacity: 1 !important;
+}
+
+.steps span {
+  display: grid;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--sec-card);
+  box-shadow: inset 0 0 0 0 var(--sec-accent);
+  font-size: calc(var(--dot) * 0.33);
+  font-weight: 600;
+  place-items: center;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.35s var(--ease);
+}
+
+.steps [data-is="now"] span {
+  box-shadow: inset 0 0 0 4px var(--sec-accent);
+  animation: catch 0.5s var(--ease);
+}
+
+.steps [data-is="done"] span {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+/* ---------- the question ---------- */
+
+.question h1 {
+  font-size: clamp(30px, min(3.1vw, 5.4svh), 46px);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+.question {
+  animation: arrive 0.6s 0.08s var(--ease) backwards;
+}
+
+.question h1,
+.card,
+.time > *,
+.name > * {
+  transition: opacity 0.35s;
+}
+
+/* While the line runs, only what you chose stays lit. */
+.question[data-running] :is(h1, .card:not(:has(:checked)):not([data-in]), .ticks, .clock, .name p) {
+  opacity: 0.18;
+}
+
+.body {
+  display: grid;
+  align-content: center;
+  min-height: clamp(240px, 30svh, 270px);
+  margin-top: calc(var(--gap) * 0.75);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  height: 100%;
+}
+
+.cards[data-six] {
+  gap: 12px 18px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 120px;
+  padding: 16px 12px;
+  border-radius: 20px;
+  background: var(--sec-card);
+  cursor: pointer;
+}
+
+.card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--sec-fg);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.card:has(:checked)::after {
+  opacity: 1;
+}
+
+.card input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.card:has(:focus-visible):not([data-in], [role="group"]) {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 4px;
+}
+
+.card:has(input:disabled) {
+  cursor: default;
+}
+
+.card:has(input:disabled) > * {
+  opacity: 0.4;
+}
+
+.icon {
+  width: clamp(76px, 12svh, 104px);
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+[data-six] .icon {
+  width: clamp(48px, 7svh, 60px);
+  stroke-width: 3;
+}
+
+[data-six] .card {
+  gap: 10px;
+  min-height: 112px;
+}
+
+.label {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.number {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--sec-soft);
+  color: #c9c4b6;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  place-items: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.card :checked + .number {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+/* ---------- how long ---------- */
+
+.time {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+
+.hours {
+  font-size: clamp(56px, 10svh, 88px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.hours span {
+  font-size: 0.4em;
+  letter-spacing: -0.01em;
+}
+
+.clock {
+  color: var(--sec-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.time input {
+  --knob: 52px;
+
+  grid-column: 1 / -1;
+  width: 100%;
+  height: var(--knob);
+  margin: 32px 0 0;
+  appearance: none;
+  background: none;
+  cursor: grab;
+  outline: none;
+}
+
+.time input:active {
+  cursor: grabbing;
+}
+
+.time input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--sec-fg), var(--sec-fg)) 0 / calc(26px + var(--at) * (100% - 52px)) 100%
+    no-repeat var(--sec-soft);
+}
+
+.time input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--sec-fg), var(--sec-fg)) 0 / calc(26px + var(--at) * (100% - 52px)) 100%
+    no-repeat var(--sec-soft);
+}
+
+.time input::-webkit-slider-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  margin-top: -23px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-fg);
+  box-shadow: 0 0 0 7px var(--sec-bg);
+}
+
+.time input::-moz-range-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-fg);
+  box-shadow: 0 0 0 7px var(--sec-bg);
+}
+
+.time input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 4px;
+}
+
+.time input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 4px;
+}
+
+.ticks {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: var(--sec-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticks span {
+  width: 52px;
+  text-align: center;
+}
+
+/* ---------- who ---------- */
+
+[data-party] .card {
+  gap: 14px;
+  cursor: default;
+}
+
+[data-party] .icon {
+  width: clamp(60px, 9svh, 78px);
+  stroke-width: 2.7;
+  transition: opacity 0.3s;
+}
+
+[data-party] .card:not([data-in]) .icon {
+  opacity: 0.4;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+}
+
+.count output {
+  width: 36px;
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+}
+
+.count button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--sec-soft);
+  place-items: center;
+  transition: background 0.2s;
+}
+
+.count button:disabled svg {
+  opacity: 0.35;
+}
+
+.count svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- a name ---------- */
+
+.name input {
+  width: 100%;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 3px solid var(--sec-soft);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  caret-color: var(--sec-accent);
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.name input:focus {
+  border-color: var(--sec-fg);
+}
+
+.name input::placeholder {
+  color: #8d887b;
+  opacity: 1;
+}
+
+.name p {
+  margin-top: 18px;
+  color: var(--sec-muted);
+  text-wrap: balance;
+}
+
+.name p[data-off] {
+  opacity: 0;
+}
+
+/* ---------- back and next ---------- */
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.back,
+.next {
+  display: grid;
+  height: clamp(58px, 8svh, 70px);
+  border-radius: 35px;
+  font-size: 20px;
+  place-items: center;
+  transition:
+    background 0.2s,
+    transform 0.4s var(--ease);
+}
+
+.back {
+  background: var(--sec-card);
+}
+
+.back svg {
+  width: 80px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  transition: transform 0.4s var(--ease);
+}
+
+.back:disabled svg {
+  opacity: 0.3;
+}
+
+.root .next {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 700;
+}
+
+.next:active {
+  transform: scale(0.98);
+}
+
+/* ---------- the walk ---------- */
+
+.result {
+  --col: max(20px, 8vw);
+
+  display: grid;
+  grid-template-rows: auto minmax(270px, 1fr) auto;
+  align-self: stretch;
+  width: 100vw;
+  margin: 0 -20px -64px;
+}
+
+.title,
+.facts {
+  padding: 0 var(--col);
+}
+
+.title {
+  padding-top: 20px;
+}
+
+.title h1 {
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.title p {
+  max-width: 34em;
+  margin-top: 18px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  text-wrap: balance;
+}
+
+/* The ground carries on under the figures. */
+.walk {
+  position: relative;
+  margin-top: clamp(24px, 4svh, 44px);
+}
+
+.walk svg {
+  position: absolute;
+  inset: 84px 0 0;
+  display: block;
+  width: 100%;
+  height: calc(100% - 84px);
+  overflow: visible;
+}
+
+.earth {
+  fill: var(--sec-card);
+}
+
+.trail {
+  fill: none;
+  stroke: var(--sec-accent);
+  stroke-linejoin: round;
+  stroke-width: 4.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.walk li {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--x) * 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.walk li:first-child {
+  align-items: flex-start;
+}
+
+.walk li:last-child {
+  align-items: flex-end;
+}
+
+.walk li span {
+  font-weight: 600;
+}
+
+.walk time {
+  color: var(--sec-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.walk li::before {
+  position: absolute;
+  top: 56px;
+  bottom: calc(var(--y) * (100% - 84px) + 9px);
+  left: -0.5px;
+  width: 1px;
+  background: var(--sec-fg);
+  content: "";
+  opacity: 0.3;
+}
+
+.walk li::after {
+  position: absolute;
+  bottom: calc(var(--y) * (100% - 84px) - 9px);
+  left: -9px;
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--sec-accent);
+  border-radius: 50%;
+  background: var(--sec-bg);
+  box-sizing: border-box;
+  content: "";
+}
+
+.facts {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px 48px;
+  margin-top: -1px;
+  padding-top: 13px;
+  padding-bottom: 68px;
+  background: var(--sec-card);
+  transition: background 0.9s;
+}
+
+.result[data-arriving] .facts {
+  background: transparent;
+}
+
+.facts .back {
+  background: var(--sec-soft);
+}
+
+.facts dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px clamp(28px, 3.4vw, 56px);
+}
+
+.facts dt {
+  color: var(--sec-muted);
+}
+
+.facts dd {
+  margin-top: 2px;
+  font-size: 26px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.facts [data-wide] {
+  max-width: 300px;
+}
+
+.facts [data-wide] dd {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.facts .buttons {
+  flex: none;
+  grid-template-columns: 130px 200px;
+}
+
+/* The line is still on its way: the walk waits for it. */
+.result[data-arriving] .trail {
+  opacity: 0;
+}
+
+.result .earth {
+  transition: opacity 0.9s;
+}
+
+.result[data-arriving] .earth {
+  opacity: 0;
+}
+
+.result[data-arriving] .title {
+  animation: arrive 0.8s 0.5s var(--ease) backwards;
+}
+
+.result[data-arriving] .facts {
+  animation: arrive 0.8s 0.9s var(--ease) backwards;
+}
+
+.result .walk li {
+  transition: opacity 0.5s calc(var(--i) * 90ms);
+}
+
+.result[data-arriving] .walk li {
+  opacity: 0;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes catch {
+  40% {
+    transform: scale(1.12);
+  }
+}
+
+@media (hover: hover) {
+  .card:hover:not(:has(input:disabled), [role="group"]) {
+    background: #2e2b25;
+  }
+
+  .count button:hover:not(:disabled) {
+    background: #454137;
+  }
+
+  .back:hover:not(:disabled) svg {
+    transform: translateX(-8px);
+  }
+
+  .root .next:hover {
+    background: #ffd252;
+  }
+}
+
+/* ---------- sizes ---------- */
+
+@media (min-width: 1900px) and (min-height: 1000px) {
+  .root {
+    font-size: 21px;
+  }
+
+  .stage {
+    --dot: 88px;
+    --gap: 72px;
+  }
+
+  .panel {
+    width: 880px;
+  }
+
+  .question h1 {
+    font-size: 60px;
+  }
+
+  .body {
+    min-height: 330px;
+  }
+
+  .cards:not([data-six], [data-party]) .icon {
+    width: 136px;
+  }
+
+  .label {
+    font-size: 23px;
+  }
+
+  .back,
+  .next {
+    height: 80px;
+    border-radius: 40px;
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .facts {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .facts .buttons {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .stage {
+    --dot: 48px;
+    --gap: 32px;
+
+    padding: 88px 20px 76px;
+    place-items: stretch center;
+  }
+
+  /* Thumbs find the buttons in the same place on every question. */
+  .panel {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .brand {
+    top: 28px;
+    left: 20px;
+  }
+
+  .cards,
+  .cards[data-six] {
+    gap: 10px;
+  }
+
+  .card {
+    border-radius: 16px;
+  }
+
+  .icon {
+    width: 64px;
+    stroke-width: 2.8;
+  }
+
+  .body {
+    min-height: 236px;
+  }
+
+  .cards:not([data-six], [data-party]) .card {
+    min-height: 236px;
+    padding-top: 40px;
+  }
+
+  .number {
+    top: 10px;
+    right: 10px;
+  }
+
+  [data-six] .card {
+    align-items: center;
+    padding: 24px 6px 14px;
+  }
+
+  [data-party].cards {
+    grid-template-columns: 1fr;
+  }
+
+  [data-party] .card {
+    flex-direction: row;
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 10px 14px 10px 18px;
+  }
+
+  [data-party] .icon {
+    width: 48px;
+    stroke-width: 3.2;
+  }
+
+  .count {
+    margin-left: auto;
+  }
+
+  .time {
+    grid-template-columns: 1fr;
+  }
+
+  .clock {
+    margin-top: 10px;
+  }
+
+  .buttons,
+  .facts .buttons {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 10px;
+  }
+
+  .back svg {
+    width: 56px;
+  }
+
+  .result {
+    margin-bottom: -76px;
+  }
+
+  .walk {
+    min-height: 300px;
+  }
+
+  .walk li {
+    font-size: 15px;
+  }
+
+  .facts dl {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .facts dd {
+    font-size: 22px;
+  }
+
+  .facts [data-wide] {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

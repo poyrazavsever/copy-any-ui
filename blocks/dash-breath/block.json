@@ -1,0 +1,21 @@
+{
+  "name": "dash-breath",
+  "title": "Slow morning: Dashboard",
+  "about": "A wellbeing screen split into a light day and a dark night half, with a breathing exercise that moves everything at once.",
+  "kind": "dashboards",
+  "component": "DashBreathPage",
+  "reference": "https://www.pinterest.com/pin/464926361555395019/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-breath.module.css",
+    "data.ts",
+    "morning.tsx",
+    "orb.ts",
+    "index.tsx",
+    "stress.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

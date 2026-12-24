@@ -1,0 +1,327 @@
+/*
+ * A footer with weather. From back to front: sky, wordmark, grass, links. The hill is measured in
+ * --unit, so it keeps its height on narrow screens while the wordmark follows the width.
+ */
+
+.root {
+  --sec-bg: #f4f3ef;
+  --sec-fg: #26303a;
+  --sec-muted: #4d5964;
+  --sec-accent: #d86a00;
+  --sec-accent-fg: #ffffff;
+  --sec-fg-night: #fdf6ec;
+  --sec-muted-night: #cfcbe0;
+  --sec-accent-night: #ffe1a1;
+  --sec-word: #ffffff;
+  --sec-sky: #74bdf0;
+  --sec-hill-far: #2f7d2c;
+  --sec-hill: #226a2b;
+  --font-display: var(--font-hills), sans-serif;
+  --font-body: var(--font-hills), sans-serif;
+
+  background: var(--sec-bg);
+}
+
+.footer {
+  --night: 0%;
+  --turn: 0deg;
+  --moon: 0;
+  --unit: max(100vw, 860px);
+  --word: 34.4vw;
+  --base: calc(var(--unit) * 0.147);
+  --ink: color-mix(in oklab, var(--sec-fg), var(--sec-fg-night) var(--night));
+  --soft: color-mix(in oklab, var(--sec-muted), var(--sec-muted-night) var(--night));
+  --sun: color-mix(in oklab, var(--sec-accent), var(--sec-accent-night) var(--night));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-bottom: calc(var(--base) + var(--word) * 0.69);
+  overflow: hidden;
+  background: linear-gradient(var(--sec-bg) 34%, var(--sec-sky) 62%, #cdeafb 84%);
+  color: var(--ink);
+  font: 400 17px / 1.45 var(--font-body);
+}
+
+.footer :where(h2, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+.footer :focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ---------- the view ---------- */
+
+.sky,
+.field {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sky[data-on],
+.field[data-on] {
+  opacity: 1;
+}
+
+.sky {
+  inset: 0;
+  height: 100%;
+}
+
+.field {
+  bottom: 0;
+  height: calc(var(--unit) * 0.23);
+  /* Read by the script: how wide the hill would be in full. */
+  line-height: var(--unit);
+}
+
+.hill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--unit) * 0.2);
+  fill: var(--sec-hill);
+}
+
+.hill path:first-child {
+  fill: var(--sec-hill-far);
+}
+
+.word {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--base) + var(--word) * 0.69);
+  text-align: center;
+  user-select: none;
+}
+
+.word span {
+  position: absolute;
+  /* The baseline lies a little below the crest. */
+  bottom: calc(var(--base) - var(--word) * 0.3);
+  left: 50%;
+  background: linear-gradient(var(--sec-word) 62%, rgb(255 255 255 / 0.84) 78%);
+  background-clip: text;
+  color: transparent;
+  font: 700 var(--word) / 1.3 var(--font-display);
+  padding: 0 0.12em;
+  letter-spacing: -0.062em;
+  white-space: nowrap;
+  transform: translateX(-51.5%);
+}
+
+/* ---------- links ---------- */
+
+.top {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 32px;
+  width: 100%;
+  max-width: 2100px;
+  margin: 0 auto;
+  padding: clamp(40px, 5.6vw, 110px) clamp(24px, 3.8vw, 110px) 24px;
+  box-sizing: border-box;
+}
+
+.top a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.about p {
+  max-width: 24ch;
+  margin-top: 14px;
+  font-size: 19px;
+  text-wrap: balance;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.brand svg {
+  width: 36px;
+  height: 36px;
+  fill: currentColor;
+}
+
+.links {
+  display: grid;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 32px 24px;
+}
+
+.links h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.links ul {
+  list-style: none;
+}
+
+.links li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--soft);
+  text-decoration: underline transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.2s;
+}
+
+.links li a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.right {
+  grid-row: 3;
+  grid-column: 2;
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+/* ---------- the small sun ---------- */
+
+.time {
+  display: flex;
+  grid-row: 2 / 4;
+  grid-column: 1;
+  align-items: center;
+  align-self: start;
+  gap: 12px;
+  margin: 30px 0 0 -12px;
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.dial {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.dial:active {
+  cursor: grabbing;
+}
+
+.footer .dial:focus-visible {
+  border-radius: 50%;
+  outline-offset: -2px;
+}
+
+.dial svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--sun);
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.dial:hover svg {
+  transform: scale(1.1);
+}
+
+.rays {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: calc(1 - var(--moon));
+  transform: rotate(var(--turn)) scale(calc(1 - var(--moon) * 0.45));
+}
+
+.bite {
+  transform: translate(calc(30px - var(--moon) * 24px), calc(-22px + var(--moon) * 18px));
+}
+
+/* ---------- smaller ---------- */
+
+@media (max-width: 900px) {
+  .footer {
+    --unit: max(100vw, 860px, 74svh);
+    --word: 37vw;
+    --base: calc(var(--unit) * 0.166);
+  }
+
+  .top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-top: 36px;
+  }
+
+  .time {
+    grid-row: 1;
+    grid-column: 2;
+    flex-direction: column;
+    gap: 0;
+    margin: -10px -8px 0 0;
+    font-size: 14px;
+  }
+
+  .links {
+    grid-row: 2;
+    grid-column: 1 / 3;
+    margin-top: 36px;
+  }
+
+  .right {
+    grid-column: 1 / 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .top {
+    margin-bottom: 40px;
+  }
+
+  .links {
+    grid-template-columns: 1fr 1fr;
+    justify-content: stretch;
+    gap: 20px 24px;
+    margin-top: 28px;
+  }
+
+  .about p {
+    max-width: 20ch;
+    font-size: 18px;
+  }
+
+  .time {
+    width: 76px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer * {
+    transition: none;
+  }
+}

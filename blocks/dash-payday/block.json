@@ -1,0 +1,22 @@
+{
+  "name": "dash-payday",
+  "title": "Renewals desk: Dashboard",
+  "about": "Every subscription the office pays for, dark with lime. Drag a renewal date, switch one off and the year's total answers.",
+  "kind": "dashboards",
+  "component": "DashPaydayPage",
+  "reference": "https://www.pinterest.com/pin/4605212215221771584/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "calendar.tsx",
+    "dash-payday.module.css",
+    "data.ts",
+    "desk.tsx",
+    "liquid.ts",
+    "index.tsx",
+    "parts.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

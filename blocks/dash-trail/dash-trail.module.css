@@ -1,0 +1,708 @@
+/*
+ * Three days on a mountain, drawn as contour lines. Walk the route and the line you stand on
+ * lights up all the way round, while the charts read out that moment.
+ */
+
+.root {
+  --sec-bg: #0b0d0c;
+  --sec-fg: #f3f5ef;
+  --sec-muted: #a0a69f;
+  --sec-accent: #d3f36b;
+  --sec-accent-fg: #11140d;
+  --sec-panel: #161918;
+  --sec-land: #0f1211;
+  --sec-peak: #1c211f;
+  --sec-line: #848c86;
+  --sec-hair: #2a2f2c;
+  --sec-ice: #a3cdd2;
+  --sec-amber: #ffb54d;
+  --sec-warm: #ff7a50;
+  --font-display: var(--font-trail), sans-serif;
+  --font-body: var(--font-trail), sans-serif;
+  --move: cubic-bezier(0.3, 1.25, 0.4, 1);
+
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.root h1,
+.root h2,
+.root p,
+.root ul,
+.root ol,
+.root figure {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+  list-style: none;
+}
+
+.root button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.app {
+  display: grid;
+  grid-template-areas:
+    "charts head"
+    "charts stage"
+    "charts walk"
+    "charts log";
+  grid-template-rows: auto minmax(330px, 1fr) auto auto;
+  grid-template-columns: 412px minmax(0, 1fr);
+  column-gap: 40px;
+  box-sizing: border-box;
+  max-width: 1880px;
+  height: 100svh;
+  min-height: 740px;
+  max-height: 1240px;
+  margin-inline: auto;
+  padding: 20px 40px 20px 20px;
+}
+
+/* ---------- title and reading ---------- */
+
+.head {
+  z-index: 1;
+  display: flex;
+  grid-area: head;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 16px;
+  pointer-events: none;
+}
+
+.head h1 {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.head p {
+  color: var(--sec-muted);
+}
+
+.head div p {
+  margin-top: 8px;
+}
+
+.head .reading {
+  display: flex;
+  flex-direction: column-reverse;
+  flex: none;
+  gap: 8px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.reading strong {
+  color: var(--sec-accent);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.reading small {
+  margin-left: -4px;
+  font-size: 24px;
+  letter-spacing: 0;
+}
+
+/* ---------- mountain ---------- */
+
+.stage {
+  position: relative;
+  grid-area: stage;
+  min-height: 0;
+  margin-top: -60px;
+  border-radius: 24px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stage[data-pin="yes"] {
+  cursor: pointer;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- the way up and down ---------- */
+
+.walk {
+  display: flex;
+  grid-area: walk;
+  gap: 24px;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.walk button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  transition: transform 0.25s var(--move);
+}
+
+.walk button:active {
+  transform: scale(0.93);
+}
+
+.walk button svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.walk button svg:global(.lucide-play) {
+  translate: 1.5px 0;
+}
+
+.profile {
+  position: relative;
+  flex: 1;
+  height: 64px;
+  margin-bottom: 26px;
+}
+
+.profile svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.area {
+  fill: var(--sec-panel);
+}
+
+.way {
+  fill: none;
+  stroke: var(--sec-line);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.walked {
+  clip-path: inset(-8px calc(100% - var(--along, 0.5) * 100%) 0 -8px);
+}
+
+.walked .area {
+  fill: color-mix(in srgb, var(--sec-accent) 16%, var(--sec-panel));
+}
+
+.walked .way {
+  stroke: var(--sec-accent);
+  stroke-width: 2.5;
+}
+
+.profile input {
+  position: absolute;
+  z-index: 1;
+  inset: -8px -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 16px);
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.thumb {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--along, 0.5) * 100%));
+  pointer-events: none;
+}
+
+.thumb::before {
+  position: absolute;
+  top: calc(var(--up, 0.5) * 100%);
+  bottom: 0;
+  left: -0.5px;
+  width: 1px;
+  background: var(--sec-accent);
+  content: "";
+}
+
+.thumb i {
+  position: absolute;
+  top: calc(var(--up, 0.5) * 100%);
+  left: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border: 3px solid var(--sec-bg);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  scale: 1.25;
+}
+
+.profile input:focus-visible + .thumb i {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 1px;
+}
+
+.profile ul {
+  position: absolute;
+  inset: 100% 0 auto;
+}
+
+.profile li {
+  position: absolute;
+  top: 8px;
+  color: var(--sec-muted);
+  font-size: 14px;
+  line-height: 18px;
+  transition: color 0.2s;
+}
+
+.profile li[data-on="true"] {
+  color: var(--sec-fg);
+}
+
+/* ---------- log ---------- */
+
+.log {
+  grid-area: log;
+  margin-top: 20px;
+}
+
+.log ol {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.log li {
+  position: relative;
+  border-top: 1px solid var(--sec-hair);
+}
+
+.log li::before {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sec-hair);
+  content: "";
+  transition: background 0.3s;
+}
+
+.log li[data-past="true"]::before {
+  background: var(--sec-accent);
+}
+
+.log li button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 118px;
+  padding: 16px 16px 8px 0;
+  color: var(--sec-muted);
+}
+
+.log b {
+  display: block;
+  color: var(--sec-fg);
+  font-weight: 500;
+}
+
+.log span,
+.log em {
+  display: block;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.4;
+  transition: color 0.3s;
+}
+
+.log em {
+  max-width: 20ch;
+  margin-top: 4px;
+}
+
+.log li[data-on="true"] em,
+.log li button:hover em {
+  color: var(--sec-fg);
+}
+
+/* ---------- charts ---------- */
+
+.charts {
+  display: flex;
+  flex-direction: column;
+  grid-area: charts;
+  min-height: 0;
+  padding: 20px 24px 20px;
+  border-radius: 28px;
+  background: var(--sec-panel);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+}
+
+.pager h2 {
+  flex: 1;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.pager h2 span {
+  margin-left: 6px;
+  color: var(--sec-muted);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.pager button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.pager button:last-child {
+  margin-right: -10px;
+}
+
+.pager button:hover {
+  background: var(--sec-hair);
+}
+
+.pager button:disabled {
+  background: none;
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pager svg {
+  width: 20px;
+  height: 20px;
+}
+
+.stack {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+  margin-top: 16px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.figure figcaption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.figure figcaption span {
+  display: block;
+  color: var(--sec-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.figure b {
+  display: block;
+  color: var(--sec-fg);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.figure strong {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.figure small {
+  color: var(--sec-muted);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.plot {
+  position: relative;
+  flex: 1;
+  min-height: 72px;
+  margin-top: 12px;
+  overflow: hidden;
+  cursor: ew-resize;
+}
+
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / var(--n) - 2.5px);
+  background: var(--sec-accent);
+  transition: clip-path 0.55s var(--move);
+}
+
+.dot {
+  position: absolute;
+  inset: 0 auto 8px 0;
+  width: 6px;
+  margin-left: -3px;
+}
+
+.dot i {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.55s var(--move);
+}
+
+.dot i::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sec-ice);
+  content: "";
+}
+
+.beats {
+  position: absolute;
+  inset: 0;
+  animation: wipe 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.beat {
+  position: absolute;
+  z-index: 1;
+  height: 19%;
+  border: 0.75px solid var(--sec-panel);
+  border-width: 0 0.75px;
+  box-sizing: border-box;
+  border-radius: 6px;
+}
+
+.beat[data-zone="ice"] {
+  background: var(--sec-ice);
+}
+.beat[data-zone="lime"] {
+  background: var(--sec-accent);
+}
+.beat[data-zone="amber"] {
+  background: var(--sec-amber);
+}
+.beat[data-zone="warm"] {
+  background: var(--sec-warm);
+}
+
+.joint {
+  position: absolute;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--sec-line);
+}
+
+.veil {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: var(--sec-panel);
+  opacity: 0.68;
+  transform: translateX(calc(var(--at, 0.7) * 100%));
+}
+
+.needle {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-left: 1px solid var(--sec-fg);
+  transform: translateX(calc(var(--at, 0.7) * 100%));
+}
+
+.hours {
+  position: relative;
+  height: 18px;
+  margin-top: -16px !important;
+}
+
+.hours li {
+  position: absolute;
+  color: var(--sec-muted);
+  font-size: 13px;
+  line-height: 18px;
+  transform: translateX(-50%);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1239px) {
+  .app {
+    grid-template-columns: 340px minmax(0, 1fr);
+    column-gap: 28px;
+    padding-right: 28px;
+  }
+  .head h1,
+  .reading strong {
+    font-size: 36px;
+  }
+  .log em {
+    display: none;
+  }
+  .log li button {
+    min-height: 72px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .app {
+    grid-template-areas: "head" "stage" "walk" "charts" "log";
+    grid-template-rows: auto min(560px, 72vw) auto auto auto;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    max-height: none;
+    padding: 24px 32px 88px;
+  }
+  .head {
+    padding-top: 8px;
+  }
+  .stage {
+    margin-top: -24px;
+  }
+  .charts {
+    margin: 24px -12px 0;
+  }
+  .plot {
+    flex: none;
+    height: 104px;
+  }
+  .log {
+    margin-top: 40px;
+  }
+  .log em {
+    display: block;
+  }
+}
+
+@media (max-width: 699px) {
+  .app {
+    grid-template-rows: auto 92vw auto auto auto;
+    padding: 20px 20px 88px;
+  }
+  .head {
+    display: block;
+    padding-top: 0;
+  }
+  .head h1 {
+    font-size: 38px;
+  }
+  .head .reading {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 16px;
+    text-align: left;
+  }
+  .reading strong {
+    font-size: 32px;
+  }
+  .stage {
+    margin: -8px -20px 0;
+  }
+  .walk {
+    gap: 20px;
+    padding-top: 0;
+  }
+  .charts {
+    padding-inline: 20px;
+  }
+  .log ol {
+    display: block;
+    margin-left: 4px !important;
+  }
+  .log li {
+    border-top: 0;
+    border-left: 1px solid var(--sec-hair);
+  }
+  .log li::before {
+    top: 7px;
+    left: -5px;
+  }
+  .log li:last-child {
+    border-color: transparent;
+  }
+  .log li button {
+    min-height: 0;
+    padding: 0 0 28px 20px;
+  }
+  .log em {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

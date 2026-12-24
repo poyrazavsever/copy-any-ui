@@ -1,0 +1,22 @@
+{
+  "name": "player-sides",
+  "title": "Side A, side B: App screen",
+  "about": "A record player split into a dark and a light half by a lightning line. Flip the record and the whole room changes sides.",
+  "kind": "dashboards",
+  "component": "PlayerSidesPage",
+  "reference": "https://www.pinterest.com/pin/211739619968594797/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "deck.ts",
+    "index.tsx",
+    "player-sides.module.css",
+    "player.tsx",
+    "records.tsx",
+    "sound.ts",
+    "tone-arm.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

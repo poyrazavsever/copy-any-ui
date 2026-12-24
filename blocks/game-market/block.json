@@ -1,0 +1,24 @@
+{
+  "name": "game-market",
+  "title": "Night market stall: Game",
+  "about": "A potion stall you can shop at. Weigh the coin, haggle once, and watch the shelf empty.",
+  "kind": "games",
+  "component": "GameMarketPage",
+  "reference": "https://www.pinterest.com/pin/1125125919709703158/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "flight.ts",
+    "game-market.module.css",
+    "goods.tsx",
+    "haggle.ts",
+    "keeper.module.css",
+    "keeper.tsx",
+    "index.tsx",
+    "props.tsx",
+    "stall.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

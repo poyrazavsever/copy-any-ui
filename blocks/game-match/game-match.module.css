@@ -1,0 +1,418 @@
+/*
+ * A memory game on a grey table. Cards are HTML at rest and bend on a canvas while they turn (turn.ts);
+ * the scenes and their plays live in scenes.tsx and scenes.module.css.
+ */
+
+.root {
+  --sec-bg: #e3e5ea;
+  --sec-fg: #1f2c52;
+  --sec-muted: #525d7d;
+  --sec-accent: #f3e27c;
+  --sec-accent-fg: #1f2c52;
+  --pm-card: #faf8f3;
+  --pm-blue: #7098d4;
+  --pm-deep: #35519a;
+  --pm-sky: #b9dcf2;
+  --pm-yolk: #dfc04f;
+  --pm-line: #c6cbd8;
+  --pm-shadow: 31 44 82;
+  --font-display: var(--font-match), "Gill Sans", "Gill Sans MT", sans-serif;
+  --font-body: var(--font-match), "Gill Sans", "Gill Sans MT", sans-serif;
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.paints {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.game {
+  --gap: 18px;
+  --card: clamp(110px, min((100svh - 88px - 3 * var(--gap)) / 4 * 0.84, 13vw), 250px);
+  --round: calc(var(--card) * 0.085);
+
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 clamp(40px, 6vw, 140px);
+  align-content: center;
+  box-sizing: border-box;
+  max-width: 2060px;
+  min-height: 100svh;
+  padding: 44px clamp(36px, 5.6vw, 120px);
+  margin: 0 auto;
+  overflow: clip;
+}
+
+/* ---------- words ---------- */
+
+.head h1 {
+  margin: -0.085em 0 0 -0.04em;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8.2vw, 150px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.head p {
+  max-width: 17em;
+  min-height: 2.8em;
+  margin: 28px 0 0;
+  color: var(--sec-muted);
+  font-size: 20px;
+  text-wrap: pretty;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-self: end;
+  max-width: 440px;
+  padding-top: 24px;
+  margin: 0 0 32px;
+}
+
+.stats dt {
+  color: var(--sec-muted);
+  font-size: 16px;
+}
+
+.stats dd {
+  margin: 2px 0 0;
+  font-size: 40px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* ---------- controls ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.levels {
+  display: flex;
+  min-width: 0;
+  padding: 4px;
+  margin: 0;
+  border: 0;
+  border-radius: 28px;
+  background: var(--pm-card);
+}
+
+.levels span {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 24px;
+  color: var(--sec-muted);
+  cursor: pointer;
+  font-weight: 500;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.levels label:hover span {
+  color: var(--sec-fg);
+}
+
+.levels input:checked + span {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.levels input:focus-visible + span {
+  outline: 3px solid var(--pm-deep);
+  outline-offset: 2px;
+}
+
+.go {
+  height: 56px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--sec-fg);
+  color: var(--pm-card);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.go:hover {
+  background: var(--pm-deep);
+}
+
+.go:active {
+  transform: scale(0.97);
+}
+
+.go:focus-visible {
+  outline: 3px solid var(--pm-deep);
+  outline-offset: 4px;
+}
+
+/* ---------- the table ---------- */
+
+.table {
+  position: relative;
+  grid-row: 1 / -1;
+  grid-column: 2;
+  align-self: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, var(--card));
+  gap: var(--gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.air {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--bleed) * -1);
+  left: calc(var(--bleed) * -1);
+  width: calc(100% + var(--bleed) * 2);
+  height: calc(100% + var(--bleed) * 2);
+  pointer-events: none;
+}
+
+.air canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--round);
+  aspect-ratio: 168 / 200;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--pm-deep);
+  outline-offset: 4px;
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--pm-card);
+  box-shadow: 0 1px 3px rgb(var(--pm-shadow) / 0.16);
+}
+
+.front {
+  visibility: hidden;
+}
+
+.card[data-up] .front {
+  visibility: visible;
+}
+
+.card[data-up] .back,
+.card[data-turning] .front,
+.card[data-turning] .back {
+  visibility: hidden;
+}
+
+.front[data-ground="blue"] {
+  background: var(--pm-blue);
+}
+
+.front[data-ground="butter"] {
+  background: var(--sec-accent);
+}
+
+.front[data-ground="sky"] {
+  background: var(--pm-sky);
+}
+
+.front[data-ground="deep"] {
+  background: var(--pm-deep);
+  color: var(--pm-card);
+}
+
+.front svg,
+.back svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.title {
+  position: absolute;
+  top: calc(var(--card) * 0.075);
+  left: calc(var(--card) * 0.095);
+  font-size: max(13px, calc(var(--card) * 0.105));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .card .back {
+    transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .card:hover .back {
+    transform: translateY(-4px) rotate(-1.2deg);
+  }
+}
+
+/* ---------- smaller tables ---------- */
+
+@media (max-width: 1080px) {
+  .game {
+    --gap: clamp(8px, 1.8vw, 16px);
+    --card: min((100vw - 2 * var(--side) - 3 * var(--gap)) / 4, 172px);
+    --side: clamp(16px, 5vw, 56px);
+
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 24px;
+    align-content: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 36px var(--side);
+  }
+
+  .head h1 {
+    font-size: clamp(42px, 9.6vw, 88px);
+  }
+
+  .head p {
+    max-width: none;
+    margin-top: 14px;
+  }
+
+  .head,
+  .table,
+  .controls {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+
+  .table {
+    order: 1;
+  }
+
+  .stats {
+    order: 2;
+    display: flex;
+    gap: 36px;
+    align-self: center;
+    padding: 0;
+    margin: 28px 0 0;
+  }
+
+  .controls {
+    order: 3;
+    grid-column: 2;
+    align-self: center;
+    margin-top: 28px;
+  }
+
+  .head {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .game {
+    width: auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 28px;
+  }
+
+  .table {
+    justify-self: center;
+  }
+
+  .head p {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+
+  .stats {
+    justify-content: space-between;
+    max-width: none;
+    margin-top: 20px;
+  }
+
+  .stats dd {
+    font-size: 30px;
+  }
+
+  .controls {
+    grid-column: 1;
+    margin-top: 18px;
+  }
+
+  .levels {
+    flex: 1 1 100%;
+  }
+
+  .levels label {
+    flex: 1;
+  }
+
+  .levels span {
+    padding: 0 8px;
+  }
+
+  .go {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card .back,
+  .go {
+    transition: none;
+  }
+}

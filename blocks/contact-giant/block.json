@@ -1,0 +1,20 @@
+{
+  "name": "contact-giant",
+  "title": "Contact in capitals: Contact section",
+  "about": "CONTACT in letters as tall as the page, with a green sheet sliding over them that holds the form.",
+  "kind": "sections",
+  "component": "ContactGiantPage",
+  "reference": "https://www.pinterest.com/pin/950400327660444202/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "contact-giant.module.css",
+    "form.tsx",
+    "letters.ts",
+    "index.tsx",
+    "rubber.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

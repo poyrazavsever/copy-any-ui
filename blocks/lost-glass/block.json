@@ -1,0 +1,20 @@
+{
+  "name": "lost-glass",
+  "title": "Broken pane: 404 page",
+  "about": "A 404 page behind a pane of glass. Tap to crack it, and the message is in the hole you made.",
+  "kind": "sections",
+  "component": "LostGlassPage",
+  "reference": "https://www.pinterest.com/pin/414894184424948450/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "glass.tsx",
+    "lost-glass.module.css",
+    "index.tsx",
+    "scene.ts",
+    "shatter.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

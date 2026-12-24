@@ -1,0 +1,21 @@
+{
+  "name": "onboarding-path",
+  "title": "Yellow path: Onboarding section",
+  "about": "A short questionnaire on black where one yellow line draws the way from question to question.",
+  "kind": "sections",
+  "component": "OnboardingPathPage",
+  "reference": "https://www.pinterest.com/pin/1107252258419978061/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "line.ts",
+    "onboarding-path.module.css",
+    "index.tsx",
+    "planner.tsx",
+    "result.tsx",
+    "walk.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,465 @@
+/*
+ * A black page, thin capitals, and four drawers. Each drawer is as tall inside as it will ever be;
+ * its height only says how far the next one is pulled down over it.
+ */
+
+.root {
+  --sec-bg: #0f0e10;
+  --sec-fg: #f6f3ee;
+  --sec-muted: #b9b4b4;
+  --sec-accent: #d3126a;
+  --sec-accent-fg: #ffffff;
+  --sec-pencil: #ffdf3d;
+  --sec-line: rgb(246 243 238 / 0.62);
+  --font-display: var(--font-kerf), sans-serif;
+  --font-body: var(--font-kerf), sans-serif;
+  --edge: clamp(20px, 3.2vw, 96px);
+  --ease: cubic-bezier(0.22, 1, 0.3, 1);
+
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.root :is(h1, h2, p, ul, address) {
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  list-style: none;
+}
+
+.root :is(a, button):focus-visible {
+  outline: 2px solid var(--sec-pencil);
+  outline-offset: 4px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  margin: 0 var(--edge);
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.top nav {
+  display: flex;
+  gap: clamp(20px, 3vw, 56px);
+}
+
+.top nav a {
+  justify-content: flex-end;
+  min-width: 44px;
+  text-underline-offset: 7px;
+}
+
+.top nav a:is(:hover, [aria-current]) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.brand svg {
+  width: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+/* ---------- the headline ---------- */
+
+.root .title {
+  margin: clamp(64px, 7vw, 180px) var(--edge) clamp(80px, 8.4vw, 220px);
+  font-family: var(--font-display);
+  font-size: clamp(38px, 7.3vw, 200px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.lit {
+  position: relative;
+  z-index: 0;
+  margin: 0 0.07em;
+  white-space: nowrap;
+}
+
+/* The word is switched on: a magenta tube behind it, painted as light only. */
+.lit::before {
+  position: absolute;
+  z-index: -1;
+  inset: -0.42em -0.5em;
+  background: radial-gradient(
+    closest-side,
+    var(--sec-accent) 26%,
+    rgb(211 18 106 / 0.62) 52%,
+    rgb(211 18 106 / 0.2) 78%,
+    transparent
+  );
+  content: "";
+}
+
+.loop {
+  position: absolute;
+  z-index: 1;
+  top: -0.06em;
+  left: -0.24em;
+  width: calc(100% + 0.52em);
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--sec-pencil);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.loop path {
+  stroke-dasharray: 1;
+}
+
+/* ---------- the drawers ---------- */
+
+.drawers {
+  --wide: min(41vw, 900px);
+  --tall: calc(var(--wide) * 0.5625);
+  --pad: clamp(28px, 3vw, 72px);
+  --shut: calc(var(--tall) * 0.56 + var(--pad));
+  --full: max(calc(var(--tall) + var(--pad) * 2), 398px);
+
+  position: relative;
+}
+
+.drawer {
+  position: relative;
+  height: var(--shut);
+}
+
+.drawer[data-open] {
+  height: var(--full);
+}
+
+.inner {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--full) + 80px);
+  background: var(--sec-bg);
+}
+
+.inner::before {
+  position: absolute;
+  inset: 0 var(--edge) auto;
+  border-top: 1px solid var(--sec-line);
+  content: "";
+}
+
+.numeral {
+  position: absolute;
+  top: var(--pad);
+  left: calc(var(--edge) - var(--wide) * 0.02);
+  width: var(--wide);
+  height: var(--tall);
+}
+
+.numeral text {
+  font-family: var(--font-display);
+  font-size: 440px;
+  fill: #fff;
+}
+
+.numeral rect {
+  fill: var(--sec-fg);
+}
+
+.drawer h2 {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--shut) - 76px);
+  right: var(--edge);
+  left: 50%;
+}
+
+.drawer[data-open] h2 {
+  top: calc(var(--pad) - 6px);
+}
+
+.drawer h2 button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 60px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(25px, 2.9vw, 68px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* The whole visible drawer can be pressed. */
+.drawer:not([data-open]) h2 button::after {
+  position: absolute;
+  top: calc(76px - var(--shut));
+  right: 0;
+  bottom: -16px;
+  left: calc(var(--edge) - 50vw);
+  content: "";
+}
+
+.drawer h2 i {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--sec-line);
+  border-radius: 50%;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.drawer h2 i::before,
+.drawer h2 i::after {
+  position: absolute;
+  top: calc(50% - 0.5px);
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transition: rotate 0.6s var(--ease);
+}
+
+.drawer h2 i::after {
+  rotate: 90deg;
+}
+
+.drawer[data-open] h2 i::before {
+  rotate: 180deg;
+}
+
+.drawer[data-open] h2 i::after {
+  rotate: 180deg;
+}
+
+.drawer h2 button:hover i {
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.text {
+  position: absolute;
+  top: calc(var(--pad) + 74px);
+  left: 50%;
+  width: min(430px, calc(50% - var(--edge) - 60px));
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.drawer[data-open] .text {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s 0.25s,
+    transform 0.9s 0.2s var(--ease);
+}
+
+.text p {
+  font-size: 17px;
+  text-wrap: pretty;
+}
+
+.root .text ul {
+  margin-top: 22px;
+  color: var(--sec-muted);
+}
+
+.text li {
+  padding: 5px 0;
+}
+
+/* ---------- the end ---------- */
+
+.end {
+  position: relative;
+  background: var(--sec-bg);
+}
+
+.end::before {
+  position: absolute;
+  inset: 0 var(--edge) auto;
+  border-top: 1px solid var(--sec-line);
+  content: "";
+}
+
+.bring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em;
+  padding: clamp(96px, 11vw, 260px) var(--edge);
+  color: inherit;
+  font-size: clamp(29px, 6.4vw, 170px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bring span {
+  position: relative;
+}
+
+.bring > svg {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  transition: transform 0.5s var(--ease);
+}
+
+.bring > svg path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.6;
+}
+
+.bring:hover > svg {
+  transform: translate(0.08em, -0.08em);
+}
+
+.end address {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 24px;
+  margin: 0 var(--edge);
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--sec-line);
+}
+
+.end address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: -10px;
+  color: inherit;
+  text-underline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title .loop path {
+    animation: draw 1.5s 0.35s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+  }
+
+  .bring:is(:hover, :focus-visible) .loop path {
+    animation: draw 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* On a phone the name goes above the numeral's foot, the text below the picture. */
+@media (max-width: 760px) {
+  .root .title {
+    font-size: clamp(38px, 12.4vw, 86px);
+  }
+
+  .title br {
+    display: none;
+  }
+
+  .loop {
+    stroke-width: 3;
+  }
+
+  .drawers {
+    --wide: calc(100vw - var(--edge) * 2);
+    --pad: 26px;
+    --shut: calc(var(--tall) * 0.5 + var(--pad) + 64px);
+    --words: clamp(290px, 420px - 32vw, 330px);
+  }
+
+  .drawer[data-open] {
+    height: calc(var(--tall) + var(--pad) + 64px + var(--words));
+  }
+
+  .inner {
+    height: calc(var(--tall) + var(--pad) + 144px + var(--words));
+  }
+
+  .numeral {
+    top: calc(var(--pad) + 58px);
+    left: var(--edge);
+  }
+
+  .drawer h2,
+  .drawer[data-open] h2 {
+    top: 12px;
+    left: var(--edge);
+  }
+
+  .drawer:not([data-open]) h2 button::after {
+    top: -12px;
+    bottom: calc(72px - var(--shut));
+    left: 0;
+  }
+
+  .text {
+    top: calc(var(--tall) + var(--pad) + 76px);
+    left: var(--edge);
+    width: calc(100% - var(--edge) * 2);
+  }
+
+  .root .text ul {
+    margin-top: 14px;
+  }
+
+  .end address {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition: none !important;
+  }
+}

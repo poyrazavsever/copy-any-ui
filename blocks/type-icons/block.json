@@ -1,0 +1,17 @@
+{
+  "name": "type-icons",
+  "title": "Letters and things: Hero section",
+  "about": "A wide black headline where some letters have been swapped for things you can press: a heart, a star, a pill, a waving flag.",
+  "kind": "heroes",
+  "component": "TypeIconsHero",
+  "reference": "https://www.pinterest.com/pin/564638872054591119/",
+  "dependencies": [],
+  "files": [
+    "headline.tsx",
+    "index.tsx",
+    "toys.ts",
+    "type-icons.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

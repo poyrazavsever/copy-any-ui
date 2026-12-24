@@ -1,0 +1,1104 @@
+/*
+ * A morning at the flower clock. Panels of glass on a soft gradient; the price falls until somebody
+ * presses. Everything that follows the price is painted from one loop in market.tsx.
+ */
+
+.root {
+  --sec-bg: #dcdcf0;
+  --sec-bg-warm: #f6ddd0;
+  --sec-bg-cool: #c9d0f2;
+  --sec-fg: #252038;
+  --sec-muted: #5a5470;
+  --sec-accent: #252038;
+  --sec-accent-fg: #ffffff;
+  --sec-up: #6d55d8;
+  --sec-down: #ff8f6b;
+  --sec-down-text: #a63c1c;
+  --sec-glass: rgb(255 255 255 / 0.36);
+  --sec-card: rgb(255 255 255 / 0.8);
+  --sec-line: rgb(37 32 56 / 0.12);
+  --sec-tick: rgb(37 32 56 / 0.24);
+  --font-display: var(--font-market), sans-serif;
+  --font-body: var(--font-market), sans-serif;
+  --ease: cubic-bezier(0.2, 0.85, 0.25, 1);
+
+  min-height: 100svh;
+  background:
+    radial-gradient(60% 70% at 4% 96%, var(--sec-bg-warm), transparent),
+    radial-gradient(50% 60% at 62% 104%, var(--sec-bg-cool), transparent),
+    radial-gradient(46% 60% at 100% 0%, var(--sec-bg-warm), transparent),
+    radial-gradient(50% 60% at 30% 0%, var(--sec-bg-cool), transparent), var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.root :is(h1, p, dl, dd, fieldset) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.root button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root :is(a, button, input, [role="slider"]):focus-visible,
+.scale input:focus-visible + span {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 2px;
+}
+
+.app {
+  display: grid;
+  grid-template:
+    "top top" 44px
+    "board desk" minmax(440px, 1fr)
+    "lots desk" auto / minmax(0, 1fr) clamp(320px, 24vw, 460px);
+  gap: 14px;
+  max-width: 2200px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 16px clamp(16px, 1.7vw, 40px) 20px;
+}
+
+.board,
+.desk {
+  border-radius: 28px;
+  background: var(--sec-glass);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+}
+
+/* ---------- top ---------- */
+
+.top {
+  display: flex;
+  grid-area: top;
+  gap: 28px;
+  align-items: center;
+}
+
+.top p {
+  color: var(--sec-muted);
+}
+
+.brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.top .buyer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-left: auto;
+  color: var(--sec-fg);
+  font-weight: 500;
+}
+
+.buyer span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--sec-card);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* ---------- chart ---------- */
+
+.board {
+  display: grid;
+  grid-area: board;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+  padding: 22px 26px 16px;
+}
+
+.head h1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  align-items: baseline;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.head h1 span {
+  color: var(--sec-muted);
+  font-size: 16px;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+
+.big {
+  font-family: var(--font-display);
+  font-size: clamp(58px, 5.5vw, 104px);
+  font-weight: 480;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+  align-items: start;
+}
+
+.scale {
+  display: flex;
+  padding: 3px !important;
+  border-radius: 999px;
+  background: var(--sec-glass);
+}
+
+.scale span:last-child {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.scale input:checked + span {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.root .hold {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--sec-card);
+}
+
+.hold svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+
+.root .hold:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.chart {
+  --step: max(27px, calc(100cqw / 36));
+
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 52px minmax(0, 1fr);
+  min-height: 250px;
+  margin-top: 18px;
+  padding-bottom: 32px;
+}
+
+.chart[data-days] {
+  --step: calc(100cqw / 14.4);
+}
+
+.marks {
+  position: relative;
+  color: var(--sec-muted);
+  font-size: 14px;
+}
+
+.marks span {
+  position: absolute;
+  left: 0;
+  line-height: 20px;
+  transform: translateY(-50%);
+}
+
+.plot {
+  position: relative;
+  container-type: size;
+  border-radius: 4px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.root .plot:focus-visible {
+  outline-offset: 8px;
+}
+
+/* Clips the candles that no longer fit, but leaves room for the times below. */
+.window {
+  position: absolute;
+  inset: -20px 0 -32px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 40px);
+}
+
+.strip {
+  position: absolute;
+  inset: 20px 0 32px;
+}
+
+.candle {
+  position: absolute;
+  top: 0;
+  right: calc(var(--back) * var(--step));
+  bottom: 0;
+  width: var(--step);
+}
+
+.stick {
+  position: absolute;
+  inset: 0;
+}
+
+.stick :is(i, b) {
+  position: absolute;
+  left: 50%;
+  border-radius: 99px;
+  background: var(--sec-down);
+}
+
+.stick i {
+  width: 2px;
+  margin-left: -1px;
+}
+
+.stick b {
+  width: clamp(10px, 42cqw / 36, 22px);
+  min-height: 4px;
+  margin-left: calc(clamp(10px, 42cqw / 36, 22px) / -2);
+}
+
+.chart[data-days] .stick b {
+  width: clamp(12px, 2cqw, 30px);
+  margin-left: calc(clamp(12px, 2cqw, 30px) / -2);
+}
+
+.candle[data-up] :is(i, b) {
+  background: var(--sec-up);
+}
+
+/* While the price falls a breath runs back through the last hour. */
+.candle[data-breath] b {
+  animation: breathe 3.4s calc(var(--back) * 0.11s) ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.chart[data-running] .candle[data-breath] b {
+  animation-play-state: running;
+}
+
+@keyframes breathe {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+
+  20% {
+    transform: scaleX(1.34);
+  }
+}
+
+.live b::after {
+  position: absolute;
+  inset: -6px;
+  border-radius: 99px;
+  background: inherit;
+  opacity: 0.22;
+  animation: glow 1.7s ease-in-out infinite;
+  content: "";
+}
+
+@keyframes glow {
+  50% {
+    opacity: 0.08;
+    transform: scaleX(1.35);
+  }
+}
+
+.stamp {
+  position: absolute;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -34px 0 0 -15px;
+}
+
+.stamp svg {
+  width: 100%;
+  height: 100%;
+}
+
+.app[data-mine] .candle[data-newest] .stamp {
+  animation: stamp 0.55s 0.08s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+.app[data-phase="sold"] .candle[data-newest] .stick {
+  animation: knock 0.5s var(--ease);
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: translateY(-26px) scale(3.4) rotate(-70deg);
+  }
+
+  45% {
+    opacity: 1;
+  }
+}
+
+@keyframes knock {
+  25% {
+    transform: translateY(7px) scaleX(1.25);
+  }
+
+  60% {
+    transform: translateY(-2px);
+  }
+}
+
+.time {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  color: var(--sec-muted);
+  font-size: 14px;
+  line-height: 20px;
+  transform: translateX(-50%);
+}
+
+.price,
+.limit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 0;
+  border-top: 1.5px dashed var(--sec-fg);
+  pointer-events: none;
+}
+
+.price {
+  will-change: transform;
+}
+
+.price span,
+.crossPrice {
+  position: absolute;
+  top: -14px;
+  left: -58px;
+  width: 52px;
+  border-radius: 99px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 26px;
+  text-align: center;
+}
+
+.chart[data-look] .price {
+  opacity: 0;
+}
+
+.chart[data-days] .price {
+  display: none;
+}
+
+.limit {
+  border-top: 1.5px solid var(--sec-up);
+}
+
+.limit span {
+  position: absolute;
+  bottom: 4px;
+  left: 12px;
+  color: var(--sec-up);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cross {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cross > i {
+  position: absolute;
+  top: 0;
+  right: calc((var(--back) + 0.5) * var(--step));
+  bottom: 0;
+  border-left: 1.5px dashed var(--sec-tick);
+}
+
+.cross::before {
+  position: absolute;
+  top: var(--y);
+  right: 0;
+  left: 0;
+  border-top: 1.5px dashed var(--sec-fg);
+  content: "";
+}
+
+.cross > b {
+  position: absolute;
+  top: var(--y);
+  right: calc((var(--back) + 0.5) * var(--step));
+  width: 14px;
+  height: 14px;
+  margin: -6px -7px 0 0;
+  border: 4px solid var(--sec-fg);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.crossPrice {
+  top: var(--y);
+  margin-top: -13px;
+}
+
+.cross p {
+  position: absolute;
+  top: clamp(0px, var(--y) - 118px, 100% - 100px);
+  right: calc((var(--back) + 0.5) * var(--step) + 16px);
+  display: grid;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(60 45 110 / 0.16);
+  color: var(--sec-muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.cross[data-side="right"] p {
+  right: auto;
+  left: calc(100% - (var(--back) + 0.5) * var(--step) + 16px);
+}
+
+.cross strong {
+  color: var(--sec-fg);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cross em {
+  color: var(--sec-up);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ---------- order ---------- */
+
+.desk {
+  display: flex;
+  flex-direction: column;
+  grid-area: desk;
+  gap: 10px;
+  padding: 14px;
+}
+
+.dial {
+  position: relative;
+  display: grid;
+  flex: 1 1 230px;
+  place-items: center;
+  min-height: 200px;
+  container-type: size;
+}
+
+.dial > svg {
+  position: absolute;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  overflow: visible;
+}
+
+.dial line {
+  stroke: var(--sec-tick);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.dial line[data-ten] {
+  stroke: var(--sec-fg);
+}
+
+.dial text {
+  fill: var(--sec-muted);
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.arc {
+  fill: none;
+  stroke: var(--sec-up);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+}
+
+.before {
+  fill: var(--sec-down);
+}
+
+.hand circle {
+  fill: #fff;
+  stroke: var(--sec-fg);
+  stroke-width: 5;
+}
+
+.app[data-mine] .hand circle {
+  animation: hit 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes hit {
+  0% {
+    r: 17px;
+  }
+}
+
+.dial .bloom {
+  width: min(64cqw, 64cqh);
+  height: min(64cqw, 64cqh);
+}
+
+.app[data-mine] .bloom {
+  animation: glad 0.9s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes glad {
+  30% {
+    transform: scale(1.18) rotate(16deg);
+  }
+}
+
+.card {
+  padding: 13px 16px 14px;
+  border-radius: 20px;
+  background: var(--sec-card);
+}
+
+.card p {
+  color: var(--sec-muted);
+  font-size: 15px;
+}
+
+.card strong {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 38px;
+  letter-spacing: -0.035em;
+}
+
+.count,
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.count strong {
+  margin-right: auto;
+}
+
+.count button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--sec-line);
+}
+
+.count svg {
+  width: 18px;
+  height: 18px;
+}
+
+.root .card button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.root .chips button {
+  height: 40px;
+  padding: 0;
+  border-radius: 99px;
+  background: var(--sec-line);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.root .chips button[aria-pressed="true"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.switch {
+  position: relative;
+  width: 48px;
+  height: 40px;
+  margin: -8px 0;
+  padding: 0;
+}
+
+.switch::before {
+  position: absolute;
+  inset: 7px 0;
+  border-radius: 99px;
+  background: var(--sec-tick);
+  transition: background-color 0.25s ease;
+  content: "";
+}
+
+.switch::after {
+  position: absolute;
+  top: 10px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.35s var(--ease);
+  content: "";
+}
+
+.switch[aria-checked="true"]::before {
+  background: var(--sec-up);
+}
+
+.switch[aria-checked="true"]::after {
+  transform: translateX(22px);
+}
+
+.aim {
+  color: var(--sec-muted);
+  transition: color 0.25s ease;
+}
+
+.card[data-on] .aim {
+  color: var(--sec-fg);
+}
+
+.range {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 0 0 -8px;
+  border-radius: 99px;
+  background:
+    radial-gradient(circle 7px at 7px 50%, var(--sec-accent) 95%, transparent) no-repeat,
+    linear-gradient(var(--sec-accent) 0 0) 7px 50% / calc(6px + (100% - 20px) * var(--p)) 14px
+    no-repeat,
+    repeating-linear-gradient(90deg, var(--sec-tick) 0 1.5px, transparent 1.5px 9px) 14px 50% /
+    calc(100% - 14px) 12px no-repeat;
+  appearance: none;
+  cursor: grab;
+}
+
+.range:active {
+  cursor: grabbing;
+}
+
+.range::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  border: 5px solid var(--sec-accent);
+  border-radius: 50%;
+  background: #fff;
+  appearance: none;
+}
+
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 5px solid var(--sec-accent);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.root .buy {
+  flex: none;
+  height: 58px;
+  border-radius: 20px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 18px;
+  font-weight: 600;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.25s ease;
+}
+
+.buy:active {
+  transform: scale(0.975);
+}
+
+.app[data-mine] .buy {
+  background: var(--sec-up);
+}
+
+.app[data-phase="sold"]:not([data-mine]) .buy {
+  background: var(--sec-card);
+  color: var(--sec-fg);
+}
+
+.sums {
+  padding: 4px 6px 2px !important;
+}
+
+.sums > div:not(.purse) {
+  display: flex;
+  justify-content: space-between;
+  line-height: 26px;
+}
+
+.sums dt {
+  color: var(--sec-muted);
+}
+
+.sums dd {
+  font-weight: 600;
+}
+
+.purse {
+  height: 6px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--sec-line);
+}
+
+.purse i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--sec-up);
+  transform-origin: 0 0;
+  transition: transform 0.8s var(--ease);
+}
+
+/* ---------- lots ---------- */
+
+.lots {
+  display: grid;
+  grid-area: lots;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.root .lots button {
+  display: grid;
+  grid-template: "bloom name name" auto "last last change" auto "spark spark spark" 40px / 44px 1fr auto;
+  gap: 10px 10px;
+  align-items: center;
+  min-width: 0;
+  padding: 14px 18px 14px 14px;
+  border-radius: 24px;
+  background: var(--sec-glass);
+  text-align: left;
+  transition: background-color 0.25s ease;
+}
+
+.root .lots button[aria-pressed="true"] {
+  background: #fff;
+}
+
+@media (hover: hover) {
+  .root .lots button:hover {
+    background: var(--sec-card);
+  }
+}
+
+.lots button > svg {
+  grid-area: bloom;
+  width: 44px;
+  height: 44px;
+}
+
+.name {
+  grid-area: name;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.name span {
+  display: block;
+  color: var(--sec-muted);
+  font-size: 14px;
+  font-weight: 450;
+}
+
+.last {
+  grid-area: last;
+  padding-left: 4px;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.04em;
+}
+
+.change {
+  display: flex;
+  grid-area: change;
+  gap: 5px;
+  align-items: center;
+  color: var(--sec-down-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.change[data-up] {
+  color: var(--sec-up);
+}
+
+.change svg {
+  width: 9px;
+  height: 9px;
+  fill: currentColor;
+}
+
+.change:not([data-up]) svg {
+  transform: scaleY(-1);
+}
+
+.spark {
+  position: relative;
+  grid-area: spark;
+  height: 36px;
+  margin: 0 4px;
+}
+
+.spark svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.spark path {
+  fill: none;
+  stroke: var(--sec-down);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.spark[data-up] path {
+  stroke: var(--sec-up);
+}
+
+.spark i {
+  position: absolute;
+  right: -4px;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border: 2px solid var(--sec-down);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.spark[data-up] i {
+  border-color: var(--sec-up);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- smaller ---------- */
+
+@media (max-height: 830px) and (min-width: 1101px) {
+  .root .lots button {
+    grid-template: "bloom name name" auto "last last change" auto / 44px 1fr auto;
+  }
+
+  .spark {
+    display: none;
+  }
+
+  .dial {
+    min-height: 170px;
+  }
+
+  .app {
+    padding-top: 8px;
+    gap: 10px;
+  }
+
+  .card {
+    padding-block: 9px;
+  }
+
+  .card strong {
+    line-height: 32px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .app {
+    grid-template:
+      "top" 44px
+      "board" minmax(480px, 54svh)
+      "desk" auto
+      "lots" auto / minmax(0, 1fr);
+  }
+
+  .desk {
+    display: grid;
+    grid-template: "dial stems" auto "dial aim" auto "buy sums" auto / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 16px;
+  }
+
+  .dial {
+    grid-area: dial;
+    margin: 12px;
+  }
+
+  .sums {
+    align-self: center;
+  }
+
+  .lots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    gap: 10px;
+    grid-template-rows: 44px auto auto auto;
+    padding: 8px 10px 20px;
+  }
+
+  .top > p:not(.buyer) {
+    display: none;
+  }
+
+  .brand {
+    padding-left: 6px;
+  }
+
+  .board {
+    padding: 18px 16px 12px;
+  }
+
+  .tools {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .head {
+    grid-column: 1 / -1;
+  }
+
+  .chart {
+    height: 340px;
+    grid-template-columns: 50px minmax(0, 1fr);
+  }
+
+  .chart[data-days] .candle:nth-child(4n + 3) .time {
+    display: none;
+  }
+
+  .desk {
+    display: flex;
+    padding: 12px;
+  }
+
+  .sums {
+    align-self: stretch;
+  }
+
+  .desk .buy {
+    order: -1;
+  }
+
+  .dial {
+    flex: none;
+    order: -2;
+    height: 250px;
+    margin: 8px 0 4px;
+  }
+
+  .root .lots button {
+    grid-template: "bloom name" 62px "last last" auto "change change" auto "spark spark" 36px / 40px 1fr;
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .lots button > svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .change {
+    padding-left: 4px;
+  }
+
+  .last {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

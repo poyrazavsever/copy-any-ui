@@ -1,0 +1,19 @@
+{
+  "name": "culture-snake",
+  "title": "Loose ribbon: Hero section",
+  "about": "A cream editorial hero with a bright ribbon that winds behind and in front of the words as you move.",
+  "kind": "heroes",
+  "component": "CultureSnakeHero",
+  "reference": "https://www.pinterest.com/pin/772437773637382699/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "culture-snake.module.css",
+    "curve.ts",
+    "index.tsx",
+    "ribbon.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

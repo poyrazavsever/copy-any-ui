@@ -1,0 +1,134 @@
+.keeper {
+  --gk-skin: #8ba552;
+  --gk-lid: #64813f;
+  --gk-belly: #d5d596;
+  --gk-eye: #f6c34c;
+  --gk-ink: #33202c;
+  --gk-shine: #fff8e2;
+  --gk-coat: #2f6d6a;
+  --gk-coat-dark: #215250;
+  --gk-shirt: #ead9b2;
+  --gk-hat: #cf4a30;
+  --gk-hat-dark: #9f3224;
+  --gk-band: #f0bb4c;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pupil {
+  transform: translate(calc(var(--look-x, 0) * 7px), calc(var(--look-y, 0) * 6px));
+}
+
+.lid {
+  transform: translateY(-14px);
+  transition: transform 0.28s cubic-bezier(0.3, 1.3, 0.5, 1);
+  animation: blink 5.2s infinite;
+}
+
+.under {
+  transition: transform 0.28s ease;
+}
+
+.mouth {
+  transition: d 0.3s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.throat {
+  transform-origin: 150px 170px;
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+  animation: breathe 3.6s ease-in-out infinite;
+}
+
+.head {
+  transform-origin: 150px 200px;
+  transition: transform 0.4s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+[data-mood="happy"] .under {
+  transform: translateY(-14px);
+}
+
+[data-mood="happy"] .head {
+  transform: translateY(-7px) rotate(-3deg);
+}
+
+[data-mood="cross"] .lid {
+  transform: translateY(3px);
+  animation: none;
+}
+
+[data-mood="cross"] .throat {
+  transform: scale(1.14, 1.3);
+  animation: none;
+}
+
+[data-mood="cross"] .head {
+  transform: translateY(5px);
+}
+
+[data-mood="think"] .lid {
+  transform: translateY(-5px);
+  animation: none;
+}
+
+[data-mood="think"] .head {
+  transform: rotate(4deg);
+}
+
+.hand {
+  --gk-skin: #8ba552;
+  --gk-lid: #64813f;
+  --gk-coat: #2f6d6a;
+  --gk-coat-dark: #215250;
+  --gk-shirt: #ead9b2;
+
+  display: block;
+  width: 100%;
+}
+
+.hand[data-sweep] {
+  animation: sweep 0.9s cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+@keyframes sweep {
+  40%,
+  52% {
+    transform: translateX(40px) rotate(3deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: translateY(-14px);
+  }
+  97% {
+    transform: translateY(22px);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.03, 1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lid,
+  .throat,
+  .hand[data-sweep] {
+    animation: none;
+  }
+
+  .lid,
+  .under,
+  .mouth,
+  .throat,
+  .head {
+    transition: none;
+  }
+}

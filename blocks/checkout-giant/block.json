@@ -1,0 +1,22 @@
+{
+  "name": "checkout-giant",
+  "title": "Giant checkout: Checkout section",
+  "about": "A checkout set like a fashion magazine, with one huge cropped word and a receipt that prints itself as you fill it in.",
+  "kind": "sections",
+  "component": "CheckoutGiantPage",
+  "reference": "https://www.pinterest.com/pin/817755244885761280/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "checkout-giant.module.css",
+    "checkout.tsx",
+    "field.tsx",
+    "garments.tsx",
+    "order.ts",
+    "index.tsx",
+    "receipt.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

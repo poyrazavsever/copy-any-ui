@@ -1,0 +1,18 @@
+{
+  "name": "weather-dots",
+  "title": "Dot weather: App screen",
+  "about": "Weather on black, drawn only with white dots. Clouds gather, rain falls and the sun burns through as you scrub the day.",
+  "kind": "dashboards",
+  "component": "WeatherDotsPage",
+  "reference": "https://www.pinterest.com/pin/736971926555934759/",
+  "dependencies": [],
+  "files": [
+    "data.ts",
+    "field.ts",
+    "index.tsx",
+    "sky.tsx",
+    "weather-dots.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

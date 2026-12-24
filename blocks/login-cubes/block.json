@@ -1,0 +1,34 @@
+{
+  "name": "login-cubes",
+  "title": "Zero gravity: Sign in section",
+  "about": "A sign-in card among black blocks floating in the air. They drift aside when you move and fall into place when you are in.",
+  "kind": "sections",
+  "component": "LoginCubesPage",
+  "reference": "https://www.pinterest.com/pin/14566398792629876/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bodies.ts",
+    "login-cubes.module.css",
+    "index.tsx",
+    "sign-in.tsx",
+    "solids.ts",
+    "studio.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "login-cubes",
+      "files": [
+        "solids.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the still of the solids shown without WebGL",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}
