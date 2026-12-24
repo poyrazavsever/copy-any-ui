@@ -1,0 +1,22 @@
+{
+  "name": "pricing-folders",
+  "title": "Folder tabs: Pricing page",
+  "about": "A pricing page made of three coloured folders standing at different heights in a drawer. Pull one up to read it, then compare everything in the table below.",
+  "kind": "pricing",
+  "component": "PricingFoldersPage",
+  "reference": "https://www.pinterest.com/pin/919438080196750650/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "compare.tsx",
+    "desk.tsx",
+    "drawer.tsx",
+    "index.tsx",
+    "plans.ts",
+    "pricing-folders.module.css",
+    "start.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

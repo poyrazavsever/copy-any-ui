@@ -1,0 +1,21 @@
+{
+  "name": "dash-clinic",
+  "title": "Clinic day: Dashboard",
+  "about": "A doctor's day in butter yellow, pink and lime: patients, visits and notes, all changing with the patient you pick.",
+  "kind": "dashboards",
+  "component": "DashClinicPage",
+  "reference": "https://www.pinterest.com/pin/869476271840932526/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "clinic.tsx",
+    "dash-clinic.module.css",
+    "data.ts",
+    "index.tsx",
+    "shapes.ts",
+    "vitals.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

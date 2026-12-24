@@ -1,0 +1,20 @@
+{
+  "name": "pricing-tickets",
+  "title": "Ticket counter: Pricing page",
+  "about": "Conference passes as real tickets. Switch the pass, choose how many, and tear the stub to check out.",
+  "kind": "pricing",
+  "component": "PricingTicketsPage",
+  "reference": "https://www.pinterest.com/pin/633107660164076987/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "counter.tsx",
+    "data.ts",
+    "index.tsx",
+    "pricing-tickets.module.css",
+    "ticket.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

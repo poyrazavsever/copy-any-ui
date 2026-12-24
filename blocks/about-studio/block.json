@@ -1,0 +1,81 @@
+{
+  "name": "about-studio",
+  "title": "Studio skyline: About us section",
+  "about": "The words The Studio standing on a skyline of project photos that rise and fall under the pointer.",
+  "kind": "sections",
+  "component": "AboutStudioPage",
+  "reference": "https://www.pinterest.com/pin/395261304820508005/",
+  "dependencies": [],
+  "files": [
+    "about-studio.module.css",
+    "index.tsx",
+    "projects.ts",
+    "skyline.tsx",
+    "work.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "about-studio",
+      "files": [
+        "chapel-row.webp",
+        "corn-exchange.webp",
+        "loom-street.webp",
+        "millers-cottage.webp",
+        "northgate.webp",
+        "number-seven.webp",
+        "saltmarsh-barns.webp",
+        "weir-gallery.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "loom-street",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "NuJslpSMHMw"
+    },
+    {
+      "what": "chapel-row",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "K2pYD3mTM_Q"
+    },
+    {
+      "what": "millers-cottage",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "sejLyCD2UQE"
+    },
+    {
+      "what": "corn-exchange",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "Vc3_2lB9GgM"
+    },
+    {
+      "what": "saltmarsh-barns",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "R3h60Z0yQQE"
+    },
+    {
+      "what": "number-seven",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "p0n6Kntq-4w"
+    },
+    {
+      "what": "weir-gallery",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "9A42JPe_b8Q"
+    },
+    {
+      "what": "northgate",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "LCLOu3ON8F4"
+    }
+  ]
+}

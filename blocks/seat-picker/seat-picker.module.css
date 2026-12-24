@@ -1,0 +1,705 @@
+/*
+ * One white panel: a carriage from above, a line of fine ticks with the sun on it, and the seat
+ * you chose. The light in the carriage is worked out for every pixel in scene.ts.
+ */
+
+.root {
+  --sec-bg: #eef0ec;
+  --sec-fg: #22282a;
+  --sec-muted: #666d6c;
+  --sec-accent: #1c5747;
+  --sec-accent-fg: #fff;
+  --sec-panel: #fff;
+  --sec-line: #e3e6e2;
+  --sec-tick: #c3c8c4;
+  --sec-sun: #f0a020;
+  --sec-floor: #a59d8d;
+  --sec-aisle: #979080;
+  --sec-seat: #1f5c4b;
+  --sec-taken: #6d716c;
+  --sec-trim: #c9c6bc;
+  --sec-wall: #dfdfd8;
+  --font-display: var(--font-seat), sans-serif;
+  --font-body: var(--font-seat), sans-serif;
+  --ease: cubic-bezier(0.2, 0.85, 0.25, 1);
+
+  display: grid;
+  min-height: 100svh;
+  padding: 20px max(20px, calc(50% - 860px));
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.root :is(h1, p, ol, fieldset) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root :is(button, [role="slider"]):focus-visible,
+.times input:focus-visible + span {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.panel {
+  display: grid;
+  grid-template:
+    "head head" auto
+    "coach side" auto
+    "dock dock" auto / minmax(0, 1fr) auto;
+  align-content: space-between;
+  border-radius: 40px;
+  background: var(--sec-panel);
+  box-shadow: 0 24px 60px rgb(34 60 50 / 0.07);
+}
+
+/* ---------- head ---------- */
+
+.head {
+  grid-area: head;
+  padding: 34px 0 28px 40px;
+}
+
+.head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.2vw, 46px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.head p {
+  margin-top: 8px;
+  color: var(--sec-muted);
+  font-size: 17px;
+}
+
+.trip {
+  display: flex;
+  grid-area: head;
+  gap: 28px;
+  justify-self: end;
+  align-items: center;
+  padding-right: 40px;
+}
+
+.swap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+}
+
+.swap svg {
+  width: 20px;
+  height: 20px;
+  color: var(--sec-muted);
+  transition: transform 0.4s var(--ease);
+}
+
+@media (hover: hover) {
+  .swap:hover svg {
+    transform: rotate(180deg);
+  }
+}
+
+.times {
+  display: flex;
+  padding: 4px !important;
+  border-radius: 16px;
+  background: var(--sec-bg);
+}
+
+.times span:last-child {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 12px;
+  color: var(--sec-muted);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.times input:checked + span {
+  background: var(--sec-panel);
+  color: var(--sec-fg);
+  box-shadow: 0 1px 4px rgb(34 60 50 / 0.14);
+}
+
+/* ---------- carriage ---------- */
+
+.coach {
+  position: relative;
+  grid-area: coach;
+  aspect-ratio: 8.2 / 2.98;
+  background: var(--sec-floor);
+}
+
+.coach canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.seat {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  width: var(--l);
+  height: var(--w);
+  padding: 0;
+  border-radius: 14px 12px 12px 14px;
+  background: none;
+  touch-action: manipulation;
+}
+
+.seat::before {
+  position: absolute;
+  inset: -3px;
+  border: 2.5px solid #fff;
+  border-radius: 16px;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.2s ease,
+    transform 0.35s var(--ease);
+  content: "";
+}
+
+.seat[aria-pressed="true"]::before {
+  opacity: 1;
+  transform: none;
+}
+
+/* The suggestion: corners of a frame, not yet a choice. */
+.seat[data-best]::before {
+  border-style: dashed;
+  opacity: 0.9;
+  transform: none;
+}
+
+.seat span {
+  position: relative;
+  min-width: 54px;
+  margin: 0 8px;
+  padding: 4px 6px;
+  border-radius: 9px;
+  background: rgb(9 38 30 / 0.66);
+  color: #fff;
+  font-size: 13px;
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.seat b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.seat[aria-pressed="true"] span {
+  background: #fff;
+  color: var(--sec-accent);
+}
+
+.root .seat:disabled {
+  cursor: not-allowed;
+}
+
+.seat:disabled span {
+  background: rgb(48 50 46 / 0.6);
+}
+
+.root .seat:focus-visible {
+  outline-color: #fff;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .seat:not(:disabled, [aria-pressed="true"]):hover span {
+    background: rgb(9 38 30 / 0.92);
+  }
+}
+
+/* ---------- map ---------- */
+
+.side {
+  display: grid;
+  grid-area: side;
+  place-items: center;
+  width: clamp(200px, 17.5vw, 290px);
+  padding: 0 10px;
+}
+
+.map {
+  width: 100%;
+  overflow: visible;
+}
+
+.map path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.map .track {
+  stroke: var(--sec-tick);
+}
+
+.map .gone {
+  stroke: var(--sec-accent);
+  stroke-linecap: butt;
+}
+
+.map .stop {
+  fill: var(--sec-panel);
+  stroke: var(--sec-fg);
+  stroke-width: 2;
+}
+
+.map text {
+  fill: var(--sec-fg);
+  font-size: 15px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.map text[data-on] {
+  opacity: 1;
+}
+
+.map .ray path {
+  stroke: var(--sec-sun);
+  stroke-dasharray: 1 5;
+}
+
+.map .ray circle {
+  fill: var(--sec-sun);
+}
+
+.map .train {
+  fill: var(--sec-accent);
+  stroke: var(--sec-panel);
+  stroke-width: 3;
+}
+
+.map .nose {
+  fill: var(--sec-accent-fg);
+}
+
+/* ---------- time ---------- */
+
+.dock {
+  grid-area: dock;
+}
+
+.dial {
+  padding: 24px 40px 0;
+}
+
+.now {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  color: var(--sec-muted);
+}
+
+.now strong {
+  min-width: 2.7em;
+  color: var(--sec-fg);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 34px;
+  letter-spacing: -0.03em;
+}
+
+.now span:last-child {
+  margin-left: auto;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: center;
+  margin-top: 6px;
+  color: var(--sec-muted);
+}
+
+.ticks {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  border-radius: 10px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.ticks[data-drag] {
+  cursor: grabbing;
+}
+
+.ticks i {
+  width: 2px;
+  height: 12px;
+  margin: 0 -1px;
+  border-radius: 1px;
+  background: var(--sec-tick);
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.ticks i[data-long] {
+  height: 22px;
+}
+
+.ticks i[data-sun] {
+  background: var(--sec-sun);
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.knob::before {
+  position: absolute;
+  top: -17px;
+  left: -17px;
+  width: 34px;
+  height: 34px;
+  border: 7px solid var(--sec-panel);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #ffd277, var(--sec-sun) 55%, #d97f10);
+  background-origin: border-box;
+  box-shadow:
+    0 0 0 1px rgb(34 40 42 / 0.07),
+    0 3px 9px rgb(34 40 42 / 0.24);
+  transition: transform 0.3s var(--ease);
+  content: "";
+}
+
+.ticks[data-drag] .knob::before {
+  transform: scale(1.18);
+}
+
+.stops {
+  position: relative;
+  grid-column: 2;
+  height: 22px;
+  font-size: 14px;
+}
+
+.stops li {
+  position: absolute;
+  left: calc(var(--at) * 100%);
+  transform: translateX(-50%);
+}
+
+/* ---------- choice ---------- */
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 18px 40px 0;
+  padding: 18px 0 24px;
+  border-top: 1px solid var(--sec-line);
+}
+
+.foot p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+
+.foot strong {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.foot span {
+  color: var(--sec-muted);
+}
+
+.root .foot button {
+  flex: none;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 16px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 500;
+  transition: transform 0.25s var(--ease);
+}
+
+.foot button:active {
+  transform: scale(0.98);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the carriage stands up beside the controls ---------- */
+
+@media (max-width: 1100px) {
+  .panel {
+    grid-template:
+      "coach head" auto
+      "coach trip" auto
+      "coach side" 1fr
+      "coach dock" auto / minmax(0, 1.05fr) minmax(0, 1fr);
+    overflow: clip;
+  }
+
+  .coach {
+    aspect-ratio: 2.98 / 8.2;
+    align-self: start;
+  }
+
+  .seat {
+    top: auto;
+    bottom: var(--x);
+    left: var(--y);
+    align-items: start;
+    justify-items: center;
+    width: var(--w);
+    height: var(--l);
+    padding: 10px 0 0;
+  }
+
+  .head {
+    padding: 34px 28px 20px;
+  }
+
+  .trip {
+    flex-wrap: wrap;
+    grid-area: trip;
+    gap: 8px;
+    justify-self: start;
+    padding: 0 28px;
+  }
+
+  .side {
+    width: auto;
+    padding: 24px 0;
+    align-content: center;
+  }
+
+  .map {
+    width: min(100%, 260px);
+  }
+
+  .dial {
+    padding: 0 28px;
+  }
+
+  .now {
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+
+  .now span:last-child {
+    width: 100%;
+    margin: 0;
+  }
+
+  .line {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .line > span:last-of-type {
+    grid-row: 2;
+    text-align: right;
+  }
+
+  .line > span:first-child {
+    grid-row: 2;
+  }
+
+  .ticks {
+    grid-column: 1 / -1;
+  }
+
+  .stops {
+    display: none;
+  }
+
+  .foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-inline: 28px;
+  }
+}
+
+/* ---------- phone: the sun stays at hand while the carriage scrolls ---------- */
+
+@media (max-width: 640px) {
+  .root {
+    padding: 0;
+    background: var(--sec-panel);
+  }
+
+  .panel {
+    display: block;
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .head {
+    padding: 28px 20px 14px;
+  }
+
+  .head p {
+    font-size: 16px;
+  }
+
+  .trip {
+    justify-content: space-between;
+    padding: 0 20px 20px;
+  }
+
+  .swap {
+    gap: 7px;
+    font-size: 17px !important;
+  }
+
+  .times span:last-child {
+    padding: 0 12px;
+  }
+
+  .side {
+    padding: 32px 0;
+  }
+
+  .map {
+    width: 220px;
+  }
+
+  .dock {
+    position: sticky;
+    z-index: 2;
+    bottom: 0;
+    padding: 14px 20px;
+    border-radius: 26px 26px 0 0;
+    background: var(--sec-panel);
+    box-shadow: 0 -10px 34px rgb(34 60 50 / 0.16);
+  }
+
+  .dial {
+    padding: 0;
+  }
+
+  .now {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .now strong {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .now span:nth-child(2) {
+    display: none;
+  }
+
+  .now span:last-child {
+    width: auto;
+    margin-left: auto;
+  }
+
+  .line {
+    margin: 0;
+  }
+
+  .line > span {
+    display: none;
+  }
+
+  .ticks i:nth-child(even) {
+    display: none;
+  }
+
+  .foot {
+    flex-flow: row wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 0;
+    padding: 10px 0 0;
+  }
+
+  .foot p {
+    flex: 1;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .foot strong {
+    font-size: 17px;
+  }
+
+  .foot span {
+    font-size: 15px;
+  }
+
+  .root .foot button {
+    height: 48px;
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    transition: none !important;
+  }
+}

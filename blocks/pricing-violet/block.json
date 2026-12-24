@@ -1,0 +1,21 @@
+{
+  "name": "pricing-violet",
+  "title": "Ultraviolet plans: Pricing page",
+  "about": "A bold violet pricing page where a longer commitment slides the price down, with add-ons that go straight onto the total.",
+  "kind": "pricing",
+  "component": "PricingVioletPage",
+  "reference": "https://www.pinterest.com/pin/1148277236265151214/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "plans.tsx",
+    "pricing-violet.module.css",
+    "roll.tsx",
+    "switch.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

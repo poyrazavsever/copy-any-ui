@@ -1,0 +1,55 @@
+{
+  "name": "game-backpack",
+  "title": "Field notebook: Game",
+  "about": "A game inventory drawn in a ring-bound notebook. Drag things around the page, look at them closely and combine two into a third.",
+  "kind": "games",
+  "component": "GameBackpackPage",
+  "reference": "https://www.pinterest.com/pin/590886413633115956/",
+  "dependencies": [],
+  "files": [
+    "bag.tsx",
+    "blot.ts",
+    "game-backpack.module.css",
+    "items.ts",
+    "notebook.tsx",
+    "index.tsx",
+    "turn.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "game-backpack",
+      "files": [
+        "compass.webp",
+        "feather.webp",
+        "grapple-line.webp",
+        "grapple.webp",
+        "grid.svg",
+        "hook.webp",
+        "ink.webp",
+        "key-bit.webp",
+        "key-bow.webp",
+        "key-line.webp",
+        "key.webp",
+        "lantern-lit-line.webp",
+        "lantern-lit.webp",
+        "lantern.webp",
+        "map.webp",
+        "matches.webp",
+        "paper.webp",
+        "pear.webp",
+        "pencil.webp",
+        "quill-line.webp",
+        "quill.webp",
+        "ring.svg",
+        "rope.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "every drawing",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

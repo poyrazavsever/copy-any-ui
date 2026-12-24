@@ -1,0 +1,20 @@
+{
+  "name": "pricing-forest",
+  "title": "Forest ledger: Pricing page",
+  "about": "A deep green pricing page with a lime middle plan and a calculator that shows what you keep of each payment.",
+  "kind": "pricing",
+  "component": "PricingForestPage",
+  "reference": "https://www.pinterest.com/pin/622270873549306024/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "coins.tsx",
+    "index.tsx",
+    "plans.ts",
+    "pricing-forest.module.css",
+    "till.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

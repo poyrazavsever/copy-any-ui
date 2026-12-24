@@ -1,0 +1,47 @@
+{
+  "name": "about-giant",
+  "title": "Giant about: About us section",
+  "about": "Giant lowercase letters on black with pictures passing behind and in front of them, and one line that draws the way you work.",
+  "kind": "sections",
+  "component": "AboutGiantPage",
+  "reference": "https://www.pinterest.com/pin/1132936850054344082/",
+  "dependencies": [],
+  "files": [
+    "about-giant.module.css",
+    "giant.tsx",
+    "index.tsx",
+    "thread.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "about-giant",
+      "files": [
+        "ball.webp",
+        "hoops.webp",
+        "room.webp",
+        "tubes.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "room, hoops",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work"
+    },
+    {
+      "what": "tubes",
+      "source": "Wikimedia Commons",
+      "licence": "Public domain",
+      "author": "Jrcla2",
+      "ref": "Muscarelle lights 1"
+    },
+    {
+      "what": "ball",
+      "source": "Flickr, through Openverse",
+      "licence": "CC0",
+      "author": "vonlohmann",
+      "ref": "26652869405"
+    }
+  ]
+}

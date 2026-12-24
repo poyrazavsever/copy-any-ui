@@ -1,0 +1,18 @@
+{
+  "name": "page-peel",
+  "title": "Peel the page: Hero section",
+  "about": "A calm sky blue hero whose corner peels up like paper. Pull it to find what is printed underneath.",
+  "kind": "heroes",
+  "component": "PagePeelHero",
+  "reference": "https://recent.design/i/kvfinkz-dessn-splash-screen-experiments",
+  "dependencies": [],
+  "files": [
+    "curl.ts",
+    "flower.ts",
+    "page-peel.module.css",
+    "index.tsx",
+    "peel.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

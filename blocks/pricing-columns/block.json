@@ -1,0 +1,18 @@
+{
+  "name": "pricing-columns",
+  "title": "Ruled columns: Pricing page",
+  "about": "Four ruled columns that stay on top while you scroll the comparison, with a usage slider that points to the right plan.",
+  "kind": "pricing",
+  "component": "PricingColumnsPage",
+  "reference": "https://www.pinterest.com/pin/4592827318402294656/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "columns.tsx",
+    "index.tsx",
+    "pricing-columns.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

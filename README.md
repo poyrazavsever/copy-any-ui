@@ -23,7 +23,7 @@ npx copy-any-ui add law         # a landing page, its code and pictures
 npx copy-any-ui apply harbor    # a theme for your UI kit
 ```
 
-- **130 website blocks:** 30 landing pages, 20 heroes and 80 sections, each with a motion of its own.
+- **160 website blocks:** 30 landing pages, 10 full pricing pages, 7 dashboards, 5 game screens, 23 heroes and 85 sections, each with a motion of its own.
 - **Any framework:** blocks drop straight into Next.js. Everywhere else your coding agent rebuilds them in Vue, Svelte, Astro, plain HTML or whatever your project is written in.
 - **90 themes** to start from, or any `DESIGN.md`: your own file, a link, or one of 130+ from awesome-design-md.
 - **Your UI kit:** shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap or plain CSS, found from your project by itself.
@@ -46,7 +46,7 @@ cargo install --git https://github.com/poyrazavsever/copy-any-ui
 
 ## Add a block
 
-Copy a landing page, a hero or a section into your project, pictures included:
+Copy a landing page, a pricing page, a dashboard, a hero or a section into your project, pictures included:
 
 ```sh
 npx copy-any-ui add law          # a whole landing page
@@ -70,6 +70,16 @@ npx copy-any-ui add --list       # see every block
     <td width="33%"><a href="blocks/ascii-horizon"><img alt="ASCII horizon" src="assets/blocks/ascii-horizon.webp"></a><br><sub><b>ASCII horizon</b> · <code>npx copy-any-ui add ascii-horizon</code></sub></td>
     <td width="33%"><a href="blocks/globe"><img alt="Dotted globe" src="assets/blocks/globe.webp"></a><br><sub><b>Dotted globe</b> · <code>npx copy-any-ui add globe</code></sub></td>
   </tr>
+  <tr>
+    <td width="33%"><a href="blocks/dash-house"><img alt="Smart home" src="assets/blocks/dash-house.webp"></a><br><sub><b>Smart home</b> · <code>npx copy-any-ui add dash-house</code></sub></td>
+    <td width="33%"><a href="blocks/game-avatar"><img alt="Dress up a fox" src="assets/blocks/game-avatar.webp"></a><br><sub><b>Dress up a fox</b> · <code>npx copy-any-ui add game-avatar</code></sub></td>
+    <td width="33%"><a href="blocks/pricing-painted"><img alt="Watercolour pricing" src="assets/blocks/pricing-painted.webp"></a><br><sub><b>Watercolour pricing</b> · <code>npx copy-any-ui add pricing-painted</code></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/little-crew"><img alt="Clay characters" src="assets/blocks/little-crew.webp"></a><br><sub><b>Clay characters</b> · <code>npx copy-any-ui add little-crew</code></sub></td>
+    <td width="33%"><a href="blocks/about-serif"><img alt="About us, editorial" src="assets/blocks/about-serif.webp"></a><br><sub><b>About us, editorial</b> · <code>npx copy-any-ui add about-serif</code></sub></td>
+    <td width="33%"><a href="blocks/seat-picker"><img alt="Seat picker" src="assets/blocks/seat-picker.webp"></a><br><sub><b>Seat picker</b> · <code>npx copy-any-ui add seat-picker</code></sub></td>
+  </tr>
 </table>
 
 **In a Next.js project** the block is ready to use. The code lands in `components/blocks/<name>/` and the pictures in `public/blocks/<name>/`. The command installs what the block needs and prints the import line.
@@ -85,19 +95,31 @@ Both ways, the command prints the sentence to give your agent. A `BRAND.md` or `
 Blocks are React components with CSS modules and `next/font`, and they are yours to change. The pictures are free for commercial use; each block's `block.json` says where they come from.
 
 <details>
-<summary><b>All 130 blocks</b></summary>
+<summary><b>All 160 blocks</b></summary>
 
 **Landing pages**
 
 [`barber`](blocks/barber) · [`bakery`](blocks/bakery) · [`florist`](blocks/florist) · [`coffee`](blocks/coffee) · [`restaurant`](blocks/restaurant) · [`grocer`](blocks/grocer) · [`tailor`](blocks/tailor) · [`garage`](blocks/garage) · [`plumber`](blocks/plumber) · [`cleaning`](blocks/cleaning) · [`dentist`](blocks/dentist) · [`vet`](blocks/vet) · [`gym`](blocks/gym) · [`spa`](blocks/spa) · [`hotel`](blocks/hotel) · [`realestate`](blocks/realestate) · [`architect`](blocks/architect) · [`travel`](blocks/travel) · [`fintech`](blocks/fintech) · [`saas`](blocks/saas) · [`devtool`](blocks/devtool) · [`ai`](blocks/ai) · [`logistics`](blocks/logistics) · [`fashion`](blocks/fashion) · [`furniture`](blocks/furniture) · [`skincare`](blocks/skincare) · [`festival`](blocks/festival) · [`course`](blocks/course) · [`charity`](blocks/charity) · [`law`](blocks/law)
 
+**Pricing pages**
+
+[`pricing-folders`](blocks/pricing-folders) · [`pricing-violet`](blocks/pricing-violet) · [`pricing-tickets`](blocks/pricing-tickets) · [`pricing-painted`](blocks/pricing-painted) · [`pricing-columns`](blocks/pricing-columns) · [`pricing-ember`](blocks/pricing-ember) · [`pricing-neon`](blocks/pricing-neon) · [`pricing-flight`](blocks/pricing-flight) · [`pricing-forest`](blocks/pricing-forest) · [`pricing-oxblood`](blocks/pricing-oxblood)
+
+**Dashboards and app screens**
+
+[`dash-clinic`](blocks/dash-clinic) · [`dash-house`](blocks/dash-house) · [`dash-invoices`](blocks/dash-invoices) · [`dash-training`](blocks/dash-training) · [`dash-agenda`](blocks/dash-agenda) · [`dash-board`](blocks/dash-board) · [`dash-climate`](blocks/dash-climate)
+
+**Games**
+
+[`game-path`](blocks/game-path) · [`game-league`](blocks/game-league) · [`game-streak`](blocks/game-streak) · [`game-backpack`](blocks/game-backpack) · [`game-avatar`](blocks/game-avatar)
+
 **Heroes**
 
-[`creative-word`](blocks/creative-word) · [`studio-strip`](blocks/studio-strip) · [`giant-word`](blocks/giant-word) · [`landscape-app`](blocks/landscape-app) · [`spaced-ring`](blocks/spaced-ring) · [`orbit-portrait`](blocks/orbit-portrait) · [`word-window`](blocks/word-window) · [`serif-cards`](blocks/serif-cards) · [`keycap`](blocks/keycap) · [`bloom-landscape`](blocks/bloom-landscape) · [`brush-script`](blocks/brush-script) · [`sunset-heroes`](blocks/sunset-heroes) · [`profile-letters`](blocks/profile-letters) · [`lab-mark`](blocks/lab-mark) · [`portrait-card`](blocks/portrait-card) · [`curved-gallery`](blocks/curved-gallery) · [`spaces-serif`](blocks/spaces-serif) · [`ascii-horizon`](blocks/ascii-horizon) · [`glow-star`](blocks/glow-star) · [`giant-saas`](blocks/giant-saas)
+[`creative-word`](blocks/creative-word) · [`studio-strip`](blocks/studio-strip) · [`giant-word`](blocks/giant-word) · [`landscape-app`](blocks/landscape-app) · [`spaced-ring`](blocks/spaced-ring) · [`orbit-portrait`](blocks/orbit-portrait) · [`word-window`](blocks/word-window) · [`serif-cards`](blocks/serif-cards) · [`keycap`](blocks/keycap) · [`bloom-landscape`](blocks/bloom-landscape) · [`brush-script`](blocks/brush-script) · [`sunset-heroes`](blocks/sunset-heroes) · [`profile-letters`](blocks/profile-letters) · [`lab-mark`](blocks/lab-mark) · [`portrait-card`](blocks/portrait-card) · [`curved-gallery`](blocks/curved-gallery) · [`spaces-serif`](blocks/spaces-serif) · [`ascii-horizon`](blocks/ascii-horizon) · [`glow-star`](blocks/glow-star) · [`giant-saas`](blocks/giant-saas) · [`liquid-metal`](blocks/liquid-metal) · [`little-crew`](blocks/little-crew) · [`page-peel`](blocks/page-peel)
 
 **Sections**
 
-[`mega-menu`](blocks/mega-menu) · [`logo-wall`](blocks/logo-wall) · [`bento`](blocks/bento) · [`feature-tabs`](blocks/feature-tabs) · [`steps`](blocks/steps) · [`stats`](blocks/stats) · [`pricing`](blocks/pricing) · [`compare-table`](blocks/compare-table) · [`reviews-wall`](blocks/reviews-wall) · [`big-quote`](blocks/big-quote) · [`faq`](blocks/faq) · [`cta`](blocks/cta) · [`newsletter`](blocks/newsletter) · [`footer`](blocks/footer) · [`contact`](blocks/contact) · [`team`](blocks/team) · [`manifesto`](blocks/manifesto) · [`timeline`](blocks/timeline) · [`services`](blocks/services) · [`work-index`](blocks/work-index) · [`case-study`](blocks/case-study) · [`journal`](blocks/journal) · [`shop-grid`](blocks/shop-grid) · [`product-detail`](blocks/product-detail) · [`gallery`](blocks/gallery) · [`video`](blocks/video) · [`integrations`](blocks/integrations) · [`before-after`](blocks/before-after) · [`location`](blocks/location) · [`schedule`](blocks/schedule) · [`menu`](blocks/menu) · [`booking`](blocks/booking) · [`app-download`](blocks/app-download) · [`careers`](blocks/careers) · [`awards`](blocks/awards) · [`security`](blocks/security) · [`changelog`](blocks/changelog) · [`developer`](blocks/developer) · [`globe`](blocks/globe) · [`ai-prompt`](blocks/ai-prompt) · [`full-menu`](blocks/full-menu) · [`big-footer`](blocks/big-footer) · [`search-overlay`](blocks/search-overlay) · [`not-found`](blocks/not-found) · [`dock-nav`](blocks/dock-nav) · [`sticky-story`](blocks/sticky-story) · [`exploded`](blocks/exploded) · [`dashboard-peek`](blocks/dashboard-peek) · [`workflow`](blocks/workflow) · [`card-stack`](blocks/card-stack) · [`speed-chart`](blocks/speed-chart) · [`chat-reviews`](blocks/chat-reviews) · [`press`](blocks/press) · [`community`](blocks/community) · [`results`](blocks/results) · [`impact`](blocks/impact) · [`price-slider`](blocks/price-slider) · [`single-plan`](blocks/single-plan) · [`loan-calculator`](blocks/loan-calculator) · [`membership-card`](blocks/membership-card) · [`about-split`](blocks/about-split) · [`values`](blocks/values) · [`founder-letter`](blocks/founder-letter) · [`culture`](blocks/culture) · [`horizontal-gallery`](blocks/horizontal-gallery) · [`project-stack`](blocks/project-stack) · [`image-trail`](blocks/image-trail) · [`lookbook`](blocks/lookbook) · [`podcast`](blocks/podcast) · [`magazine`](blocks/magazine) · [`product-carousel`](blocks/product-carousel) · [`hotspots`](blocks/hotspots) · [`configurator`](blocks/configurator) · [`ingredients`](blocks/ingredients) · [`gift-card`](blocks/gift-card) · [`quote-form`](blocks/quote-form) · [`sign-in`](blocks/sign-in) · [`waitlist`](blocks/waitlist) · [`countdown`](blocks/countdown) · [`donate`](blocks/donate)
+[`mega-menu`](blocks/mega-menu) · [`logo-wall`](blocks/logo-wall) · [`bento`](blocks/bento) · [`feature-tabs`](blocks/feature-tabs) · [`steps`](blocks/steps) · [`stats`](blocks/stats) · [`pricing`](blocks/pricing) · [`compare-table`](blocks/compare-table) · [`reviews-wall`](blocks/reviews-wall) · [`big-quote`](blocks/big-quote) · [`faq`](blocks/faq) · [`cta`](blocks/cta) · [`newsletter`](blocks/newsletter) · [`footer`](blocks/footer) · [`contact`](blocks/contact) · [`team`](blocks/team) · [`manifesto`](blocks/manifesto) · [`timeline`](blocks/timeline) · [`services`](blocks/services) · [`work-index`](blocks/work-index) · [`case-study`](blocks/case-study) · [`journal`](blocks/journal) · [`shop-grid`](blocks/shop-grid) · [`product-detail`](blocks/product-detail) · [`gallery`](blocks/gallery) · [`video`](blocks/video) · [`integrations`](blocks/integrations) · [`before-after`](blocks/before-after) · [`location`](blocks/location) · [`schedule`](blocks/schedule) · [`menu`](blocks/menu) · [`booking`](blocks/booking) · [`app-download`](blocks/app-download) · [`careers`](blocks/careers) · [`awards`](blocks/awards) · [`security`](blocks/security) · [`changelog`](blocks/changelog) · [`developer`](blocks/developer) · [`globe`](blocks/globe) · [`ai-prompt`](blocks/ai-prompt) · [`full-menu`](blocks/full-menu) · [`big-footer`](blocks/big-footer) · [`search-overlay`](blocks/search-overlay) · [`not-found`](blocks/not-found) · [`dock-nav`](blocks/dock-nav) · [`sticky-story`](blocks/sticky-story) · [`exploded`](blocks/exploded) · [`dashboard-peek`](blocks/dashboard-peek) · [`workflow`](blocks/workflow) · [`card-stack`](blocks/card-stack) · [`speed-chart`](blocks/speed-chart) · [`chat-reviews`](blocks/chat-reviews) · [`press`](blocks/press) · [`community`](blocks/community) · [`results`](blocks/results) · [`impact`](blocks/impact) · [`price-slider`](blocks/price-slider) · [`single-plan`](blocks/single-plan) · [`loan-calculator`](blocks/loan-calculator) · [`membership-card`](blocks/membership-card) · [`about-split`](blocks/about-split) · [`values`](blocks/values) · [`founder-letter`](blocks/founder-letter) · [`culture`](blocks/culture) · [`horizontal-gallery`](blocks/horizontal-gallery) · [`project-stack`](blocks/project-stack) · [`image-trail`](blocks/image-trail) · [`lookbook`](blocks/lookbook) · [`podcast`](blocks/podcast) · [`magazine`](blocks/magazine) · [`product-carousel`](blocks/product-carousel) · [`hotspots`](blocks/hotspots) · [`configurator`](blocks/configurator) · [`ingredients`](blocks/ingredients) · [`gift-card`](blocks/gift-card) · [`quote-form`](blocks/quote-form) · [`sign-in`](blocks/sign-in) · [`waitlist`](blocks/waitlist) · [`countdown`](blocks/countdown) · [`donate`](blocks/donate) · [`about-giant`](blocks/about-giant) · [`about-serif`](blocks/about-serif) · [`about-studio`](blocks/about-studio) · [`about-lens`](blocks/about-lens) · [`seat-picker`](blocks/seat-picker)
 
 </details>
 

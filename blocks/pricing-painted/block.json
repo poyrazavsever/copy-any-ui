@@ -1,0 +1,21 @@
+{
+  "name": "pricing-painted",
+  "title": "Painted plan: Pricing page",
+  "about": "A quiet cream pricing page where watercolour blooms across whichever plan you look at.",
+  "kind": "pricing",
+  "component": "PricingPaintedPage",
+  "reference": "https://www.pinterest.com/pin/449445237837594142/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "meadow.tsx",
+    "index.tsx",
+    "paintings.ts",
+    "plans.tsx",
+    "pricing-painted.module.css",
+    "watercolour.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

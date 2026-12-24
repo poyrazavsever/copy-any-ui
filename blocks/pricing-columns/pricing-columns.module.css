@@ -1,0 +1,1009 @@
+/*
+ * Pricing page in four ruled columns. The coloured lines on top are also the slider: its marker
+ * stands on the plan that fits. While you scroll, the heads fold (--p) and then slide over the
+ * columns of the table (--q), so price and button stay above every row.
+ */
+
+.root {
+  --sec-bg: #fdfdfc;
+  --sec-fg: #17181a;
+  --sec-muted: #696b70;
+  --sec-accent: #17181a;
+  --sec-accent-fg: #fdfdfc;
+  --sec-line: #e6e6e3;
+  --sec-dark: #131416;
+  --sec-dark-fg: #f7f7f5;
+  --sec-dark-muted: #a3a5aa;
+  --sec-dark-line: #3a3c40;
+  --sec-plan-1: #a9adb0;
+  --sec-plan-2: #f7b52c;
+  --sec-plan-3: #ee4f2b;
+  --sec-plan-4: #7f8cff;
+  --font-display: var(--font-columns), system-ui, sans-serif;
+  --font-body: var(--font-columns), system-ui, sans-serif;
+
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :is(h1, h2, p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+.root :is(a, button):focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.nav,
+.root main,
+.foot {
+  max-width: 1376px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- top ---------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand svg {
+  width: 17px;
+  height: 17px;
+}
+
+.nav nav {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+}
+
+.nav nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--sec-muted);
+  transition: color 160ms;
+}
+
+.nav nav a:is(:hover, [aria-current]) {
+  color: var(--sec-fg);
+}
+
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: clamp(20px, 3.4vh, 40px);
+}
+
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 3.75vw, 54px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.root .jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  color: var(--sec-muted);
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 160ms;
+}
+
+.jump svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 260ms var(--ease);
+}
+
+.root .jump:hover {
+  color: var(--sec-fg);
+}
+
+.jump:hover svg {
+  transform: translateY(3px);
+}
+
+.ask {
+  display: block;
+  height: 24px;
+  margin: 8px 0 64px;
+  color: var(--sec-muted);
+}
+
+/* ---------- the rail: four heads and the slider ---------- */
+
+.sheet {
+  --tall: 312px;
+  --short: 104px;
+  --label: 25%;
+  --pad: 26px;
+  --y-price: 142px;
+
+  position: relative;
+}
+
+.rail {
+  --x: calc(var(--label) * var(--q));
+
+  position: sticky;
+  z-index: 3;
+  top: 14px;
+  height: 0;
+}
+
+/* Covers the rows that pass under the folded heads. */
+.rail::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  right: 0;
+  left: 0;
+  height: calc(var(--short) + 14px);
+  border-bottom: 1px solid var(--sec-line);
+  background: var(--sec-bg);
+  opacity: 0;
+}
+
+.rail[data-folded]::before {
+  opacity: 1;
+}
+
+.head {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) + (100% - var(--x)) * var(--i) / 4);
+  width: calc((100% - var(--x)) / 4);
+  height: calc(var(--tall) - (var(--tall) - var(--short)) * var(--p));
+  overflow: hidden;
+  border-left: 1px solid var(--sec-line);
+  background: var(--sec-bg);
+  container-type: inline-size;
+}
+
+.rail[data-folded] .head {
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.rail[data-folded] .head:nth-of-type(4) {
+  border-bottom-color: var(--sec-dark);
+}
+
+.head::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: -1px;
+  height: 6px;
+  background: var(--tone);
+  transform: scaleY(0.5);
+  transform-origin: 0 0;
+  transition: transform 320ms var(--ease);
+}
+
+.head[data-on]::before {
+  transform: none;
+}
+
+.name,
+.head .about,
+.head .price,
+.head .unit,
+.head .cta {
+  position: absolute;
+  left: var(--pad);
+}
+
+.name {
+  top: calc(26px - 7px * var(--p));
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+
+.about {
+  color: var(--sec-muted);
+  line-height: 1.45;
+}
+
+.head .about {
+  top: 58px;
+  right: calc(var(--pad) - 6px);
+  opacity: calc(1 - 6 * var(--p));
+  text-wrap: pretty;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 48px;
+  letter-spacing: -0.045em;
+}
+
+/* From under the description to the right end of the name's line. */
+.head .price {
+  --k: calc(1 - 0.565 * var(--p));
+
+  top: 0;
+  transform-origin: 0 0;
+  transform: translate(
+      calc((100cqi - 2 * var(--pad)) * var(--p) - 100% * var(--k) * var(--p)),
+      calc(var(--y-price) + (20px - var(--y-price)) * var(--p))
+    )
+    scale(var(--k));
+}
+
+.unit {
+  color: var(--sec-muted);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.head .unit {
+  top: calc(var(--y-price) + 50px);
+  opacity: calc(1 - 6 * var(--p));
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 9px;
+  background: var(--sec-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--sec-line),
+    0 1px 2px rgb(23 24 26 / 0.07);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition:
+    background 260ms,
+    color 260ms,
+    box-shadow 260ms;
+}
+
+.head .cta {
+  right: var(--pad);
+  bottom: calc(26px - 11px * var(--p));
+  height: calc(44px - 4px * var(--p));
+}
+
+.cta:hover {
+  box-shadow: inset 0 0 0 1px var(--sec-fg);
+}
+
+.root .head[data-on] .cta,
+.root .single .cta,
+.root .closeCta {
+  background: var(--sec-accent);
+  box-shadow: none;
+  color: var(--sec-accent-fg);
+}
+
+.cta:active {
+  scale: 0.985;
+}
+
+/* The last column is black. */
+.head:nth-of-type(4),
+.body:last-child {
+  border-color: var(--sec-dark);
+  background: var(--sec-dark);
+  color: var(--sec-dark-fg);
+}
+
+.head:nth-of-type(4) :is(.about, .unit),
+.root .body:last-child .before {
+  color: var(--sec-dark-muted);
+}
+
+.head:nth-of-type(4) .cta {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--sec-dark-line);
+}
+
+.head:nth-of-type(4) .cta:hover {
+  box-shadow: inset 0 0 0 1px var(--sec-dark-fg);
+}
+
+.root .head[data-on]:nth-of-type(4) .cta {
+  background: var(--sec-dark-fg);
+  color: var(--sec-dark);
+}
+
+.root .head:nth-of-type(4) .cta:focus-visible {
+  outline-color: var(--sec-dark-fg);
+}
+
+.pick {
+  display: none;
+}
+
+/* What the marker says, once the heads have made room for it. */
+.corner {
+  position: absolute;
+  top: 19px;
+  left: 0;
+  display: grid;
+  gap: 4px;
+  width: calc(var(--label) - 16px);
+  color: var(--sec-muted);
+  font-size: 15px;
+  line-height: 24px;
+  opacity: calc(3 * var(--q) - 2);
+}
+
+.corner b,
+.flag b {
+  color: var(--sec-fg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--x);
+  height: 0;
+}
+
+.slider input {
+  position: absolute;
+  z-index: 2;
+  top: -22px;
+  left: -22px;
+  width: calc(100% + 44px);
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.slider input::-webkit-slider-thumb {
+  width: 44px;
+  height: 44px;
+  appearance: none;
+  cursor: grab;
+}
+
+.slider input::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  cursor: grab;
+}
+
+.slider input:active,
+.slider input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.marker {
+  position: absolute;
+  top: 2px;
+  left: calc(100% * var(--m));
+}
+
+.knob {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 24px;
+  height: 24px;
+  border: 6px solid var(--tone);
+  border-radius: 50%;
+  background: var(--sec-bg);
+  box-shadow:
+    0 0 0 3px var(--sec-bg),
+    0 3px 10px 2px rgb(23 24 26 / 0.2);
+  transition:
+    border-color 260ms,
+    border-width 260ms var(--ease),
+    scale 260ms var(--ease);
+}
+
+.slider input:hover ~ .marker .knob {
+  scale: 1.1;
+}
+
+.slider input:active ~ .marker .knob {
+  border-width: 8px;
+  scale: 1.18;
+}
+
+.slider input:focus-visible ~ .marker .knob {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 5px;
+}
+
+/* Rides above the marker and keeps inside both ends of the line. */
+.flag {
+  position: absolute;
+  bottom: 18px;
+  left: clamp(62px, 100% * var(--m), 100% - 62px);
+  color: var(--sec-muted);
+  font-size: 15px;
+  line-height: 20px;
+  opacity: calc(1 - 4 * var(--p));
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* ---------- features ---------- */
+
+.bodies {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.body {
+  padding: calc(var(--tall) + 2px) calc(var(--pad) - 8px) 34px var(--pad);
+  border-left: 1px solid var(--sec-line);
+}
+
+.root .before {
+  margin-bottom: 12px;
+  color: var(--sec-muted);
+  font-weight: 500;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  gap: 11px;
+}
+
+.tick {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.tick svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3.2;
+}
+
+.body:last-child .tick {
+  background: var(--sec-dark-fg);
+  color: var(--sec-dark);
+}
+
+.single {
+  display: none;
+}
+
+/* ---------- table ---------- */
+
+.root .compare {
+  margin-top: 136px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  scroll-margin-top: 150px;
+}
+
+.table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.labelCol {
+  width: 25%;
+}
+
+.table :is(th, td) {
+  height: 49px;
+  padding: 0 0 0 calc(var(--pad) + 1px);
+  border-bottom: 1px solid var(--sec-line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table tbody th {
+  padding: 8px 12px 8px 0;
+}
+
+.table .group th {
+  height: 96px;
+  padding: 0 0 12px;
+  border-bottom-color: var(--sec-line);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  vertical-align: bottom;
+}
+
+.table td {
+  color: var(--sec-muted);
+  font-variant-numeric: tabular-nums;
+  transition: color 260ms;
+}
+
+.table .tick {
+  margin: 0;
+  background: var(--sec-tick, #b4b6b8);
+  vertical-align: middle;
+  transition: background 260ms;
+}
+
+/* The column under the marker reads in full ink. */
+.sheet[data-plan="0"] td[data-col="0"],
+.sheet[data-plan="1"] td[data-col="1"],
+.sheet[data-plan="2"] td[data-col="2"],
+.sheet[data-plan="3"] td[data-col="3"] {
+  --sec-tick: var(--sec-fg);
+
+  color: var(--sec-fg);
+  font-weight: 500;
+}
+
+/* ---------- questions, close, foot ---------- */
+
+.questions {
+  margin-top: clamp(96px, 11vw, 160px);
+}
+
+.questions h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.root .questions dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 36px;
+  border-top: 1px solid var(--sec-fg);
+}
+
+.questions dl > div {
+  padding: 24px 24px 12px 26px;
+  border-left: 1px solid var(--sec-line);
+}
+
+.questions dt {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.questions dd {
+  color: var(--sec-muted);
+  text-wrap: pretty;
+}
+
+.root .questions dd {
+  margin-top: 8px;
+}
+
+.close {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: clamp(110px, 13vw, 190px);
+}
+
+.close h2 {
+  max-width: 13em;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.6vw, 66px);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.closeCta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 52px;
+  margin-bottom: 6px;
+  padding: 0 26px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: background 200ms;
+}
+
+.root .closeCta:hover {
+  background: var(--sec-plan-3);
+  color: var(--sec-fg);
+}
+
+.foot {
+  display: flex;
+  gap: 24px;
+  margin-top: 72px;
+  padding-bottom: 72px;
+  color: var(--sec-muted);
+  font-size: 15px;
+}
+
+.foot span {
+  margin-right: auto;
+}
+
+.foot > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.foot a:hover {
+  color: var(--sec-fg);
+}
+
+/* ---------- narrower ---------- */
+
+@media (max-width: 1180px) {
+  .sheet {
+    --tall: 336px;
+    --pad: 18px;
+    --y-price: 166px;
+    --label: 26%;
+  }
+
+  .labelCol {
+    width: 26%;
+  }
+
+  .head .about {
+    font-size: 15px;
+  }
+
+  .corner span:first-child {
+    white-space: nowrap;
+  }
+
+  .questions dl > div {
+    padding: 22px 28px 28px 18px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .sheet {
+    --pad: 14px;
+  }
+
+  .name {
+    font-size: 18px;
+  }
+
+  .head .price {
+    --k: calc(1 - 0.61 * var(--p));
+  }
+
+  .head .cta {
+    font-size: 14px;
+  }
+
+  .root .questions dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .questions dl > div:nth-child(n + 3) {
+    border-top: 1px solid var(--sec-line);
+  }
+
+  .list li {
+    gap: 9px;
+    font-size: 15px;
+  }
+
+  .tick {
+    margin-top: 2px;
+  }
+
+  .corner {
+    font-size: 14px;
+  }
+}
+
+/* Phones: the folded heads are there from the start and pick the one plan that is shown. */
+@media (max-width: 759px) {
+  .nav {
+    height: 64px;
+  }
+
+  .nav nav {
+    gap: 20px;
+  }
+
+  .nav nav a[aria-current],
+  .root .jump {
+    display: none;
+  }
+
+  .root .ask {
+    height: auto;
+    margin: 12px 0 62px;
+  }
+
+  .rail {
+    height: 68px;
+    background: var(--sec-bg);
+    box-shadow: 0 -14px 0 var(--sec-bg);
+  }
+
+  .rail::before,
+  .corner,
+  .bodies,
+  .head > :not(.pick) {
+    display: none;
+  }
+
+  .rail .head,
+  .rail[data-folded] .head {
+    left: calc(100% * var(--i) / 4);
+    width: 25%;
+    height: 68px;
+    border-bottom: 1px solid var(--sec-line);
+  }
+
+  .rail .head:nth-of-type(1) {
+    border-left-color: transparent;
+  }
+
+  .slider {
+    left: 0;
+  }
+
+  .flag {
+    opacity: 1;
+  }
+
+  .pick {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 8px 0 0 12px;
+    border: 0;
+    background: none;
+    color: var(--sec-muted);
+    cursor: pointer;
+    font: inherit;
+    font-size: 15px;
+    line-height: 21px;
+    text-align: left;
+    transition: color 200ms;
+  }
+
+  .root .pick:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .pick span:first-child {
+    font-weight: 500;
+  }
+
+  .pick span:last-child {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .head[data-on] .pick {
+    color: var(--sec-fg);
+  }
+
+  .head:nth-of-type(4) .pick {
+    color: var(--sec-dark-muted);
+  }
+
+  .head[data-on]:nth-of-type(4) .pick {
+    color: var(--sec-dark-fg);
+  }
+
+  .single {
+    display: block;
+    padding-top: 26px;
+    animation: swap 360ms var(--ease);
+  }
+
+  .single .price {
+    font-size: 60px;
+    line-height: 60px;
+  }
+
+  .root .single .price {
+    margin-top: 22px;
+  }
+
+  .root .single .unit {
+    margin-top: 6px;
+  }
+
+  .single .cta {
+    height: 52px;
+    margin: 24px 0 28px;
+    font-size: 16px;
+  }
+
+  .list {
+    gap: 12px;
+  }
+
+  .list li {
+    font-size: 16px;
+  }
+
+  .tick {
+    margin-top: 3px;
+  }
+
+  .root .compare {
+    margin-top: 88px;
+    scroll-margin-top: 96px;
+  }
+
+  .labelCol {
+    width: auto;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table colgroup {
+    display: none;
+  }
+
+  .table tr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    border-bottom: 1px solid var(--sec-line);
+  }
+
+  .table :is(tbody th, td) {
+    height: auto;
+    border: 0;
+  }
+
+  .table .group {
+    align-items: flex-end;
+    min-height: 92px;
+  }
+
+  .table .group th {
+    height: auto;
+  }
+
+  .table td {
+    display: none;
+    flex: none;
+    padding: 0;
+  }
+
+  .sheet[data-plan="0"] td[data-col="0"],
+  .sheet[data-plan="1"] td[data-col="1"],
+  .sheet[data-plan="2"] td[data-col="2"],
+  .sheet[data-plan="3"] td[data-col="3"] {
+    display: block;
+  }
+
+  .table td[data-no]::after {
+    content: "";
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background: var(--sec-tick);
+    opacity: 0.35;
+  }
+
+  .root .questions dl {
+    grid-template-columns: 1fr;
+  }
+
+  .questions dl > div {
+    padding: 22px 0 24px;
+    border-left: 0;
+  }
+
+  .questions dl > div + div {
+    border-top: 1px solid var(--sec-line);
+  }
+
+  .close {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .foot {
+    margin-top: 56px;
+    padding-bottom: 80px;
+  }
+}
+
+@keyframes swap {
+  from {
+    opacity: 0.2;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

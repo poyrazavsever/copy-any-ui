@@ -1,0 +1,22 @@
+{
+  "name": "seat-picker",
+  "title": "Shady seat: Booking section",
+  "about": "A train seat picker that knows where the sun is. Drag through the journey and see which seats stay in the shade.",
+  "kind": "sections",
+  "component": "SeatPickerPage",
+  "reference": "https://recent.design/i/o0itf4o-train-sun-seat-picker",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "coach.tsx",
+    "journey.ts",
+    "index.tsx",
+    "picker.tsx",
+    "route-map.tsx",
+    "scene.ts",
+    "seat-picker.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

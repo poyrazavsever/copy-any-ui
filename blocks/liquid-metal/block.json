@@ -1,0 +1,35 @@
+{
+  "name": "liquid-metal",
+  "title": "Liquid metal: Hero section",
+  "about": "A product hero with a piece of liquid metal in front of a huge black word. It bends towards the pointer and reflects the room.",
+  "kind": "heroes",
+  "component": "LiquidMetalHero",
+  "reference": "https://www.pinterest.com/pin/1020628334311302990/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "liquid-metal.module.css",
+    "metal.tsx",
+    "index.tsx",
+    "shaders.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "liquid-metal",
+      "files": [
+        "knobs.webp",
+        "levers.webp",
+        "metal.webp",
+        "taps.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "metal, taps, levers, knobs",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "pricing-oxblood",
+  "title": "Oxblood serif: Pricing page",
+  "about": "A tall serif pricing page on oxblood, with a ribbon that unfurls over the yearly price and questions that open like a letter.",
+  "kind": "pricing",
+  "component": "PricingOxbloodPage",
+  "reference": "https://www.pinterest.com/pin/880453795927643060/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "letters.tsx",
+    "index.tsx",
+    "plans.tsx",
+    "pricing-oxblood.module.css",
+    "ribbon.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

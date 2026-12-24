@@ -219,7 +219,14 @@ fn run_apply(args: &Args, cwd: &Path) -> Result<bool> {
 fn run_list() -> Result<bool> {
     let blocks = list_blocks()?;
     let width = blocks.iter().map(|b| b.name.len()).max().unwrap_or(0);
-    for (kind, title) in [("pages", "Landing pages"), ("heroes", "Hero sections"), ("sections", "Sections")] {
+    for (kind, title) in [
+        ("pages", "Landing pages"),
+        ("pricing", "Pricing pages"),
+        ("dashboards", "Dashboards and app screens"),
+        ("games", "Games"),
+        ("heroes", "Hero sections"),
+        ("sections", "Sections"),
+    ] {
         say!("{title}\n");
         for Summary { name, title, .. } in blocks.iter().filter(|b| b.kind == kind) {
             say!("  {}  {}", bold(format!("{name:width$}")), dim(title));

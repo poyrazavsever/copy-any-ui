@@ -1,0 +1,22 @@
+{
+  "name": "pricing-flight",
+  "title": "Paper plane to rocket: Pricing page",
+  "about": "A usage slider that turns a paper plane into a balloon, an airship, a jet and a rocket, each with its own plan and row of the table.",
+  "kind": "pricing",
+  "component": "PricingFlightPage",
+  "reference": "https://www.pinterest.com/pin/67624431880751581/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "craft.tsx",
+    "flight.tsx",
+    "machines.ts",
+    "index.tsx",
+    "plans.ts",
+    "pricing-flight.module.css",
+    "sky.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
