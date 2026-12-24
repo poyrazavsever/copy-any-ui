@@ -1,0 +1,25 @@
+{
+  "name": "game-avatar",
+  "title": "Dress the hero: Game",
+  "about": "A character screen in a night forest: change hat, coat, boots and companion, and the hero tries each one on.",
+  "kind": "games",
+  "component": "GameAvatarPage",
+  "reference": "https://dribbble.com/shots/27216880-Gamified-Dashboard-UI-Avatar-System-Leaderboard",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "critters.tsx",
+    "forest.tsx",
+    "game-avatar.module.css",
+    "gear.tsx",
+    "hero.tsx",
+    "league.tsx",
+    "index.tsx",
+    "rig.ts",
+    "shapes.tsx",
+    "wardrobe.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,38 @@
+{
+  "name": "about-lens",
+  "title": "Into focus: About us section",
+  "about": "An about page for an eye clinic that starts out of focus. Turn the lens and the words and pictures become sharp.",
+  "kind": "sections",
+  "component": "AboutLensPage",
+  "reference": "https://www.pinterest.com/pin/906701337498465687/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "about-lens.module.css",
+    "barrel.ts",
+    "focus.tsx",
+    "optics.ts",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "about-lens",
+      "files": [
+        "barrel.webp",
+        "lens.webp",
+        "objective.webp",
+        "prism.webp",
+        "sphere.webp",
+        "stack.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "lens, prism, stack, sphere, barrel, objective",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

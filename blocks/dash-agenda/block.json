@@ -1,0 +1,22 @@
+{
+  "name": "dash-agenda",
+  "title": "Big number agenda: Dashboard",
+  "about": "An agenda led by enormous day numbers. Drag to plan, and free time shows itself as a shape between the meetings.",
+  "kind": "dashboards",
+  "component": "DashAgendaPage",
+  "reference": "https://www.pinterest.com/pin/265360603041805684/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "agenda.tsx",
+    "dash-agenda.module.css",
+    "day.tsx",
+    "helper.tsx",
+    "liquid.tsx",
+    "month.ts",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

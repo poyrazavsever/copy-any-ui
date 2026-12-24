@@ -1,0 +1,298 @@
+/*
+ * A page you can pull off. The words are HTML, cut along the fold; the lifted corner with its curl,
+ * shade and print is painted on a canvas above them; the form lies on the sheet below.
+ */
+
+.root {
+  --sec-bg: #90caec;
+  --sec-fg: #1b3150;
+  --sec-muted: #2a4468;
+  --sec-accent: #cf352c;
+  --sec-accent-fg: #ffffff;
+  --sec-back: #1c2a4a;
+  --sec-sheet: #fbfaf7;
+  --sec-line: #7e8798;
+  --sec-hint: #626b7c;
+  --sec-leaf: #2c8a72;
+  --sec-ink-1: #8d3a86;
+  --sec-ink-2: #e8527c;
+  --sec-ink-3: #f05a33;
+  --sec-ink-4: #f8a22d;
+  --sec-ink-5: #ffe6a3;
+  --font-display: var(--font-peel-display), serif;
+  --font-body: var(--font-peel-body), sans-serif;
+
+  background: var(--sec-sheet);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.stage {
+  --edge: clamp(24px, 4.6vw, 104px);
+
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+.stage[data-near="yes"] {
+  cursor: grab;
+}
+
+.stage[data-near="yes"]:active {
+  cursor: grabbing;
+}
+
+.stage h1,
+.stage h2,
+.stage p {
+  margin: 0;
+}
+
+.stage :focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+/* ---------- the page ---------- */
+
+.front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(40px, 7vh, 96px) var(--edge) clamp(24px, 4.4vh, 56px);
+  background: var(--sec-bg);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(56px, min(8.1vw, 13.6vh), 190px);
+  font-weight: 350;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.lead {
+  margin-top: clamp(20px, 3.4vh, 40px) !important;
+  color: var(--sec-muted);
+  font-size: clamp(17px, 1.32vw, 26px);
+  text-wrap: balance;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: auto;
+}
+
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: inherit;
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
+
+.foot .brand {
+  gap: 8px;
+  margin-right: 8px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- the tab and the turned corner ---------- */
+
+.tab {
+  position: absolute;
+  right: var(--edge);
+  bottom: var(--edge);
+  width: clamp(176px, 21vw, 420px);
+  height: clamp(52px, 4.3vw, 84px);
+  padding: 0 40px 0 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font: 600 clamp(17px, 1.4vw, 27px) / 1 var(--font-body);
+  cursor: inherit;
+  touch-action: none;
+}
+
+@media (scripting: enabled) {
+  .stage:not([data-ready]) .tab {
+    animation: wait 0.3s 2.5s backwards;
+  }
+}
+
+@keyframes wait {
+  from {
+    opacity: 0;
+  }
+}
+
+.stage[data-ready] .tab {
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.curl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- the sheet below ---------- */
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  background: var(--sec-sheet);
+}
+
+.form {
+  position: absolute;
+  right: var(--edge);
+  bottom: clamp(72px, 9vh, 120px);
+  width: 340px;
+}
+
+.form h2 {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.form p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.form form {
+  display: grid;
+  margin-top: 24px;
+}
+
+.form label {
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.form input {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  border: 1px solid var(--sec-line);
+  border-radius: 12px;
+  background: var(--sec-sheet);
+  color: inherit;
+  font: inherit;
+}
+
+.form input::placeholder {
+  color: var(--sec-hint);
+}
+
+.form button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.form form button {
+  height: 54px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 600;
+}
+
+.form .back {
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-height: 820px) {
+  .form {
+    bottom: 60px;
+  }
+
+  .form h2 {
+    font-size: 36px;
+  }
+
+  .form form {
+    margin-top: 16px;
+  }
+}
+
+/* Upright screens lift the whole lower edge, so the name moves to the top. */
+@media (max-aspect-ratio: 1 / 1) {
+  .foot {
+    order: -1;
+    margin: -12px 0 clamp(36px, 6vh, 72px);
+  }
+
+  .foot .brand {
+    margin-right: auto;
+  }
+
+  .title {
+    font-size: clamp(44px, 12.5vw, 150px);
+  }
+}
+
+@media (max-width: 700px) {
+  .stage {
+    min-height: 600px;
+  }
+
+  .front {
+    padding-top: 32px;
+  }
+
+  .tab {
+    width: clamp(132px, 40vw, 220px);
+  }
+
+  .title {
+    font-size: clamp(44px, 16vw, 104px);
+  }
+
+  .form {
+    left: var(--edge);
+    width: auto;
+    max-width: 400px;
+    margin-left: auto;
+  }
+}

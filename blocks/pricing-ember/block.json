@@ -1,0 +1,21 @@
+{
+  "name": "pricing-ember",
+  "title": "Ember cards: Pricing page",
+  "about": "Two wide project packages, one glowing like a coal, with switches that add work, time and price as you flip them.",
+  "kind": "pricing",
+  "component": "PricingEmberPage",
+  "reference": "https://www.pinterest.com/pin/328199891621586643/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "heat.tsx",
+    "packages.tsx",
+    "packs.ts",
+    "index.tsx",
+    "pricing-ember.module.css",
+    "roll.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

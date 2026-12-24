@@ -17,7 +17,7 @@ pub struct Block {
     /// What it looks like, in a sentence or two.
     #[serde(default)]
     pub about: String,
-    /// `pages`, `heroes` or `sections`.
+    /// `pages`, `pricing`, `dashboards`, `games`, `heroes` or `sections`.
     pub kind: String,
     /// The component `index.tsx` exports.
     pub component: String,

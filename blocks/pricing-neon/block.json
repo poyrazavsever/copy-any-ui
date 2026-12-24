@@ -1,0 +1,21 @@
+{
+  "name": "pricing-neon",
+  "title": "Neon outline: Pricing page",
+  "about": "Four plans drawn as neon outlines on black. Move your team size and the light runs to the plan that fits.",
+  "kind": "pricing",
+  "component": "PricingNeonPage",
+  "reference": "https://www.pinterest.com/pin/1009721178978028631/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dial.tsx",
+    "light.ts",
+    "neon.tsx",
+    "index.tsx",
+    "plans.ts",
+    "pricing-neon.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "dash-house",
+  "title": "Open house: Dashboard",
+  "about": "A small house with its roof off. Switch a lamp or warm a room and you see it happen inside the model.",
+  "kind": "dashboards",
+  "component": "DashHousePage",
+  "reference": "https://www.pinterest.com/pin/549791067031794124/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-house.module.css",
+    "house-app.tsx",
+    "house.ts",
+    "model.ts",
+    "index.tsx",
+    "rooms.ts",
+    "stage.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

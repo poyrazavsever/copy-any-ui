@@ -1,0 +1,22 @@
+{
+  "name": "game-streak",
+  "title": "Streak flame: Game",
+  "about": "A streak screen with a living flame that grows by the day, a week to tick off and a freeze that turns it blue.",
+  "kind": "games",
+  "component": "GameStreakPage",
+  "reference": "https://www.pinterest.com/pin/527061962647527808/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "days.ts",
+    "flame-shape.ts",
+    "flame.tsx",
+    "game-streak.module.css",
+    "index.tsx",
+    "sparks.ts",
+    "streak.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

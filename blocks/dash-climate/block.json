@@ -1,0 +1,21 @@
+{
+  "name": "dash-climate",
+  "title": "Climate wall: Dashboard",
+  "about": "A black wall panel for heat, power and water, with a thermostat made of a hundred fine lines you can comb with your finger.",
+  "kind": "dashboards",
+  "component": "DashClimatePage",
+  "reference": "https://www.pinterest.com/pin/389420699053120159/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "comb.tsx",
+    "dash-climate.module.css",
+    "data.ts",
+    "horizon.tsx",
+    "index.tsx",
+    "wall.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -300,6 +300,24 @@
     "kind": "heroes"
   },
   {
+    "name": "liquid-metal",
+    "title": "Liquid metal: Hero section",
+    "about": "A product hero with a piece of liquid metal in front of a huge black word. It bends towards the pointer and reflects the room.",
+    "kind": "heroes"
+  },
+  {
+    "name": "little-crew",
+    "title": "Little crew: Hero section",
+    "about": "Five soft little characters standing in a row under the headline. They watch your pointer, blink, and hop when you press them.",
+    "kind": "heroes"
+  },
+  {
+    "name": "page-peel",
+    "title": "Peel the page: Hero section",
+    "about": "A calm sky blue hero whose corner peels up like paper. Pull it to find what is printed underneath.",
+    "kind": "heroes"
+  },
+  {
     "name": "mega-menu",
     "title": "Mega menu: Navigation section",
     "about": "A furniture shop mega menu with photo tiles and short lists. The panel slides between topics, and goes three levels deep on a phone.",
@@ -777,6 +795,168 @@
     "name": "donate",
     "title": "Donate panel: Donation section",
     "about": "A donation panel over a two-tone forest photo. The more you give, the more line-drawn trees grow on the hill.",
+    "kind": "sections"
+  },
+  {
+    "name": "pricing-folders",
+    "title": "Folder tabs: Pricing page",
+    "about": "A pricing page made of three coloured folders standing at different heights in a drawer. Pull one up to read it, then compare everything in the table below.",
+    "kind": "pricing"
+  },
+  {
+    "name": "pricing-violet",
+    "title": "Ultraviolet plans: Pricing page",
+    "about": "A bold violet pricing page where a longer commitment slides the price down, with add-ons that go straight onto the total.",
+    "kind": "pricing"
+  },
+  {
+    "name": "pricing-tickets",
+    "title": "Ticket counter: Pricing page",
+    "about": "Conference passes as real tickets. Switch the pass, choose how many, and tear the stub to check out.",
+    "kind": "pricing"
+  },
+  {
+    "name": "pricing-painted",
+    "title": "Painted plan: Pricing page",
+    "about": "A quiet cream pricing page where watercolour blooms across whichever plan you look at.",
+    "kind": "pricing"
+  },
+  {
+    "name": "pricing-columns",
+    "title": "Ruled columns: Pricing page",
+    "about": "Four ruled columns that stay on top while you scroll the comparison, with a usage slider that points to the right plan.",
+    "kind": "pricing"
+  },
+  {
+    "name": "pricing-ember",
+    "title": "Ember cards: Pricing page",
+    "about": "Two wide project packages, one glowing like a coal, with switches that add work, time and price as you flip them.",
+    "kind": "pricing"
+  },
+  {
+    "name": "pricing-neon",
+    "title": "Neon outline: Pricing page",
+    "about": "Four plans drawn as neon outlines on black. Move your team size and the light runs to the plan that fits.",
+    "kind": "pricing"
+  },
+  {
+    "name": "pricing-flight",
+    "title": "Paper plane to rocket: Pricing page",
+    "about": "A usage slider that turns a paper plane into a balloon, an airship, a jet and a rocket, each with its own plan and row of the table.",
+    "kind": "pricing"
+  },
+  {
+    "name": "pricing-forest",
+    "title": "Forest ledger: Pricing page",
+    "about": "A deep green pricing page with a lime middle plan and a calculator that shows what you keep of each payment.",
+    "kind": "pricing"
+  },
+  {
+    "name": "pricing-oxblood",
+    "title": "Oxblood serif: Pricing page",
+    "about": "A tall serif pricing page on oxblood, with a ribbon that unfurls over the yearly price and questions that open like a letter.",
+    "kind": "pricing"
+  },
+  {
+    "name": "about-giant",
+    "title": "Giant about: About us section",
+    "about": "Giant lowercase letters on black with pictures passing behind and in front of them, and one line that draws the way you work.",
+    "kind": "sections"
+  },
+  {
+    "name": "about-serif",
+    "title": "Collected papers: About us section",
+    "about": "A cream and red about page set like a magazine, with a printed ribbon of the studio name that runs as you scroll.",
+    "kind": "sections"
+  },
+  {
+    "name": "about-studio",
+    "title": "Studio skyline: About us section",
+    "about": "The words The Studio standing on a skyline of project photos that rise and fall under the pointer.",
+    "kind": "sections"
+  },
+  {
+    "name": "about-lens",
+    "title": "Into focus: About us section",
+    "about": "An about page for an eye clinic that starts out of focus. Turn the lens and the words and pictures become sharp.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-clinic",
+    "title": "Clinic day: Dashboard",
+    "about": "A doctor's day in butter yellow, pink and lime: patients, visits and notes, all changing with the patient you pick.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-house",
+    "title": "Open house: Dashboard",
+    "about": "A small house with its roof off. Switch a lamp or warm a room and you see it happen inside the model.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-invoices",
+    "title": "Invoice desk: Dashboard",
+    "about": "A dark invoice desk with a notched panel. Pick an invoice, send a reminder or mark it paid, and every total follows.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-training",
+    "title": "Training log: Dashboard",
+    "about": "A training dashboard in white, black and warm yellow, where honeycomb cells fill as you tick off the day's workout.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-agenda",
+    "title": "Big number agenda: Dashboard",
+    "about": "An agenda led by enormous day numbers. Drag to plan, and free time shows itself as a shape between the meetings.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-board",
+    "title": "Pastel board: Dashboard",
+    "about": "A pastel project board where cards tilt as you carry them, columns make room, and it all works from the keyboard too.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-climate",
+    "title": "Climate wall: Dashboard",
+    "about": "A black wall panel for heat, power and water, with a thermostat made of a hundred fine lines you can comb with your finger.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "game-path",
+    "title": "Lesson path: Game",
+    "about": "A learning game home with a winding path of lessons, a mascot that cheers, and a short lesson you can really play.",
+    "kind": "games"
+  },
+  {
+    "name": "game-league",
+    "title": "League podium: Game",
+    "about": "A weekly league where three podium blocks rise and players overtake each other when you earn points.",
+    "kind": "games"
+  },
+  {
+    "name": "game-streak",
+    "title": "Streak flame: Game",
+    "about": "A streak screen with a living flame that grows by the day, a week to tick off and a freeze that turns it blue.",
+    "kind": "games"
+  },
+  {
+    "name": "game-backpack",
+    "title": "Field notebook: Game",
+    "about": "A game inventory drawn in a ring-bound notebook. Drag things around the page, look at them closely and combine two into a third.",
+    "kind": "games"
+  },
+  {
+    "name": "game-avatar",
+    "title": "Dress the hero: Game",
+    "about": "A character screen in a night forest: change hat, coat, boots and companion, and the hero tries each one on.",
+    "kind": "games"
+  },
+  {
+    "name": "seat-picker",
+    "title": "Shady seat: Booking section",
+    "about": "A train seat picker that knows where the sun is. Drag through the journey and see which seats stay in the shade.",
     "kind": "sections"
   }
 ]

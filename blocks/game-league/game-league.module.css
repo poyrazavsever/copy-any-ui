@@ -1,0 +1,790 @@
+/*
+ * A weekly league. Points run up, rows push past each other, faces fly onto the podium and the
+ * crown drops on whoever leads.
+ */
+
+.root {
+  --sec-bg: #f9dd83;
+  --sec-bg-light: #fdf0c4;
+  --sec-fg: #2b2316;
+  --sec-muted: #6f6550;
+  --sec-accent: #2b2316;
+  --sec-accent-fg: #ffffff;
+  --sec-panel: #faf8f1;
+  --sec-card: #ffffff;
+  --sec-row: #f1eee3;
+  --sec-first: #ffb800;
+  --sec-second: #b3a5f8;
+  --sec-third: #ff9a78;
+  --sec-soft: #fff0bd;
+  --sec-done: #1f7a52;
+  --sec-on-dark: #d6cdb8;
+  --sec-key: rgb(150 105 0 / 0.2);
+  --sec-spent: rgb(255 255 255 / 0.5);
+  --font-display: var(--font-league), sans-serif;
+  --font-body: var(--font-league), sans-serif;
+  --font-numerals: var(--font-league-numerals), sans-serif;
+
+  display: grid;
+  min-height: 100svh;
+  padding: 24px;
+  overflow-x: clip;
+  background: linear-gradient(170deg, var(--sec-bg), var(--sec-bg-light));
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.root h1,
+.root h2,
+.root p,
+.root ol,
+.root ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root button {
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.root button:disabled {
+  cursor: default;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.game {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  gap: 40px;
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+}
+
+/* ---------- the board ---------- */
+
+.board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 40px;
+  background: var(--sec-panel);
+}
+
+.head {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  text-align: center;
+}
+
+.brand {
+  padding: 10px 0 0 8px !important;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.head h1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.head div p {
+  color: var(--sec-muted);
+}
+
+.again {
+  display: grid;
+  justify-self: end;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-card);
+}
+
+.again svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.4, 1);
+}
+
+.again:hover svg {
+  transform: rotate(-60deg);
+}
+
+/* ---------- podium ---------- */
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 400px;
+}
+
+.rays {
+  position: absolute;
+  inset: -90px -24px 0;
+  background: repeating-conic-gradient(
+    from -4deg at 50% 46%,
+    var(--sec-row) 0deg 7deg,
+    transparent 7deg 15deg
+  );
+  mask: radial-gradient(closest-side at 50% 46%, #000 10%, transparent 100%);
+}
+
+.podium {
+  position: absolute;
+  inset: -140px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 208px));
+  gap: 5px;
+  justify-content: center;
+  padding-top: 176px !important;
+  overflow: clip;
+  perspective: 1100px;
+  perspective-origin: 50% 90px;
+  mask: linear-gradient(#000 calc(100% - 130px), transparent);
+  pointer-events: none;
+}
+
+.podium > li {
+  --tone: var(--sec-first);
+
+  position: relative;
+  order: 2;
+  transform: translateY(var(--sink));
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.3, 1.4, 0.45, 1);
+}
+
+.podium > li[data-place="2"] {
+  --tone: var(--sec-second);
+
+  order: 1;
+}
+
+.podium > li[data-place="3"] {
+  --tone: var(--sec-third);
+
+  order: 3;
+}
+
+.winner {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+}
+
+.avatar {
+  display: block;
+  flex: none;
+  width: 44px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 30%;
+}
+
+.avatar[data-big] {
+  width: 84px;
+  box-shadow: 0 0 0 4px var(--sec-card);
+}
+
+.winner:hover:enabled .avatar,
+.winner[aria-pressed="true"] .avatar {
+  box-shadow: 0 0 0 4px var(--sec-fg);
+}
+
+.face {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.eyes {
+  transform-origin: 50% 50px;
+  animation: blink 5.4s infinite;
+}
+
+.game[data-away] .eyes {
+  animation-play-state: paused;
+}
+
+.podium li:nth-child(2) .eyes,
+.list li:nth-child(odd) .eyes {
+  animation-delay: -1.7s;
+}
+
+.podium li:nth-child(3) .eyes,
+.list li:nth-child(3n + 1) .eyes {
+  animation-delay: -3.3s;
+}
+
+@keyframes blink {
+  0%,
+  96%,
+  100% {
+    transform: none;
+  }
+
+  98% {
+    transform: scaleY(0.08);
+  }
+}
+
+.who {
+  display: grid;
+  justify-items: center;
+  margin-top: 8px;
+  animation: settle 0.5s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.who b {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.score {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.who .score {
+  color: var(--sec-muted);
+}
+
+.note {
+  width: 18px;
+  height: 18px;
+}
+
+.crown {
+  position: absolute;
+  top: -37px;
+  z-index: 1;
+  width: 62px;
+  transform-origin: 50% 90%;
+}
+
+.crown svg {
+  display: block;
+}
+
+/* Lid and front are two real planes, so the outer blocks turn towards the middle by themselves. */
+.lid,
+.block {
+  position: absolute;
+  inset: 166px 0 auto;
+}
+
+.lid {
+  height: 190px;
+  border-radius: 34px 34px 10px 10px;
+  background: linear-gradient(transparent, var(--tone));
+  filter: brightness(0.96);
+  transform: translateY(-190px) rotateX(90deg);
+  transform-origin: 50% 100%;
+}
+
+.block {
+  top: 169px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  height: 420px;
+  padding-top: 20px;
+  border-radius: 10px 10px 0 0;
+  background: var(--tone);
+  color: var(--sec-card);
+}
+
+.numeral {
+  font-family: var(--font-numerals);
+  font-size: 88px;
+  line-height: 1;
+}
+
+.laurel {
+  width: 96px;
+  margin-top: -26px;
+  fill: currentColor;
+}
+
+/* ---------- the list ---------- */
+
+.list {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 6px;
+}
+
+.list li {
+  position: relative;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 28px 44px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 56px;
+  padding: 0 24px 0 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--sec-row);
+  transition: box-shadow 0.2s ease;
+}
+
+.row:hover:enabled {
+  box-shadow: inset 0 0 0 2px var(--sec-on-dark);
+}
+
+.row[aria-pressed="true"],
+.row[aria-pressed="true"]:hover {
+  box-shadow: inset 0 0 0 2px var(--sec-fg);
+}
+
+.rank {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.name b {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.name span {
+  color: var(--sec-muted);
+  font-size: 15px;
+}
+
+.row .score {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.list [data-you] .row {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.list [data-you] .name span {
+  color: var(--sec-on-dark);
+}
+
+/* Faces between two seats travel up here, above everything. */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ---------- ways to earn ---------- */
+
+.side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 28px 0 0;
+}
+
+.chase h2 {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  font-variant-numeric: tabular-nums;
+}
+
+.chase p {
+  margin-top: 14px;
+  font-size: 18px;
+}
+
+/* Everybody on one line, by points. */
+.track {
+  position: relative;
+  height: 48px;
+  margin: 26px 24px 0;
+}
+
+.track::before {
+  position: absolute;
+  inset: 23px -24px auto;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sec-fg);
+  content: "";
+  opacity: 0.22;
+}
+
+.dot,
+.runner {
+  position: absolute;
+  top: 0;
+  left: calc(var(--at) * 100%);
+}
+
+.dot {
+  top: 19px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--sec-fg);
+}
+
+.runner {
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  overflow: hidden;
+  border-radius: 30%;
+  box-shadow: 0 0 0 3px var(--sec-card);
+}
+
+.runner[data-me] {
+  box-shadow: 0 0 0 3px var(--sec-fg);
+}
+
+.tasks {
+  display: grid;
+  gap: 10px;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 92px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--sec-card);
+  box-shadow: 0 5px 0 var(--sec-key);
+  transition:
+    transform 0.16s ease-out,
+    box-shadow 0.16s ease-out,
+    background-color 0.3s ease;
+}
+
+.task:active:not([data-done]) {
+  box-shadow: 0 0 0 var(--sec-key);
+  transform: translateY(5px);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  background: var(--sec-soft);
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.what {
+  display: grid;
+  gap: 1px;
+}
+
+.what b {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.what span {
+  color: var(--sec-muted);
+  font-size: 15px;
+}
+
+.plus {
+  display: grid;
+  place-items: center;
+  min-width: 60px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: var(--sec-first);
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+.root .task[data-done] {
+  background: var(--sec-spent);
+  box-shadow: none;
+  cursor: default;
+}
+
+.task[data-done] .plus {
+  background: none;
+  color: var(--sec-done);
+}
+
+.plus svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- smaller ---------- */
+
+@media (max-width: 1240px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 28px;
+  }
+
+  .chase h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 1040px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    padding: 0 8px 64px;
+  }
+
+  .tasks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tasks li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* On a phone the jobs wait in a tray at the bottom, so you see yourself climb. */
+@media (max-width: 640px) {
+  .root {
+    padding: 0;
+  }
+
+  .game {
+    gap: 0;
+  }
+
+  .board {
+    padding: 16px 12px 24px;
+    border-radius: 0 0 32px 32px;
+  }
+
+  .head {
+    grid-template-columns: 1fr 44px;
+    padding-left: 8px;
+    text-align: left;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .head h1 {
+    font-size: 28px;
+  }
+
+  .again {
+    width: 44px;
+    height: 44px;
+  }
+
+  .stage {
+    flex: none;
+    height: 388px;
+    min-height: 0;
+    margin-top: 28px;
+  }
+
+  .podium {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .avatar[data-big] {
+    width: 72px;
+  }
+
+  .lid {
+    top: 154px;
+  }
+
+  .block {
+    top: 157px;
+  }
+
+  .numeral {
+    font-size: 72px;
+  }
+
+  .laurel {
+    width: 82px;
+    margin-top: -22px;
+  }
+
+  .row {
+    grid-template-columns: 22px 44px 1fr auto;
+    gap: 12px;
+    height: 64px;
+    padding: 0 16px 0 14px;
+  }
+
+  .name {
+    display: grid;
+    gap: 0;
+  }
+
+  .name b {
+    font-size: 16px;
+  }
+
+  .name span {
+    font-size: 14px;
+  }
+
+  .side {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    gap: 14px;
+    padding: 18px 0 64px;
+    background: var(--sec-bg);
+    border-radius: 28px 28px 0 0;
+  }
+
+  .chase {
+    padding: 0 20px;
+  }
+
+  .chase h2 {
+    font-size: 24px;
+  }
+
+  .chase p {
+    margin-top: 2px;
+    font-size: 16px;
+  }
+
+  .track {
+    display: none;
+  }
+
+  .tasks {
+    display: flex;
+    padding: 0 16px 6px !important;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 16px;
+    scrollbar-width: none;
+  }
+
+  .tasks li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .task {
+    grid-template-columns: auto auto;
+    gap: 14px;
+    min-height: 72px;
+    padding: 0 14px 0 18px;
+    border-radius: 24px;
+    white-space: nowrap;
+  }
+
+  .icon {
+    display: none;
+  }
+
+  .what b {
+    font-size: 16px;
+  }
+
+  .what span {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

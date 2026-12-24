@@ -1,0 +1,37 @@
+{
+  "name": "little-crew",
+  "title": "Little crew: Hero section",
+  "about": "Five soft little characters standing in a row under the headline. They watch your pointer, blink, and hop when you press them.",
+  "kind": "heroes",
+  "component": "LittleCrewHero",
+  "reference": "https://www.pinterest.com/pin/944278247385533984/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "clay.ts",
+    "crew.ts",
+    "little-crew.module.css",
+    "index.tsx",
+    "stage.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "little-crew",
+      "files": [
+        "dune.webp",
+        "fern.webp",
+        "kobb.webp",
+        "pip.webp",
+        "rusk.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the five clay characters",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

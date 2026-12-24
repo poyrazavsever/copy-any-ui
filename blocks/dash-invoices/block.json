@@ -1,0 +1,20 @@
+{
+  "name": "dash-invoices",
+  "title": "Invoice desk: Dashboard",
+  "about": "A dark invoice desk with a notched panel. Pick an invoice, send a reminder or mark it paid, and every total follows.",
+  "kind": "dashboards",
+  "component": "DashInvoicesPage",
+  "reference": "https://www.pinterest.com/pin/227220743695021713/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-invoices.module.css",
+    "desk.tsx",
+    "marks.tsx",
+    "index.tsx",
+    "use-liquid.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -80,6 +80,7 @@ fn every_block_is_complete() {
     assert_eq!(listed, present);
 
     let pointer = regex::Regex::new(r"/blocks/([a-z0-9-]+)/([A-Za-z0-9_./-]+\.[a-z0-9]+)").unwrap();
+    let left = regex::Regex::new(r#"["'`(]/(sections|heroes|pages)/[a-z0-9-]+"#).unwrap();
     for slug in listed {
         let dir = root.join(&slug);
         let text = std::fs::read_to_string(dir.join("block.json")).unwrap();
@@ -94,6 +95,8 @@ fn every_block_is_complete() {
         for file in &block.files {
             let code = std::fs::read_to_string(dir.join(file)).unwrap();
             assert!(!code.contains("\"@/"), "{slug}/{file} imports from another project");
+            // The export rewrites `/sections/<name>/<file>`. A path glued together from parts slips past it.
+            assert!(!left.is_match(&code), "{slug}/{file} points to a picture folder that isn't copied");
             for found in pointer.captures_iter(&code) {
                 let known =
                     block.pictures.iter().any(|p| p.folder == found[1] && p.files.contains(&found[2].into()));

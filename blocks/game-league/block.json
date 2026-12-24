@@ -1,0 +1,20 @@
+{
+  "name": "game-league",
+  "title": "League podium: Game",
+  "about": "A weekly league where three podium blocks rise and players overtake each other when you earn points.",
+  "kind": "games",
+  "component": "GameLeaguePage",
+  "reference": "https://www.pinterest.com/pin/606086062398507937/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "faces.tsx",
+    "game-league.module.css",
+    "league.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

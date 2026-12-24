@@ -1,0 +1,22 @@
+{
+  "name": "dash-board",
+  "title": "Pastel board: Dashboard",
+  "about": "A pastel project board where cards tilt as you carry them, columns make room, and it all works from the keyboard too.",
+  "kind": "dashboards",
+  "component": "DashBoardPage",
+  "reference": "https://www.pinterest.com/pin/526499012706570195/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "board.tsx",
+    "card.tsx",
+    "dash-board.module.css",
+    "data.ts",
+    "motion.ts",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

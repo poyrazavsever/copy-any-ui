@@ -1,0 +1,18 @@
+{
+  "name": "about-serif",
+  "title": "Collected papers: About us section",
+  "about": "A cream and red about page set like a magazine, with a printed ribbon of the studio name that runs as you scroll.",
+  "kind": "sections",
+  "component": "AboutSerifPage",
+  "reference": "https://www.pinterest.com/pin/826973550348789755/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "about-serif.module.css",
+    "index.tsx",
+    "ribbon.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

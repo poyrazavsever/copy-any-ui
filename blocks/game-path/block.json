@@ -1,0 +1,25 @@
+{
+  "name": "game-path",
+  "title": "Lesson path: Game",
+  "about": "A learning game home with a winding path of lessons, a mascot that cheers, and a short lesson you can really play.",
+  "kind": "games",
+  "component": "GamePathPage",
+  "reference": "https://www.pinterest.com/pin/1104437508602719389/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "confetti.tsx",
+    "figure.tsx",
+    "game-path.module.css",
+    "game.tsx",
+    "lesson.tsx",
+    "lessons.ts",
+    "index.tsx",
+    "pim.tsx",
+    "sky.tsx",
+    "stars.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

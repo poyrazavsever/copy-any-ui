@@ -1,0 +1,62 @@
+{
+  "name": "dash-training",
+  "title": "Training log: Dashboard",
+  "about": "A training dashboard in white, black and warm yellow, where honeycomb cells fill as you tick off the day's workout.",
+  "kind": "dashboards",
+  "component": "DashTrainingPage",
+  "reference": "https://www.pinterest.com/pin/549791067032077987/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-training.module.css",
+    "data.ts",
+    "honeycomb.tsx",
+    "index.tsx",
+    "rest.tsx",
+    "ring.tsx",
+    "training.tsx",
+    "use-tween.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "dash-training",
+      "files": [
+        "barbell-small.webp",
+        "barbell.webp",
+        "kettlebell-small.webp",
+        "kettlebell.webp",
+        "mat-small.webp",
+        "mat.webp",
+        "plate-small.webp",
+        "plate.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "barbell",
+      "source": "rawpixel, through Openverse",
+      "licence": "CC0",
+      "ref": "rawpixel 6029749"
+    },
+    {
+      "what": "kettlebell",
+      "source": "rawpixel, through Openverse",
+      "licence": "CC0",
+      "ref": "rawpixel 6016552"
+    },
+    {
+      "what": "plate",
+      "source": "rawpixel, through Openverse",
+      "licence": "CC0",
+      "ref": "rawpixel 6029977"
+    },
+    {
+      "what": "mat, recoloured red",
+      "source": "rawpixel, through Openverse",
+      "licence": "CC0",
+      "ref": "rawpixel 11515766"
+    }
+  ]
+}
