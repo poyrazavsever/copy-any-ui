@@ -1,0 +1,442 @@
+# All 201 designs
+
+Pick one, copy its command and run it in your project. The code and the pictures come with it.
+
+[Landing pages](#landing-pages) (30) · [Pricing pages](#pricing-pages) (10) · [Dashboards and app screens](#dashboards-and-app-screens) (20) · [Games](#games) (9) · [Heroes](#heroes) (28) · [Sections](#sections) (104)
+
+In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
+
+## Landing pages
+
+<table>
+  <tr>
+    <td width="50%"><a href="blocks/barber"><img alt="Barbershop landing page" src="assets/blocks/barber.webp"></a><br><b>Barbershop landing page</b><br><code>npx copy-any-ui add barber</code></td>
+    <td width="50%"><a href="blocks/bakery"><img alt="Bakery landing page" src="assets/blocks/bakery.webp"></a><br><b>Bakery landing page</b><br><code>npx copy-any-ui add bakery</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/florist"><img alt="Flower shop landing page" src="assets/blocks/florist.webp"></a><br><b>Flower shop landing page</b><br><code>npx copy-any-ui add florist</code></td>
+    <td width="50%"><a href="blocks/coffee"><img alt="Coffee shop landing page" src="assets/blocks/coffee.webp"></a><br><b>Coffee shop landing page</b><br><code>npx copy-any-ui add coffee</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/restaurant"><img alt="Restaurant landing page" src="assets/blocks/restaurant.webp"></a><br><b>Restaurant landing page</b><br><code>npx copy-any-ui add restaurant</code></td>
+    <td width="50%"><a href="blocks/grocer"><img alt="Grocery store landing page" src="assets/blocks/grocer.webp"></a><br><b>Grocery store landing page</b><br><code>npx copy-any-ui add grocer</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/tailor"><img alt="Bespoke tailoring landing page" src="assets/blocks/tailor.webp"></a><br><b>Bespoke tailoring landing page</b><br><code>npx copy-any-ui add tailor</code></td>
+    <td width="50%"><a href="blocks/garage"><img alt="Car repair landing page" src="assets/blocks/garage.webp"></a><br><b>Car repair landing page</b><br><code>npx copy-any-ui add garage</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/plumber"><img alt="Plumbing and heating landing page" src="assets/blocks/plumber.webp"></a><br><b>Plumbing and heating landing page</b><br><code>npx copy-any-ui add plumber</code></td>
+    <td width="50%"><a href="blocks/cleaning"><img alt="Home cleaning landing page" src="assets/blocks/cleaning.webp"></a><br><b>Home cleaning landing page</b><br><code>npx copy-any-ui add cleaning</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dentist"><img alt="Dental clinic landing page" src="assets/blocks/dentist.webp"></a><br><b>Dental clinic landing page</b><br><code>npx copy-any-ui add dentist</code></td>
+    <td width="50%"><a href="blocks/vet"><img alt="Animal clinic landing page" src="assets/blocks/vet.webp"></a><br><b>Animal clinic landing page</b><br><code>npx copy-any-ui add vet</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/gym"><img alt="Strength training landing page" src="assets/blocks/gym.webp"></a><br><b>Strength training landing page</b><br><code>npx copy-any-ui add gym</code></td>
+    <td width="50%"><a href="blocks/spa"><img alt="Yoga and spa landing page" src="assets/blocks/spa.webp"></a><br><b>Yoga and spa landing page</b><br><code>npx copy-any-ui add spa</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/hotel"><img alt="Boutique hotel landing page" src="assets/blocks/hotel.webp"></a><br><b>Boutique hotel landing page</b><br><code>npx copy-any-ui add hotel</code></td>
+    <td width="50%"><a href="blocks/realestate"><img alt="Real estate landing page" src="assets/blocks/realestate.webp"></a><br><b>Real estate landing page</b><br><code>npx copy-any-ui add realestate</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/architect"><img alt="Architecture studio landing page" src="assets/blocks/architect.webp"></a><br><b>Architecture studio landing page</b><br><code>npx copy-any-ui add architect</code></td>
+    <td width="50%"><a href="blocks/travel"><img alt="Small-group travel landing page" src="assets/blocks/travel.webp"></a><br><b>Small-group travel landing page</b><br><code>npx copy-any-ui add travel</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/fintech"><img alt="Fintech landing page" src="assets/blocks/fintech.webp"></a><br><b>Fintech landing page</b><br><code>npx copy-any-ui add fintech</code></td>
+    <td width="50%"><a href="blocks/saas"><img alt="SaaS landing page" src="assets/blocks/saas.webp"></a><br><b>SaaS landing page</b><br><code>npx copy-any-ui add saas</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/devtool"><img alt="Software maker landing page" src="assets/blocks/devtool.webp"></a><br><b>Software maker landing page</b><br><code>npx copy-any-ui add devtool</code></td>
+    <td width="50%"><a href="blocks/ai"><img alt="AI product landing page" src="assets/blocks/ai.webp"></a><br><b>AI product landing page</b><br><code>npx copy-any-ui add ai</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/logistics"><img alt="Shipping and logistics landing page" src="assets/blocks/logistics.webp"></a><br><b>Shipping and logistics landing page</b><br><code>npx copy-any-ui add logistics</code></td>
+    <td width="50%"><a href="blocks/fashion"><img alt="Fashion landing page" src="assets/blocks/fashion.webp"></a><br><b>Fashion landing page</b><br><code>npx copy-any-ui add fashion</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/furniture"><img alt="Furniture store landing page" src="assets/blocks/furniture.webp"></a><br><b>Furniture store landing page</b><br><code>npx copy-any-ui add furniture</code></td>
+    <td width="50%"><a href="blocks/skincare"><img alt="Skincare landing page" src="assets/blocks/skincare.webp"></a><br><b>Skincare landing page</b><br><code>npx copy-any-ui add skincare</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/festival"><img alt="Music festival landing page" src="assets/blocks/festival.webp"></a><br><b>Music festival landing page</b><br><code>npx copy-any-ui add festival</code></td>
+    <td width="50%"><a href="blocks/course"><img alt="Online course landing page" src="assets/blocks/course.webp"></a><br><b>Online course landing page</b><br><code>npx copy-any-ui add course</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/charity"><img alt="Nonprofit landing page" src="assets/blocks/charity.webp"></a><br><b>Nonprofit landing page</b><br><code>npx copy-any-ui add charity</code></td>
+    <td width="50%"><a href="blocks/law"><img alt="Law firm landing page" src="assets/blocks/law.webp"></a><br><b>Law firm landing page</b><br><code>npx copy-any-ui add law</code></td>
+  </tr>
+</table>
+
+## Pricing pages
+
+<table>
+  <tr>
+    <td width="50%"><a href="blocks/pricing-folders"><img alt="Folder tabs: Pricing page" src="assets/blocks/pricing-folders.webp"></a><br><b>Folder tabs: Pricing page</b><br><code>npx copy-any-ui add pricing-folders</code></td>
+    <td width="50%"><a href="blocks/pricing-violet"><img alt="Ultraviolet plans: Pricing page" src="assets/blocks/pricing-violet.webp"></a><br><b>Ultraviolet plans: Pricing page</b><br><code>npx copy-any-ui add pricing-violet</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/pricing-tickets"><img alt="Ticket counter: Pricing page" src="assets/blocks/pricing-tickets.webp"></a><br><b>Ticket counter: Pricing page</b><br><code>npx copy-any-ui add pricing-tickets</code></td>
+    <td width="50%"><a href="blocks/pricing-painted"><img alt="Painted plan: Pricing page" src="assets/blocks/pricing-painted.webp"></a><br><b>Painted plan: Pricing page</b><br><code>npx copy-any-ui add pricing-painted</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/pricing-columns"><img alt="Ruled columns: Pricing page" src="assets/blocks/pricing-columns.webp"></a><br><b>Ruled columns: Pricing page</b><br><code>npx copy-any-ui add pricing-columns</code></td>
+    <td width="50%"><a href="blocks/pricing-ember"><img alt="Ember cards: Pricing page" src="assets/blocks/pricing-ember.webp"></a><br><b>Ember cards: Pricing page</b><br><code>npx copy-any-ui add pricing-ember</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/pricing-neon"><img alt="Neon outline: Pricing page" src="assets/blocks/pricing-neon.webp"></a><br><b>Neon outline: Pricing page</b><br><code>npx copy-any-ui add pricing-neon</code></td>
+    <td width="50%"><a href="blocks/pricing-flight"><img alt="Paper plane to rocket: Pricing page" src="assets/blocks/pricing-flight.webp"></a><br><b>Paper plane to rocket: Pricing page</b><br><code>npx copy-any-ui add pricing-flight</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/pricing-forest"><img alt="Forest ledger: Pricing page" src="assets/blocks/pricing-forest.webp"></a><br><b>Forest ledger: Pricing page</b><br><code>npx copy-any-ui add pricing-forest</code></td>
+    <td width="50%"><a href="blocks/pricing-oxblood"><img alt="Oxblood serif: Pricing page" src="assets/blocks/pricing-oxblood.webp"></a><br><b>Oxblood serif: Pricing page</b><br><code>npx copy-any-ui add pricing-oxblood</code></td>
+  </tr>
+</table>
+
+## Dashboards and app screens
+
+<table>
+  <tr>
+    <td width="50%"><a href="blocks/dash-clinic"><img alt="Clinic day: Dashboard" src="assets/blocks/dash-clinic.webp"></a><br><b>Clinic day: Dashboard</b><br><code>npx copy-any-ui add dash-clinic</code></td>
+    <td width="50%"><a href="blocks/dash-house"><img alt="Open house: Dashboard" src="assets/blocks/dash-house.webp"></a><br><b>Open house: Dashboard</b><br><code>npx copy-any-ui add dash-house</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-invoices"><img alt="Invoice desk: Dashboard" src="assets/blocks/dash-invoices.webp"></a><br><b>Invoice desk: Dashboard</b><br><code>npx copy-any-ui add dash-invoices</code></td>
+    <td width="50%"><a href="blocks/dash-training"><img alt="Training log: Dashboard" src="assets/blocks/dash-training.webp"></a><br><b>Training log: Dashboard</b><br><code>npx copy-any-ui add dash-training</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-agenda"><img alt="Big number agenda: Dashboard" src="assets/blocks/dash-agenda.webp"></a><br><b>Big number agenda: Dashboard</b><br><code>npx copy-any-ui add dash-agenda</code></td>
+    <td width="50%"><a href="blocks/dash-board"><img alt="Pastel board: Dashboard" src="assets/blocks/dash-board.webp"></a><br><b>Pastel board: Dashboard</b><br><code>npx copy-any-ui add dash-board</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-climate"><img alt="Climate wall: Dashboard" src="assets/blocks/dash-climate.webp"></a><br><b>Climate wall: Dashboard</b><br><code>npx copy-any-ui add dash-climate</code></td>
+    <td width="50%"><a href="blocks/dash-harvest"><img alt="Harvest overview: Dashboard" src="assets/blocks/dash-harvest.webp"></a><br><b>Harvest overview: Dashboard</b><br><code>npx copy-any-ui add dash-harvest</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-market"><img alt="Flower auction: Dashboard" src="assets/blocks/dash-market.webp"></a><br><b>Flower auction: Dashboard</b><br><code>npx copy-any-ui add dash-market</code></td>
+    <td width="50%"><a href="blocks/dash-parcel"><img alt="Parcel route: Dashboard" src="assets/blocks/dash-parcel.webp"></a><br><b>Parcel route: Dashboard</b><br><code>npx copy-any-ui add dash-parcel</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-trail"><img alt="Summit log: Dashboard" src="assets/blocks/dash-trail.webp"></a><br><b>Summit log: Dashboard</b><br><code>npx copy-any-ui add dash-trail</code></td>
+    <td width="50%"><a href="blocks/dash-payday"><img alt="Renewals desk: Dashboard" src="assets/blocks/dash-payday.webp"></a><br><b>Renewals desk: Dashboard</b><br><code>npx copy-any-ui add dash-payday</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-moon"><img alt="Moon almanac: Dashboard" src="assets/blocks/dash-moon.webp"></a><br><b>Moon almanac: Dashboard</b><br><code>npx copy-any-ui add dash-moon</code></td>
+    <td width="50%"><a href="blocks/weather-dots"><img alt="Dot weather: App screen" src="assets/blocks/weather-dots.webp"></a><br><b>Dot weather: App screen</b><br><code>npx copy-any-ui add weather-dots</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/player-sides"><img alt="Side A, side B: App screen" src="assets/blocks/player-sides.webp"></a><br><b>Side A, side B: App screen</b><br><code>npx copy-any-ui add player-sides</code></td>
+    <td width="50%"><a href="blocks/player-dial"><img alt="Hard dial: App screen" src="assets/blocks/player-dial.webp"></a><br><b>Hard dial: App screen</b><br><code>npx copy-any-ui add player-dial</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/synth-deck"><img alt="Pocket sampler: App screen" src="assets/blocks/synth-deck.webp"></a><br><b>Pocket sampler: App screen</b><br><code>npx copy-any-ui add synth-deck</code></td>
+    <td width="50%"><a href="blocks/chat-orb"><img alt="Voice orb: App screen" src="assets/blocks/chat-orb.webp"></a><br><b>Voice orb: App screen</b><br><code>npx copy-any-ui add chat-orb</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-island"><img alt="Floating island: Dashboard" src="assets/blocks/dash-island.webp"></a><br><b>Floating island: Dashboard</b><br><code>npx copy-any-ui add dash-island</code></td>
+    <td width="50%"><a href="blocks/dash-breath"><img alt="Slow morning: Dashboard" src="assets/blocks/dash-breath.webp"></a><br><b>Slow morning: Dashboard</b><br><code>npx copy-any-ui add dash-breath</code></td>
+  </tr>
+</table>
+
+## Games
+
+<table>
+  <tr>
+    <td width="50%"><a href="blocks/game-path"><img alt="Lesson path: Game" src="assets/blocks/game-path.webp"></a><br><b>Lesson path: Game</b><br><code>npx copy-any-ui add game-path</code></td>
+    <td width="50%"><a href="blocks/game-league"><img alt="League podium: Game" src="assets/blocks/game-league.webp"></a><br><b>League podium: Game</b><br><code>npx copy-any-ui add game-league</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-streak"><img alt="Streak flame: Game" src="assets/blocks/game-streak.webp"></a><br><b>Streak flame: Game</b><br><code>npx copy-any-ui add game-streak</code></td>
+    <td width="50%"><a href="blocks/game-backpack"><img alt="Field notebook: Game" src="assets/blocks/game-backpack.webp"></a><br><b>Field notebook: Game</b><br><code>npx copy-any-ui add game-backpack</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-avatar"><img alt="Dress the hero: Game" src="assets/blocks/game-avatar.webp"></a><br><b>Dress the hero: Game</b><br><code>npx copy-any-ui add game-avatar</code></td>
+    <td width="50%"><a href="blocks/game-blocks"><img alt="Block tray: Game" src="assets/blocks/game-blocks.webp"></a><br><b>Block tray: Game</b><br><code>npx copy-any-ui add game-blocks</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-match"><img alt="Pairs: Game" src="assets/blocks/game-match.webp"></a><br><b>Pairs: Game</b><br><code>npx copy-any-ui add game-match</code></td>
+    <td width="50%"><a href="blocks/game-market"><img alt="Night market stall: Game" src="assets/blocks/game-market.webp"></a><br><b>Night market stall: Game</b><br><code>npx copy-any-ui add game-market</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-quests"><img alt="Quest log: Game" src="assets/blocks/game-quests.webp"></a><br><b>Quest log: Game</b><br><code>npx copy-any-ui add game-quests</code></td>
+  </tr>
+</table>
+
+## Heroes
+
+<table>
+  <tr>
+    <td width="50%"><a href="blocks/creative-word"><img alt="Creative word: Hero section" src="assets/blocks/creative-word.webp"></a><br><b>Creative word: Hero section</b><br><code>npx copy-any-ui add creative-word</code></td>
+    <td width="50%"><a href="blocks/studio-strip"><img alt="Studio strip: Hero section" src="assets/blocks/studio-strip.webp"></a><br><b>Studio strip: Hero section</b><br><code>npx copy-any-ui add studio-strip</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/giant-word"><img alt="Giant word: Hero section" src="assets/blocks/giant-word.webp"></a><br><b>Giant word: Hero section</b><br><code>npx copy-any-ui add giant-word</code></td>
+    <td width="50%"><a href="blocks/landscape-app"><img alt="Landscape app: Hero section" src="assets/blocks/landscape-app.webp"></a><br><b>Landscape app: Hero section</b><br><code>npx copy-any-ui add landscape-app</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/spaced-ring"><img alt="Spaced ring: Hero section" src="assets/blocks/spaced-ring.webp"></a><br><b>Spaced ring: Hero section</b><br><code>npx copy-any-ui add spaced-ring</code></td>
+    <td width="50%"><a href="blocks/orbit-portrait"><img alt="Orbit portrait: Hero section" src="assets/blocks/orbit-portrait.webp"></a><br><b>Orbit portrait: Hero section</b><br><code>npx copy-any-ui add orbit-portrait</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/word-window"><img alt="Word window: Hero section" src="assets/blocks/word-window.webp"></a><br><b>Word window: Hero section</b><br><code>npx copy-any-ui add word-window</code></td>
+    <td width="50%"><a href="blocks/serif-cards"><img alt="Serif cards: Hero section" src="assets/blocks/serif-cards.webp"></a><br><b>Serif cards: Hero section</b><br><code>npx copy-any-ui add serif-cards</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/keycap"><img alt="Keycap: Hero section" src="assets/blocks/keycap.webp"></a><br><b>Keycap: Hero section</b><br><code>npx copy-any-ui add keycap</code></td>
+    <td width="50%"><a href="blocks/bloom-landscape"><img alt="Bloom landscape: Hero section" src="assets/blocks/bloom-landscape.webp"></a><br><b>Bloom landscape: Hero section</b><br><code>npx copy-any-ui add bloom-landscape</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/brush-script"><img alt="Brush script: Hero section" src="assets/blocks/brush-script.webp"></a><br><b>Brush script: Hero section</b><br><code>npx copy-any-ui add brush-script</code></td>
+    <td width="50%"><a href="blocks/sunset-heroes"><img alt="Sunset heroes: Hero section" src="assets/blocks/sunset-heroes.webp"></a><br><b>Sunset heroes: Hero section</b><br><code>npx copy-any-ui add sunset-heroes</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/profile-letters"><img alt="Profile letters: Hero section" src="assets/blocks/profile-letters.webp"></a><br><b>Profile letters: Hero section</b><br><code>npx copy-any-ui add profile-letters</code></td>
+    <td width="50%"><a href="blocks/lab-mark"><img alt="Lab mark: Hero section" src="assets/blocks/lab-mark.webp"></a><br><b>Lab mark: Hero section</b><br><code>npx copy-any-ui add lab-mark</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/portrait-card"><img alt="Portrait card: Hero section" src="assets/blocks/portrait-card.webp"></a><br><b>Portrait card: Hero section</b><br><code>npx copy-any-ui add portrait-card</code></td>
+    <td width="50%"><a href="blocks/curved-gallery"><img alt="Curved gallery: Hero section" src="assets/blocks/curved-gallery.webp"></a><br><b>Curved gallery: Hero section</b><br><code>npx copy-any-ui add curved-gallery</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/spaces-serif"><img alt="Spaces serif: Hero section" src="assets/blocks/spaces-serif.webp"></a><br><b>Spaces serif: Hero section</b><br><code>npx copy-any-ui add spaces-serif</code></td>
+    <td width="50%"><a href="blocks/ascii-horizon"><img alt="ASCII horizon: Hero section" src="assets/blocks/ascii-horizon.webp"></a><br><b>ASCII horizon: Hero section</b><br><code>npx copy-any-ui add ascii-horizon</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/glow-star"><img alt="Glow star: Hero section" src="assets/blocks/glow-star.webp"></a><br><b>Glow star: Hero section</b><br><code>npx copy-any-ui add glow-star</code></td>
+    <td width="50%"><a href="blocks/giant-saas"><img alt="Giant SaaS: Hero section" src="assets/blocks/giant-saas.webp"></a><br><b>Giant SaaS: Hero section</b><br><code>npx copy-any-ui add giant-saas</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/liquid-metal"><img alt="Liquid metal: Hero section" src="assets/blocks/liquid-metal.webp"></a><br><b>Liquid metal: Hero section</b><br><code>npx copy-any-ui add liquid-metal</code></td>
+    <td width="50%"><a href="blocks/little-crew"><img alt="Little crew: Hero section" src="assets/blocks/little-crew.webp"></a><br><b>Little crew: Hero section</b><br><code>npx copy-any-ui add little-crew</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/page-peel"><img alt="Peel the page: Hero section" src="assets/blocks/page-peel.webp"></a><br><b>Peel the page: Hero section</b><br><code>npx copy-any-ui add page-peel</code></td>
+    <td width="50%"><a href="blocks/shape-words"><img alt="Words and shapes: Hero section" src="assets/blocks/shape-words.webp"></a><br><b>Words and shapes: Hero section</b><br><code>npx copy-any-ui add shape-words</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/type-icons"><img alt="Letters and things: Hero section" src="assets/blocks/type-icons.webp"></a><br><b>Letters and things: Hero section</b><br><code>npx copy-any-ui add type-icons</code></td>
+    <td width="50%"><a href="blocks/culture-snake"><img alt="Loose ribbon: Hero section" src="assets/blocks/culture-snake.webp"></a><br><b>Loose ribbon: Hero section</b><br><code>npx copy-any-ui add culture-snake</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/ink-script"><img alt="Written in ink: Hero section" src="assets/blocks/ink-script.webp"></a><br><b>Written in ink: Hero section</b><br><code>npx copy-any-ui add ink-script</code></td>
+    <td width="50%"><a href="blocks/fibre-optic"><img alt="Bundle of light: Hero section" src="assets/blocks/fibre-optic.webp"></a><br><b>Bundle of light: Hero section</b><br><code>npx copy-any-ui add fibre-optic</code></td>
+  </tr>
+</table>
+
+## Sections
+
+<table>
+  <tr>
+    <td width="50%"><a href="blocks/mega-menu"><img alt="Mega menu: Navigation section" src="assets/blocks/mega-menu.webp"></a><br><b>Mega menu: Navigation section</b><br><code>npx copy-any-ui add mega-menu</code></td>
+    <td width="50%"><a href="blocks/logo-wall"><img alt="Logo wall: Social proof section" src="assets/blocks/logo-wall.webp"></a><br><b>Logo wall: Social proof section</b><br><code>npx copy-any-ui add logo-wall</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/bento"><img alt="Bento grid: Features section" src="assets/blocks/bento.webp"></a><br><b>Bento grid: Features section</b><br><code>npx copy-any-ui add bento</code></td>
+    <td width="50%"><a href="blocks/feature-tabs"><img alt="Feature tabs: Features section" src="assets/blocks/feature-tabs.webp"></a><br><b>Feature tabs: Features section</b><br><code>npx copy-any-ui add feature-tabs</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/steps"><img alt="Curved steps: How it works section" src="assets/blocks/steps.webp"></a><br><b>Curved steps: How it works section</b><br><code>npx copy-any-ui add steps</code></td>
+    <td width="50%"><a href="blocks/stats"><img alt="Number blocks: Stats section" src="assets/blocks/stats.webp"></a><br><b>Number blocks: Stats section</b><br><code>npx copy-any-ui add stats</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/pricing"><img alt="Glass pricing: Pricing section" src="assets/blocks/pricing.webp"></a><br><b>Glass pricing: Pricing section</b><br><code>npx copy-any-ui add pricing</code></td>
+    <td width="50%"><a href="blocks/compare-table"><img alt="Plan table: Pricing section" src="assets/blocks/compare-table.webp"></a><br><b>Plan table: Pricing section</b><br><code>npx copy-any-ui add compare-table</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/reviews-wall"><img alt="Sticky reviews: Testimonials section" src="assets/blocks/reviews-wall.webp"></a><br><b>Sticky reviews: Testimonials section</b><br><code>npx copy-any-ui add reviews-wall</code></td>
+    <td width="50%"><a href="blocks/big-quote"><img alt="Speaker quote: Testimonials section" src="assets/blocks/big-quote.webp"></a><br><b>Speaker quote: Testimonials section</b><br><code>npx copy-any-ui add big-quote</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/faq"><img alt="Ember FAQ: FAQ section" src="assets/blocks/faq.webp"></a><br><b>Ember FAQ: FAQ section</b><br><code>npx copy-any-ui add faq</code></td>
+    <td width="50%"><a href="blocks/cta"><img alt="Spotlight CTA: Call to action section" src="assets/blocks/cta.webp"></a><br><b>Spotlight CTA: Call to action section</b><br><code>npx copy-any-ui add cta</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/newsletter"><img alt="Dispatch signup: Newsletter section" src="assets/blocks/newsletter.webp"></a><br><b>Dispatch signup: Newsletter section</b><br><code>npx copy-any-ui add newsletter</code></td>
+    <td width="50%"><a href="blocks/footer"><img alt="Meadow footer: Footer section" src="assets/blocks/footer.webp"></a><br><b>Meadow footer: Footer section</b><br><code>npx copy-any-ui add footer</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/contact"><img alt="Phone contact: Contact section" src="assets/blocks/contact.webp"></a><br><b>Phone contact: Contact section</b><br><code>npx copy-any-ui add contact</code></td>
+    <td width="50%"><a href="blocks/team"><img alt="Shape team: Team section" src="assets/blocks/team.webp"></a><br><b>Shape team: Team section</b><br><code>npx copy-any-ui add team</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/manifesto"><img alt="Lit manifesto: About section" src="assets/blocks/manifesto.webp"></a><br><b>Lit manifesto: About section</b><br><code>npx copy-any-ui add manifesto</code></td>
+    <td width="50%"><a href="blocks/timeline"><img alt="Year dial: Timeline section" src="assets/blocks/timeline.webp"></a><br><b>Year dial: Timeline section</b><br><code>npx copy-any-ui add timeline</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/services"><img alt="Opening services: Services section" src="assets/blocks/services.webp"></a><br><b>Opening services: Services section</b><br><code>npx copy-any-ui add services</code></td>
+    <td width="50%"><a href="blocks/work-index"><img alt="Work index: Portfolio section" src="assets/blocks/work-index.webp"></a><br><b>Work index: Portfolio section</b><br><code>npx copy-any-ui add work-index</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/case-study"><img alt="Case cards: Case studies section" src="assets/blocks/case-study.webp"></a><br><b>Case cards: Case studies section</b><br><code>npx copy-any-ui add case-study</code></td>
+    <td width="50%"><a href="blocks/journal"><img alt="Journal grid: Blog section" src="assets/blocks/journal.webp"></a><br><b>Journal grid: Blog section</b><br><code>npx copy-any-ui add journal</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/shop-grid"><img alt="Chair shop: Shop section" src="assets/blocks/shop-grid.webp"></a><br><b>Chair shop: Shop section</b><br><code>npx copy-any-ui add shop-grid</code></td>
+    <td width="50%"><a href="blocks/product-detail"><img alt="Product detail: Shop section" src="assets/blocks/product-detail.webp"></a><br><b>Product detail: Shop section</b><br><code>npx copy-any-ui add product-detail</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/gallery"><img alt="Floating gallery: Gallery section" src="assets/blocks/gallery.webp"></a><br><b>Floating gallery: Gallery section</b><br><code>npx copy-any-ui add gallery</code></td>
+    <td width="50%"><a href="blocks/video"><img alt="Film orbit: Video section" src="assets/blocks/video.webp"></a><br><b>Film orbit: Video section</b><br><code>npx copy-any-ui add video</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/integrations"><img alt="App shelf: Integrations section" src="assets/blocks/integrations.webp"></a><br><b>App shelf: Integrations section</b><br><code>npx copy-any-ui add integrations</code></td>
+    <td width="50%"><a href="blocks/before-after"><img alt="Versus: Comparison section" src="assets/blocks/before-after.webp"></a><br><b>Versus: Comparison section</b><br><code>npx copy-any-ui add before-after</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/location"><img alt="Dot map: Locations section" src="assets/blocks/location.webp"></a><br><b>Dot map: Locations section</b><br><code>npx copy-any-ui add location</code></td>
+    <td width="50%"><a href="blocks/schedule"><img alt="Day schedule: Schedule section" src="assets/blocks/schedule.webp"></a><br><b>Day schedule: Schedule section</b><br><code>npx copy-any-ui add schedule</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/menu"><img alt="Turning menu: Menu section" src="assets/blocks/menu.webp"></a><br><b>Turning menu: Menu section</b><br><code>npx copy-any-ui add menu</code></td>
+    <td width="50%"><a href="blocks/booking"><img alt="Stay picker: Booking section" src="assets/blocks/booking.webp"></a><br><b>Stay picker: Booking section</b><br><code>npx copy-any-ui add booking</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/app-download"><img alt="App rise: App download section" src="assets/blocks/app-download.webp"></a><br><b>App rise: App download section</b><br><code>npx copy-any-ui add app-download</code></td>
+    <td width="50%"><a href="blocks/careers"><img alt="Open roles: Careers section" src="assets/blocks/careers.webp"></a><br><b>Open roles: Careers section</b><br><code>npx copy-any-ui add careers</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/awards"><img alt="Swinging badge: Awards section" src="assets/blocks/awards.webp"></a><br><b>Swinging badge: Awards section</b><br><code>npx copy-any-ui add awards</code></td>
+    <td width="50%"><a href="blocks/security"><img alt="Guarded cube: Security section" src="assets/blocks/security.webp"></a><br><b>Guarded cube: Security section</b><br><code>npx copy-any-ui add security</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/changelog"><img alt="Step roadmap: Roadmap section" src="assets/blocks/changelog.webp"></a><br><b>Step roadmap: Roadmap section</b><br><code>npx copy-any-ui add changelog</code></td>
+    <td width="50%"><a href="blocks/developer"><img alt="Tilted editor: Developers section" src="assets/blocks/developer.webp"></a><br><b>Tilted editor: Developers section</b><br><code>npx copy-any-ui add developer</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/globe"><img alt="Dotted globe: Global reach section" src="assets/blocks/globe.webp"></a><br><b>Dotted globe: Global reach section</b><br><code>npx copy-any-ui add globe</code></td>
+    <td width="50%"><a href="blocks/ai-prompt"><img alt="Prompt box: AI section" src="assets/blocks/ai-prompt.webp"></a><br><b>Prompt box: AI section</b><br><code>npx copy-any-ui add ai-prompt</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/full-menu"><img alt="Full-screen menu: Menu section" src="assets/blocks/full-menu.webp"></a><br><b>Full-screen menu: Menu section</b><br><code>npx copy-any-ui add full-menu</code></td>
+    <td width="50%"><a href="blocks/big-footer"><img alt="Loud footer: Footer section" src="assets/blocks/big-footer.webp"></a><br><b>Loud footer: Footer section</b><br><code>npx copy-any-ui add big-footer</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/search-overlay"><img alt="Search palette: Search section" src="assets/blocks/search-overlay.webp"></a><br><b>Search palette: Search section</b><br><code>npx copy-any-ui add search-overlay</code></td>
+    <td width="50%"><a href="blocks/not-found"><img alt="Lost page: 404 section" src="assets/blocks/not-found.webp"></a><br><b>Lost page: 404 section</b><br><code>npx copy-any-ui add not-found</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dock-nav"><img alt="Glass dock: Navigation section" src="assets/blocks/dock-nav.webp"></a><br><b>Glass dock: Navigation section</b><br><code>npx copy-any-ui add dock-nav</code></td>
+    <td width="50%"><a href="blocks/sticky-story"><img alt="Bookshelf: Collection section" src="assets/blocks/sticky-story.webp"></a><br><b>Bookshelf: Collection section</b><br><code>npx copy-any-ui add sticky-story</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/exploded"><img alt="Exploded view: Product parts section" src="assets/blocks/exploded.webp"></a><br><b>Exploded view: Product parts section</b><br><code>npx copy-any-ui add exploded</code></td>
+    <td width="50%"><a href="blocks/dashboard-peek"><img alt="Tilted dashboard: Product tour section" src="assets/blocks/dashboard-peek.webp"></a><br><b>Tilted dashboard: Product tour section</b><br><code>npx copy-any-ui add dashboard-peek</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/workflow"><img alt="Live workflow: Automation section" src="assets/blocks/workflow.webp"></a><br><b>Live workflow: Automation section</b><br><code>npx copy-any-ui add workflow</code></td>
+    <td width="50%"><a href="blocks/card-stack"><img alt="Stacking cards: Services section" src="assets/blocks/card-stack.webp"></a><br><b>Stacking cards: Services section</b><br><code>npx copy-any-ui add card-stack</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/speed-chart"><img alt="Metric tiles: Analytics section" src="assets/blocks/speed-chart.webp"></a><br><b>Metric tiles: Analytics section</b><br><code>npx copy-any-ui add speed-chart</code></td>
+    <td width="50%"><a href="blocks/chat-reviews"><img alt="Chat reviews: Testimonials section" src="assets/blocks/chat-reviews.webp"></a><br><b>Chat reviews: Testimonials section</b><br><code>npx copy-any-ui add chat-reviews</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/press"><img alt="Front page: Press section" src="assets/blocks/press.webp"></a><br><b>Front page: Press section</b><br><code>npx copy-any-ui add press</code></td>
+    <td width="50%"><a href="blocks/community"><img alt="Community orbit: Community section" src="assets/blocks/community.webp"></a><br><b>Community orbit: Community section</b><br><code>npx copy-any-ui add community</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/results"><img alt="Glowing bars: Results section" src="assets/blocks/results.webp"></a><br><b>Glowing bars: Results section</b><br><code>npx copy-any-ui add results</code></td>
+    <td width="50%"><a href="blocks/impact"><img alt="Impact board: Impact section" src="assets/blocks/impact.webp"></a><br><b>Impact board: Impact section</b><br><code>npx copy-any-ui add impact</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/price-slider"><img alt="Receipt pricing: Usage pricing section" src="assets/blocks/price-slider.webp"></a><br><b>Receipt pricing: Usage pricing section</b><br><code>npx copy-any-ui add price-slider</code></td>
+    <td width="50%"><a href="blocks/single-plan"><img alt="One plan: One-time price section" src="assets/blocks/single-plan.webp"></a><br><b>One plan: One-time price section</b><br><code>npx copy-any-ui add single-plan</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/loan-calculator"><img alt="Loan calculator: Calculator section" src="assets/blocks/loan-calculator.webp"></a><br><b>Loan calculator: Calculator section</b><br><code>npx copy-any-ui add loan-calculator</code></td>
+    <td width="50%"><a href="blocks/membership-card"><img alt="Foil card: Membership section" src="assets/blocks/membership-card.webp"></a><br><b>Foil card: Membership section</b><br><code>npx copy-any-ui add membership-card</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/about-split"><img alt="Editorial about: About section" src="assets/blocks/about-split.webp"></a><br><b>Editorial about: About section</b><br><code>npx copy-any-ui add about-split</code></td>
+    <td width="50%"><a href="blocks/values"><img alt="Quiet values: Values section" src="assets/blocks/values.webp"></a><br><b>Quiet values: Values section</b><br><code>npx copy-any-ui add values</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/founder-letter"><img alt="Sealed letter: Founder note section" src="assets/blocks/founder-letter.webp"></a><br><b>Sealed letter: Founder note section</b><br><code>npx copy-any-ui add founder-letter</code></td>
+    <td width="50%"><a href="blocks/culture"><img alt="Scrapbook: Culture section" src="assets/blocks/culture.webp"></a><br><b>Scrapbook: Culture section</b><br><code>npx copy-any-ui add culture</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/horizontal-gallery"><img alt="Museum strip: Gallery section" src="assets/blocks/horizontal-gallery.webp"></a><br><b>Museum strip: Gallery section</b><br><code>npx copy-any-ui add horizontal-gallery</code></td>
+    <td width="50%"><a href="blocks/project-stack"><img alt="Curved gallery: Portfolio section" src="assets/blocks/project-stack.webp"></a><br><b>Curved gallery: Portfolio section</b><br><code>npx copy-any-ui add project-stack</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/image-trail"><img alt="Falling portfolio: Portfolio section" src="assets/blocks/image-trail.webp"></a><br><b>Falling portfolio: Portfolio section</b><br><code>npx copy-any-ui add image-trail</code></td>
+    <td width="50%"><a href="blocks/lookbook"><img alt="Lookbook stack: Lookbook section" src="assets/blocks/lookbook.webp"></a><br><b>Lookbook stack: Lookbook section</b><br><code>npx copy-any-ui add lookbook</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/podcast"><img alt="Podcast shelf: Podcast section" src="assets/blocks/podcast.webp"></a><br><b>Podcast shelf: Podcast section</b><br><code>npx copy-any-ui add podcast</code></td>
+    <td width="50%"><a href="blocks/magazine"><img alt="Turning spread: Editorial section" src="assets/blocks/magazine.webp"></a><br><b>Turning spread: Editorial section</b><br><code>npx copy-any-ui add magazine</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/product-carousel"><img alt="Focus carousel: Products section" src="assets/blocks/product-carousel.webp"></a><br><b>Focus carousel: Products section</b><br><code>npx copy-any-ui add product-carousel</code></td>
+    <td width="50%"><a href="blocks/hotspots"><img alt="Shop the room: Shop the look section" src="assets/blocks/hotspots.webp"></a><br><b>Shop the room: Shop the look section</b><br><code>npx copy-any-ui add hotspots</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/configurator"><img alt="Colour picker: Configurator section" src="assets/blocks/configurator.webp"></a><br><b>Colour picker: Configurator section</b><br><code>npx copy-any-ui add configurator</code></td>
+    <td width="50%"><a href="blocks/ingredients"><img alt="Flavour switch: Flavours section" src="assets/blocks/ingredients.webp"></a><br><b>Flavour switch: Flavours section</b><br><code>npx copy-any-ui add ingredients</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/gift-card"><img alt="Gift card section" src="assets/blocks/gift-card.webp"></a><br><b>Gift card section</b><br><code>npx copy-any-ui add gift-card</code></td>
+    <td width="50%"><a href="blocks/quote-form"><img alt="Step by step: Quote form section" src="assets/blocks/quote-form.webp"></a><br><b>Step by step: Quote form section</b><br><code>npx copy-any-ui add quote-form</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/sign-in"><img alt="Dithered sign-in: Sign in section" src="assets/blocks/sign-in.webp"></a><br><b>Dithered sign-in: Sign in section</b><br><code>npx copy-any-ui add sign-in</code></td>
+    <td width="50%"><a href="blocks/waitlist"><img alt="Waitlist section" src="assets/blocks/waitlist.webp"></a><br><b>Waitlist section</b><br><code>npx copy-any-ui add waitlist</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/countdown"><img alt="Tear-off countdown: Countdown section" src="assets/blocks/countdown.webp"></a><br><b>Tear-off countdown: Countdown section</b><br><code>npx copy-any-ui add countdown</code></td>
+    <td width="50%"><a href="blocks/donate"><img alt="Donate panel: Donation section" src="assets/blocks/donate.webp"></a><br><b>Donate panel: Donation section</b><br><code>npx copy-any-ui add donate</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/about-giant"><img alt="Giant about: About us section" src="assets/blocks/about-giant.webp"></a><br><b>Giant about: About us section</b><br><code>npx copy-any-ui add about-giant</code></td>
+    <td width="50%"><a href="blocks/about-serif"><img alt="Collected papers: About us section" src="assets/blocks/about-serif.webp"></a><br><b>Collected papers: About us section</b><br><code>npx copy-any-ui add about-serif</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/about-studio"><img alt="Studio skyline: About us section" src="assets/blocks/about-studio.webp"></a><br><b>Studio skyline: About us section</b><br><code>npx copy-any-ui add about-studio</code></td>
+    <td width="50%"><a href="blocks/about-lens"><img alt="Into focus: About us section" src="assets/blocks/about-lens.webp"></a><br><b>Into focus: About us section</b><br><code>npx copy-any-ui add about-lens</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/seat-picker"><img alt="Shady seat: Booking section" src="assets/blocks/seat-picker.webp"></a><br><b>Shady seat: Booking section</b><br><code>npx copy-any-ui add seat-picker</code></td>
+    <td width="50%"><a href="blocks/contact-ball"><img alt="Bouncing dot: Contact section" src="assets/blocks/contact-ball.webp"></a><br><b>Bouncing dot: Contact section</b><br><code>npx copy-any-ui add contact-ball</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/footer-hills"><img alt="Wordmark in the grass: Footer section" src="assets/blocks/footer-hills.webp"></a><br><b>Wordmark in the grass: Footer section</b><br><code>npx copy-any-ui add footer-hills</code></td>
+    <td width="50%"><a href="blocks/lost-plug"><img alt="Unplugged: 404 page" src="assets/blocks/lost-plug.webp"></a><br><b>Unplugged: 404 page</b><br><code>npx copy-any-ui add lost-plug</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/team-shapes"><img alt="Members in shapes: Team section" src="assets/blocks/team-shapes.webp"></a><br><b>Members in shapes: Team section</b><br><code>npx copy-any-ui add team-shapes</code></td>
+    <td width="50%"><a href="blocks/product-jar"><img alt="Chili jar: Product page section" src="assets/blocks/product-jar.webp"></a><br><b>Chili jar: Product page section</b><br><code>npx copy-any-ui add product-jar</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/team-badges"><img alt="Badges on a line: Team section" src="assets/blocks/team-badges.webp"></a><br><b>Badges on a line: Team section</b><br><code>npx copy-any-ui add team-badges</code></td>
+    <td width="50%"><a href="blocks/footer-half"><img alt="Half a wordmark: Footer section" src="assets/blocks/footer-half.webp"></a><br><b>Half a wordmark: Footer section</b><br><code>npx copy-any-ui add footer-half</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/voices-fan"><img alt="Fan of voices: Testimonials section" src="assets/blocks/voices-fan.webp"></a><br><b>Fan of voices: Testimonials section</b><br><code>npx copy-any-ui add voices-fan</code></td>
+    <td width="50%"><a href="blocks/lost-glass"><img alt="Broken pane: 404 page" src="assets/blocks/lost-glass.webp"></a><br><b>Broken pane: 404 page</b><br><code>npx copy-any-ui add lost-glass</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/bento-toys"><img alt="Gadget shelf: Features section" src="assets/blocks/bento-toys.webp"></a><br><b>Gadget shelf: Features section</b><br><code>npx copy-any-ui add bento-toys</code></td>
+    <td width="50%"><a href="blocks/checkout-giant"><img alt="Giant checkout: Checkout section" src="assets/blocks/checkout-giant.webp"></a><br><b>Giant checkout: Checkout section</b><br><code>npx copy-any-ui add checkout-giant</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/contact-giant"><img alt="Contact in capitals: Contact section" src="assets/blocks/contact-giant.webp"></a><br><b>Contact in capitals: Contact section</b><br><code>npx copy-any-ui add contact-giant</code></td>
+    <td width="50%"><a href="blocks/bento-pastel"><img alt="Pastel kit: Features section" src="assets/blocks/bento-pastel.webp"></a><br><b>Pastel kit: Features section</b><br><code>npx copy-any-ui add bento-pastel</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/login-parade"><img alt="Everyone in: Sign in section" src="assets/blocks/login-parade.webp"></a><br><b>Everyone in: Sign in section</b><br><code>npx copy-any-ui add login-parade</code></td>
+    <td width="50%"><a href="blocks/onboarding-path"><img alt="Yellow path: Onboarding section" src="assets/blocks/onboarding-path.webp"></a><br><b>Yellow path: Onboarding section</b><br><code>npx copy-any-ui add onboarding-path</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/login-cubes"><img alt="Zero gravity: Sign in section" src="assets/blocks/login-cubes.webp"></a><br><b>Zero gravity: Sign in section</b><br><code>npx copy-any-ui add login-cubes</code></td>
+    <td width="50%"><a href="blocks/about-numbers"><img alt="Counted out: About us section" src="assets/blocks/about-numbers.webp"></a><br><b>Counted out: About us section</b><br><code>npx copy-any-ui add about-numbers</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/lost-monster"><img alt="Lost and fluffy: 404 page" src="assets/blocks/lost-monster.webp"></a><br><b>Lost and fluffy: 404 page</b><br><code>npx copy-any-ui add lost-monster</code></td>
+    <td width="50%"><a href="blocks/footer-fire"><img alt="Campfire footer: Footer section" src="assets/blocks/footer-fire.webp"></a><br><b>Campfire footer: Footer section</b><br><code>npx copy-any-ui add footer-fire</code></td>
+  </tr>
+</table>
+
+[Back to the README](README.md) · The [90 themes](README.md#the-gallery) for the app you already have

@@ -16,6 +16,10 @@
   <img alt="Eight heroes from copy-any-ui opening one over the other, each with the command that copies it: furniture, restaurant, dentist, florist, law, coffee, festival and vet" src="assets/demo/blocks.webp" width="880">
 </p>
 
+<p align="center">
+  <a href="GALLERY.md"><img alt="See all 201 designs" src="assets/gallery-button.webp" width="100%"></a>
+</p>
+
 Copy a whole landing page into your project, or dress the app you already have in a design you love. Two commands:
 
 ```sh
@@ -29,6 +33,73 @@ npx copy-any-ui apply harbor    # a theme for your UI kit
 - **Your UI kit:** shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap or plain CSS, found from your project by itself.
 - **Contrast checked** in light and dark mode, and **undo** is one command away.
 - **One small program** written in Rust. Nothing is added to your app but the design.
+
+## Some of the blocks
+
+<table>
+  <tr>
+    <td width="33%"><a href="blocks/lost-monster"><img alt="Lost and fluffy: 404 page" src="assets/blocks/lost-monster.webp"></a><br><sub><b>Lost and fluffy: 404 page</b></sub></td>
+    <td width="33%"><a href="blocks/restaurant"><img alt="Restaurant landing page" src="assets/blocks/restaurant.webp"></a><br><sub><b>Restaurant landing page</b></sub></td>
+    <td width="33%"><a href="blocks/dash-island"><img alt="Floating island: Dashboard" src="assets/blocks/dash-island.webp"></a><br><sub><b>Floating island: Dashboard</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/dentist"><img alt="Dental clinic landing page" src="assets/blocks/dentist.webp"></a><br><sub><b>Dental clinic landing page</b></sub></td>
+    <td width="33%"><a href="blocks/bento-pastel"><img alt="Pastel kit: Features section" src="assets/blocks/bento-pastel.webp"></a><br><sub><b>Pastel kit: Features section</b></sub></td>
+    <td width="33%"><a href="blocks/fibre-optic"><img alt="Bundle of light: Hero section" src="assets/blocks/fibre-optic.webp"></a><br><sub><b>Bundle of light: Hero section</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/game-market"><img alt="Night market stall: Game" src="assets/blocks/game-market.webp"></a><br><sub><b>Night market stall: Game</b></sub></td>
+    <td width="33%"><a href="blocks/ink-script"><img alt="Written in ink: Hero section" src="assets/blocks/ink-script.webp"></a><br><sub><b>Written in ink: Hero section</b></sub></td>
+    <td width="33%"><a href="blocks/realestate"><img alt="Real estate landing page" src="assets/blocks/realestate.webp"></a><br><sub><b>Real estate landing page</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/player-sides"><img alt="Side A, side B: App screen" src="assets/blocks/player-sides.webp"></a><br><sub><b>Side A, side B: App screen</b></sub></td>
+    <td width="33%"><a href="blocks/florist"><img alt="Flower shop landing page" src="assets/blocks/florist.webp"></a><br><sub><b>Flower shop landing page</b></sub></td>
+    <td width="33%"><a href="blocks/shape-words"><img alt="Words and shapes: Hero section" src="assets/blocks/shape-words.webp"></a><br><sub><b>Words and shapes: Hero section</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/law"><img alt="Law firm landing page" src="assets/blocks/law.webp"></a><br><sub><b>Law firm landing page</b></sub></td>
+    <td width="33%"><a href="blocks/dash-breath"><img alt="Slow morning: Dashboard" src="assets/blocks/dash-breath.webp"></a><br><sub><b>Slow morning: Dashboard</b></sub></td>
+    <td width="33%"><a href="blocks/team-shapes"><img alt="Members in shapes: Team section" src="assets/blocks/team-shapes.webp"></a><br><sub><b>Members in shapes: Team section</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/festival"><img alt="Music festival landing page" src="assets/blocks/festival.webp"></a><br><sub><b>Music festival landing page</b></sub></td>
+    <td width="33%"><a href="blocks/footer-hills"><img alt="Wordmark in the grass: Footer section" src="assets/blocks/footer-hills.webp"></a><br><sub><b>Wordmark in the grass: Footer section</b></sub></td>
+    <td width="33%"><a href="blocks/dash-house"><img alt="Open house: Dashboard" src="assets/blocks/dash-house.webp"></a><br><sub><b>Open house: Dashboard</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/bento-toys"><img alt="Gadget shelf: Features section" src="assets/blocks/bento-toys.webp"></a><br><sub><b>Gadget shelf: Features section</b></sub></td>
+    <td width="33%"><a href="blocks/furniture"><img alt="Furniture store landing page" src="assets/blocks/furniture.webp"></a><br><sub><b>Furniture store landing page</b></sub></td>
+    <td width="33%"><a href="blocks/product-jar"><img alt="Chili jar: Product page section" src="assets/blocks/product-jar.webp"></a><br><sub><b>Chili jar: Product page section</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/seat-picker"><img alt="Shady seat: Booking section" src="assets/blocks/seat-picker.webp"></a><br><sub><b>Shady seat: Booking section</b></sub></td>
+    <td width="33%"><a href="blocks/devtool"><img alt="Software maker landing page" src="assets/blocks/devtool.webp"></a><br><sub><b>Software maker landing page</b></sub></td>
+    <td width="33%"><a href="blocks/contact-giant"><img alt="Contact in capitals: Contact section" src="assets/blocks/contact-giant.webp"></a><br><sub><b>Contact in capitals: Contact section</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/game-avatar"><img alt="Dress the hero: Game" src="assets/blocks/game-avatar.webp"></a><br><sub><b>Dress the hero: Game</b></sub></td>
+    <td width="33%"><a href="blocks/bakery"><img alt="Bakery landing page" src="assets/blocks/bakery.webp"></a><br><sub><b>Bakery landing page</b></sub></td>
+    <td width="33%"><a href="blocks/synth-deck"><img alt="Pocket sampler: App screen" src="assets/blocks/synth-deck.webp"></a><br><sub><b>Pocket sampler: App screen</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/little-crew"><img alt="Little crew: Hero section" src="assets/blocks/little-crew.webp"></a><br><sub><b>Little crew: Hero section</b></sub></td>
+    <td width="33%"><a href="blocks/garage"><img alt="Car repair landing page" src="assets/blocks/garage.webp"></a><br><sub><b>Car repair landing page</b></sub></td>
+    <td width="33%"><a href="blocks/pricing-painted"><img alt="Painted plan: Pricing page" src="assets/blocks/pricing-painted.webp"></a><br><sub><b>Painted plan: Pricing page</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/globe"><img alt="Dotted globe: Global reach section" src="assets/blocks/globe.webp"></a><br><sub><b>Dotted globe: Global reach section</b></sub></td>
+    <td width="33%"><a href="blocks/login-cubes"><img alt="Zero gravity: Sign in section" src="assets/blocks/login-cubes.webp"></a><br><sub><b>Zero gravity: Sign in section</b></sub></td>
+    <td width="33%"><a href="blocks/about-serif"><img alt="Collected papers: About us section" src="assets/blocks/about-serif.webp"></a><br><sub><b>Collected papers: About us section</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="blocks/game-blocks"><img alt="Block tray: Game" src="assets/blocks/game-blocks.webp"></a><br><sub><b>Block tray: Game</b></sub></td>
+    <td width="33%"><a href="blocks/ascii-horizon"><img alt="ASCII horizon: Hero section" src="assets/blocks/ascii-horizon.webp"></a><br><sub><b>ASCII horizon: Hero section</b></sub></td>
+    <td width="33%"><a href="blocks/menu"><img alt="Turning menu: Menu section" src="assets/blocks/menu.webp"></a><br><sub><b>Turning menu: Menu section</b></sub></td>
+  </tr>
+</table>
+
+**[See all 201 designs, with the command for each](GALLERY.md)**
 
 ## Install
 
@@ -54,49 +125,6 @@ npx copy-any-ui add globe faq    # a few sections
 npx copy-any-ui add --list       # see every block
 ```
 
-<table>
-  <tr>
-    <td width="33%"><a href="blocks/dentist"><img alt="Dentist" src="assets/blocks/dentist.webp"></a><br><sub><b>Dentist</b> · <code>npx copy-any-ui add dentist</code></sub></td>
-    <td width="33%"><a href="blocks/realestate"><img alt="Estate agent" src="assets/blocks/realestate.webp"></a><br><sub><b>Estate agent</b> · <code>npx copy-any-ui add realestate</code></sub></td>
-    <td width="33%"><a href="blocks/devtool"><img alt="Dev tool" src="assets/blocks/devtool.webp"></a><br><sub><b>Dev tool</b> · <code>npx copy-any-ui add devtool</code></sub></td>
-  </tr>
-  <tr>
-    <td width="33%"><a href="blocks/bakery"><img alt="Bakery" src="assets/blocks/bakery.webp"></a><br><sub><b>Bakery</b> · <code>npx copy-any-ui add bakery</code></sub></td>
-    <td width="33%"><a href="blocks/law"><img alt="Law office" src="assets/blocks/law.webp"></a><br><sub><b>Law office</b> · <code>npx copy-any-ui add law</code></sub></td>
-    <td width="33%"><a href="blocks/festival"><img alt="Festival" src="assets/blocks/festival.webp"></a><br><sub><b>Festival</b> · <code>npx copy-any-ui add festival</code></sub></td>
-  </tr>
-  <tr>
-    <td width="33%"><a href="blocks/florist"><img alt="Florist" src="assets/blocks/florist.webp"></a><br><sub><b>Florist</b> · <code>npx copy-any-ui add florist</code></sub></td>
-    <td width="33%"><a href="blocks/ascii-horizon"><img alt="ASCII horizon" src="assets/blocks/ascii-horizon.webp"></a><br><sub><b>ASCII horizon</b> · <code>npx copy-any-ui add ascii-horizon</code></sub></td>
-    <td width="33%"><a href="blocks/globe"><img alt="Dotted globe" src="assets/blocks/globe.webp"></a><br><sub><b>Dotted globe</b> · <code>npx copy-any-ui add globe</code></sub></td>
-  </tr>
-  <tr>
-    <td width="33%"><a href="blocks/dash-house"><img alt="Smart home" src="assets/blocks/dash-house.webp"></a><br><sub><b>Smart home</b> · <code>npx copy-any-ui add dash-house</code></sub></td>
-    <td width="33%"><a href="blocks/game-avatar"><img alt="Dress up a fox" src="assets/blocks/game-avatar.webp"></a><br><sub><b>Dress up a fox</b> · <code>npx copy-any-ui add game-avatar</code></sub></td>
-    <td width="33%"><a href="blocks/pricing-painted"><img alt="Watercolour pricing" src="assets/blocks/pricing-painted.webp"></a><br><sub><b>Watercolour pricing</b> · <code>npx copy-any-ui add pricing-painted</code></sub></td>
-  </tr>
-  <tr>
-    <td width="33%"><a href="blocks/little-crew"><img alt="Clay characters" src="assets/blocks/little-crew.webp"></a><br><sub><b>Clay characters</b> · <code>npx copy-any-ui add little-crew</code></sub></td>
-    <td width="33%"><a href="blocks/about-serif"><img alt="About us, editorial" src="assets/blocks/about-serif.webp"></a><br><sub><b>About us, editorial</b> · <code>npx copy-any-ui add about-serif</code></sub></td>
-    <td width="33%"><a href="blocks/seat-picker"><img alt="Seat picker" src="assets/blocks/seat-picker.webp"></a><br><sub><b>Seat picker</b> · <code>npx copy-any-ui add seat-picker</code></sub></td>
-  </tr>
-  <tr>
-    <td width="33%"><a href="blocks/lost-monster"><img alt="Furry 404" src="assets/blocks/lost-monster.webp"></a><br><sub><b>Furry 404</b> · <code>npx copy-any-ui add lost-monster</code></sub></td>
-    <td width="33%"><a href="blocks/dash-island"><img alt="Island walks" src="assets/blocks/dash-island.webp"></a><br><sub><b>Island walks</b> · <code>npx copy-any-ui add dash-island</code></sub></td>
-    <td width="33%"><a href="blocks/game-market"><img alt="Market stall" src="assets/blocks/game-market.webp"></a><br><sub><b>Market stall</b> · <code>npx copy-any-ui add game-market</code></sub></td>
-  </tr>
-  <tr>
-    <td width="33%"><a href="blocks/footer-hills"><img alt="Wordmark in the grass" src="assets/blocks/footer-hills.webp"></a><br><sub><b>Wordmark in the grass</b> · <code>npx copy-any-ui add footer-hills</code></sub></td>
-    <td width="33%"><a href="blocks/dash-breath"><img alt="Breathing" src="assets/blocks/dash-breath.webp"></a><br><sub><b>Breathing</b> · <code>npx copy-any-ui add dash-breath</code></sub></td>
-    <td width="33%"><a href="blocks/bento-toys"><img alt="Toys that work" src="assets/blocks/bento-toys.webp"></a><br><sub><b>Toys that work</b> · <code>npx copy-any-ui add bento-toys</code></sub></td>
-  </tr>
-  <tr>
-    <td width="33%"><a href="blocks/synth-deck"><img alt="Beat box" src="assets/blocks/synth-deck.webp"></a><br><sub><b>Beat box</b> · <code>npx copy-any-ui add synth-deck</code></sub></td>
-    <td width="33%"><a href="blocks/fibre-optic"><img alt="Fibre optics" src="assets/blocks/fibre-optic.webp"></a><br><sub><b>Fibre optics</b> · <code>npx copy-any-ui add fibre-optic</code></sub></td>
-    <td width="33%"><a href="blocks/login-cubes"><img alt="Glass sign in" src="assets/blocks/login-cubes.webp"></a><br><sub><b>Glass sign in</b> · <code>npx copy-any-ui add login-cubes</code></sub></td>
-  </tr>
-</table>
-
 **In a Next.js project** the block is ready to use. The code lands in `components/blocks/<name>/` and the pictures in `public/blocks/<name>/`. The command installs what the block needs and prints the import line.
 
 **In any other project** your coding agent rebuilds it. The command puts the block's source and pictures in `.copy-any-ui/blocks/<name>/`, next to an `AGENT.md` that explains the job: write it in this project's own framework, keep the layout and the motion, and put your company in it. Then tell Claude Code, Cursor, Codex or any other agent:
@@ -109,34 +137,7 @@ Both ways, the command prints the sentence to give your agent. A `BRAND.md` or `
 
 Blocks are React components with CSS modules and `next/font`, and they are yours to change. The pictures are free for commercial use; each block's `block.json` says where they come from.
 
-<details>
-<summary><b>All 201 blocks</b></summary>
-
-**Landing pages**
-
-[`barber`](blocks/barber) · [`bakery`](blocks/bakery) · [`florist`](blocks/florist) · [`coffee`](blocks/coffee) · [`restaurant`](blocks/restaurant) · [`grocer`](blocks/grocer) · [`tailor`](blocks/tailor) · [`garage`](blocks/garage) · [`plumber`](blocks/plumber) · [`cleaning`](blocks/cleaning) · [`dentist`](blocks/dentist) · [`vet`](blocks/vet) · [`gym`](blocks/gym) · [`spa`](blocks/spa) · [`hotel`](blocks/hotel) · [`realestate`](blocks/realestate) · [`architect`](blocks/architect) · [`travel`](blocks/travel) · [`fintech`](blocks/fintech) · [`saas`](blocks/saas) · [`devtool`](blocks/devtool) · [`ai`](blocks/ai) · [`logistics`](blocks/logistics) · [`fashion`](blocks/fashion) · [`furniture`](blocks/furniture) · [`skincare`](blocks/skincare) · [`festival`](blocks/festival) · [`course`](blocks/course) · [`charity`](blocks/charity) · [`law`](blocks/law)
-
-**Pricing pages**
-
-[`pricing-folders`](blocks/pricing-folders) · [`pricing-violet`](blocks/pricing-violet) · [`pricing-tickets`](blocks/pricing-tickets) · [`pricing-painted`](blocks/pricing-painted) · [`pricing-columns`](blocks/pricing-columns) · [`pricing-ember`](blocks/pricing-ember) · [`pricing-neon`](blocks/pricing-neon) · [`pricing-flight`](blocks/pricing-flight) · [`pricing-forest`](blocks/pricing-forest) · [`pricing-oxblood`](blocks/pricing-oxblood)
-
-**Dashboards and app screens**
-
-[`dash-clinic`](blocks/dash-clinic) · [`dash-house`](blocks/dash-house) · [`dash-invoices`](blocks/dash-invoices) · [`dash-training`](blocks/dash-training) · [`dash-agenda`](blocks/dash-agenda) · [`dash-board`](blocks/dash-board) · [`dash-climate`](blocks/dash-climate) · [`dash-harvest`](blocks/dash-harvest) · [`dash-market`](blocks/dash-market) · [`dash-parcel`](blocks/dash-parcel) · [`dash-trail`](blocks/dash-trail) · [`dash-payday`](blocks/dash-payday) · [`dash-moon`](blocks/dash-moon) · [`weather-dots`](blocks/weather-dots) · [`player-sides`](blocks/player-sides) · [`player-dial`](blocks/player-dial) · [`synth-deck`](blocks/synth-deck) · [`chat-orb`](blocks/chat-orb) · [`dash-island`](blocks/dash-island) · [`dash-breath`](blocks/dash-breath)
-
-**Games**
-
-[`game-path`](blocks/game-path) · [`game-league`](blocks/game-league) · [`game-streak`](blocks/game-streak) · [`game-backpack`](blocks/game-backpack) · [`game-avatar`](blocks/game-avatar) · [`game-blocks`](blocks/game-blocks) · [`game-match`](blocks/game-match) · [`game-market`](blocks/game-market) · [`game-quests`](blocks/game-quests)
-
-**Heroes**
-
-[`creative-word`](blocks/creative-word) · [`studio-strip`](blocks/studio-strip) · [`giant-word`](blocks/giant-word) · [`landscape-app`](blocks/landscape-app) · [`spaced-ring`](blocks/spaced-ring) · [`orbit-portrait`](blocks/orbit-portrait) · [`word-window`](blocks/word-window) · [`serif-cards`](blocks/serif-cards) · [`keycap`](blocks/keycap) · [`bloom-landscape`](blocks/bloom-landscape) · [`brush-script`](blocks/brush-script) · [`sunset-heroes`](blocks/sunset-heroes) · [`profile-letters`](blocks/profile-letters) · [`lab-mark`](blocks/lab-mark) · [`portrait-card`](blocks/portrait-card) · [`curved-gallery`](blocks/curved-gallery) · [`spaces-serif`](blocks/spaces-serif) · [`ascii-horizon`](blocks/ascii-horizon) · [`glow-star`](blocks/glow-star) · [`giant-saas`](blocks/giant-saas) · [`liquid-metal`](blocks/liquid-metal) · [`little-crew`](blocks/little-crew) · [`page-peel`](blocks/page-peel) · [`shape-words`](blocks/shape-words) · [`type-icons`](blocks/type-icons) · [`culture-snake`](blocks/culture-snake) · [`ink-script`](blocks/ink-script) · [`fibre-optic`](blocks/fibre-optic)
-
-**Sections**
-
-[`mega-menu`](blocks/mega-menu) · [`logo-wall`](blocks/logo-wall) · [`bento`](blocks/bento) · [`feature-tabs`](blocks/feature-tabs) · [`steps`](blocks/steps) · [`stats`](blocks/stats) · [`pricing`](blocks/pricing) · [`compare-table`](blocks/compare-table) · [`reviews-wall`](blocks/reviews-wall) · [`big-quote`](blocks/big-quote) · [`faq`](blocks/faq) · [`cta`](blocks/cta) · [`newsletter`](blocks/newsletter) · [`footer`](blocks/footer) · [`contact`](blocks/contact) · [`team`](blocks/team) · [`manifesto`](blocks/manifesto) · [`timeline`](blocks/timeline) · [`services`](blocks/services) · [`work-index`](blocks/work-index) · [`case-study`](blocks/case-study) · [`journal`](blocks/journal) · [`shop-grid`](blocks/shop-grid) · [`product-detail`](blocks/product-detail) · [`gallery`](blocks/gallery) · [`video`](blocks/video) · [`integrations`](blocks/integrations) · [`before-after`](blocks/before-after) · [`location`](blocks/location) · [`schedule`](blocks/schedule) · [`menu`](blocks/menu) · [`booking`](blocks/booking) · [`app-download`](blocks/app-download) · [`careers`](blocks/careers) · [`awards`](blocks/awards) · [`security`](blocks/security) · [`changelog`](blocks/changelog) · [`developer`](blocks/developer) · [`globe`](blocks/globe) · [`ai-prompt`](blocks/ai-prompt) · [`full-menu`](blocks/full-menu) · [`big-footer`](blocks/big-footer) · [`search-overlay`](blocks/search-overlay) · [`not-found`](blocks/not-found) · [`dock-nav`](blocks/dock-nav) · [`sticky-story`](blocks/sticky-story) · [`exploded`](blocks/exploded) · [`dashboard-peek`](blocks/dashboard-peek) · [`workflow`](blocks/workflow) · [`card-stack`](blocks/card-stack) · [`speed-chart`](blocks/speed-chart) · [`chat-reviews`](blocks/chat-reviews) · [`press`](blocks/press) · [`community`](blocks/community) · [`results`](blocks/results) · [`impact`](blocks/impact) · [`price-slider`](blocks/price-slider) · [`single-plan`](blocks/single-plan) · [`loan-calculator`](blocks/loan-calculator) · [`membership-card`](blocks/membership-card) · [`about-split`](blocks/about-split) · [`values`](blocks/values) · [`founder-letter`](blocks/founder-letter) · [`culture`](blocks/culture) · [`horizontal-gallery`](blocks/horizontal-gallery) · [`project-stack`](blocks/project-stack) · [`image-trail`](blocks/image-trail) · [`lookbook`](blocks/lookbook) · [`podcast`](blocks/podcast) · [`magazine`](blocks/magazine) · [`product-carousel`](blocks/product-carousel) · [`hotspots`](blocks/hotspots) · [`configurator`](blocks/configurator) · [`ingredients`](blocks/ingredients) · [`gift-card`](blocks/gift-card) · [`quote-form`](blocks/quote-form) · [`sign-in`](blocks/sign-in) · [`waitlist`](blocks/waitlist) · [`countdown`](blocks/countdown) · [`donate`](blocks/donate) · [`about-giant`](blocks/about-giant) · [`about-serif`](blocks/about-serif) · [`about-studio`](blocks/about-studio) · [`about-lens`](blocks/about-lens) · [`seat-picker`](blocks/seat-picker) · [`contact-ball`](blocks/contact-ball) · [`footer-hills`](blocks/footer-hills) · [`lost-plug`](blocks/lost-plug) · [`team-shapes`](blocks/team-shapes) · [`product-jar`](blocks/product-jar) · [`team-badges`](blocks/team-badges) · [`footer-half`](blocks/footer-half) · [`voices-fan`](blocks/voices-fan) · [`lost-glass`](blocks/lost-glass) · [`bento-toys`](blocks/bento-toys) · [`checkout-giant`](blocks/checkout-giant) · [`contact-giant`](blocks/contact-giant) · [`bento-pastel`](blocks/bento-pastel) · [`login-parade`](blocks/login-parade) · [`onboarding-path`](blocks/onboarding-path) · [`login-cubes`](blocks/login-cubes) · [`about-numbers`](blocks/about-numbers) · [`lost-monster`](blocks/lost-monster) · [`footer-fire`](blocks/footer-fire)
-
-</details>
+Every block has a picture and its command in the [gallery](GALLERY.md).
 
 ## Apply a design
 
