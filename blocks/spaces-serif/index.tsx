@@ -12,7 +12,7 @@ const body = Inter_Tight({ subsets: ["latin"], weight: ["400", "500"], variable:
 
 // Photo: modern house with timber-clad volume and grey canopy, via Unsplash
 // (photo-1600047509807-ba8f99d2cdde). The sky is cut away with a clip-path traced on the roofline.
-const PHOTO = "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=2000&q=80";
+const PHOTO = "/blocks/spaces-serif/house.webp";
 
 const words = ["Houses", "that", "last"];
 

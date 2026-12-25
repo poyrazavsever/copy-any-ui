@@ -10,7 +10,22 @@
     "curved-gallery.module.css",
     "index.tsx"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "curved-gallery",
+      "files": [
+        "black-timber.webp",
+        "glass-cantilever.webp",
+        "long-pool.webp",
+        "pale-stone.webp",
+        "palms-at-dusk.webp",
+        "pool-terrace.webp",
+        "red-cedar.webp",
+        "white-cube.webp",
+        "white-steps.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "two houses: black timber house, white and red cedar house",

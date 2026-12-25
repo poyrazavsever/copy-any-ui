@@ -16,7 +16,29 @@
     "mega-menu.tsx",
     "index.tsx"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "mega-menu",
+      "files": [
+        "backdrop.webp",
+        "bedroom.webp",
+        "beds.webp",
+        "ceramics.webp",
+        "chairs.webp",
+        "kitchen.webp",
+        "lighting.webp",
+        "living.webp",
+        "rugs.webp",
+        "showroom-1.webp",
+        "showroom-2.webp",
+        "sofas.webp",
+        "stools.webp",
+        "storage.webp",
+        "study.webp",
+        "tables.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "background photo and all menu photos",

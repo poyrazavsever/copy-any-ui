@@ -5,22 +5,32 @@ import styles from "./curved-gallery.module.css";
 const display = IBM_Plex_Mono({ subsets: ["latin"], weight: "600", variable: "--font-cg-display" });
 const body = Inter({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-cg-body" });
 
-const card = (id: string) => `https://images.unsplash.com/photo-${id}?w=800&q=80`;
-
-// Houses, all via Unsplash (photo ids in each entry).
+// Houses, all via Unsplash (photo ids in block.json).
 const houses = [
-  { id: "1544984243-ec57ea16fe25", alt: "Low house with a lit pool terrace at dusk" },
   {
-    id: "1600585154340-be6161a56a0c",
+    src: "/blocks/curved-gallery/pool-terrace.webp",
+    alt: "Low house with a lit pool terrace at dusk",
+  },
+  {
+    src: "/blocks/curved-gallery/black-timber.webp",
     alt: "Black timber house with a glazed corner under a gum tree",
   },
-  { id: "1523217582562-09d0def993a6", alt: "White cubic house with deep-set windows" },
-  { id: "1748063578185-3d68121b11ff", alt: "Cantilevered glass house glowing at dusk" },
-  { id: "1512917774080-9991f1c4c750", alt: "White villa with a long pool and palms" },
-  { id: "1706164971309-fb4785fe6ceb", alt: "Pale stone house with a lit path at night" },
-  { id: "1600047509807-ba8f99d2cdde", alt: "House clad in white render and red cedar" },
-  { id: "1613977257363-707ba9348227", alt: "White house stepping down to a pool" },
-  { id: "1786550860403-4a58f184643e", alt: "Single-storey house with palms at dusk" },
+  { src: "/blocks/curved-gallery/white-cube.webp", alt: "White cubic house with deep-set windows" },
+  {
+    src: "/blocks/curved-gallery/glass-cantilever.webp",
+    alt: "Cantilevered glass house glowing at dusk",
+  },
+  { src: "/blocks/curved-gallery/long-pool.webp", alt: "White villa with a long pool and palms" },
+  {
+    src: "/blocks/curved-gallery/pale-stone.webp",
+    alt: "Pale stone house with a lit path at night",
+  },
+  { src: "/blocks/curved-gallery/red-cedar.webp", alt: "House clad in white render and red cedar" },
+  { src: "/blocks/curved-gallery/white-steps.webp", alt: "White house stepping down to a pool" },
+  {
+    src: "/blocks/curved-gallery/palms-at-dusk.webp",
+    alt: "Single-storey house with palms at dusk",
+  },
 ];
 
 /** The ring repeats the set three times so the curve is always full while it drifts. */
@@ -82,14 +92,14 @@ export default function CurvedGalleryHero() {
           {ring.map((h, i) => (
             <li
               // biome-ignore lint/suspicious/noArrayIndexKey: the set repeats on purpose
-              key={`${h.id}-${i}`}
+              key={`${h.src}-${i}`}
               className={styles.card}
               style={{ "--a": `${i * STEP}deg` } as CSSProperties}
               aria-hidden={i >= houses.length ? true : undefined}
             >
               {/* Photos: via Unsplash, ids listed in `houses` above. */}
               {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
-              <img src={card(h.id)} alt={h.alt} loading="lazy" />
+              <img src={h.src} alt={h.alt} loading="lazy" />
             </li>
           ))}
         </ul>

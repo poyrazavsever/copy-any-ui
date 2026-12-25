@@ -11,7 +11,7 @@ const display = Newsreader({
 const body = Figtree({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-bloom-body" });
 
 // Photo: sunlit alpine meadow with wildflowers, via Unsplash (photo-1434725039720-aaad6dd32dfe).
-const photo = "https://images.unsplash.com/photo-1434725039720-aaad6dd32dfe?w=2000&q=80";
+const photo = "/blocks/bloom-landscape/meadow.webp";
 
 const links = ["Home", "About", "Retreats", "Practices", "Journal", "Contact"];
 const features = [

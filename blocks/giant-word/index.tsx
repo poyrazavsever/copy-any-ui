@@ -12,7 +12,7 @@ const body = Inter({
 const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-script" });
 
 // Photo: Karsten Winegeart on Unsplash, "Modern black cabin in Vík" (https://unsplash.com/photos/y-RquUrvyO0)
-const PHOTO = "https://images.unsplash.com/photo-1790302798119-49a36639e529?w=2000&q=80";
+const PHOTO = "/blocks/giant-word/photo.webp";
 
 const pages = ["Home", "About", "Projects", "Journal", "Pricing"];
 /** Letters double as React keys, so keep them unique. */
@@ -72,7 +72,7 @@ export default function GiantWordHero() {
       </div>
 
       <h1 id="giant-word-title" className={s.word}>
-        <span className="sr-only">Umbra cabin, a private house by Halvard architects</span>
+        <span className={s.unseen}>Umbra cabin, a private house by Halvard architects</span>
         <span aria-hidden="true">
           {[...word].map((ch, i) => (
             <span key={ch} className={s.letter} style={delay(i)}>

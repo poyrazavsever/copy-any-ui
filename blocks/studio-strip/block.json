@@ -12,7 +12,19 @@
     "index.tsx",
     "studio-strip.module.css"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "studio-strip",
+      "files": [
+        "cantilever.webp",
+        "clerestory.webp",
+        "house-at-dusk.webp",
+        "timber-house.webp",
+        "timber-wall.webp",
+        "yellow-armchair.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "timber house, open living room, dark timber house",

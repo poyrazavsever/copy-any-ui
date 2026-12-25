@@ -324,8 +324,8 @@
 
 .other a {
   color: var(--sec-fg);
+  text-decoration: underline var(--sec-highlight);
   text-underline-offset: 4px;
-  text-decoration-color: var(--sec-highlight);
 }
 
 .sr {

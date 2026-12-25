@@ -11,7 +11,17 @@
     "feature-tabs.module.css",
     "index.tsx"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "feature-tabs",
+      "files": [
+        "forest.webp",
+        "lake.webp",
+        "moor.webp",
+        "snow.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "four cabin photos",

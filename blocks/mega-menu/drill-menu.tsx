@@ -117,7 +117,7 @@ export function DrillMenu() {
                     go(2);
                   }}
                 >
-                  {/* biome-ignore lint/performance/noImgElement: remote photo in a copy-paste block */}
+                  {/* biome-ignore lint/performance/noImgElement: photo in a copy-paste block */}
                   <img src={c.photo} alt="" />
                   <span>{c.name}</span>
                 </button>

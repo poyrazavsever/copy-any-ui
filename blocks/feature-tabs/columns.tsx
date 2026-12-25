@@ -3,37 +3,35 @@
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import s from "./feature-tabs.module.css";
 
-// Unsplash photos without people, see the ids for credits.
-const photo = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?w=1400&h=1100&fit=crop&q=80&auto=format`;
+// Unsplash photos without people, the credits have their ids.
 
 const cabins = [
   {
     name: "Forest",
     text: "A log house under old pines. The stove is laid when you arrive, and the nearest road is a walk away.",
     fact: "Sleeps 2",
-    photo: photo("1449158743715-0a90ebb6d2d8"),
+    photo: "/blocks/feature-tabs/forest.webp",
     focus: "46% 60%",
   },
   {
     name: "Lake",
     text: "Built on stilts over the water. Swim from the deck before breakfast, row across for bread.",
     fact: "Sleeps 4",
-    photo: photo("1482192505345-5655af888cc4"),
+    photo: "/blocks/feature-tabs/lake.webp",
     focus: "55% 60%",
   },
   {
     name: "Moor",
     text: "One red house and a lot of weather. Bring a thick jumper and the book you keep putting off.",
     fact: "Sleeps 3",
-    photo: photo("1518780664697-55e3ad937233"),
+    photo: "/blocks/feature-tabs/moor.webp",
     focus: "50% 60%",
   },
   {
     name: "Snow",
     text: "Lamps on by four, sauna by five. We clear the path each morning so you can go nowhere slowly.",
     fact: "Sleeps 6",
-    photo: photo("1510798831971-661eb04b3739"),
+    photo: "/blocks/feature-tabs/snow.webp",
     focus: "50% 50%",
   },
 ];
@@ -97,7 +95,7 @@ export function Columns() {
           >
             <div className={s.card}>
               <div className={s.window} aria-hidden="true">
-                {/* biome-ignore lint/performance/noImgElement: remote photo in a copy-paste block */}
+                {/* biome-ignore lint/performance/noImgElement: a photo in a copy-paste block */}
                 <img src={c.photo} alt="" style={{ objectPosition: c.focus }} />
               </div>
               <h3 className={s.name}>

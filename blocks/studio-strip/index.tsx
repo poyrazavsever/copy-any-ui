@@ -23,32 +23,32 @@ const menu = ["Projects", "Services", "The Studio", "Journal", "Careers"];
  */
 const strip = [
   {
-    id: "1600047509807-ba8f99d2cdde",
+    src: "/blocks/studio-strip/timber-house.webp",
     alt: "Two-storey house with a timber-clad volume under a clear sky",
     h: "tall",
   },
   {
-    id: "1600607687939-ce8a6c25118c",
+    src: "/blocks/studio-strip/timber-wall.webp",
     alt: "Open-plan living room with a timber wall and grey sofa",
     h: "low",
   },
   {
-    id: "1618221195710-dd6b41faaea6",
+    src: "/blocks/studio-strip/clerestory.webp",
     alt: "Warm living room lit by a long clerestory window",
     h: "mid",
   },
   {
-    id: "1613490493576-7fde63acd811",
+    src: "/blocks/studio-strip/cantilever.webp",
     alt: "White concrete house with a deep cantilevered roof over a pool",
     h: "low",
   },
   {
-    id: "1586023492125-27b2c045efd7",
+    src: "/blocks/studio-strip/yellow-armchair.webp",
     alt: "Bright interior with a yellow armchair and framed print",
     h: "mid",
   },
   {
-    id: "1600585154340-be6161a56a0c",
+    src: "/blocks/studio-strip/house-at-dusk.webp",
     alt: "Dark timber house with glowing windows at dusk",
     h: "edge",
   },
@@ -82,9 +82,14 @@ export default function StudioStripHero() {
 
       <ul className={styles.strip}>
         {strip.map((p, i) => (
-          <li key={p.id} className={styles.tile} data-h={p.h} style={{ "--i": i } as CSSProperties}>
+          <li
+            key={p.src}
+            className={styles.tile}
+            data-h={p.h}
+            style={{ "--i": i } as CSSProperties}
+          >
             {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
-            <img src={`https://images.unsplash.com/photo-${p.id}?w=2000&q=80`} alt={p.alt} />
+            <img src={p.src} alt={p.alt} />
           </li>
         ))}
       </ul>

@@ -144,7 +144,7 @@ export function Statement({
                 </span>
               ) : (
                 <span data-piece className={s.photo}>
-                  {/* biome-ignore lint/performance/noImgElement: small remote photo inside a line of type */}
+                  {/* biome-ignore lint/performance/noImgElement: small photo inside a line of type */}
                   <img src={p.src} alt="" />
                 </span>
               )}{" "}

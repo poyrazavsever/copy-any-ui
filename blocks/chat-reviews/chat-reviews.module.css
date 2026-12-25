@@ -1,5 +1,10 @@
 /* Chat reviews. Every colour and font comes from the custom properties on .root. */
 
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
 .root {
   --sec-bg: #fcfafa;
   --sec-fg: #221a1b;

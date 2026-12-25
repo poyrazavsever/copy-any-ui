@@ -13,7 +13,7 @@ const inter = Inter({
 const theme = {
   "--hero-bg": "#ffffff",
   "--hero-fg": "#1c1c1c",
-  "--hero-muted": "#7c7c7c",
+  "--hero-muted": "#737373",
   "--hero-line": "#f1f1f1",
   "--hero-accent": "#d4ff2a",
   "--hero-accent-fg": "#1c1c1c",

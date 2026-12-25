@@ -74,7 +74,7 @@ export default function LabMarkHero() {
       />
 
       <h1 id="lab-mark-title" className={s.word}>
-        <span className="sr-only">shell. Outerwear by Plus One</span>
+        <span className={s.unseen}>shell. Outerwear by Plus One</span>
         <span aria-hidden="true">
           {[...word].map((ch, i) => (
             <span key={ch} className={s.letter} style={delay(i)}>

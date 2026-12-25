@@ -70,7 +70,7 @@
   align-items: center;
   height: 28px;
   padding: 0 7px;
-  background: var(--hero-accent);
+  background: color-mix(in srgb, var(--hero-accent) 84%, black);
   color: var(--hero-accent-fg);
   font-family: var(--font-display);
   font-size: 17px;

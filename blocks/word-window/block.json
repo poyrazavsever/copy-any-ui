@@ -10,7 +10,14 @@
     "hero.module.css",
     "index.tsx"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "word-window",
+      "files": [
+        "waterfall.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "waterfall photo",
