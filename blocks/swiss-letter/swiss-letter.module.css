@@ -1,0 +1,403 @@
+/*
+ * One dark green page, fine rules, one pink letter. The letter is a dial with four notches (poster.tsx); at each
+ * of them the rules stand somewhere else (settings.ts) and the words hang from them.
+ */
+
+.root {
+  --sec-bg: #0f2a22;
+  --sec-fg: #f6f3ea;
+  --sec-muted: #a9beb2;
+  --sec-accent: #ff9dbd;
+  --sec-accent-fg: #0f2a22;
+  --sec-line: #2f5a4b;
+  --font-display: var(--font-swiss), sans-serif;
+  --font-body: var(--font-swiss), sans-serif;
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  container-type: inline-size;
+  box-sizing: border-box;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.stage {
+  --edge: clamp(20px, 2.8cqw, 72px);
+  --big: min(11.6cqh, 7.4cqw);
+
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  container-type: size;
+}
+
+.stage :is(h1, h2, p, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.stage :focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 2px;
+}
+
+/* ---------- rules ---------- */
+
+.rows i,
+.cols i {
+  position: absolute;
+  background: var(--sec-line);
+}
+
+.rows i {
+  top: 0;
+  right: var(--edge);
+  left: var(--edge);
+  height: 1px;
+}
+
+.cols i {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+}
+
+.rows i:nth-child(1) {
+  transform: translateY(calc(var(--w-head) * 100cqh));
+}
+
+.rows i:nth-child(2) {
+  transform: translateY(calc(var(--w-head) * 100cqh + min(11.6cqh, 7.4cqw) * 1.64));
+}
+
+.rows i:nth-child(3) {
+  transform: translateY(calc(var(--w-facts) * 100cqh));
+}
+
+.rows i:nth-child(4) {
+  transform: translateY(calc(var(--w-l0) * 100cqh));
+}
+
+.rows i:nth-child(5) {
+  transform: translateY(calc(var(--w-l1) * 100cqh));
+}
+
+.cols i:nth-child(1) {
+  transform: translateX(calc(var(--edge) + var(--w-a) * (100cqw - 2 * var(--edge))));
+}
+
+.cols i:nth-child(2) {
+  transform: translateX(calc(var(--edge) + var(--w-b) * (100cqw - 2 * var(--edge))));
+}
+
+.cols i:nth-child(3) {
+  transform: translateX(calc(var(--edge) + var(--w-c) * (100cqw - 2 * var(--edge))));
+}
+
+/* ---------- the letter ---------- */
+
+.letter {
+  position: absolute;
+  top: calc(var(--w-y) * 100cqh - var(--w-size) * min(50cqh, 33cqw));
+  left: calc(var(--w-x) * 100cqw - var(--w-size) * min(50cqh, 33cqw));
+  width: calc(var(--w-size) * min(100cqh, 66cqw));
+  height: calc(var(--w-size) * min(100cqh, 66cqw));
+  overflow: visible;
+  pointer-events: none;
+}
+
+.letter path {
+  fill: var(--sec-accent);
+  cursor: grab;
+  pointer-events: fill;
+  touch-action: none;
+}
+
+.letter path:active {
+  cursor: grabbing;
+}
+
+/* ---------- top ---------- */
+
+.top {
+  position: absolute;
+  top: clamp(14px, 2.6cqh, 32px);
+  right: var(--edge);
+  left: var(--edge);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.name {
+  display: flex;
+  flex: none;
+  width: calc((100cqw - 2 * var(--edge)) * 0.167);
+  min-width: 0;
+  margin-left: -4px !important;
+}
+
+.name legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.name button {
+  height: 44px;
+  padding: 0 3px;
+  border: 0;
+  background: none;
+  color: var(--sec-fg);
+  font: 600 32px / 1 var(--font-display);
+  letter-spacing: -0.04em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.3s;
+}
+
+.name button:hover,
+.name button[aria-pressed="true"] {
+  color: var(--sec-accent);
+}
+
+.top nav {
+  display: flex;
+  gap: 28px;
+  margin-left: 9px;
+}
+
+.top nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sec-muted);
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: color 0.2s;
+}
+
+.top nav a:hover {
+  color: var(--sec-fg);
+}
+
+/* ---------- words ---------- */
+
+.words {
+  --head: var(--w-head);
+  --facts: var(--w-facts);
+  --a: var(--w-a);
+  --b: var(--w-b);
+
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.words :is(h1, h2) {
+  position: absolute;
+  top: calc(var(--head) * 100cqh);
+  left: calc(var(--edge) + var(--big) * 0.03);
+  height: calc(var(--big) * 1.64);
+  font-family: var(--font-display);
+  font-size: var(--big);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+  white-space: nowrap;
+}
+
+/* Every line sits in a slot of its own and slides through it. */
+.words :is(h1, h2) > span,
+.tint > span,
+.text {
+  display: block;
+  overflow: clip;
+}
+
+.words :is(h1, h2) > span {
+  margin: -0.137em 0 -0.12em;
+  padding: 0 0.1em 0.12em 0;
+}
+
+.words :is(h1, h2) > span + span {
+  margin-top: 0;
+}
+
+.words :is(h1, h2, .tint) > span > span,
+.text > span {
+  display: block;
+  opacity: 0;
+  transform: translateY(-112%);
+  transition:
+    transform 0.5s cubic-bezier(0.7, 0, 0.84, 0),
+    opacity 0s 0.5s;
+}
+
+.words[data-on] :is(h1, h2, .tint) > span > span,
+.words[data-on] .text > span {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .words[data-on] :is(h1, h2, .tint) > span > span,
+  .words[data-on] .text > span {
+    animation: rise 0.85s 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .words[data-on] > * > span + span > span {
+    animation-delay: 0.39s;
+  }
+
+  .words[data-on] .tint > span > span,
+  .words[data-on] .text > span {
+    animation-delay: 0.44s;
+  }
+
+  .stage:not([data-turned]) .words[data-on] span {
+    animation: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(112%);
+  }
+}
+
+.tint,
+.text {
+  position: absolute;
+  top: calc(var(--facts) * 100cqh + 11px);
+  font-size: clamp(16px, 1.25cqw, 26px);
+  letter-spacing: -0.015em;
+  line-height: 1.32;
+}
+
+.tint {
+  left: calc(var(--edge) + var(--a) * (100cqw - 2 * var(--edge)));
+  color: var(--sec-accent);
+}
+
+.text {
+  left: calc(var(--edge) + var(--b) * (100cqw - 2 * var(--edge)));
+  width: clamp(240px, 20cqw, 420px);
+  text-wrap: pretty;
+}
+
+/* The words stand a little to the right of their rule, unless the rule is the edge. */
+.words .tint,
+.words .text {
+  padding-left: 12px;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .stage {
+    --big: min(13.4cqw, 9cqh);
+
+    min-height: 680px;
+  }
+
+  .words {
+    --head: var(--t-head);
+    --facts: var(--t-facts);
+    --a: var(--t-a);
+    --b: var(--t-b);
+  }
+
+  .rows i:nth-child(1) {
+    transform: translateY(calc(var(--t-head) * 100cqh));
+  }
+
+  .rows i:nth-child(2) {
+    transform: translateY(calc(var(--t-head) * 100cqh + min(13.4cqw, 9cqh) * 1.64));
+  }
+
+  .rows i:nth-child(3) {
+    transform: translateY(calc(var(--t-facts) * 100cqh));
+  }
+
+  .rows i:nth-child(4) {
+    transform: translateY(calc(var(--t-l0) * 100cqh));
+  }
+
+  .rows i:nth-child(5) {
+    transform: translateY(calc(var(--t-l1) * 100cqh));
+  }
+
+  .cols i:nth-child(1) {
+    transform: translateX(calc(var(--edge) + var(--t-a) * (100cqw - 2 * var(--edge))));
+  }
+
+  .cols i:nth-child(2) {
+    transform: translateX(calc(var(--edge) + var(--t-b) * (100cqw - 2 * var(--edge))));
+  }
+
+  .cols i:nth-child(3) {
+    transform: translateX(calc(var(--edge) + var(--t-c) * (100cqw - 2 * var(--edge))));
+  }
+
+  .letter {
+    top: calc(var(--t-y) * 100cqh - var(--t-size) * min(50cqw, 23cqh));
+    left: calc(var(--t-x) * 100cqw - var(--t-size) * min(50cqw, 23cqh));
+    width: calc(var(--t-size) * min(100cqw, 46cqh));
+    height: calc(var(--t-size) * min(100cqw, 46cqh));
+  }
+
+  .top {
+    justify-content: space-between;
+  }
+
+  .name {
+    width: auto;
+    margin-left: -12px !important;
+  }
+
+  .name button {
+    min-width: 40px;
+    margin-right: -4px;
+  }
+
+  .top nav {
+    gap: 18px;
+  }
+
+  .tint,
+  .text {
+    font-size: clamp(16px, 2.6cqw, 24px);
+  }
+
+  .text {
+    width: calc(0.64 * (100cqw - 2 * var(--edge)));
+    max-width: 420px;
+  }
+
+  .words .tint {
+    padding-left: 8px;
+  }
+}
+
+@media (max-width: 379px) {
+  .top nav a:nth-child(2) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage * {
+    transition: none !important;
+  }
+}

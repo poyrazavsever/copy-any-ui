@@ -1,0 +1,23 @@
+{
+  "name": "bento-robot",
+  "title": "Little helper: Features section",
+  "about": "A feature grid for a small desk robot that looks at you, shows moods and explains itself.",
+  "kind": "sections",
+  "component": "BentoRobotPage",
+  "reference": "https://www.pinterest.com/pin/1049972100644062863/",
+  "dependencies": [],
+  "files": [
+    "bento-robot.module.css",
+    "face.tsx",
+    "figure.tsx",
+    "grid.tsx",
+    "moods.ts",
+    "index.tsx",
+    "ready.ts",
+    "robot-gl.ts",
+    "robot.tsx",
+    "still.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

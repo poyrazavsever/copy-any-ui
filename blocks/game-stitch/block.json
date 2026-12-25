@@ -1,0 +1,22 @@
+{
+  "name": "game-stitch",
+  "title": "Cross stitch: Game",
+  "about": "An embroidery hoop you fill stitch by stitch. Follow the numbers in the margin and a small picture appears in thread.",
+  "kind": "games",
+  "component": "GameStitchPage",
+  "reference": "https://www.pinterest.com/pin/614530311695911697/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "game-stitch.module.css",
+    "game.tsx",
+    "needle.ts",
+    "index.tsx",
+    "pictures.ts",
+    "rules.ts",
+    "things.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

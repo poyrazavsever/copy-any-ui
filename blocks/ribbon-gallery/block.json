@@ -1,0 +1,21 @@
+{
+  "name": "ribbon-gallery",
+  "title": "Work on a ribbon: Hero section",
+  "about": "A pale hero with ten drawn prints on one long ribbon that twists through the space. Drag it, scroll it, bring one to the front.",
+  "kind": "heroes",
+  "component": "RibbonGalleryHero",
+  "reference": "https://www.pinterest.com/pin/1107181889668067699/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "loop.ts",
+    "index.tsx",
+    "paint.ts",
+    "prints.ts",
+    "ribbon-gallery.module.css",
+    "ribbon.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

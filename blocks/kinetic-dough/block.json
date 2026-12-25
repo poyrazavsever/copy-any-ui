@@ -1,0 +1,19 @@
+{
+  "name": "kinetic-dough",
+  "title": "Know your dough: Hero section",
+  "about": "A cherry red hero with a headline made of dough: press it flat, pull it, roll a pin over it, and watch it rise again.",
+  "kind": "heroes",
+  "component": "KineticDoughPage",
+  "reference": "https://www.pinterest.com/pin/486951778482471184/",
+  "dependencies": [],
+  "files": [
+    "bench.tsx",
+    "kinetic-dough.module.css",
+    "index.tsx",
+    "shape.ts",
+    "sim.ts",
+    "skin.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

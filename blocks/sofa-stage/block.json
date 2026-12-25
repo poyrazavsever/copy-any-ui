@@ -1,0 +1,40 @@
+{
+  "name": "sofa-stage",
+  "title": "Turning sofa: Hero section",
+  "about": "A furniture hero with a giant name and one sofa in front that you can turn, press and cover in another fabric.",
+  "kind": "heroes",
+  "component": "SofaStageHero",
+  "reference": "https://www.pinterest.com/pin/1082693566762916156/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "fabrics.ts",
+    "kit.ts",
+    "index.tsx",
+    "shaders.ts",
+    "sofa-stage.module.css",
+    "sofa.tsx",
+    "stage.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "sofa-stage",
+      "files": [
+        "butter.webp",
+        "ink.webp",
+        "picnic.webp",
+        "snow.webp",
+        "tomato.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "still pictures of the sofa in five fabrics",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "about-plan",
+  "title": "Blueprint about: About us section",
+  "about": "A charcoal about page built on a drawing grid, with a cream and blue title, facts you can move around the plan, and a bridge that bends as you scroll.",
+  "kind": "sections",
+  "component": "AboutPlanPage",
+  "reference": "https://www.pinterest.com/pin/632826185175117453/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "about-plan.module.css",
+    "board.tsx",
+    "bridge.tsx",
+    "facts.ts",
+    "index.tsx",
+    "truss.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

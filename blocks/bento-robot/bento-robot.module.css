@@ -1,0 +1,611 @@
+/*
+ * One green robot in the middle, everything it can do around it. White page, sage tiles, thin gaps,
+ * one black tile for the face, amber only where its light falls.
+ */
+
+.root {
+  --sec-bg: #ffffff;
+  --sec-fg: #17231d;
+  --sec-muted: #4d5a52;
+  --sec-accent: #ffb13d;
+  --sec-accent-fg: #17231d;
+  --sec-tile: #e6ebe2;
+  --sec-dark: #101a15;
+  --sec-dark-fg: #f2f5ee;
+  --sec-dark-muted: #a8b5ac;
+  --sec-amber: #ffc46b;
+  --font-display: var(--font-nub), sans-serif;
+  --font-body: var(--font-nub), sans-serif;
+  --gap: 6px;
+
+  min-height: 100svh;
+  padding: 16px;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: 400 17px / 1.4 var(--font-body);
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root :where(h1, h2, p, ul, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root :where(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.root :where(button) {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.grid {
+  display: grid;
+  grid-template: repeat(2, clamp(272px, 34.5svh, 420px)) clamp(300px, 38svh, 440px) clamp(
+      400px,
+      56svh,
+      620px
+    ) / repeat(4, minmax(0, 1fr));
+  grid-template-areas: "title stage stage hours" "face stage stage size" "ask ask dim dim" "night night night night";
+  gap: var(--gap);
+  max-width: 1880px;
+  margin: 0 auto;
+}
+
+.grid > * {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--sec-tile);
+}
+
+.root canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- the drawing that stands in for the model ---------- */
+
+.still {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--room) calc(var(--light) * 100%), var(--late));
+  pointer-events: none;
+  transition: opacity 0.6s;
+  container-type: size;
+}
+
+canvas[data-live] + .still {
+  opacity: 0;
+}
+
+.still svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100cqw, 112cqh);
+  aspect-ratio: 1;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+}
+
+@container (min-aspect-ratio: 1.4) {
+  .still svg {
+    left: var(--middle);
+  }
+}
+
+.dark {
+  filter: brightness(calc(0.36 + var(--light) * 0.64));
+}
+
+.move {
+  transition: transform 0.6s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.look {
+  transition:
+    d 0.35s,
+    opacity 0.2s;
+}
+
+/* ---------- first screen ---------- */
+
+.title {
+  display: flex;
+  flex-direction: column;
+  grid-area: title;
+  justify-content: space-between;
+  padding: 24px;
+}
+
+.title h1 {
+  font-size: clamp(28px, 2.35vw, 44px);
+  line-height: 1.1;
+}
+
+.stage {
+  grid-area: stage;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  grid-area: hours;
+  justify-content: space-between;
+  padding: 20px 24px 24px;
+}
+
+.face + .figure {
+  grid-area: size;
+}
+
+.figure p {
+  font: 500 clamp(88px, 8.4vw, 164px) / 0.9 var(--font-display);
+  letter-spacing: -0.06em;
+}
+
+.figure small {
+  margin-left: 0.12em;
+  font-size: 0.36em;
+  letter-spacing: -0.02em;
+}
+
+.figure h2,
+.title p {
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.face {
+  display: flex;
+  flex-direction: column;
+  grid-area: face;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 16px 16px;
+  background: var(--sec-dark);
+  color: var(--sec-dark-fg);
+}
+
+.eyes {
+  flex: 1;
+  width: min(78%, 300px);
+  min-height: 0;
+  fill: var(--sec-accent);
+}
+
+.moods {
+  display: flex;
+  justify-content: center;
+}
+
+.moods legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.moods label {
+  position: relative;
+  cursor: pointer;
+}
+
+.moods input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.moods span {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  padding: 0 clamp(8px, 0.9vw, 14px);
+  border-radius: 20px;
+  color: var(--sec-dark-muted);
+  font-size: 16px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.moods label:hover span {
+  color: var(--sec-dark-fg);
+}
+
+.moods input:checked + span {
+  background: #26352d;
+  color: var(--sec-dark-fg);
+}
+
+.moods input:focus-visible + span {
+  outline: 3px solid var(--sec-accent);
+}
+
+/* ---------- it listens ---------- */
+
+.ask {
+  grid-area: ask;
+}
+
+.ask canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.grid > .ask {
+  background: var(--sec-amber);
+}
+
+.ask > div:first-child {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 56%;
+  height: 100%;
+  padding: 24px 0 20px 24px;
+}
+
+.ask h2,
+.dim h2 {
+  font-size: clamp(24px, 1.8vw, 32px);
+  line-height: 1.12;
+}
+
+.answer {
+  max-width: 19em;
+  margin: 12px 0 auto;
+}
+
+.answer span[aria-hidden] > span {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.answer span[aria-hidden] > span[data-said] {
+  opacity: 1;
+}
+
+.ask ul {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.ask button {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.5);
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.ask button:hover {
+  background: #fff;
+}
+
+.ask button[aria-pressed="true"] {
+  background: var(--sec-fg);
+  color: #fff;
+}
+
+/* ---------- it dims ---------- */
+
+.dim {
+  display: flex;
+  flex-direction: column;
+  grid-area: dim;
+  padding: 24px;
+  color: color-mix(in oklab, var(--sec-fg), var(--sec-dark-fg) var(--ink));
+  --ink: clamp(0%, (0.55 - var(--day)) * 900%, 100%);
+}
+
+.grid > .dim {
+  background: color-mix(in oklab, var(--sec-tile) calc(var(--day) * 100%), #26332b);
+}
+
+.dim::before {
+  position: absolute;
+  right: -10%;
+  bottom: -70%;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffa931, rgb(255 160 40 / 0.4) 45%, transparent);
+  content: "";
+  opacity: calc(1 - var(--day) * 0.85);
+}
+
+.dim > * {
+  position: relative;
+}
+
+.dim p {
+  margin: auto 0 12px;
+  font: 500 clamp(88px, 9.6vw, 190px) / 0.9 var(--font-display);
+  letter-spacing: -0.06em;
+}
+
+.dim input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: grab;
+}
+
+.dim input::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    currentColor calc(15px + (100% - 30px) * var(--at)),
+    color-mix(in srgb, currentColor 24%, transparent) 0
+  );
+}
+
+.dim input::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.dim input::-moz-range-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: currentColor;
+}
+
+.dim input::-webkit-slider-thumb {
+  width: 30px;
+  height: 30px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  box-shadow: 0 0 0 4px var(--sec-fg);
+  appearance: none;
+}
+
+.dim input::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  box-shadow: 0 0 0 4px var(--sec-fg);
+}
+
+/* ---------- it sleeps ---------- */
+
+.night {
+  grid-area: night;
+}
+
+.grid > .night {
+  background: var(--sec-dark);
+  color: var(--sec-dark-fg);
+}
+
+.night canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.night > div:last-child {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 50%;
+  height: 100%;
+  padding: 32px;
+  pointer-events: none;
+}
+
+.night h2 {
+  font-size: clamp(44px, 5.6vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.night p {
+  max-width: 21em;
+  margin: 20px 0 auto;
+  color: var(--sec-dark-muted);
+  font-size: 18px;
+}
+
+.night .bag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  pointer-events: auto;
+}
+
+.night .bag p {
+  margin: 0;
+  color: var(--sec-dark-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.bag button {
+  height: 52px;
+  padding: 0 26px;
+  border-radius: 26px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.bag button:hover {
+  background: #ffc56f;
+}
+
+.bag p + button {
+  height: 44px;
+  padding: 0 4px;
+  background: none;
+  color: var(--sec-dark-muted);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bag p + button:hover {
+  background: none;
+  color: var(--sec-dark-fg);
+}
+
+/* ---------- other windows ---------- */
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template: 210px 460px 230px auto 340px 440px / repeat(2, minmax(0, 1fr));
+    grid-template-areas: "title face" "stage stage" "hours size" "ask ask" "dim dim" "night night";
+  }
+
+  .title h1 {
+    font-size: clamp(24px, 3.7vw, 36px);
+  }
+
+  .figure p {
+    font-size: 128px;
+  }
+
+  .ask {
+    min-height: 340px;
+  }
+
+  .ask h2,
+  .dim h2 {
+    font-size: 28px;
+  }
+
+  .dim p {
+    font-size: 140px;
+  }
+}
+
+@media (max-width: 619px) {
+  .root {
+    padding: 8px;
+  }
+
+  .grid {
+    grid-template: auto 380px 230px 170px auto 300px 520px / repeat(2, minmax(0, 1fr));
+    grid-template-areas: "title title" "stage stage" "face face" "hours size" "ask ask" "dim dim" "night night";
+  }
+
+  .title {
+    gap: 14px;
+    padding: 20px 20px 22px;
+  }
+
+  .title h1 {
+    font-size: clamp(30px, 9.4vw, 44px);
+  }
+
+  .figure {
+    padding: 16px 18px 18px;
+  }
+
+  .figure p {
+    font-size: clamp(64px, 21vw, 96px);
+  }
+
+  .figure h2 {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .ask {
+    min-height: 620px;
+  }
+
+  .ask > div:first-child {
+    width: 100%;
+    height: 320px;
+    padding: 20px 20px 0;
+  }
+
+  .ask canvas,
+  .ask .still {
+    top: auto;
+    bottom: 0;
+    height: 300px;
+  }
+
+  .dim {
+    padding: 20px;
+  }
+
+  .dim p {
+    font-size: clamp(88px, 27vw, 128px);
+  }
+
+  .night > div:last-child {
+    width: 100%;
+    padding: 24px 20px;
+  }
+
+  .night p {
+    margin: 12px 0 18px;
+  }
+
+  .night canvas,
+  .night .still {
+    top: auto;
+    bottom: 0;
+    height: 58%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root :is(span, button, div, g, path) {
+    transition: none;
+  }
+}

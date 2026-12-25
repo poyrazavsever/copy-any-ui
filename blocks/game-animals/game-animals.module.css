@@ -1,0 +1,842 @@
+/*
+ * A field at bedtime. The board is one drawing, a hundred units to a square; the beds are
+ * springs (dough.tsx), everything else here is colour and a few slow loops.
+ */
+
+.root {
+  --sec-bg: #dcefe8;
+  --sec-fg: #1f4438;
+  --sec-muted: #3c6154;
+  --sec-accent: #ffd13d;
+  --sec-accent-fg: #1f4438;
+  --sec-far: #c3e3c6;
+  --sec-mid: #a9d5a6;
+  --sec-near: #8cc48d;
+  --sec-tuft: #4f9560;
+  --sec-barn: #d9604c;
+  --sec-barn-lo: #8f3529;
+  --sec-rim: #34715c;
+  --sec-rim-lo: #1f4f3f;
+  --sec-dough: #dccba4;
+  --sec-dough-lo: #a8936a;
+  --sec-cell: #fbf6e8;
+  --sec-clue: #e7dfc6;
+  --sec-tray: #2c6350;
+  --sec-dusk: #1b2350;
+  --sec-night-fg: #fdf3da;
+  --sec-paper: #fffaf0;
+  --sec-ink: #1f4438;
+  --sec-fox: #ff9440;
+  --sec-fox-lo: #cf5f14;
+  --sec-fox-hi: #ffb573;
+  --sec-fox-ink: #6b2c08;
+  --sec-rabbit: #63b1f2;
+  --sec-rabbit-lo: #2b74b9;
+  --sec-rabbit-hi: #a5d4fb;
+  --sec-rabbit-ink: #143e6c;
+  --sec-pig: #f790bd;
+  --sec-pig-lo: #cb5388;
+  --sec-pig-hi: #ffbfd9;
+  --sec-pig-ink: #77204a;
+  --sec-frog: #74cf78;
+  --sec-frog-lo: #399748;
+  --sec-frog-hi: #a9e8a4;
+  --sec-frog-ink: #14502a;
+  --sec-chick: #ffd13d;
+  --sec-chick-lo: #d99512;
+  --sec-chick-hi: #ffe68a;
+  --sec-chick-ink: #6d4205;
+  --sec-mouse: #b89bf0;
+  --sec-mouse-lo: #7d5cc4;
+  --sec-mouse-hi: #d8c7fb;
+  --sec-mouse-ink: #3f2578;
+  --font-display: var(--font-beds), sans-serif;
+  --font-body: var(--font-beds), sans-serif;
+  --spring: linear(0, 0.35 12%, 0.82 25%, 1.06 37%, 1.09 45%, 1.03 60%, 0.99 74%, 1);
+  --tray: clamp(96px, 13svh, 124px);
+  --side: min(100svh - var(--tray) - 84px, 50vw, 940px);
+
+  box-sizing: border-box;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 450;
+  line-height: 1.35;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+:where(.root) :is(h1, p) {
+  margin: 0;
+}
+
+.root button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-ink);
+  outline-offset: 4px;
+}
+
+.root [data-kind="fox"] {
+  --coat: var(--sec-fox);
+  --lo: var(--sec-fox-lo);
+  --hi: var(--sec-fox-hi);
+  --ink: var(--sec-fox-ink);
+}
+
+.root [data-kind="rabbit"] {
+  --coat: var(--sec-rabbit);
+  --lo: var(--sec-rabbit-lo);
+  --hi: var(--sec-rabbit-hi);
+  --ink: var(--sec-rabbit-ink);
+}
+
+.root [data-kind="pig"] {
+  --coat: var(--sec-pig);
+  --lo: var(--sec-pig-lo);
+  --hi: var(--sec-pig-hi);
+  --ink: var(--sec-pig-ink);
+}
+
+.root [data-kind="frog"] {
+  --coat: var(--sec-frog);
+  --lo: var(--sec-frog-lo);
+  --hi: var(--sec-frog-hi);
+  --ink: var(--sec-frog-ink);
+}
+
+.root [data-kind="chick"] {
+  --coat: var(--sec-chick);
+  --lo: var(--sec-chick-lo);
+  --hi: var(--sec-chick-hi);
+  --ink: var(--sec-chick-ink);
+}
+
+.root [data-kind="mouse"] {
+  --coat: var(--sec-mouse);
+  --lo: var(--sec-mouse-lo);
+  --hi: var(--sec-mouse-hi);
+  --ink: var(--sec-mouse-ink);
+}
+
+.root [data-kind="plain"] {
+  --coat: var(--sec-dough);
+  --lo: var(--sec-dough-lo);
+  --hi: var(--sec-paper);
+  --ink: var(--sec-ink);
+}
+
+/* ---------- the room ---------- */
+
+.game {
+  position: relative;
+  display: grid;
+  grid-template:
+    "head frame awake" minmax(0, 1fr)
+    "tray tray tray" var(--tray) / minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: clamp(28px, 4vw, 88px);
+  min-height: max(100svh, 560px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.field {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.game {
+  background: var(--sec-bg);
+  transition: background-color 1.4s ease 0.3s;
+}
+
+.field path {
+  transition:
+    fill 1.4s ease 0.3s,
+    stroke 1.4s ease 0.3s;
+}
+
+.far {
+  fill: var(--sec-far);
+}
+
+.mid {
+  fill: var(--sec-mid);
+}
+
+.near {
+  fill: var(--sec-near);
+}
+
+.tuft,
+.door,
+.roof {
+  fill: none;
+  stroke: var(--sec-tuft);
+  stroke-width: 4;
+}
+
+.barn {
+  fill: var(--sec-barn);
+}
+
+.roof,
+.door {
+  stroke: var(--sec-barn-lo);
+}
+
+.roof {
+  stroke-width: 11;
+}
+
+.window {
+  fill: var(--sec-barn-lo);
+}
+
+.game[data-night] {
+  --sec-far: #33407a;
+  --sec-mid: #2b376c;
+  --sec-near: #232d5d;
+  --sec-tuft: #43528f;
+  --sec-barn: #4a3560;
+  --sec-barn-lo: #2c2147;
+
+  background: var(--sec-dusk);
+}
+
+.field .window {
+  transition: fill 0.5s ease 1.3s;
+}
+
+.game[data-night] .window {
+  fill: var(--sec-accent);
+}
+
+.head {
+  grid-area: head;
+  align-self: center;
+  justify-self: end;
+  width: min(100%, 330px);
+  padding-left: 32px;
+  transition: color 1.2s ease 0.3s;
+}
+
+.head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 4.3vw, 78px);
+  font-weight: 650;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+
+.head .say {
+  min-height: 5.4em;
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+
+.game[data-night] :is(.head, .awake) {
+  color: var(--sec-night-fg);
+}
+
+/* ---------- board ---------- */
+
+.frame {
+  grid-area: frame;
+  align-self: center;
+  width: var(--side);
+  padding: calc(var(--side) * 0.018);
+  border-radius: calc(var(--side) * 0.045);
+  background: var(--sec-rim);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.22),
+    0 7px 0 var(--sec-rim-lo),
+    0 26px 40px rgb(31 68 56 / 0.22);
+}
+
+.board {
+  display: block;
+  width: 100%;
+  outline: none;
+  overflow: visible;
+  border-radius: calc(var(--side) * 0.03);
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.game[data-night] .board {
+  cursor: default;
+}
+
+.cells {
+  fill: var(--sec-cell);
+}
+
+.cells rect[data-clue] {
+  fill: var(--sec-clue);
+}
+
+/* What is under a bed must not shine out at its corners. */
+.cells rect[data-under] {
+  opacity: 0;
+}
+
+.bed {
+  transition: opacity 0.18s ease;
+}
+
+.bed path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bed .shade {
+  fill: var(--sec-ink);
+  opacity: 0.2;
+}
+
+.bed .lip {
+  fill: var(--lo);
+}
+
+.bed .top {
+  fill: var(--coat);
+}
+
+.bed .seams {
+  stroke: var(--lo);
+  stroke-width: 2.5;
+  opacity: 0.7;
+  transition: opacity 0.35s ease;
+}
+
+.bed .shine {
+  stroke: #fff;
+  stroke-width: 5;
+  opacity: 0.75;
+}
+
+.bed[data-right] .seams {
+  opacity: 0;
+}
+
+/* Not right yet: the dough stays thin. */
+.bed:not([data-right]) .top {
+  opacity: 0.94;
+}
+
+.bed[data-pale] {
+  opacity: 0.35;
+}
+
+.bed[data-pulled] .shade {
+  opacity: 0.32;
+}
+
+.bed[data-leaving] {
+  pointer-events: none;
+  animation: leave 0.24s ease-in forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+.count {
+  pointer-events: none;
+}
+
+.count rect {
+  fill: var(--sec-ink);
+}
+
+.count text,
+.number {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.count text {
+  fill: var(--sec-paper);
+  font-size: 30px;
+}
+
+.cursor {
+  fill: none;
+  stroke: var(--sec-ink);
+  stroke-width: 5;
+}
+
+/* ---------- animals ---------- */
+
+.animal {
+  pointer-events: none;
+}
+
+.headAt,
+.numberAt {
+  transition: transform 0.55s var(--spring);
+}
+
+.number {
+  fill: var(--ink);
+  font-size: 48px;
+}
+
+.coat {
+  fill: var(--hi);
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.tummy {
+  fill: var(--hi);
+  stroke: var(--ink);
+  stroke-width: 3.5;
+}
+
+.pale {
+  fill: var(--sec-paper);
+  stroke: var(--ink);
+  stroke-width: 0;
+}
+
+.puff {
+  fill: var(--sec-paper);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.dark {
+  fill: var(--ink);
+}
+
+.blush,
+.snout {
+  fill: var(--coat);
+}
+
+.snout,
+.beak {
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+.beak {
+  fill: var(--sec-fox);
+}
+
+.line,
+.thin,
+.eye,
+.glint,
+.cheek {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.thin {
+  stroke-width: 2.5;
+}
+
+.eye {
+  stroke-width: 10;
+}
+
+.glint {
+  stroke: #fff;
+  stroke-width: 3.5;
+}
+
+.cheek {
+  stroke: var(--lo);
+  stroke-width: 11;
+  opacity: 0.35;
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.3s infinite;
+}
+
+.animal:nth-child(3n) .eyes {
+  animation-delay: -1.7s;
+}
+
+.animal:nth-child(3n + 1) .eyes {
+  animation-delay: -3.6s;
+}
+
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+
+  97.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+.grow {
+  animation: grow 0.5s var(--spring);
+}
+
+@keyframes grow {
+  from {
+    transform: scale(0.35);
+  }
+}
+
+.breath,
+.nod[data-asleep] {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: breathe 3.6s ease-in-out var(--wait, 0s) infinite alternate;
+}
+
+@keyframes breathe {
+  from {
+    transform: scale(0.985, 0.97);
+  }
+
+  to {
+    transform: scale(1.012, 1.03);
+  }
+}
+
+.nod[data-asleep] {
+  animation-name: nod;
+}
+
+@keyframes nod {
+  to {
+    transform: translateY(-2.5px) rotate(-1.5deg);
+  }
+}
+
+/* ---------- who is still up ---------- */
+
+.awake {
+  grid-area: awake;
+  align-self: center;
+  width: min(100%, 230px);
+  padding-right: 24px;
+  transition: color 1.2s ease 0.3s;
+}
+
+.awake p {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.awake strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(84px, 8vw, 132px);
+  font-weight: 650;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.awake svg {
+  display: block;
+  width: 100%;
+  margin-top: 26px;
+  overflow: visible;
+}
+
+.waiting {
+  transition: transform 0.5s var(--spring);
+}
+
+.waiting > g {
+  transition:
+    transform 0.3s cubic-bezier(0.5, 0, 0.7, 0.4),
+    opacity 0.25s ease;
+}
+
+.waiting[data-gone] > g {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+/* It comes up when the last one is asleep. */
+.moon {
+  fill: var(--sec-chick-hi);
+  opacity: 0;
+  transform: translateY(70px) rotate(-14deg);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 1s ease 0.5s,
+    transform 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s;
+}
+
+.game[data-night] .moon {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- tray ---------- */
+
+.tray {
+  display: flex;
+  grid-area: tray;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 44px 44px 0 0;
+  background: var(--sec-tray);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.16);
+}
+
+.boards,
+.tools {
+  display: flex;
+  gap: 10px;
+}
+
+.tools {
+  margin-left: clamp(0px, 3vw, 64px);
+}
+
+.root .boards button,
+.root .tools button {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  padding: 0 20px 6px;
+  border-radius: 17px;
+  background: var(--sec-paper);
+  box-shadow:
+    inset 0 -6px 0 var(--sec-clue),
+    0 4px 0 rgb(10 35 27 / 0.35);
+  color: var(--sec-ink);
+  font-weight: 550;
+  transition: transform 0.14s ease;
+}
+
+.root .boards button {
+  position: relative;
+  width: 58px;
+  padding: 0 0 6px;
+  background: var(--coat);
+  box-shadow:
+    inset 0 -6px 0 var(--lo),
+    inset 0 2px 0 rgb(255 255 255 / 0.4),
+    0 4px 0 rgb(10 35 27 / 0.35);
+  color: var(--ink);
+  font-size: 25px;
+  font-weight: 650;
+}
+
+.root .boards button[aria-current] {
+  outline: 4px solid var(--sec-paper);
+  outline-offset: 3px;
+}
+
+.root .tray button:focus-visible {
+  outline: 4px solid var(--sec-accent);
+}
+
+.root .tools .next {
+  background: var(--sec-chick);
+  box-shadow:
+    inset 0 -6px 0 var(--sec-chick-lo),
+    0 4px 0 rgb(10 35 27 / 0.35);
+}
+
+.tools svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.6;
+}
+
+.root .tools button:disabled {
+  color: color-mix(in srgb, var(--sec-ink) 45%, var(--sec-paper));
+  cursor: default;
+}
+
+.root .tray button:not(:disabled):active {
+  transform: translateY(3px);
+}
+
+@media (hover: hover) {
+  .root .tray button:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (min-width: 1900px) {
+  .root {
+    --side: min(100svh - var(--tray) - 84px, 50vw, 1200px);
+
+    font-size: 25px;
+  }
+
+  .head {
+    width: min(100%, 460px);
+  }
+
+  .awake {
+    width: min(100%, 320px);
+  }
+
+  .awake p {
+    font-size: 28px;
+  }
+}
+
+/* ---------- tablet and phone ---------- */
+
+@media (max-width: 1023px), (max-aspect-ratio: 11 / 10) {
+  .root {
+    --tray: 176px;
+    --side: min(100vw - 32px, max(300px, 100svh - var(--tray) - 190px), 860px);
+  }
+
+  .game {
+    grid-template:
+      "head awake" auto
+      "frame frame" 1fr
+      "tray tray" var(--tray) / 1fr auto;
+    column-gap: 16px;
+    padding-top: 24px;
+  }
+
+  .head {
+    justify-self: start;
+    width: auto;
+    padding-left: max(20px, (100vw - var(--side)) / 2);
+  }
+
+  .head h1 {
+    font-size: clamp(31px, 6.6vw, 60px);
+  }
+
+  .head .say {
+    min-height: 4.1em;
+    max-width: 24em;
+    margin-top: 10px;
+    font-size: 17px;
+  }
+
+  .awake {
+    align-self: start;
+    width: auto;
+    padding-right: max(20px, (100vw - var(--side)) / 2);
+    text-align: center;
+  }
+
+  .awake p {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .awake strong {
+    font-size: clamp(50px, 9vw, 84px);
+    line-height: 0.9;
+  }
+
+  .awake svg {
+    display: none;
+  }
+
+  .frame {
+    align-self: center;
+    justify-self: center;
+    margin: 12px 0 40px;
+  }
+
+  .tray {
+    flex-direction: column;
+    gap: 14px;
+    justify-content: flex-start;
+    padding: 20px 12px 0;
+    border-radius: 34px 34px 0 0;
+  }
+
+  .tools {
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .boards {
+    gap: 8px;
+  }
+
+  .root .boards button {
+    width: min(50px, (100vw - 72px) / 6);
+    height: 52px;
+    border-radius: 15px;
+    font-size: 22px;
+  }
+
+  .tools {
+    gap: 8px;
+  }
+
+  .root .tools button {
+    height: 52px;
+    padding: 0 13px 6px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 350px) {
+  .tools button svg {
+    display: none;
+  }
+}
+
+.game[data-still] :is(.breath, .nod, .eyes) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .root :is(.breath, .nod, .eyes, .grow) {
+    animation: none !important;
+  }
+}

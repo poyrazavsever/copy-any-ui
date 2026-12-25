@@ -1,0 +1,23 @@
+{
+  "name": "dash-focus",
+  "title": "Focus blocks: Dashboard",
+  "about": "A week planner in apricot and sea green on deep petrol, with a timer that drains the block you are working on and fills your week.",
+  "kind": "dashboards",
+  "component": "DashFocusPage",
+  "reference": "https://www.pinterest.com/pin/1111404014324150458/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-focus.module.css",
+    "desk.tsx",
+    "index.tsx",
+    "plan.ts",
+    "timer.tsx",
+    "vessel.tsx",
+    "water.ts",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

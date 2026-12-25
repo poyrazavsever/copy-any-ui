@@ -1,8 +1,8 @@
-# All 231 designs
+# All 261 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (30) · [Pricing pages](#pricing-pages) (11) · [Dashboards and app screens](#dashboards-and-app-screens) (23) · [Games](#games) (11) · [Heroes](#heroes) (36) · [Sections](#sections) (120)
+[Landing pages](#landing-pages) (30) · [Pricing pages](#pricing-pages) (11) · [Dashboards and app screens](#dashboards-and-app-screens) (30) · [Games](#games) (14) · [Heroes](#heroes) (45) · [Sections](#sections) (131)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -143,10 +143,23 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
     <td width="50%"><a href="blocks/dash-breath"><img alt="Slow morning: Dashboard" src="assets/blocks/dash-breath.webp"></a><br><b>Slow morning: Dashboard</b><br><code>npx copy-any-ui add dash-breath</code></td>
   </tr>
   <tr>
-    <td width="50%"><a href="blocks/dash-tanks"><img alt="Portholes: Dashboard" src="assets/blocks/dash-tanks.webp"></a><br><b>Portholes: Dashboard</b><br><code>npx copy-any-ui add dash-tanks</code></td>
-    <td width="50%"><a href="blocks/dash-car"><img alt="Charging bay: Dashboard" src="assets/blocks/dash-car.webp"></a><br><b>Charging bay: Dashboard</b><br><code>npx copy-any-ui add dash-car</code></td>
+    <td width="50%"><a href="blocks/player-sleeve"><img alt="Big sleeve: App screen" src="assets/blocks/player-sleeve.webp"></a><br><b>Big sleeve: App screen</b><br><code>npx copy-any-ui add player-sleeve</code></td>
+    <td width="50%"><a href="blocks/dash-gloss"><img alt="Studio monochrome: Dashboard" src="assets/blocks/dash-gloss.webp"></a><br><b>Studio monochrome: Dashboard</b><br><code>npx copy-any-ui add dash-gloss</code></td>
   </tr>
   <tr>
+    <td width="50%"><a href="blocks/synth-patch"><img alt="Patch bay: App screen" src="assets/blocks/synth-patch.webp"></a><br><b>Patch bay: App screen</b><br><code>npx copy-any-ui add synth-patch</code></td>
+    <td width="50%"><a href="blocks/dash-storm"><img alt="Wind watch: Dashboard" src="assets/blocks/dash-storm.webp"></a><br><b>Wind watch: Dashboard</b><br><code>npx copy-any-ui add dash-storm</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-focus"><img alt="Focus blocks: Dashboard" src="assets/blocks/dash-focus.webp"></a><br><b>Focus blocks: Dashboard</b><br><code>npx copy-any-ui add dash-focus</code></td>
+    <td width="50%"><a href="blocks/dash-house-plan"><img alt="Floor plan: Dashboard" src="assets/blocks/dash-house-plan.webp"></a><br><b>Floor plan: Dashboard</b><br><code>npx copy-any-ui add dash-house-plan</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/player-stack"><img alt="Record crate: App screen" src="assets/blocks/player-stack.webp"></a><br><b>Record crate: App screen</b><br><code>npx copy-any-ui add player-stack</code></td>
+    <td width="50%"><a href="blocks/dash-tanks"><img alt="Portholes: Dashboard" src="assets/blocks/dash-tanks.webp"></a><br><b>Portholes: Dashboard</b><br><code>npx copy-any-ui add dash-tanks</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-car"><img alt="Charging bay: Dashboard" src="assets/blocks/dash-car.webp"></a><br><b>Charging bay: Dashboard</b><br><code>npx copy-any-ui add dash-car</code></td>
     <td width="50%"><a href="blocks/seat-sun"><img alt="Sunny side: App screen" src="assets/blocks/seat-sun.webp"></a><br><b>Sunny side: App screen</b><br><code>npx copy-any-ui add seat-sun</code></td>
   </tr>
 </table>
@@ -172,10 +185,15 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/game-quests"><img alt="Quest log: Game" src="assets/blocks/game-quests.webp"></a><br><b>Quest log: Game</b><br><code>npx copy-any-ui add game-quests</code></td>
+    <td width="50%"><a href="blocks/game-animals"><img alt="Animal beds: Game" src="assets/blocks/game-animals.webp"></a><br><b>Animal beds: Game</b><br><code>npx copy-any-ui add game-animals</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-colours"><img alt="Colour islands: Game" src="assets/blocks/game-colours.webp"></a><br><b>Colour islands: Game</b><br><code>npx copy-any-ui add game-colours</code></td>
     <td width="50%"><a href="blocks/planet-post"><img alt="Small planet post: Game" src="assets/blocks/planet-post.webp"></a><br><b>Small planet post: Game</b><br><code>npx copy-any-ui add planet-post</code></td>
   </tr>
   <tr>
     <td width="50%"><a href="blocks/roof-cat"><img alt="Roof cat: Game" src="assets/blocks/roof-cat.webp"></a><br><b>Roof cat: Game</b><br><code>npx copy-any-ui add roof-cat</code></td>
+    <td width="50%"><a href="blocks/game-stitch"><img alt="Cross stitch: Game" src="assets/blocks/game-stitch.webp"></a><br><b>Cross stitch: Game</b><br><code>npx copy-any-ui add game-stitch</code></td>
   </tr>
 </table>
 
@@ -239,19 +257,38 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
     <td width="50%"><a href="blocks/fibre-optic"><img alt="Bundle of light: Hero section" src="assets/blocks/fibre-optic.webp"></a><br><b>Bundle of light: Hero section</b><br><code>npx copy-any-ui add fibre-optic</code></td>
   </tr>
   <tr>
+    <td width="50%"><a href="blocks/swiss-letter"><img alt="One big letter: Hero section" src="assets/blocks/swiss-letter.webp"></a><br><b>One big letter: Hero section</b><br><code>npx copy-any-ui add swiss-letter</code></td>
+    <td width="50%"><a href="blocks/ribbon-gallery"><img alt="Work on a ribbon: Hero section" src="assets/blocks/ribbon-gallery.webp"></a><br><b>Work on a ribbon: Hero section</b><br><code>npx copy-any-ui add ribbon-gallery</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/volta-hero"><img alt="Refuses to sit still: Hero section" src="assets/blocks/volta-hero.webp"></a><br><b>Refuses to sit still: Hero section</b><br><code>npx copy-any-ui add volta-hero</code></td>
+    <td width="50%"><a href="blocks/super-hero"><img alt="Sticker words: Hero section" src="assets/blocks/super-hero.webp"></a><br><b>Sticker words: Hero section</b><br><code>npx copy-any-ui add super-hero</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/big-serif"><img alt="Type on the move: Hero section" src="assets/blocks/big-serif.webp"></a><br><b>Type on the move: Hero section</b><br><code>npx copy-any-ui add big-serif</code></td>
+    <td width="50%"><a href="blocks/cut-folder"><img alt="The folder: Hero section" src="assets/blocks/cut-folder.webp"></a><br><b>The folder: Hero section</b><br><code>npx copy-any-ui add cut-folder</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/synth-type"><img alt="Machine letters: Hero section" src="assets/blocks/synth-type.webp"></a><br><b>Machine letters: Hero section</b><br><code>npx copy-any-ui add synth-type</code></td>
+    <td width="50%"><a href="blocks/kinetic-dough"><img alt="Know your dough: Hero section" src="assets/blocks/kinetic-dough.webp"></a><br><b>Know your dough: Hero section</b><br><code>npx copy-any-ui add kinetic-dough</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/sofa-stage"><img alt="Turning sofa: Hero section" src="assets/blocks/sofa-stage.webp"></a><br><b>Turning sofa: Hero section</b><br><code>npx copy-any-ui add sofa-stage</code></td>
     <td width="50%"><a href="blocks/moss-word"><img alt="Growing word: Hero section" src="assets/blocks/moss-word.webp"></a><br><b>Growing word: Hero section</b><br><code>npx copy-any-ui add moss-word</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/sunlit-speaker"><img alt="Afternoon sound: Hero section" src="assets/blocks/sunlit-speaker.webp"></a><br><b>Afternoon sound: Hero section</b><br><code>npx copy-any-ui add sunlit-speaker</code></td>
-  </tr>
-  <tr>
     <td width="50%"><a href="blocks/puppet-strings"><img alt="On strings: Hero section" src="assets/blocks/puppet-strings.webp"></a><br><b>On strings: Hero section</b><br><code>npx copy-any-ui add puppet-strings</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/word-room"><img alt="Room of words: Hero section" src="assets/blocks/word-room.webp"></a><br><b>Room of words: Hero section</b><br><code>npx copy-any-ui add word-room</code></td>
-  </tr>
-  <tr>
     <td width="50%"><a href="blocks/stem-vases"><img alt="Five stems: Hero section" src="assets/blocks/stem-vases.webp"></a><br><b>Five stems: Hero section</b><br><code>npx copy-any-ui add stem-vases</code></td>
-    <td width="50%"><a href="blocks/parted-lines"><img alt="Parted field: Hero section" src="assets/blocks/parted-lines.webp"></a><br><b>Parted field: Hero section</b><br><code>npx copy-any-ui add parted-lines</code></td>
   </tr>
   <tr>
+    <td width="50%"><a href="blocks/parted-lines"><img alt="Parted field: Hero section" src="assets/blocks/parted-lines.webp"></a><br><b>Parted field: Hero section</b><br><code>npx copy-any-ui add parted-lines</code></td>
     <td width="50%"><a href="blocks/wood-plane"><img alt="One clean shaving: Hero section" src="assets/blocks/wood-plane.webp"></a><br><b>One clean shaving: Hero section</b><br><code>npx copy-any-ui add wood-plane</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/poster-lines"><img alt="Lines that trade places: Hero section" src="assets/blocks/poster-lines.webp"></a><br><b>Lines that trade places: Hero section</b><br><code>npx copy-any-ui add poster-lines</code></td>
   </tr>
 </table>
@@ -468,35 +505,58 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
     <td width="50%"><a href="blocks/footer-fire"><img alt="Campfire footer: Footer section" src="assets/blocks/footer-fire.webp"></a><br><b>Campfire footer: Footer section</b><br><code>npx copy-any-ui add footer-fire</code></td>
   </tr>
   <tr>
+    <td width="50%"><a href="blocks/contact-map"><img alt="Find the door: Contact section" src="assets/blocks/contact-map.webp"></a><br><b>Find the door: Contact section</b><br><code>npx copy-any-ui add contact-map</code></td>
+    <td width="50%"><a href="blocks/footer-forest"><img alt="Watchtower: Footer section" src="assets/blocks/footer-forest.webp"></a><br><b>Watchtower: Footer section</b><br><code>npx copy-any-ui add footer-forest</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/lost-tiles"><img alt="Turned tiles: 404 page" src="assets/blocks/lost-tiles.webp"></a><br><b>Turned tiles: 404 page</b><br><code>npx copy-any-ui add lost-tiles</code></td>
+    <td width="50%"><a href="blocks/contact-mail"><img alt="Send it off: Contact section" src="assets/blocks/contact-mail.webp"></a><br><b>Send it off: Contact section</b><br><code>npx copy-any-ui add contact-mail</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/voices-rainbow"><img alt="Rows of praise: Testimonials section" src="assets/blocks/voices-rainbow.webp"></a><br><b>Rows of praise: Testimonials section</b><br><code>npx copy-any-ui add voices-rainbow</code></td>
+    <td width="50%"><a href="blocks/product-glasses"><img alt="Try the lens: Product page section" src="assets/blocks/product-glasses.webp"></a><br><b>Try the lens: Product page section</b><br><code>npx copy-any-ui add product-glasses</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/bento-robot"><img alt="Little helper: Features section" src="assets/blocks/bento-robot.webp"></a><br><b>Little helper: Features section</b><br><code>npx copy-any-ui add bento-robot</code></td>
+    <td width="50%"><a href="blocks/bento-tools"><img alt="Black tools: Features section" src="assets/blocks/bento-tools.webp"></a><br><b>Black tools: Features section</b><br><code>npx copy-any-ui add bento-tools</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/checkout-card"><img alt="Pay with care: Checkout section" src="assets/blocks/checkout-card.webp"></a><br><b>Pay with care: Checkout section</b><br><code>npx copy-any-ui add checkout-card</code></td>
+    <td width="50%"><a href="blocks/about-leaf"><img alt="Misted window: About us section" src="assets/blocks/about-leaf.webp"></a><br><b>Misted window: About us section</b><br><code>npx copy-any-ui add about-leaf</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/about-plan"><img alt="Blueprint about: About us section" src="assets/blocks/about-plan.webp"></a><br><b>Blueprint about: About us section</b><br><code>npx copy-any-ui add about-plan</code></td>
     <td width="50%"><a href="blocks/vase-lathe"><img alt="Turned by hand: Product page section" src="assets/blocks/vase-lathe.webp"></a><br><b>Turned by hand: Product page section</b><br><code>npx copy-any-ui add vase-lathe</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/fold-out"><img alt="Folded programme: Programme section" src="assets/blocks/fold-out.webp"></a><br><b>Folded programme: Programme section</b><br><code>npx copy-any-ui add fold-out</code></td>
-  </tr>
-  <tr>
     <td width="50%"><a href="blocks/freight-lanes"><img alt="Every load moves: Quote form section" src="assets/blocks/freight-lanes.webp"></a><br><b>Every load moves: Quote form section</b><br><code>npx copy-any-ui add freight-lanes</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/pattern-tiles"><img alt="Tile maker: Features section" src="assets/blocks/pattern-tiles.webp"></a><br><b>Tile maker: Features section</b><br><code>npx copy-any-ui add pattern-tiles</code></td>
-  </tr>
-  <tr>
     <td width="50%"><a href="blocks/print-editions"><img alt="Editions of fifty: Shop section" src="assets/blocks/print-editions.webp"></a><br><b>Editions of fifty: Shop section</b><br><code>npx copy-any-ui add print-editions</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/rub-out"><img alt="Rubbed out: Statement section" src="assets/blocks/rub-out.webp"></a><br><b>Rubbed out: Statement section</b><br><code>npx copy-any-ui add rub-out</code></td>
-  </tr>
-  <tr>
     <td width="50%"><a href="blocks/slide-buttons"><img alt="Slide to do it: Interface kit section" src="assets/blocks/slide-buttons.webp"></a><br><b>Slide to do it: Interface kit section</b><br><code>npx copy-any-ui add slide-buttons</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/disk-stack"><img alt="Release disks: Changelog section" src="assets/blocks/disk-stack.webp"></a><br><b>Release disks: Changelog section</b><br><code>npx copy-any-ui add disk-stack</code></td>
-  </tr>
-  <tr>
     <td width="50%"><a href="blocks/upload-fills"><img alt="Six ways to wait: Interface kit section" src="assets/blocks/upload-fills.webp"></a><br><b>Six ways to wait: Interface kit section</b><br><code>npx copy-any-ui add upload-fills</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/ticket-stubs"><img alt="Torn tickets: Events section" src="assets/blocks/ticket-stubs.webp"></a><br><b>Torn tickets: Events section</b><br><code>npx copy-any-ui add ticket-stubs</code></td>
-  </tr>
-  <tr>
     <td width="50%"><a href="blocks/code-entry"><img alt="Six digits: Verification section" src="assets/blocks/code-entry.webp"></a><br><b>Six digits: Verification section</b><br><code>npx copy-any-ui add code-entry</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/halftone-lab"><img alt="Dot by dot: Print studio page section" src="assets/blocks/halftone-lab.webp"></a><br><b>Dot by dot: Print studio page section</b><br><code>npx copy-any-ui add halftone-lab</code></td>
-  </tr>
-  <tr>
     <td width="50%"><a href="blocks/box-stack"><img alt="Year in boxes: Year in review section" src="assets/blocks/box-stack.webp"></a><br><b>Year in boxes: Year in review section</b><br><code>npx copy-any-ui add box-stack</code></td>
-    <td width="50%"><a href="blocks/login-dodge"><img alt="Catch the button: Sign in section" src="assets/blocks/login-dodge.webp"></a><br><b>Catch the button: Sign in section</b><br><code>npx copy-any-ui add login-dodge</code></td>
   </tr>
   <tr>
+    <td width="50%"><a href="blocks/login-dodge"><img alt="Catch the button: Sign in section" src="assets/blocks/login-dodge.webp"></a><br><b>Catch the button: Sign in section</b><br><code>npx copy-any-ui add login-dodge</code></td>
     <td width="50%"><a href="blocks/footer-sun"><img alt="Last light: Footer section" src="assets/blocks/footer-sun.webp"></a><br><b>Last light: Footer section</b><br><code>npx copy-any-ui add footer-sun</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/daily-paper"><img alt="Morning edition: Journal section" src="assets/blocks/daily-paper.webp"></a><br><b>Morning edition: Journal section</b><br><code>npx copy-any-ui add daily-paper</code></td>
   </tr>
 </table>

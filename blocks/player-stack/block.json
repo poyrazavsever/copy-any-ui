@@ -1,0 +1,22 @@
+{
+  "name": "player-stack",
+  "title": "Record crate: App screen",
+  "about": "A crate of records you flick through with a finger. Pull one up and the room takes its colours.",
+  "kind": "dashboards",
+  "component": "PlayerStackPage",
+  "reference": "https://www.pinterest.com/pin/881298220852178519/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "index.tsx",
+    "player-stack.module.css",
+    "pose.ts",
+    "room.ts",
+    "sleeves.tsx",
+    "sound.ts",
+    "stack.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

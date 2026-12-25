@@ -1,0 +1,24 @@
+{
+  "name": "dash-house-plan",
+  "title": "Floor plan: Dashboard",
+  "about": "An office floor seen from above in the evening. See who sits where, book a desk, and its lamp comes on.",
+  "kind": "dashboards",
+  "component": "DashHousePlanPage",
+  "reference": "https://www.pinterest.com/pin/510173464062725994/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-house-plan.module.css",
+    "desk.tsx",
+    "flat.ts",
+    "floor.tsx",
+    "light.ts",
+    "index.tsx",
+    "paint.ts",
+    "plan.ts",
+    "ready.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

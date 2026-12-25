@@ -1,0 +1,20 @@
+{
+  "name": "player-sleeve",
+  "title": "Big sleeve: App screen",
+  "about": "A pink music page with half a green record, a huge artist name and a track list that turns the disc to its groove.",
+  "kind": "dashboards",
+  "component": "PlayerSleevePage",
+  "reference": "https://www.pinterest.com/pin/1126814769270213190/",
+  "dependencies": [],
+  "files": [
+    "crate.tsx",
+    "ink.ts",
+    "index.tsx",
+    "player-sleeve.module.css",
+    "player.tsx",
+    "sound.ts",
+    "vinyl.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

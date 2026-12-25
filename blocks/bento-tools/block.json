@@ -1,0 +1,21 @@
+{
+  "name": "bento-tools",
+  "title": "Black tools: Features section",
+  "about": "Six dark tiles with one matte black object each. Move over them and light finds the object in the dark.",
+  "kind": "sections",
+  "component": "BentoToolsPage",
+  "reference": "https://www.pinterest.com/pin/883972233114151503/",
+  "dependencies": [],
+  "files": [
+    "bento-tools.module.css",
+    "lamp.ts",
+    "moves.ts",
+    "index.tsx",
+    "ready.ts",
+    "shapes.ts",
+    "still.tsx",
+    "tiles.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

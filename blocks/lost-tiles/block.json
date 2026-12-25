@@ -1,0 +1,17 @@
+{
+  "name": "lost-tiles",
+  "title": "Turned tiles: 404 page",
+  "about": "A wall of giant fours and zeros. Turn the tiles until 404 becomes a path that leads home.",
+  "kind": "sections",
+  "component": "LostTilesPage",
+  "reference": "https://www.pinterest.com/pin/1107181889668213222/",
+  "dependencies": [],
+  "files": [
+    "lost-tiles.module.css",
+    "index.tsx",
+    "plan.ts",
+    "wall.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

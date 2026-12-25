@@ -1,0 +1,21 @@
+{
+  "name": "dash-storm",
+  "title": "Wind watch: Dashboard",
+  "about": "A wind forecast for turbine crews, inside the weather. Drag through the day and clouds, rain, lightning and rotors follow.",
+  "kind": "dashboards",
+  "component": "DashStormPage",
+  "reference": "https://www.pinterest.com/pin/666884657361234422/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-storm.module.css",
+    "index.tsx",
+    "places.ts",
+    "scene.ts",
+    "shaders.ts",
+    "storm.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

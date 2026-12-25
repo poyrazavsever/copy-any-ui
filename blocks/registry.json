@@ -348,6 +348,60 @@
     "kind": "heroes"
   },
   {
+    "name": "swiss-letter",
+    "title": "One big letter: Hero section",
+    "about": "A dark green hero with one giant pink letter that works like a dial. Turn it and headline, grid and text are set again.",
+    "kind": "heroes"
+  },
+  {
+    "name": "ribbon-gallery",
+    "title": "Work on a ribbon: Hero section",
+    "about": "A pale hero with ten drawn prints on one long ribbon that twists through the space. Drag it, scroll it, bring one to the front.",
+    "kind": "heroes"
+  },
+  {
+    "name": "volta-hero",
+    "title": "Refuses to sit still: Hero section",
+    "about": "A loud orange hero with a wordmark made of soft letters. Grab one, throw it, and it climbs back into line.",
+    "kind": "heroes"
+  },
+  {
+    "name": "super-hero",
+    "title": "Sticker words: Hero section",
+    "about": "A yellow hero with two words stuck on like labels. Peel them off, throw them and the sentence changes.",
+    "kind": "heroes"
+  },
+  {
+    "name": "big-serif",
+    "title": "Type on the move: Hero section",
+    "about": "A cream hero set in one enormous serif. The letters get fat, thin, tall and sharp where you point.",
+    "kind": "heroes"
+  },
+  {
+    "name": "cut-folder",
+    "title": "The folder: Hero section",
+    "about": "A pink hero with one see-through red folder standing in the light. Open it and the work slides out.",
+    "kind": "heroes"
+  },
+  {
+    "name": "synth-type",
+    "title": "Machine letters: Hero section",
+    "about": "A technical hero with a name built from rounded machine letters that take themselves apart and come together again.",
+    "kind": "heroes"
+  },
+  {
+    "name": "kinetic-dough",
+    "title": "Know your dough: Hero section",
+    "about": "A cherry red hero with a headline made of dough: press it flat, pull it, roll a pin over it, and watch it rise again.",
+    "kind": "heroes"
+  },
+  {
+    "name": "sofa-stage",
+    "title": "Turning sofa: Hero section",
+    "about": "A furniture hero with a giant name and one sofa in front that you can turn, press and cover in another fabric.",
+    "kind": "heroes"
+  },
+  {
     "name": "moss-word",
     "title": "Growing word: Hero section",
     "about": "A tiled roof under a blue sky with one giant word of living moss growing on its ridge. Stroke it and the grass bends, hold and flowers come up.",
@@ -1254,6 +1308,126 @@
     "kind": "sections"
   },
   {
+    "name": "player-sleeve",
+    "title": "Big sleeve: App screen",
+    "about": "A pink music page with half a green record, a huge artist name and a track list that turns the disc to its groove.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "contact-map",
+    "title": "Find the door: Contact section",
+    "about": "A contact page over a city map at night. Choose how you come, and the way to the door draws itself as the town stands up in 3D.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-gloss",
+    "title": "Studio monochrome: Dashboard",
+    "about": "A project screen in black, white and chrome, with a wire coil that winds up as the work gets finished.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "footer-forest",
+    "title": "Watchtower: Footer section",
+    "about": "A footer that is a forest at dusk with a watchtower. Its lamp sweeps through the fog and lights the link you reach for.",
+    "kind": "sections"
+  },
+  {
+    "name": "synth-patch",
+    "title": "Patch bay: App screen",
+    "about": "An oxblood synthesizer with patch cables. Pull a cable from one socket to another and you hear and see what changed.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "lost-tiles",
+    "title": "Turned tiles: 404 page",
+    "about": "A wall of giant fours and zeros. Turn the tiles until 404 becomes a path that leads home.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-storm",
+    "title": "Wind watch: Dashboard",
+    "about": "A wind forecast for turbine crews, inside the weather. Drag through the day and clouds, rain, lightning and rotors follow.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "contact-mail",
+    "title": "Send it off: Contact section",
+    "about": "A plum contact page where your message folds into an airmail envelope, gets a postmark and flies off through the letters.",
+    "kind": "sections"
+  },
+  {
+    "name": "game-animals",
+    "title": "Animal beds: Game",
+    "about": "A soft logic puzzle: give every sleepy animal a bed of exactly the right size until the whole floor is covered.",
+    "kind": "games"
+  },
+  {
+    "name": "voices-rainbow",
+    "title": "Rows of praise: Testimonials section",
+    "about": "Kind words in rows of soft colour that glide past in opposite directions and stop when you reach for one.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-focus",
+    "title": "Focus blocks: Dashboard",
+    "about": "A week planner in apricot and sea green on deep petrol, with a timer that drains the block you are working on and fills your week.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "product-glasses",
+    "title": "Try the lens: Product page section",
+    "about": "A product page for one pair of sunglasses. Look through the lens and the world behind changes colour.",
+    "kind": "sections"
+  },
+  {
+    "name": "game-colours",
+    "title": "Colour islands: Game",
+    "about": "A colour game on small islands: mix paint drop by drop until it matches the shore, with as few drops as you can.",
+    "kind": "games"
+  },
+  {
+    "name": "bento-robot",
+    "title": "Little helper: Features section",
+    "about": "A feature grid for a small desk robot that looks at you, shows moods and explains itself.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-house-plan",
+    "title": "Floor plan: Dashboard",
+    "about": "An office floor seen from above in the evening. See who sits where, book a desk, and its lamp comes on.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "bento-tools",
+    "title": "Black tools: Features section",
+    "about": "Six dark tiles with one matte black object each. Move over them and light finds the object in the dark.",
+    "kind": "sections"
+  },
+  {
+    "name": "player-stack",
+    "title": "Record crate: App screen",
+    "about": "A crate of records you flick through with a finger. Pull one up and the room takes its colours.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "checkout-card",
+    "title": "Pay with care: Checkout section",
+    "about": "A small checkout where the card you type on is there in front of you, turning over when you reach the last field.",
+    "kind": "sections"
+  },
+  {
+    "name": "about-leaf",
+    "title": "Misted window: About us section",
+    "about": "A soft green about page with giant words on a misted greenhouse window. Wipe the glass and the plants behind it come into view.",
+    "kind": "sections"
+  },
+  {
+    "name": "about-plan",
+    "title": "Blueprint about: About us section",
+    "about": "A charcoal about page built on a drawing grid, with a cream and blue title, facts you can move around the plan, and a bridge that bends as you scroll.",
+    "kind": "sections"
+  },
+  {
     "name": "vase-lathe",
     "title": "Turned by hand: Product page section",
     "about": "A shop page where you shape the vase yourself. Pull its outline in or out and the glass turns on the wheel in front of you.",
@@ -1384,5 +1558,11 @@
     "title": "Morning edition: Journal section",
     "about": "A front page that is really a newspaper. Turn the page by its corner, fold it, and read one story at a time.",
     "kind": "sections"
+  },
+  {
+    "name": "game-stitch",
+    "title": "Cross stitch: Game",
+    "about": "An embroidery hoop you fill stitch by stitch. Follow the numbers in the margin and a small picture appears in thread.",
+    "kind": "games"
   }
 ]

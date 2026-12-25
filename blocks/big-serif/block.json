@@ -1,0 +1,17 @@
+{
+  "name": "big-serif",
+  "title": "Type on the move: Hero section",
+  "about": "A cream hero set in one enormous serif. The letters get fat, thin, tall and sharp where you point.",
+  "kind": "heroes",
+  "component": "BigSerifHero",
+  "reference": "https://www.pinterest.com/pin/436497388907867337/",
+  "dependencies": [],
+  "files": [
+    "big-serif.module.css",
+    "headline.tsx",
+    "index.tsx",
+    "type.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "synth-type",
+  "title": "Machine letters: Hero section",
+  "about": "A technical hero with a name built from rounded machine letters that take themselves apart and come together again.",
+  "kind": "heroes",
+  "component": "SynthTypePage",
+  "reference": "https://www.pinterest.com/pin/481674122665747851/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "letters.ts",
+    "machine.tsx",
+    "mark.tsx",
+    "index.tsx",
+    "prints.tsx",
+    "sheet.tsx",
+    "synth-type.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

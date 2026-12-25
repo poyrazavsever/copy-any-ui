@@ -1,0 +1,408 @@
+/*
+ * A pink room, one folder of see-through red plastic and one warm lamp that follows the pointer.
+ * The lamp is a point in the drawing: the glow inside the plastic, its ribs and edges, the light on
+ * the wall and the red cast behind the folder all come from it.
+ */
+
+.root {
+  --sec-bg: #efb3bd;
+  --sec-bg-low: #e39aa8;
+  --sec-fg: #3b0f16;
+  --sec-muted: #6a2a34;
+  --sec-accent: #fff1d8;
+  --sec-accent-fg: #3b0f16;
+  --sec-name: #fff4e6;
+  --sec-plastic: rgb(214 44 22 / 0.86);
+  --sec-plastic-low: rgb(184 26 20 / 0.93);
+  --sec-inside: rgb(203 36 24 / 0.82);
+  --sec-inside-low: rgb(158 16 20 / 0.9);
+  --sec-glow: #ff7433;
+  --sec-cast: rgb(214 38 24 / 0.5);
+  --font-display: var(--font-folder), sans-serif;
+  --font-body: var(--font-folder), sans-serif;
+
+  background: var(--sec-bg);
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.hero {
+  /* One unit of the drawing. The folder is 800 of them wide. */
+  --u: min(calc(74vw / 800), calc(58svh / 540), 1.5px);
+  --tall: 540;
+  --lx: 30vw;
+  --ly: 30svh;
+  --dark: 0;
+  --cx: 0px;
+  --cy: 0px;
+
+  position: relative;
+  height: 100svh;
+  min-height: 420px;
+  overflow: hidden;
+  color: var(--sec-fg);
+  font: 400 17px / 1.4 var(--font-body);
+  user-select: none;
+}
+
+.hero :where(h1, p) {
+  margin: 0;
+}
+
+.hero :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.hero :focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+/* ---------- the room ---------- */
+
+.hero {
+  background: linear-gradient(var(--sec-bg) 40%, var(--sec-bg-low));
+}
+
+.lit,
+.cast,
+.floor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lit {
+  background: radial-gradient(
+    circle max(46vw, 420px) at var(--lx) var(--ly),
+    rgb(255 241 216 / 0.8),
+    rgb(255 241 216 / 0.28) 45%,
+    transparent
+  );
+}
+
+.cast {
+  inset: calc(56% - var(--u) * var(--tall) / 2 + var(--u) * 30) calc(50% - var(--u) * 390) auto;
+  height: calc(var(--u) * var(--tall));
+  border-radius: calc(var(--u) * 60);
+  background: linear-gradient(rgb(255 104 48 / 0.5), var(--sec-cast));
+  filter: blur(calc(var(--u) * 34));
+  opacity: calc(1 - var(--dark));
+  transform: translate(var(--cx), var(--cy));
+}
+
+.floor {
+  background: radial-gradient(
+    ellipse calc(var(--u) * 470) calc(var(--u) * 34) at 50%
+      calc(56% + var(--u) * var(--tall) / 2 + 4px),
+    rgb(94 10 18 / 0.6),
+    transparent
+  );
+  opacity: calc(1 - var(--dark));
+}
+
+/* ---------- the folder ---------- */
+
+.space {
+  position: absolute;
+  inset: 0;
+  perspective: 1900px;
+}
+
+.world {
+  position: absolute;
+  top: calc(56% - var(--u) * var(--tall) / 2);
+  left: calc(50% - var(--u) * 400);
+  width: calc(var(--u) * 800);
+  height: calc(var(--u) * var(--tall));
+  transform-style: preserve-3d;
+}
+
+.back,
+.front {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+.back {
+  pointer-events: none;
+}
+
+.front {
+  transform: translateZ(calc(var(--u) * 34));
+}
+
+.board {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.board[data-tall] {
+  display: none;
+}
+
+.lamp {
+  stop-color: var(--sec-accent);
+}
+
+/* What the varnish mirrors: a window somewhere behind you. */
+.band {
+  fill: var(--sec-accent);
+  opacity: 0.09;
+}
+
+.glow {
+  stop-color: var(--sec-glow);
+}
+
+.groove {
+  stroke: rgb(110 6 12 / 0.16);
+}
+
+.high {
+  stop-color: var(--sec-plastic);
+}
+
+.low {
+  stop-color: var(--sec-plastic-low);
+}
+
+[data-side="back"] .high {
+  stop-color: var(--sec-inside);
+}
+
+[data-side="back"] .low {
+  stop-color: var(--sec-inside-low);
+}
+
+.front h1 {
+  position: absolute;
+  bottom: calc(var(--u) * 82);
+  left: calc(var(--u) * 38);
+  font: 500 calc(var(--u) * 146) / 0.84 var(--font-display);
+  color: var(--sec-name);
+  letter-spacing: -0.055em;
+  pointer-events: none;
+}
+
+.front p {
+  position: absolute;
+  right: calc(var(--u) * 46);
+  bottom: calc(var(--u) * 32);
+  left: calc(var(--u) * 46);
+  display: flex;
+  justify-content: space-between;
+  color: var(--sec-name);
+  font-size: max(15px, var(--u) * 19);
+  pointer-events: none;
+}
+
+/* The button covers the board below its cut edge. */
+.front button {
+  position: absolute;
+  inset: calc(var(--u) * 118) 0 0;
+  border-radius: calc(var(--u) * 24) calc(var(--u) * 24) calc(var(--u) * 14) calc(var(--u) * 14);
+  cursor: grab;
+  touch-action: pan-x;
+}
+
+.front button:active {
+  cursor: grabbing;
+}
+
+.sheet {
+  --dim: 0.34;
+
+  position: absolute;
+  top: calc(var(--u) * 84);
+  left: 50%;
+  width: calc(var(--u) * 300);
+  height: calc(var(--u) * 400);
+  margin-left: calc(var(--u) * -150);
+  cursor: grab;
+  touch-action: none;
+}
+
+.sheet:active {
+  cursor: grabbing;
+}
+
+.sheet svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--u) * 5);
+  box-shadow: 0 0 calc(var(--u) * 26) rgb(74 8 14 / 0.34);
+  font-family: var(--font-display);
+}
+
+/* Paper that stands in the dark, and the thin light on its upper edge. */
+.sheet::after {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--u) * 5);
+  background: #7a1016;
+  content: "";
+  opacity: var(--dim);
+  pointer-events: none;
+}
+
+/* ---------- small things ---------- */
+
+.head {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
+  padding: 22px 0 0;
+  pointer-events: none;
+}
+
+.head nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.head a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  color: var(--sec-muted);
+  pointer-events: auto;
+  transition: color 0.2s;
+}
+
+.head a:hover,
+.head a[aria-current] {
+  color: var(--sec-fg);
+}
+
+.caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 24px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 0.25s,
+    transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.caption[data-on] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.caption p {
+  width: 310px;
+  color: var(--sec-muted);
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.caption b {
+  display: block;
+  color: var(--sec-fg);
+  font: 500 21px / 1.25 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.caption button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.caption button:hover {
+  background: rgb(59 15 22 / 0.1);
+}
+
+@media (max-width: 1099px) and (orientation: portrait) {
+  .caption {
+    bottom: 68px;
+  }
+}
+
+/* ---------- upright on phones ---------- */
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .hero {
+    --u: min(calc(88vw / 800), calc(56svh / 860));
+    --tall: 860;
+  }
+
+  .board {
+    display: none;
+  }
+
+  .board[data-tall] {
+    display: block;
+  }
+
+  .front h1 {
+    bottom: calc(var(--u) * 116);
+    width: min-content;
+    font-size: calc(var(--u) * 236);
+  }
+
+  .front p {
+    bottom: calc(var(--u) * 46);
+  }
+
+  .caption {
+    right: 12px;
+    bottom: 78px;
+    left: 12px;
+    gap: 2px;
+    transform: translate(0, 12px);
+  }
+
+  .caption[data-on] {
+    transform: none;
+  }
+
+  .caption p {
+    flex: 1;
+    width: auto;
+  }
+
+  .head a {
+    padding: 0 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption {
+    transition: none;
+  }
+}

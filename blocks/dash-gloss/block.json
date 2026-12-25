@@ -1,0 +1,23 @@
+{
+  "name": "dash-gloss",
+  "title": "Studio monochrome: Dashboard",
+  "about": "A project screen in black, white and chrome, with a wire coil that winds up as the work gets finished.",
+  "kind": "dashboards",
+  "component": "DashGlossPage",
+  "reference": "https://www.pinterest.com/pin/855613629257004719/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-gloss.module.css",
+    "desk.tsx",
+    "motion.ts",
+    "index.tsx",
+    "plan.ts",
+    "ring.tsx",
+    "swirl.ts",
+    "timeline.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

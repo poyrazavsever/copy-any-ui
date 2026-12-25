@@ -1,0 +1,307 @@
+/*
+ * Six matte black objects in the dark. The tiles are drawn on one canvas behind the words, so that
+ * the light can walk from one into the next.
+ */
+
+.root {
+  --sec-bg: #0d0b0a;
+  --sec-fg: #f6f1ea;
+  --sec-muted: #cdc5bd;
+  --sec-accent: #ffcf94;
+  --sec-accent-fg: #1d1710;
+  --sec-tile: #2e2a28;
+  --sec-lamp: #ffdab0;
+  --font-display: var(--font-tools), sans-serif;
+  --font-body: var(--font-tools), sans-serif;
+  --gap: 10px;
+
+  min-height: 100svh;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: 400 17px / 1.4 var(--font-body);
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root :where(h1, h2, p) {
+  margin: 0;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  grid-template-areas: "head head bell target" "plumb dial bell lock" "plumb bricks bricks lock";
+  gap: var(--gap);
+  max-width: 2200px;
+  height: 100svh;
+  min-height: 760px;
+  max-height: 1400px;
+  margin: 0 auto;
+  padding: var(--gap);
+}
+
+.grid canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.grid[data-live] canvas {
+  opacity: 1;
+}
+
+.head {
+  position: relative;
+  display: flex;
+  grid-area: head;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 24px 20px;
+}
+
+.head h1 {
+  max-width: 11.5em;
+  font: 200 clamp(44px, 4.5vw, 92px) / 1 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.head p {
+  color: var(--sec-muted);
+}
+
+.tile {
+  --x: 50;
+  --y: 40;
+  --size: 30;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 22px 24px;
+  border-radius: 20px;
+}
+
+/* ---------- the drawings that stand in for the lit objects ---------- */
+
+.still {
+  --warm: color-mix(in srgb, var(--sec-lamp) 24%, var(--sec-tile));
+  --dim: color-mix(in srgb, var(--sec-tile) 56%, var(--sec-bg));
+  --from: 0% 0%;
+  --glow: var(--sec-tile);
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--from), var(--glow), var(--dim) 85%);
+  pointer-events: none;
+  transition: opacity 0.7s;
+  container-type: size;
+}
+
+.grid[data-live] .still {
+  opacity: 0;
+}
+
+.still svg {
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  width: calc(min(100cqw, 125cqh) * var(--size) * 0.04);
+  aspect-ratio: 1;
+  overflow: visible;
+  filter: drop-shadow(10px 12px 14px rgba(0, 0, 0, 0.45));
+  transform: translate(-50%, -50%);
+}
+
+.tile[data-tool="bell"] .still {
+  --glow: var(--warm);
+  --from: 5% 28%;
+}
+
+.tile[data-tool="bell"] svg {
+  filter: drop-shadow(34px -8px 16px rgba(0, 0, 0, 0.4));
+}
+
+.tile[data-tool="dial"] .still {
+  --glow: var(--warm);
+  --from: 108% -12%;
+}
+
+.tile[data-tool="plumb"] .still,
+.tile[data-tool="bricks"] .still {
+  --from: 100% 0%;
+}
+
+.tile[data-tool="bricks"] .still {
+  --from: 55% -10%;
+}
+
+.tile h2 {
+  font: 300 clamp(26px, 2.1vw, 40px) / 1.08 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.tile p {
+  max-width: 22em;
+  margin-top: 6px;
+  color: var(--sec-muted);
+  text-wrap: pretty;
+}
+
+.tile button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tile button::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.tile button:focus-visible {
+  outline: none;
+}
+
+.tile:has(button:focus-visible) {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: -4px;
+}
+
+.tile[data-tool="bell"] {
+  --x: 50;
+  --y: 38;
+  --size: 38;
+
+  grid-area: bell;
+}
+
+.tile[data-tool="target"] {
+  --x: 60;
+  --y: 35;
+  --size: 21.5;
+
+  grid-area: target;
+}
+
+.tile[data-tool="plumb"] {
+  --x: 50;
+  --y: 44;
+  --size: 38;
+
+  grid-area: plumb;
+}
+
+.tile[data-tool="dial"] {
+  --x: 66;
+  --y: 35;
+  --size: 21.5;
+
+  grid-area: dial;
+}
+
+.tile[data-tool="lock"] {
+  --x: 50;
+  --y: 38;
+  --size: 33;
+
+  grid-area: lock;
+}
+
+.tile[data-tool="bricks"] {
+  --x: 71;
+  --y: 50;
+  --size: 27;
+
+  grid-area: bricks;
+}
+
+.tile[data-tool="bricks"] p {
+  max-width: 17em;
+}
+
+@media (max-width: 1099px) {
+  .grid {
+    grid-template: auto / repeat(2, minmax(0, 1fr));
+    grid-template-areas: "head head" "bell target" "bell lock" "plumb lock" "plumb dial" "bricks bricks";
+    height: auto;
+    max-height: none;
+    grid-template-rows: auto 310px 310px 310px 310px 330px;
+  }
+  .head {
+    gap: 36px;
+    padding: 36px 22px 32px;
+  }
+  .head h1 {
+    font-size: clamp(42px, 8.6vw, 88px);
+  }
+  .tile h2 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 559px) {
+  .grid {
+    grid-template: auto / minmax(0, 1fr);
+    grid-template-areas: "head" "bell" "target" "plumb" "dial" "lock" "bricks";
+    grid-template-rows: auto 470px 310px 500px 310px 480px 420px;
+    padding-bottom: 72px;
+  }
+  .tile[data-tool="bell"] {
+    --size: 33;
+  }
+  .tile[data-tool="plumb"] {
+    --size: 35;
+  }
+  .tile[data-tool="target"],
+  .tile[data-tool="dial"] {
+    --x: 62;
+    --y: 37;
+    --size: 24;
+  }
+  .tile[data-tool="bricks"] {
+    --x: 52;
+    --y: 37;
+    --size: 25;
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 820px) {
+  .tile[data-tool="target"],
+  .tile[data-tool="dial"] {
+    --y: 31;
+    --size: 17.5;
+  }
+}
+
+@media (min-width: 1900px) {
+  .root {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .still {
+    transition: none;
+  }
+}
