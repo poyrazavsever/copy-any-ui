@@ -191,6 +191,19 @@ pub fn map_motion(design: &ResolvedDesign) -> MotionTheme {
         sources.push(("easeInOut", token_source(token, "timingFunction")));
     }
 
+    // The design's own spring, written as linear(): one named so, then the first that overshoots.
+    // Any other linear() curve, such as a plain fade, would take the bounce out of every spring.
+    let named = re!(r"spring|bounce|elastic");
+    let spring = tokens
+        .iter()
+        .filter_map(|token| Some((token, token.ease.filter(|ease| is_linear_easing(ease))?)))
+        .filter(|(token, ease)| named.is_match(&token.key) || overshoots(ease))
+        .min_by_key(|(token, _)| !named.is_match(&token.key));
+    if let Some((token, ease)) = spring {
+        values.ease_spring = ease.into();
+        sources.push(("easeSpring", token_source(token, "timingFunction")));
+    }
+
     MotionTheme { preset, reason, values, sources }
 }
 
@@ -235,8 +248,46 @@ fn choose_preset(design: &ResolvedDesign) -> (Preset, String) {
     }
 }
 
+/// Accept only numeric CSS linear() stops before placing the value in CSS.
+pub(crate) fn is_linear_easing(ease: &str) -> bool {
+    let Some(body) = ease.strip_prefix("linear(").and_then(|s| s.strip_suffix(')')) else { return false };
+    let number = re!(r"^[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$");
+    let valid_stop = |stop: &str| {
+        let parts: Vec<_> = stop.split_ascii_whitespace().collect();
+        if parts.is_empty() || parts.len() > 3 {
+            return false;
+        }
+        let mut output = None;
+        for (i, part) in parts.iter().enumerate() {
+            let value = part.strip_suffix('%').unwrap_or(part);
+            if !number.is_match(value) || !value.parse::<f64>().is_ok_and(f64::is_finite) {
+                return false;
+            }
+            if !part.ends_with('%') && output.replace(i).is_some() {
+                return false;
+            }
+        }
+        // With two positions, the percentages must be adjacent.
+        output.is_some_and(|i| parts.len() < 3 || i == 0 || i == 2)
+    };
+    let mut stops = body.split(',');
+    stops.next().is_some_and(valid_stop) && stops.next().is_some_and(valid_stop) && stops.all(valid_stop)
+}
+
+/// Whether a valid linear() curve passes its target on the way, as a spring does.
+fn overshoots(ease: &str) -> bool {
+    ease.trim_start_matches("linear(")
+        .trim_end_matches(')')
+        .split(|c: char| c == ',' || c.is_ascii_whitespace())
+        .filter_map(|part| part.parse::<f64>().ok()) // leaves the percentages out
+        .any(|output| output > 1.0)
+}
+
 /// Checked again before anything reaches a stylesheet.
 fn is_safe_easing(ease: &str) -> bool {
+    if ease.starts_with("linear(") {
+        return is_linear_easing(ease);
+    }
     re!(r"^(linear|ease|ease-in|ease-out|ease-in-out|step-start|step-end|cubic-bezier\(\s*-?[0-9.]+\s*(,\s*-?[0-9.]+\s*){3}\)|steps\(\s*[0-9]+\s*(,\s*[a-z-]+\s*)?\))$")
         .is_match(ease)
 }
@@ -396,6 +447,76 @@ mod tests {
         assert_eq!(m.values.ease_out, "cubic-bezier(0.2, 0, 0, 1)");
         assert_eq!(m.values.ease_in_out, "ease-in-out");
         assert!(m.sources.contains(&("durationBase", Source::Token("motion.enter.duration".into()))));
+    }
+
+    #[test]
+    fn maps_linear_curves_to_the_spring_without_accepting_unsafe_css() {
+        for curve in [
+            "linear(0, 0.5, 1.1, 1)",
+            "linear(0 0%, .5 20% 40%, 1 100%)",
+            "linear(0, 20% 40% .5, 1)",
+            "linear(-.1, 1e0)",
+        ] {
+            let front = format!("motion:\n  spring:\n    duration: 250ms\n    timingFunction: \"{curve}\"");
+            let report =
+                crate::lint::lint(&format!("---\ncolors:\n  primary: \"#123456\"\n{front}\n---\n"), None);
+            assert!(
+                !report.findings.iter().any(|f| f.path.as_deref() == Some("motion.spring.timingFunction")
+                    && f.severity == crate::lint::Severity::Error),
+                "{curve}"
+            );
+            let mapped = motion(&front, "");
+            assert_eq!(mapped.values.ease_spring, curve);
+            assert!(
+                mapped
+                    .sources
+                    .contains(&("easeSpring", Source::Token("motion.spring.timingFunction".into())))
+            );
+            assert!(render_motion_css(&mapped, false).contains(curve));
+        }
+
+        for curve in [
+            "linear(0)",
+            "linear(0, nope)",
+            "linear(0%, 1)",
+            "linear(0, 10% 1 20%)",
+            "linear(0, 1 20% 30% 40%)",
+            "linear(0, 1e999)",
+            "linear(0, 1); color: red",
+        ] {
+            let front = format!("motion:\n  spring:\n    duration: 250ms\n    timingFunction: \"{curve}\"");
+            let report =
+                crate::lint::lint(&format!("---\ncolors:\n  primary: \"#123456\"\n{front}\n---\n"), None);
+            assert!(
+                report.findings.iter().any(|f| f.path.as_deref() == Some("motion.spring.timingFunction")
+                    && f.severity == crate::lint::Severity::Error),
+                "{curve}"
+            );
+            assert!(!is_safe_easing(curve), "{curve}");
+        }
+    }
+
+    #[test]
+    fn prefers_a_named_spring_when_multiple_linear_curves_are_present() {
+        let curve = spring_easing(0.55);
+        let front = format!(
+            "motion:\n  hover:\n    timingFunction: linear(0, 1)\n  spring:\n    timingFunction: \"{curve}\""
+        );
+        let mapped = motion(&front, "");
+        assert_eq!(mapped.values.ease_spring, curve);
+        assert!(
+            mapped.sources.contains(&("easeSpring", Source::Token("motion.spring.timingFunction".into())))
+        );
+    }
+
+    #[test]
+    fn an_unnamed_linear_curve_is_the_spring_only_when_it_overshoots() {
+        let flat = motion("motion:\n  hover:\n    timingFunction: linear(0, 0.4 120%, 1)", "");
+        assert_eq!(flat.values.ease_spring, flat.preset.values().ease_spring);
+        assert!(!flat.sources.iter().any(|(key, _)| *key == "easeSpring"));
+
+        let bouncy = motion("motion:\n  pop:\n    timingFunction: linear(0, 1.2 60%, 1)", "");
+        assert_eq!(bouncy.values.ease_spring, "linear(0, 1.2 60%, 1)");
     }
 
     #[test]
