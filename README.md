@@ -125,7 +125,7 @@ npx copy-any-ui add globe faq    # a few sections
 npx copy-any-ui add --list       # see every block
 ```
 
-**In a Next.js project** the block is ready to use. The code lands in `components/blocks/<name>/` and the pictures in `public/blocks/<name>/`. The command installs what the block needs and prints the import line.
+**In a Next.js project** the block is ready to use. The code lands in `components/blocks/<name>/` and the pictures in `public/blocks/<name>/`. The command installs what the block needs and prints the import line. If your project doesn't use Tailwind CSS, the base styles the block relies on come with it and touch nothing else.
 
 **In any other project** your coding agent rebuilds it. The command puts the block's source and pictures in `.copy-any-ui/blocks/<name>/`, next to an `AGENT.md` that explains the job: write it in this project's own framework, keep the layout and the motion, and put your company in it. Then tell Claude Code, Cursor, Codex or any other agent:
 

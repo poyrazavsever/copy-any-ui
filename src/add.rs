@@ -49,6 +49,13 @@ pub struct Summary {
     pub kind: String,
 }
 
+/// Blocks are written on top of Tailwind's base styles. A Next.js project without Tailwind gets them
+/// next to the block instead, for that block only: `index.tsx` then wraps the block in them.
+const RESET: &str = include_str!("reset.css");
+const RESET_FILE: &str = "reset.module.css";
+/// Where the block's own `index.tsx` goes when a wrapper takes its name.
+const INNER_FILE: &str = "block.tsx";
+
 pub struct Added {
     pub block: Block,
     pub root: PathBuf,
@@ -98,6 +105,10 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
     };
     let is_next = installed.contains("next");
     let stack = brief::find_stack(&root, &installed);
+    // shadcn/ui, which writes components.json, needs Tailwind too.
+    let has_tailwind =
+        installed.iter().any(|name| name.contains("tailwindcss")) || root.join("components.json").exists();
+    let needs_reset = is_next && !has_tailwind;
 
     let blocks = format!("{}/blocks", http::home());
     let response = http::get(&format!("{blocks}/{slug}/block.json"))?;
@@ -113,7 +124,10 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
 
     let (folder, alias) = components_folder(&root)?;
     let home = if is_next { format!("{folder}/blocks/{slug}") } else { brief::folder(&slug) };
-    let code = block.files.iter().map(|file| (format!("{home}/{file}"), format!("{blocks}/{slug}/{file}")));
+    let code = block.files.iter().map(|file| {
+        let to = if needs_reset && file == "index.tsx" { INNER_FILE } else { file.as_str() };
+        (format!("{home}/{to}"), format!("{blocks}/{slug}/{file}"))
+    });
     let mut downloads: Vec<(String, String)> = code.collect();
     let code_count = downloads.len();
     let mut picture_folders = Vec::new();
@@ -133,7 +147,8 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
             "{slug} wants to write outside the project ({path}). Nothing was written."
         )));
     }
-    let taken = downloads[..code_count].iter().any(|(path, _)| root.join(path).exists());
+    let taken = root.join(&home).join("index.tsx").exists()
+        || downloads[..code_count].iter().any(|(path, _)| root.join(path).exists());
     if taken && !force && !dry_run {
         return Err(Error::new(format!(
             "{home} is already there. Add --force to replace it; your changes to it would be lost."
@@ -173,6 +188,10 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
         for (path, body) in ready {
             files::write(&root.join(path), body)?;
         }
+        if needs_reset {
+            files::write(&root.join(&home).join(RESET_FILE), RESET)?;
+            files::write(&root.join(&home).join("index.tsx"), with_reset(&block.component))?;
+        }
     }
 
     let missing_packages = if is_next {
@@ -182,6 +201,9 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
     };
     let mut code: Vec<String> = downloads.into_iter().map(|(path, _)| path).collect();
     let pictures = code.split_off(code_count);
+    if needs_reset {
+        code.extend([format!("{home}/index.tsx"), format!("{home}/{RESET_FILE}")]);
+    }
     Ok(Added {
         code,
         pictures,
@@ -196,6 +218,25 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
         block,
         root,
     })
+}
+
+/// The `index.tsx` of a block in a project without Tailwind.
+fn with_reset(component: &str) -> String {
+    let inner = INNER_FILE.trim_end_matches(".tsx");
+    format!(
+        r#"import Block from "./{inner}";
+import styles from "./{RESET_FILE}";
+
+/** The block, with the base styles it needs. Edit it in {INNER_FILE}. */
+export default function {component}() {{
+  return (
+    <div className={{styles.reset}}>
+      <Block />
+    </div>
+  );
+}}
+"#
+    )
 }
 
 fn download(address: &str) -> Result<Vec<u8>> {
