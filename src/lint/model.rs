@@ -498,7 +498,12 @@ fn unknown_props(props: &Yaml, path: &str, kind: &str, known: &[&str], findings:
 fn read_motion(props: &Yaml, path: &str, findings: &mut Vec<Finding>) -> Motion {
     let mut read = |key: &str, valid: &regex::Regex, problem: &str| {
         let text = props.get(key)?.to_string();
-        if valid.is_match(&text) {
+        let matches = if key == "timingFunction" && text.starts_with("linear(") {
+            crate::motion::is_linear_easing(&text)
+        } else {
+            valid.is_match(&text)
+        };
+        if matches {
             return Some(text);
         }
         error(findings, format!("{path}.{key}"), format!("'{text}' is not a valid {problem}."));
@@ -512,7 +517,7 @@ fn read_motion(props: &Yaml, path: &str, findings: &mut Vec<Finding>) -> Motion 
         timing_function: read(
             "timingFunction",
             easing,
-            "timing function (expected linear, ease, ease-in, ease-out, ease-in-out, steps(...), or cubic-bezier(...))",
+            "timing function (expected linear, ease, ease-in, ease-out, ease-in-out, linear(...), steps(...), or cubic-bezier(...))",
         ),
     };
     unknown_props(props, path, "motion", &MOTION_PROPS, findings);
