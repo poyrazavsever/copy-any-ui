@@ -154,16 +154,27 @@ fn find_stylesheet(root: &Path, option: Option<&str>, kit: Option<KitId>) -> Res
     Err(Error::new(format!("Couldn't find your stylesheet in {}.\n{hint}", root.display())))
 }
 
-/// shadcn's button.tsx, through components.json's `aliases.ui` or the usual folders.
+/// shadcn's button variants, through components.json's `aliases.ui` or the usual folders.
 fn find_button(root: &Path) -> Option<PathBuf> {
     let config = read_json(&root.join("components.json")).ok().flatten();
     let mut folders = Vec::new();
     if let Some(ui) = config.as_ref().and_then(|c| c["aliases"]["ui"].as_str()) {
-        let path = re!(r"^[@~#]/").replace(ui, "");
-        folders.extend([path.to_string(), format!("src/{path}")]);
+        if let Some(path) = ui.strip_prefix("$lib/") {
+            folders.push(format!("src/lib/{path}"));
+        } else {
+            let path = re!(r"^[@~#]/").replace(ui, "");
+            folders.extend([path.to_string(), format!("src/{path}")]);
+        }
     }
-    folders.extend(["components/ui".into(), "src/components/ui".into()]);
-    folders.into_iter().map(|f| root.join(f).join("button.tsx")).find(|path| path.exists())
+    folders.extend(["components/ui".into(), "src/components/ui".into(), "src/lib/components/ui".into()]);
+    folders
+        .into_iter()
+        .flat_map(|f| {
+            let folder = root.join(f);
+            // Svelte's index.ts is a barrel; its size variants live in the component.
+            ["button.tsx", "button/button.svelte", "button/index.ts"].map(|file| folder.join(file))
+        })
+        .find(|path| path.is_file())
 }
 
 pub(crate) fn dependencies_of(package: &serde_json::Value) -> HashSet<String> {

@@ -150,7 +150,7 @@ fn read(props: &Properties, kind: Kind) -> Style {
     style
 }
 
-/// Heights of the project's button sizes, read from its button.tsx.
+/// Heights of the project's button sizes, read from its component variants.
 #[derive(Debug, PartialEq)]
 pub struct ButtonSizes {
     /// The default size's class, e.g. `h-8`.
