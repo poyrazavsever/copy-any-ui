@@ -1,0 +1,19 @@
+{
+  "name": "pattern-tiles",
+  "title": "Tile maker: Features section",
+  "about": "A wall of simple coloured tiles that turn into a new pattern with every press. Pick shapes and colours, then take the pattern with you.",
+  "kind": "sections",
+  "component": "PatternTilesPage",
+  "reference": "https://www.awwwards.com/sites/loopsii",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "maker.tsx",
+    "index.tsx",
+    "pattern-tiles.module.css",
+    "tiles.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

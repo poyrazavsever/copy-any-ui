@@ -1,0 +1,18 @@
+{
+  "name": "dash-tanks",
+  "title": "Portholes: Dashboard",
+  "about": "A stock screen of round glass gauges filled with liquid. Turn the days forward, see which one runs dry first and order in time.",
+  "kind": "dashboards",
+  "component": "DashTanksPage",
+  "reference": "https://www.behance.net/gallery/259157119/Fillmark-the-last-day-to-reorder",
+  "dependencies": [],
+  "files": [
+    "board.tsx",
+    "dash-tanks.module.css",
+    "liquid.ts",
+    "index.tsx",
+    "stock.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

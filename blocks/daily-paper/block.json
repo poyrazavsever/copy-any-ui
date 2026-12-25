@@ -1,0 +1,32 @@
+{
+  "name": "daily-paper",
+  "title": "Morning edition: Journal section",
+  "about": "A front page that is really a newspaper. Turn the page by its corner, fold it, and read one story at a time.",
+  "kind": "sections",
+  "component": "DailyPaperPage",
+  "reference": "https://www.pinterest.com/pin/1143140317943948877/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "daily-paper.module.css",
+    "fold.ts",
+    "index.tsx",
+    "pages.tsx",
+    "paper.tsx",
+    "stories.ts",
+    "turn.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "daily-paper",
+      "files": [
+        "ferry.svg",
+        "loaf.svg",
+        "nets.svg",
+        "sails.svg"
+      ]
+    }
+  ],
+  "credits": []
+}

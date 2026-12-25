@@ -1,0 +1,18 @@
+{
+  "name": "puppet-strings",
+  "title": "On strings: Hero section",
+  "about": "A theatre hero with a wooden puppet on strings. Move the crossbar and it walks, waves and bows in front of its giant name.",
+  "kind": "heroes",
+  "component": "PuppetStringsHero",
+  "reference": "https://www.behance.net/gallery/145770219/sreative-website-and-poster-in-Swiss-style",
+  "dependencies": [],
+  "files": [
+    "body.ts",
+    "carve.ts",
+    "marionette.tsx",
+    "index.tsx",
+    "puppet-strings.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

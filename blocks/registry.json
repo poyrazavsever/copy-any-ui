@@ -348,6 +348,54 @@
     "kind": "heroes"
   },
   {
+    "name": "moss-word",
+    "title": "Growing word: Hero section",
+    "about": "A tiled roof under a blue sky with one giant word of living moss growing on its ridge. Stroke it and the grass bends, hold and flowers come up.",
+    "kind": "heroes"
+  },
+  {
+    "name": "sunlit-speaker",
+    "title": "Afternoon sound: Hero section",
+    "about": "A speaker standing in afternoon light. Drag the sun and the shadow walks along the wall, press play and the cones breathe.",
+    "kind": "heroes"
+  },
+  {
+    "name": "puppet-strings",
+    "title": "On strings: Hero section",
+    "about": "A theatre hero with a wooden puppet on strings. Move the crossbar and it walks, waves and bows in front of its giant name.",
+    "kind": "heroes"
+  },
+  {
+    "name": "word-room",
+    "title": "Room of words: Hero section",
+    "about": "A black and white room with a word on every wall. Look around, walk through the door and the next room says something new.",
+    "kind": "heroes"
+  },
+  {
+    "name": "stem-vases",
+    "title": "Five stems: Hero section",
+    "about": "A dark hero with steel tubes full of wild flowers. The stems sway when you pass, and you can lift one out and place it elsewhere.",
+    "kind": "heroes"
+  },
+  {
+    "name": "parted-lines",
+    "title": "Parted field: Hero section",
+    "about": "A deep green hero filled with thousands of straw-coloured strokes that part around the name and close again behind your hand.",
+    "kind": "heroes"
+  },
+  {
+    "name": "wood-plane",
+    "title": "One clean shaving: Hero section",
+    "about": "A tool hero you can use: push the plane along the board and a long thin curl of wood rolls up out of it.",
+    "kind": "heroes"
+  },
+  {
+    "name": "poster-lines",
+    "title": "Lines that trade places: Hero section",
+    "about": "A vermilion exhibition hero with nothing but giant serif words. The words slide along their lines to make room for the one you read.",
+    "kind": "heroes"
+  },
+  {
     "name": "mega-menu",
     "title": "Mega menu: Navigation section",
     "about": "A furniture shop mega menu with photo tiles and short lists. The panel slides between topics, and goes three levels deep on a phone.",
@@ -1203,6 +1251,138 @@
     "name": "footer-fire",
     "title": "Campfire footer: Footer section",
     "about": "An orange footer with cut-out flames and a small creature sitting behind the name, poking the fire.",
+    "kind": "sections"
+  },
+  {
+    "name": "vase-lathe",
+    "title": "Turned by hand: Product page section",
+    "about": "A shop page where you shape the vase yourself. Pull its outline in or out and the glass turns on the wheel in front of you.",
+    "kind": "sections"
+  },
+  {
+    "name": "fold-out",
+    "title": "Folded programme: Programme section",
+    "about": "A programme printed on one long sheet. Pull its corner and it opens fold by fold, each panel with one day of the festival.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-tanks",
+    "title": "Portholes: Dashboard",
+    "about": "A stock screen of round glass gauges filled with liquid. Turn the days forward, see which one runs dry first and order in time.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-car",
+    "title": "Charging bay: Dashboard",
+    "about": "A car screen in black and ice blue with a little electric van. Plug it in, set how far you want to go and watch it fill.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "freight-lanes",
+    "title": "Every load moves: Quote form section",
+    "about": "A freight order on a paper waybill beside a motorway junction at first light. Choose from and to and your truck takes the right slip road.",
+    "kind": "sections"
+  },
+  {
+    "name": "pattern-tiles",
+    "title": "Tile maker: Features section",
+    "about": "A wall of simple coloured tiles that turn into a new pattern with every press. Pick shapes and colours, then take the pattern with you.",
+    "kind": "sections"
+  },
+  {
+    "name": "print-editions",
+    "title": "Editions of fifty: Shop section",
+    "about": "A black print shop where every poster is drawn by a rule. Turn a dial, your own number of the edition is printed and lands on the wall.",
+    "kind": "sections"
+  },
+  {
+    "name": "seat-sun",
+    "title": "Sunny side: App screen",
+    "about": "Pick a train seat by its sunlight. Drag through the journey and watch the light move over the seats.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "rub-out",
+    "title": "Rubbed out: Statement section",
+    "about": "A paragraph you can rub away. The eraser leaves crumbs and a ghost of the words, and a better sentence is written underneath.",
+    "kind": "sections"
+  },
+  {
+    "name": "slide-buttons",
+    "title": "Slide to do it: Interface kit section",
+    "about": "Six sliders that behave like things: a kettle, a plug, a match, a bolt, a stamp and a curtain. Slide and it is done.",
+    "kind": "sections"
+  },
+  {
+    "name": "disk-stack",
+    "title": "Release disks: Changelog section",
+    "about": "A changelog kept on floppy disks. Fan them out, pull one and push it into the drive to read what changed.",
+    "kind": "sections"
+  },
+  {
+    "name": "upload-fills",
+    "title": "Six ways to wait: Interface kit section",
+    "about": "Progress bars with a character of their own: sand, thread, rain, tiles, ink and light. Drop a file and choose how to wait.",
+    "kind": "sections"
+  },
+  {
+    "name": "ticket-stubs",
+    "title": "Torn tickets: Events section",
+    "about": "A row of torn paper tickets in loud colours. Drag through the season and tear one off to keep your seat.",
+    "kind": "sections"
+  },
+  {
+    "name": "code-entry",
+    "title": "Six digits: Verification section",
+    "about": "A six digit code field that takes its time to feel right. Digits drop in like type, a wrong code shakes loose and a right one locks.",
+    "kind": "sections"
+  },
+  {
+    "name": "planet-post",
+    "title": "Small planet post: Game",
+    "about": "A tiny round planet to run around with the mail. Jump over ponds, throw letters into the right boxes and beat the sunset.",
+    "kind": "games"
+  },
+  {
+    "name": "halftone-lab",
+    "title": "Dot by dot: Print studio page section",
+    "about": "A print studio page with a picture made of dots. Turn the screen angle, change the ink and lift the magnifier to see how it is built.",
+    "kind": "sections"
+  },
+  {
+    "name": "box-stack",
+    "title": "Year in boxes: Year in review section",
+    "about": "A year in review as a pile of cardboard boxes. One falls for every month, with what was packed inside, and you can throw them about.",
+    "kind": "sections"
+  },
+  {
+    "name": "login-dodge",
+    "title": "Catch the button: Sign in section",
+    "about": "A sign-in form whose button runs away until the fields are filled in properly. Then it comes back and holds still.",
+    "kind": "sections"
+  },
+  {
+    "name": "pricing-meadow",
+    "title": "Meadow plans: Pricing page",
+    "about": "A pricing page in a painted meadow. Choose how many people you are and that many poppies come up in the field.",
+    "kind": "pricing"
+  },
+  {
+    "name": "footer-sun",
+    "title": "Last light: Footer section",
+    "about": "A footer with a huge striped sun going down into the sea. It knows how much of the page is left and says good night.",
+    "kind": "sections"
+  },
+  {
+    "name": "roof-cat",
+    "title": "Roof cat: Game",
+    "about": "A quiet black and cream game about a cat on the roofs at night. Jump from chimney to chimney and catch falling stars.",
+    "kind": "games"
+  },
+  {
+    "name": "daily-paper",
+    "title": "Morning edition: Journal section",
+    "about": "A front page that is really a newspaper. Turn the page by its corner, fold it, and read one story at a time.",
     "kind": "sections"
   }
 ]

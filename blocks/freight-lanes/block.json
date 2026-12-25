@@ -1,0 +1,20 @@
+{
+  "name": "freight-lanes",
+  "title": "Every load moves: Quote form section",
+  "about": "A freight order on a paper waybill beside a motorway junction at first light. Choose from and to and your truck takes the right slip road.",
+  "kind": "sections",
+  "component": "FreightLanesPage",
+  "reference": "https://www.behance.net/gallery/258622007/della-Freight-Exchange-UXUI-Redesign-Concept",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "freight-lanes.module.css",
+    "freight.tsx",
+    "index.tsx",
+    "roads.ts",
+    "scene.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

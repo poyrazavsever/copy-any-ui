@@ -1,0 +1,19 @@
+{
+  "name": "word-room",
+  "title": "Room of words: Hero section",
+  "about": "A black and white room with a word on every wall. Look around, walk through the door and the next room says something new.",
+  "kind": "heroes",
+  "component": "WordRoomPage",
+  "reference": "https://readymag.com/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "index.tsx",
+    "rooms.tsx",
+    "space.ts",
+    "word-room.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

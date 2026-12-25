@@ -1,0 +1,20 @@
+{
+  "name": "dash-car",
+  "title": "Charging bay: Dashboard",
+  "about": "A car screen in black and ice blue with a little electric van. Plug it in, set how far you want to go and watch it fill.",
+  "kind": "dashboards",
+  "component": "DashCarPage",
+  "reference": "https://www.behance.net/gallery/260214371/KAMM-Electric-Car-Dashboard-UIUX-Design",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bay.tsx",
+    "dash-car.module.css",
+    "dial.tsx",
+    "index.tsx",
+    "van.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,20 @@
+{
+  "name": "seat-sun",
+  "title": "Sunny side: App screen",
+  "about": "Pick a train seat by its sunlight. Drag through the journey and watch the light move over the seats.",
+  "kind": "dashboards",
+  "component": "SeatSunPage",
+  "reference": "https://recent.design/i/o0itf4o-train-sun-seat-picker",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "coach.tsx",
+    "index.tsx",
+    "scene.ts",
+    "seat-sun.module.css",
+    "sun.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

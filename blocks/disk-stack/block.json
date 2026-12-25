@@ -1,0 +1,21 @@
+{
+  "name": "disk-stack",
+  "title": "Release disks: Changelog section",
+  "about": "A changelog kept on floppy disks. Fan them out, pull one and push it into the drive to read what changed.",
+  "kind": "sections",
+  "component": "DiskStackPage",
+  "reference": "https://recent.design/i/xxyop1c-tech-tools-as-floppy-disks",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "disk-stack.module.css",
+    "disk.tsx",
+    "index.tsx",
+    "releases.ts",
+    "sound.ts",
+    "stack.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

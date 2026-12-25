@@ -1,0 +1,22 @@
+{
+  "name": "wood-plane",
+  "title": "One clean shaving: Hero section",
+  "about": "A tool hero you can use: push the plane along the board and a long thin curl of wood rolls up out of it.",
+  "kind": "heroes",
+  "component": "WoodPlaneHero",
+  "reference": "https://dribbble.com/shots/27857813-Woodworking-Hand-Plane-Product-Landing-Page-Modern-Web-UI-UX",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bench.tsx",
+    "dial.tsx",
+    "geometry.ts",
+    "index.tsx",
+    "plane-parts.ts",
+    "scene.ts",
+    "wood-plane.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

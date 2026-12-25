@@ -1,0 +1,408 @@
+/*
+ * Login dodge. A sign-in card in morning light, and a button that would rather not be pressed yet.
+ * The card is an empty panel of its own, so the button can also walk behind it.
+ */
+
+.root {
+  --sec-bg: #ffc440;
+  --sec-light: #ffd777;
+  --sec-ground: #f2ab22;
+  --sec-fg: #3a2112;
+  --sec-muted: #6b4a2c;
+  --sec-accent: #ff6b3d;
+  --sec-accent-dark: #d4461a;
+  --sec-accent-fg: #35160a;
+  --sec-card: #fffdf9;
+  --sec-field: #f8f1e6;
+  --sec-slot: #f0e4d1;
+  --sec-error: #b03a12;
+  --font-display: var(--font-dodge), sans-serif;
+  --font-body: var(--font-dodge), sans-serif;
+
+  box-sizing: border-box;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  isolation: isolate;
+  min-height: max(100svh, 720px);
+  overflow: clip;
+  background: linear-gradient(var(--sec-bg) calc(100% - 92px), var(--sec-ground) calc(100% - 92px));
+}
+
+/* Sun through a window with four panes, falling on the wall and a little on the floor. */
+.light {
+  --bar: 2.2%;
+
+  position: absolute;
+  top: -6%;
+  bottom: 92px;
+  left: calc(50% - min(46vw, 760px));
+  z-index: 0;
+  width: min(56vw, 900px);
+  background:
+    linear-gradient(var(--sec-bg), var(--sec-bg)) center / var(--bar) 100% no-repeat,
+    linear-gradient(var(--sec-bg), var(--sec-bg)) center / 100% var(--bar) no-repeat,
+    var(--sec-light);
+  transform: skewX(-24deg);
+  transform-origin: bottom;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  padding: clamp(28px, 7.4svh, 84px) 20px 0;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(42px, min(7vw, 11svh), 116px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.intro {
+  margin: 14px 0 0;
+  color: var(--sec-muted);
+  font-size: clamp(17px, 1.5vw, 21px);
+}
+
+/* ---------- card ---------- */
+
+/* Room above for the button to stand on the card, and the ground below. */
+.stand {
+  position: relative;
+  width: min(420px, 100% - 32px);
+  margin: 96px 0 64px;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 30px;
+  background: var(--sec-card);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 18px 30px -22px rgb(110 58 6 / 0.55),
+    22px 26px 60px -30px rgb(110 58 6 / 0.4);
+}
+
+.form {
+  padding: 26px 24px 24px;
+}
+
+.form > * {
+  position: relative;
+}
+
+.form > *:not(.slot) {
+  z-index: 3;
+}
+
+.name {
+  margin: 0 0 16px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.fields {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-height: 174px;
+}
+
+.field {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+}
+
+.field[hidden] {
+  display: none;
+}
+
+.field label {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.error {
+  color: var(--sec-error);
+  font-size: 16px;
+  text-align: right;
+}
+
+.field input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  outline: 0 solid transparent;
+  background: var(--sec-field);
+  color: var(--sec-fg);
+  font: inherit;
+}
+
+.field input[name="password"] {
+  padding-right: 56px;
+}
+
+.field input::-ms-reveal {
+  display: none;
+}
+
+.field input::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+
+.field input[aria-invalid] {
+  box-shadow: inset 0 0 0 1.5px var(--sec-error);
+}
+
+.field input:focus {
+  box-shadow: inset 0 0 0 2px var(--sec-fg);
+}
+
+.peek {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--sec-muted);
+  cursor: pointer;
+}
+
+.peek:focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: -2px;
+}
+
+.welcome {
+  margin: 0;
+  color: var(--sec-muted);
+  font-size: 22px;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+/* ---------- slot and button ---------- */
+
+.slot {
+  height: 76px;
+  margin-top: 22px;
+  border-radius: 24px;
+}
+
+/* The slot paints over the card, but must not trap the button in a layer of its own. */
+.slot::before {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: var(--sec-slot);
+  box-shadow: inset 0 2px 5px rgb(110 58 6 / 0.16);
+  content: "";
+}
+
+.hint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  padding: 0 14px;
+  place-items: center;
+  opacity: 0;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.2;
+  transition: opacity 0.15s;
+}
+
+.slot[data-away] .hint {
+  opacity: 1;
+  transition: opacity 0.3s 0.12s;
+}
+
+.hint[data-side="right"] {
+  right: 180px;
+}
+
+.hint[data-side="left"] {
+  left: 180px;
+}
+
+.button {
+  position: absolute;
+  top: 7px;
+  left: calc(50% - 84px);
+  z-index: 5;
+  width: 168px;
+  height: 62px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sec-accent-fg);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button[data-back] {
+  z-index: 1;
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible .body {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 5px;
+  border-radius: 19px;
+  background: var(--sec-accent);
+  box-shadow:
+    inset 0 -5px 0 var(--sec-accent-dark),
+    0 3px 6px -2px rgb(110 58 6 / 0.4);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transform-origin: 50% 100%;
+}
+
+.button:active .body {
+  box-shadow: inset 0 -2px 0 var(--sec-accent-dark);
+}
+
+.eyes {
+  display: flex;
+  gap: 12px;
+}
+
+.eyes i {
+  width: 11px;
+  height: 14px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.legs {
+  position: absolute;
+  top: calc(100% - 3px);
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--sec-accent-fg);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+  transform: translateX(-50%);
+}
+
+.legs g {
+  transform: scaleY(0);
+  transform-origin: 16px 0;
+}
+
+.legs g + g {
+  transform-origin: 46px 0;
+}
+
+.quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- short and small screens ---------- */
+
+@media (max-height: 820px) {
+  .stand {
+    margin: 88px 0 40px;
+  }
+
+  .scene {
+    background: linear-gradient(
+      var(--sec-bg) calc(100% - 68px),
+      var(--sec-ground) calc(100% - 68px)
+    );
+  }
+
+  .light {
+    bottom: 68px;
+  }
+}
+
+@media (max-width: 640px) {
+  .head {
+    padding-top: clamp(28px, 8svh, 72px);
+  }
+
+  .title {
+    font-size: clamp(38px, 11.4vw, 60px);
+  }
+
+  .light {
+    left: -30%;
+    width: 110%;
+  }
+
+  .stand {
+    margin-bottom: 76px;
+  }
+
+  .form {
+    padding-inline: 20px;
+  }
+}

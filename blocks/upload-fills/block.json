@@ -1,0 +1,19 @@
+{
+  "name": "upload-fills",
+  "title": "Six ways to wait: Interface kit section",
+  "about": "Progress bars with a character of their own: sand, thread, rain, tiles, ink and light. Drop a file and choose how to wait.",
+  "kind": "sections",
+  "component": "UploadFillsPage",
+  "reference": "https://recent.design/i/nfyesaf-texture-progress-animations",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "materials.ts",
+    "index.tsx",
+    "upload-fills.module.css",
+    "waits.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

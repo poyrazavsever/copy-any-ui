@@ -1,0 +1,18 @@
+{
+  "name": "poster-lines",
+  "title": "Lines that trade places: Hero section",
+  "about": "A vermilion exhibition hero with nothing but giant serif words. The words slide along their lines to make room for the one you read.",
+  "kind": "heroes",
+  "component": "PosterLinesPage",
+  "reference": "https://www.pinterest.com/pin/1102537552556047801/",
+  "dependencies": [],
+  "files": [
+    "index.tsx",
+    "poster-lines.module.css",
+    "poster.tsx",
+    "rail.tsx",
+    "shows.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

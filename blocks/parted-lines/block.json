@@ -1,0 +1,19 @@
+{
+  "name": "parted-lines",
+  "title": "Parted field: Hero section",
+  "about": "A deep green hero filled with thousands of straw-coloured strokes that part around the name and close again behind your hand.",
+  "kind": "heroes",
+  "component": "PartedLinesHero",
+  "reference": "https://recent.design/i/i9ro02j-eternal-order-animation",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "field.tsx",
+    "index.tsx",
+    "parted-lines.module.css",
+    "strokes.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

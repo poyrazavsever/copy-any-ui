@@ -1,0 +1,20 @@
+{
+  "name": "planet-post",
+  "title": "Small planet post: Game",
+  "about": "A tiny round planet to run around with the mail. Jump over ponds, throw letters into the right boxes and beat the sunset.",
+  "kind": "games",
+  "component": "PlanetPostSection",
+  "reference": "https://recent.design/i/pyp3t56-bmx-tiny-planet-game",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "draw.ts",
+    "game.tsx",
+    "index.tsx",
+    "planet-post.module.css",
+    "world.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

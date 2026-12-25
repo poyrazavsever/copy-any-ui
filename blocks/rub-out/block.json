@@ -1,0 +1,17 @@
+{
+  "name": "rub-out",
+  "title": "Rubbed out: Statement section",
+  "about": "A paragraph you can rub away. The eraser leaves crumbs and a ghost of the words, and a better sentence is written underneath.",
+  "kind": "sections",
+  "component": "RubOutSection",
+  "reference": "https://recent.design/i/dgbcars-eraser-and-broom-clear",
+  "dependencies": [],
+  "files": [
+    "desk.ts",
+    "index.tsx",
+    "paper.tsx",
+    "rub-out.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

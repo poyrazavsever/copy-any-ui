@@ -1,0 +1,17 @@
+{
+  "name": "slide-buttons",
+  "title": "Slide to do it: Interface kit section",
+  "about": "Six sliders that behave like things: a kettle, a plug, a match, a bolt, a stamp and a curtain. Slide and it is done.",
+  "kind": "sections",
+  "component": "SlideButtonsSection",
+  "reference": "https://recent.design/i/iorn4mr-themed-swipe-buttons",
+  "dependencies": [],
+  "files": [
+    "index.tsx",
+    "scenes.tsx",
+    "slide-buttons.module.css",
+    "slider.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

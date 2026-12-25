@@ -1,0 +1,21 @@
+{
+  "name": "roof-cat",
+  "title": "Roof cat: Game",
+  "about": "A quiet black and cream game about a cat on the roofs at night. Jump from chimney to chimney and catch falling stars.",
+  "kind": "games",
+  "component": "RoofCatPage",
+  "reference": "https://www.pinterest.com/pin/375206212730427284/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cat.ts",
+    "city.ts",
+    "game.ts",
+    "index.tsx",
+    "roof-cat.module.css",
+    "roof-cat.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

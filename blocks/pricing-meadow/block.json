@@ -1,0 +1,22 @@
+{
+  "name": "pricing-meadow",
+  "title": "Meadow plans: Pricing page",
+  "about": "A pricing page in a painted meadow. Choose how many people you are and that many poppies come up in the field.",
+  "kind": "pricing",
+  "component": "PricingMeadowPage",
+  "reference": "https://dribbble.com/shots/27870055-Animated-Pricing-Section-for-an-AI-SaaS-Miakito",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "compare.tsx",
+    "field.ts",
+    "meadow.tsx",
+    "index.tsx",
+    "painter.ts",
+    "plans.ts",
+    "pricing-meadow.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

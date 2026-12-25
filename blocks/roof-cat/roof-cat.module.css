@@ -1,0 +1,261 @@
+/* Roof cat. Every colour and font comes from the custom properties on .root; the canvas reads them too. */
+
+.root {
+  --sec-bg: #efe5d0;
+  --sec-fg: #241c18;
+  --sec-muted: #5d4f43;
+  --sec-accent: #d9521f;
+  --sec-accent-fg: #241c18;
+  --sec-glow: #fbf5e6;
+  --sec-far: #e0d2b6;
+  --sec-mid: #bba98a;
+  --sec-smoke: #cdbd9f;
+  --font-display: var(--font-roof-display), Georgia, serif;
+  --font-body: var(--font-roof-body), system-ui, sans-serif;
+
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 460px;
+  overflow: hidden;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage[data-phase="play"] {
+  touch-action: none;
+  cursor: pointer;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- before, between and after ---------- */
+
+.card {
+  position: relative;
+  width: min(100%, 720px);
+  padding: clamp(28px, 6svh, 64px) clamp(20px, 5vw, 88px) 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(76px, min(17vw, 25svh), 250px);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  margin-left: -0.04em;
+}
+
+.stage:not([data-phase="title"]) .title {
+  font-size: clamp(52px, min(9vw, 15svh), 130px);
+}
+
+.lead {
+  margin: clamp(12px, 2.4svh, 24px) 0 clamp(16px, 2.8svh, 28px);
+  max-width: 21em;
+  font-size: clamp(17px, 1.4vw, 21px);
+  text-wrap: balance;
+}
+
+.go {
+  min-height: 54px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: 27px;
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+
+/* It squashes the way the cat does. */
+.go:hover {
+  transform: scale(1.04, 0.97);
+}
+
+.go:active {
+  transform: scale(1.1, 0.84);
+  transition-duration: 0.12s;
+}
+
+/* ---------- while playing ---------- */
+
+.hud {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 22px clamp(20px, 3vw, 48px);
+}
+
+.count,
+.lives {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.count {
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.star {
+  width: 30px;
+  height: 30px;
+  color: var(--sec-accent);
+}
+
+.number {
+  display: inline-block;
+  min-width: 1.4em;
+  animation: pop 0.45s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(1.35, 0.7);
+  }
+}
+
+.lives {
+  gap: 6px;
+}
+
+.face {
+  width: 24px;
+  height: 21px;
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+.face[data-gone] {
+  opacity: 0.22;
+  transform: translateY(3px) scale(0.9);
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+  cursor: pointer;
+}
+
+.go:focus-visible,
+.pause:focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- the three things to know ---------- */
+
+.rules {
+  display: flex;
+  gap: clamp(24px, 5vw, 88px);
+  margin: 0;
+  padding: 22px clamp(20px, 5vw, 88px) 24px;
+  list-style: none;
+}
+
+.rules li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rules li > span {
+  max-width: 13em;
+  line-height: 1.3;
+}
+
+.rules svg {
+  flex: none;
+  width: 48px;
+  height: 32px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 16px 20px 64px;
+  }
+
+  .rules li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .rules li > span {
+    line-height: 1.35;
+  }
+
+  .rules .star {
+    width: 32px;
+  }
+
+  .title {
+    font-size: clamp(96px, 32vw, 190px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .go,
+  .face {
+    transition: none;
+  }
+
+  .number {
+    animation: none;
+  }
+}
