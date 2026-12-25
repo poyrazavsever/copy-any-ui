@@ -213,7 +213,34 @@ fn adds_a_block() {
     app.ok(&["add", "law", "--force", "--no-install"]);
     app.fails(&["add", "lew"], "Did you mean");
     app.fails(&["add", "../law"], "isn't the name of a block");
-    assert!(app.ok(&["add", "--list"]).contains("Landing pages"));
+    let list = app.ok(&["add", "--list"]);
+    let blocks = std::fs::read_to_string(format!("{REPO}/blocks/registry.json")).unwrap();
+    let blocks: Vec<serde_json::Value> = serde_json::from_str(&blocks).unwrap();
+    for block in blocks {
+        let name = block["name"].as_str().unwrap();
+        assert!(list.contains(&format!("  {name} ")), "{name} isn't in the list");
+    }
+}
+
+#[test]
+fn brings_the_base_styles_where_there_is_no_tailwind() {
+    let app = App::new(&[("package.json", r#"{"dependencies":{"next":"16"}}"#), ("app/page.tsx", "")]);
+    let report = app.ok(&["add", "globe", "--no-install"]);
+    assert!(report.contains("components/blocks/globe/reset.module.css"), "{report}");
+    let index = app.read("components/blocks/globe/index.tsx");
+    assert!(index.contains("import Block from \"./block\";"), "{index}");
+    assert!(index.contains("styles.reset"), "{index}");
+    assert!(app.read("components/blocks/globe/block.tsx").contains("export default function"));
+    assert!(app.read("components/blocks/globe/reset.module.css").contains("box-sizing: border-box"));
+    app.fails(&["add", "globe"], "is already there");
+
+    let app = App::new(&[(
+        "package.json",
+        r#"{"dependencies":{"next":"16"},"devDependencies":{"@tailwindcss/postcss":"4"}}"#,
+    )]);
+    app.ok(&["add", "globe", "--no-install"]);
+    assert!(!app.path("components/blocks/globe/reset.module.css").exists());
+    assert!(!app.path("components/blocks/globe/block.tsx").exists());
 }
 
 #[test]
