@@ -138,7 +138,7 @@ Anything missing is derived from the palette.
 
 ## Motion
 
-- **Motion tokens** (`duration`, `timingFunction`, optional `delay`) set the durations and easings directly. Name them `fast`, `base` and `slow`.
+- **Motion tokens** (`duration`, `timingFunction`, optional `delay`) set the durations and easings directly. Name them `fast`, `base` and `slow`. A `linear(...)` curve in a token named `spring`, `bounce` or `elastic` becomes the spring.
 - **The preset** (calm, lively or springy) fills in whatever the tokens leave out, such as entrance springs. copy-any-ui picks it from the words in `description` and the Motion section, e.g. "settle softly" is calm, "bouncy" is springy. The report names the preset and the words it found, even when tokens set the timing.
 
 ## Type

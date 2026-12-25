@@ -191,12 +191,14 @@ pub fn map_motion(design: &ResolvedDesign) -> MotionTheme {
         sources.push(("easeInOut", token_source(token, "timingFunction")));
     }
 
-    // A sampled linear() curve can represent the design's spring. Prefer an
-    // explicitly named spring, then the first such curve in the design.
+    // The design's own spring, written as linear(): one named so, then the first that overshoots.
+    // Any other linear() curve, such as a plain fade, would take the bounce out of every spring.
+    let named = re!(r"spring|bounce|elastic");
     let spring = tokens
         .iter()
         .filter_map(|token| Some((token, token.ease.filter(|ease| is_linear_easing(ease))?)))
-        .min_by_key(|(token, _)| !re!(r"spring|bounce|elastic").is_match(&token.key));
+        .filter(|(token, ease)| named.is_match(&token.key) || overshoots(ease))
+        .min_by_key(|(token, _)| !named.is_match(&token.key));
     if let Some((token, ease)) = spring {
         values.ease_spring = ease.into();
         sources.push(("easeSpring", token_source(token, "timingFunction")));
@@ -270,6 +272,15 @@ pub(crate) fn is_linear_easing(ease: &str) -> bool {
     };
     let mut stops = body.split(',');
     stops.next().is_some_and(valid_stop) && stops.next().is_some_and(valid_stop) && stops.all(valid_stop)
+}
+
+/// Whether a valid linear() curve passes its target on the way, as a spring does.
+fn overshoots(ease: &str) -> bool {
+    ease.trim_start_matches("linear(")
+        .trim_end_matches(')')
+        .split(|c: char| c == ',' || c.is_ascii_whitespace())
+        .filter_map(|part| part.parse::<f64>().ok()) // leaves the percentages out
+        .any(|output| output > 1.0)
 }
 
 /// Checked again before anything reaches a stylesheet.
@@ -496,6 +507,16 @@ mod tests {
         assert!(
             mapped.sources.contains(&("easeSpring", Source::Token("motion.spring.timingFunction".into())))
         );
+    }
+
+    #[test]
+    fn an_unnamed_linear_curve_is_the_spring_only_when_it_overshoots() {
+        let flat = motion("motion:\n  hover:\n    timingFunction: linear(0, 0.4 120%, 1)", "");
+        assert_eq!(flat.values.ease_spring, flat.preset.values().ease_spring);
+        assert!(!flat.sources.iter().any(|(key, _)| *key == "easeSpring"));
+
+        let bouncy = motion("motion:\n  pop:\n    timingFunction: linear(0, 1.2 60%, 1)", "");
+        assert_eq!(bouncy.values.ease_spring, "linear(0, 1.2 60%, 1)");
     }
 
     #[test]
