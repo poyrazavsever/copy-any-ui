@@ -1,0 +1,19 @@
+{
+  "name": "moss-word",
+  "title": "Growing word: Hero section",
+  "about": "A tiled roof under a blue sky with one giant word of living moss growing on its ridge. Stroke it and the grass bends, hold and flowers come up.",
+  "kind": "heroes",
+  "component": "MossWordHero",
+  "reference": "https://www.behance.net/gallery/259571557/GROW-Interactive-Hero-for-a-Creative-Studio",
+  "dependencies": [],
+  "files": [
+    "bed.ts",
+    "moss-word.module.css",
+    "moss.tsx",
+    "index.tsx",
+    "roof.ts",
+    "shaders.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

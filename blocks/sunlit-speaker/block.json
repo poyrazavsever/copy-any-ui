@@ -1,0 +1,21 @@
+{
+  "name": "sunlit-speaker",
+  "title": "Afternoon sound: Hero section",
+  "about": "A speaker standing in afternoon light. Drag the sun and the shadow walks along the wall, press play and the cones breathe.",
+  "kind": "heroes",
+  "component": "SunlitSpeakerHero",
+  "reference": "https://www.behance.net/gallery/259134475/SONDER-Website-Design-Development",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "gl.ts",
+    "index.tsx",
+    "room.tsx",
+    "shaders.ts",
+    "sunlit-speaker.module.css",
+    "tone.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

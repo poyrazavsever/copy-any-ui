@@ -1,0 +1,421 @@
+/* A festival programme on one long sheet, folded five times. leaflet.tsx moves the paper. */
+
+.root {
+  --sec-bg: #d5d8dc;
+  --sec-bg-far: #969da8;
+  --sec-paper: #ffa3cc;
+  --sec-fg: #201b5e;
+  --sec-muted: #3a3570;
+  --sec-accent: #201b5e;
+  --sec-accent-fg: #ffd3e7;
+  --font-display: var(--font-fold-display), monospace;
+  --font-body: var(--font-fold-mono), monospace;
+
+  position: relative;
+  box-sizing: border-box;
+  height: 100svh;
+  min-height: 620px;
+  overflow: clip;
+  background: linear-gradient(152deg, var(--sec-bg-far), var(--sec-bg) 62%);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.root button {
+  color: inherit;
+  font: inherit;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.prints {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.table {
+  position: absolute;
+  inset: 0 0 56px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.table:active {
+  cursor: grabbing;
+}
+
+.table[data-reading] {
+  cursor: auto;
+  user-select: text;
+}
+
+.space {
+  position: absolute;
+  inset: 0;
+}
+
+.shadow {
+  position: absolute;
+  top: -70px;
+  left: -500px;
+  width: 1000px;
+  height: 140px;
+  background: radial-gradient(closest-side, #15123c80, #15123c2e 55%, transparent);
+}
+
+/* ---------- paper ---------- */
+
+.paper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 540px;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+}
+
+.sheet,
+.bent,
+.strip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.bent {
+  display: none;
+}
+
+.strip {
+  right: auto;
+  width: 60px;
+  transform-origin: 0 0;
+}
+
+.cut {
+  position: absolute;
+  inset: 0 -0.6px 0 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.cut > .face {
+  right: auto;
+  width: 300px;
+  backface-visibility: visible;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sec-paper);
+  backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #2a1250;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sea {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+}
+
+/* ---------- cover ---------- */
+
+.title {
+  margin: 0;
+  padding: 14px 22px 0;
+  font-family: var(--font-display);
+  font-size: 172px;
+  font-weight: 700;
+  line-height: 0.68;
+}
+
+.title span {
+  display: block;
+  margin-left: -0.03em;
+  padding-top: 0.06em;
+}
+
+.lead {
+  max-width: 262px;
+  margin: 30px 0 0 24px;
+  text-wrap: pretty;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.where {
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+  margin: 0;
+  color: var(--sec-accent-fg);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ---------- a day ---------- */
+
+.day {
+  margin: 0;
+  padding: 14px 22px 0;
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 0.8;
+}
+
+.day span {
+  display: block;
+  margin: 0 0 0 -0.03em;
+  font-size: 112px;
+  font-weight: 700;
+  line-height: 0.76;
+}
+
+.events {
+  margin: 20px 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.events li {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  padding: 7px 0 8px;
+  border-top: 1.5px solid var(--sec-fg);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.events time {
+  grid-row: span 2;
+  font-weight: 600;
+}
+
+.events strong {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.low {
+  position: absolute;
+  bottom: 24px;
+  margin: 0;
+  color: var(--sec-accent-fg);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ---------- the map on the back ---------- */
+
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.shore {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  max-width: 230px;
+  margin: 0;
+  color: var(--sec-accent-fg);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.place {
+  position: absolute;
+  margin: 0;
+  padding: 1px 8px 4px;
+  background: var(--sec-paper);
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.place strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.place span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---------- controls ---------- */
+
+.corner {
+  position: absolute;
+  top: -24px;
+  left: -24px;
+  z-index: 2;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  box-shadow: 0 6px 18px #15123c59;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.root .corner {
+  color: var(--sec-accent-fg);
+}
+
+.corner[hidden] {
+  display: none;
+}
+
+.corner svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.corner:hover svg {
+  transform: scaleX(1.25);
+}
+
+.bar {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+  transform: translateX(-50%);
+}
+
+.bar button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.bar b {
+  font-weight: 700;
+}
+
+.bar button:hover {
+  background: #201b5e1a;
+}
+
+.root .bar button[aria-pressed="true"] {
+  background: var(--sec-fg);
+  color: var(--sec-accent-fg);
+}
+
+.flip {
+  margin-left: 14px;
+}
+
+.flip svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 1100px) {
+  .table {
+    bottom: 100px;
+  }
+
+  .bar {
+    bottom: 76px;
+  }
+}
+
+@media (max-width: 700px) {
+  .table {
+    bottom: 124px;
+  }
+
+  .bar {
+    right: 12px;
+    bottom: 68px;
+    left: 12px;
+    justify-content: space-between;
+    gap: 2px;
+    transform: none;
+  }
+
+  .bar button {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    height: 52px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .flip {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none;
+  }
+}

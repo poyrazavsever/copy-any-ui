@@ -1,0 +1,17 @@
+{
+  "name": "code-entry",
+  "title": "Six digits: Verification section",
+  "about": "A six digit code field that takes its time to feel right. Digits drop in like type, a wrong code shakes loose and a right one locks.",
+  "kind": "sections",
+  "component": "CodeEntrySection",
+  "reference": "https://recent.design/i/2nesc4r-otp-input-component",
+  "dependencies": [],
+  "files": [
+    "code-entry.module.css",
+    "composing-stick.tsx",
+    "metal.ts",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

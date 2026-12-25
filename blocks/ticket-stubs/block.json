@@ -1,0 +1,21 @@
+{
+  "name": "ticket-stubs",
+  "title": "Torn tickets: Events section",
+  "about": "A row of torn paper tickets in loud colours. Drag through the season and tear one off to keep your seat.",
+  "kind": "sections",
+  "component": "TicketStubsPage",
+  "reference": "https://recent.design/i/1ilbdh7-low-fps-drag-carousel",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "nights.ts",
+    "index.tsx",
+    "paper.ts",
+    "season.tsx",
+    "ticket-stubs.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

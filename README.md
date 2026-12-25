@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="GALLERY.md"><img alt="See all 201 designs" src="assets/gallery-button.webp" width="100%"></a>
+  <a href="GALLERY.md"><img alt="See all 231 designs" src="assets/gallery-button.webp" width="100%"></a>
 </p>
 
 Copy a whole landing page into your project, or dress the app you already have in a design you love. Two commands:
@@ -27,7 +27,7 @@ npx copy-any-ui add law         # a landing page, its code and pictures
 npx copy-any-ui apply harbor    # a theme for your UI kit
 ```
 
-- **201 website blocks:** 30 landing pages, 10 full pricing pages, 20 dashboards and app screens, 9 game screens, 28 heroes and 104 sections, each with a motion of its own.
+- **231 website blocks:** 30 landing pages, 11 full pricing pages, 23 dashboards and app screens, 11 games, 36 heroes and 120 sections, each with a motion of its own.
 - **Any framework:** blocks drop straight into Next.js. Everywhere else your coding agent rebuilds them in Vue, Svelte, Astro, plain HTML or whatever your project is written in.
 - **90 themes** to start from, or any `DESIGN.md`: your own file, a link, or one of 130+ from awesome-design-md.
 - **Your UI kit:** shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap or plain CSS, found from your project by itself.
@@ -38,44 +38,44 @@ npx copy-any-ui apply harbor    # a theme for your UI kit
 
 <table>
   <tr>
-    <td width="33%"><a href="blocks/lost-monster"><img alt="Lost and fluffy: 404 page" src="assets/blocks/lost-monster.webp"></a><br><sub><b>Lost and fluffy: 404 page</b></sub></td>
+    <td width="33%"><a href="blocks/moss-word"><img alt="Growing word: Hero section" src="assets/blocks/moss-word.webp"></a><br><sub><b>Growing word: Hero section</b></sub></td>
     <td width="33%"><a href="blocks/restaurant"><img alt="Restaurant landing page" src="assets/blocks/restaurant.webp"></a><br><sub><b>Restaurant landing page</b></sub></td>
-    <td width="33%"><a href="blocks/dash-island"><img alt="Floating island: Dashboard" src="assets/blocks/dash-island.webp"></a><br><sub><b>Floating island: Dashboard</b></sub></td>
+    <td width="33%"><a href="blocks/freight-lanes"><img alt="Every load moves: Quote form section" src="assets/blocks/freight-lanes.webp"></a><br><sub><b>Every load moves: Quote form section</b></sub></td>
   </tr>
   <tr>
-    <td width="33%"><a href="blocks/dentist"><img alt="Dental clinic landing page" src="assets/blocks/dentist.webp"></a><br><sub><b>Dental clinic landing page</b></sub></td>
+    <td width="33%"><a href="blocks/stem-vases"><img alt="Five stems: Hero section" src="assets/blocks/stem-vases.webp"></a><br><sub><b>Five stems: Hero section</b></sub></td>
     <td width="33%"><a href="blocks/bento-pastel"><img alt="Pastel kit: Features section" src="assets/blocks/bento-pastel.webp"></a><br><sub><b>Pastel kit: Features section</b></sub></td>
-    <td width="33%"><a href="blocks/fibre-optic"><img alt="Bundle of light: Hero section" src="assets/blocks/fibre-optic.webp"></a><br><sub><b>Bundle of light: Hero section</b></sub></td>
+    <td width="33%"><a href="blocks/halftone-lab"><img alt="Dot by dot: Print studio page section" src="assets/blocks/halftone-lab.webp"></a><br><sub><b>Dot by dot: Print studio page section</b></sub></td>
   </tr>
   <tr>
     <td width="33%"><a href="blocks/game-market"><img alt="Night market stall: Game" src="assets/blocks/game-market.webp"></a><br><sub><b>Night market stall: Game</b></sub></td>
-    <td width="33%"><a href="blocks/ink-script"><img alt="Written in ink: Hero section" src="assets/blocks/ink-script.webp"></a><br><sub><b>Written in ink: Hero section</b></sub></td>
-    <td width="33%"><a href="blocks/realestate"><img alt="Real estate landing page" src="assets/blocks/realestate.webp"></a><br><sub><b>Real estate landing page</b></sub></td>
+    <td width="33%"><a href="blocks/sunlit-speaker"><img alt="Afternoon sound: Hero section" src="assets/blocks/sunlit-speaker.webp"></a><br><sub><b>Afternoon sound: Hero section</b></sub></td>
+    <td width="33%"><a href="blocks/planet-post"><img alt="Small planet post: Game" src="assets/blocks/planet-post.webp"></a><br><sub><b>Small planet post: Game</b></sub></td>
   </tr>
   <tr>
     <td width="33%"><a href="blocks/player-sides"><img alt="Side A, side B: App screen" src="assets/blocks/player-sides.webp"></a><br><sub><b>Side A, side B: App screen</b></sub></td>
-    <td width="33%"><a href="blocks/florist"><img alt="Flower shop landing page" src="assets/blocks/florist.webp"></a><br><sub><b>Flower shop landing page</b></sub></td>
-    <td width="33%"><a href="blocks/shape-words"><img alt="Words and shapes: Hero section" src="assets/blocks/shape-words.webp"></a><br><sub><b>Words and shapes: Hero section</b></sub></td>
+    <td width="33%"><a href="blocks/puppet-strings"><img alt="On strings: Hero section" src="assets/blocks/puppet-strings.webp"></a><br><sub><b>On strings: Hero section</b></sub></td>
+    <td width="33%"><a href="blocks/dash-car"><img alt="Charging bay: Dashboard" src="assets/blocks/dash-car.webp"></a><br><sub><b>Charging bay: Dashboard</b></sub></td>
   </tr>
   <tr>
     <td width="33%"><a href="blocks/law"><img alt="Law firm landing page" src="assets/blocks/law.webp"></a><br><sub><b>Law firm landing page</b></sub></td>
-    <td width="33%"><a href="blocks/dash-breath"><img alt="Slow morning: Dashboard" src="assets/blocks/dash-breath.webp"></a><br><sub><b>Slow morning: Dashboard</b></sub></td>
+    <td width="33%"><a href="blocks/pricing-meadow"><img alt="Meadow plans: Pricing page" src="assets/blocks/pricing-meadow.webp"></a><br><sub><b>Meadow plans: Pricing page</b></sub></td>
     <td width="33%"><a href="blocks/team-shapes"><img alt="Members in shapes: Team section" src="assets/blocks/team-shapes.webp"></a><br><sub><b>Members in shapes: Team section</b></sub></td>
   </tr>
   <tr>
     <td width="33%"><a href="blocks/festival"><img alt="Music festival landing page" src="assets/blocks/festival.webp"></a><br><sub><b>Music festival landing page</b></sub></td>
     <td width="33%"><a href="blocks/footer-hills"><img alt="Wordmark in the grass: Footer section" src="assets/blocks/footer-hills.webp"></a><br><sub><b>Wordmark in the grass: Footer section</b></sub></td>
-    <td width="33%"><a href="blocks/dash-house"><img alt="Open house: Dashboard" src="assets/blocks/dash-house.webp"></a><br><sub><b>Open house: Dashboard</b></sub></td>
+    <td width="33%"><a href="blocks/wood-plane"><img alt="One clean shaving: Hero section" src="assets/blocks/wood-plane.webp"></a><br><sub><b>One clean shaving: Hero section</b></sub></td>
   </tr>
   <tr>
     <td width="33%"><a href="blocks/bento-toys"><img alt="Gadget shelf: Features section" src="assets/blocks/bento-toys.webp"></a><br><sub><b>Gadget shelf: Features section</b></sub></td>
-    <td width="33%"><a href="blocks/furniture"><img alt="Furniture store landing page" src="assets/blocks/furniture.webp"></a><br><sub><b>Furniture store landing page</b></sub></td>
+    <td width="33%"><a href="blocks/fold-out"><img alt="Folded programme: Programme section" src="assets/blocks/fold-out.webp"></a><br><sub><b>Folded programme: Programme section</b></sub></td>
     <td width="33%"><a href="blocks/product-jar"><img alt="Chili jar: Product page section" src="assets/blocks/product-jar.webp"></a><br><sub><b>Chili jar: Product page section</b></sub></td>
   </tr>
   <tr>
     <td width="33%"><a href="blocks/seat-picker"><img alt="Shady seat: Booking section" src="assets/blocks/seat-picker.webp"></a><br><sub><b>Shady seat: Booking section</b></sub></td>
-    <td width="33%"><a href="blocks/devtool"><img alt="Software maker landing page" src="assets/blocks/devtool.webp"></a><br><sub><b>Software maker landing page</b></sub></td>
-    <td width="33%"><a href="blocks/contact-giant"><img alt="Contact in capitals: Contact section" src="assets/blocks/contact-giant.webp"></a><br><sub><b>Contact in capitals: Contact section</b></sub></td>
+    <td width="33%"><a href="blocks/rub-out"><img alt="Rubbed out: Statement section" src="assets/blocks/rub-out.webp"></a><br><sub><b>Rubbed out: Statement section</b></sub></td>
+    <td width="33%"><a href="blocks/upload-fills"><img alt="Six ways to wait: Interface kit section" src="assets/blocks/upload-fills.webp"></a><br><sub><b>Six ways to wait: Interface kit section</b></sub></td>
   </tr>
   <tr>
     <td width="33%"><a href="blocks/game-avatar"><img alt="Dress the hero: Game" src="assets/blocks/game-avatar.webp"></a><br><sub><b>Dress the hero: Game</b></sub></td>
@@ -84,22 +84,22 @@ npx copy-any-ui apply harbor    # a theme for your UI kit
   </tr>
   <tr>
     <td width="33%"><a href="blocks/little-crew"><img alt="Little crew: Hero section" src="assets/blocks/little-crew.webp"></a><br><sub><b>Little crew: Hero section</b></sub></td>
-    <td width="33%"><a href="blocks/garage"><img alt="Car repair landing page" src="assets/blocks/garage.webp"></a><br><sub><b>Car repair landing page</b></sub></td>
+    <td width="33%"><a href="blocks/vase-lathe"><img alt="Turned by hand: Product page section" src="assets/blocks/vase-lathe.webp"></a><br><sub><b>Turned by hand: Product page section</b></sub></td>
     <td width="33%"><a href="blocks/pricing-painted"><img alt="Painted plan: Pricing page" src="assets/blocks/pricing-painted.webp"></a><br><sub><b>Painted plan: Pricing page</b></sub></td>
   </tr>
   <tr>
     <td width="33%"><a href="blocks/globe"><img alt="Dotted globe: Global reach section" src="assets/blocks/globe.webp"></a><br><sub><b>Dotted globe: Global reach section</b></sub></td>
-    <td width="33%"><a href="blocks/login-cubes"><img alt="Zero gravity: Sign in section" src="assets/blocks/login-cubes.webp"></a><br><sub><b>Zero gravity: Sign in section</b></sub></td>
+    <td width="33%"><a href="blocks/disk-stack"><img alt="Release disks: Changelog section" src="assets/blocks/disk-stack.webp"></a><br><sub><b>Release disks: Changelog section</b></sub></td>
     <td width="33%"><a href="blocks/about-serif"><img alt="Collected papers: About us section" src="assets/blocks/about-serif.webp"></a><br><sub><b>Collected papers: About us section</b></sub></td>
   </tr>
   <tr>
-    <td width="33%"><a href="blocks/game-blocks"><img alt="Block tray: Game" src="assets/blocks/game-blocks.webp"></a><br><sub><b>Block tray: Game</b></sub></td>
-    <td width="33%"><a href="blocks/ascii-horizon"><img alt="ASCII horizon: Hero section" src="assets/blocks/ascii-horizon.webp"></a><br><sub><b>ASCII horizon: Hero section</b></sub></td>
-    <td width="33%"><a href="blocks/menu"><img alt="Turning menu: Menu section" src="assets/blocks/menu.webp"></a><br><sub><b>Turning menu: Menu section</b></sub></td>
+    <td width="33%"><a href="blocks/roof-cat"><img alt="Roof cat: Game" src="assets/blocks/roof-cat.webp"></a><br><sub><b>Roof cat: Game</b></sub></td>
+    <td width="33%"><a href="blocks/ticket-stubs"><img alt="Torn tickets: Events section" src="assets/blocks/ticket-stubs.webp"></a><br><sub><b>Torn tickets: Events section</b></sub></td>
+    <td width="33%"><a href="blocks/lost-monster"><img alt="Lost and fluffy: 404 page" src="assets/blocks/lost-monster.webp"></a><br><sub><b>Lost and fluffy: 404 page</b></sub></td>
   </tr>
 </table>
 
-**[See all 201 designs, with the command for each](GALLERY.md)**
+**[See all 231 designs, with the command for each](GALLERY.md)**
 
 ## Install
 

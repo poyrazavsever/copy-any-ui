@@ -1,0 +1,21 @@
+{
+  "name": "fold-out",
+  "title": "Folded programme: Programme section",
+  "about": "A programme printed on one long sheet. Pull its corner and it opens fold by fold, each panel with one day of the festival.",
+  "kind": "sections",
+  "component": "FoldOutPage",
+  "reference": "https://www.behance.net/gallery/259314075/Digital-Architecture-Residency-Webdesign-Poster",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "fold-out.module.css",
+    "leaflet.tsx",
+    "index.tsx",
+    "paper.ts",
+    "prints.tsx",
+    "programme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

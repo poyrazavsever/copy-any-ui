@@ -1,0 +1,19 @@
+{
+  "name": "box-stack",
+  "title": "Year in boxes: Year in review section",
+  "about": "A year in review as a pile of cardboard boxes. One falls for every month, with what was packed inside, and you can throw them about.",
+  "kind": "sections",
+  "component": "BoxStackPage",
+  "reference": "https://recent.design/i/4956kld-ship27-waitlist-page",
+  "dependencies": [],
+  "files": [
+    "box-stack.module.css",
+    "engine.ts",
+    "marks.tsx",
+    "index.tsx",
+    "physics.ts",
+    "pile.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

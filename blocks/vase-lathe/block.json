@@ -1,0 +1,20 @@
+{
+  "name": "vase-lathe",
+  "title": "Turned by hand: Product page section",
+  "about": "A shop page where you shape the vase yourself. Pull its outline in or out and the glass turns on the wheel in front of you.",
+  "kind": "sections",
+  "component": "VaseLathePage",
+  "reference": "https://www.behance.net/gallery/252265399/Swiss-Style-Website",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "lathe.ts",
+    "index.tsx",
+    "shape.ts",
+    "studio.tsx",
+    "vase-lathe.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

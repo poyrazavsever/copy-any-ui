@@ -1,0 +1,19 @@
+{
+  "name": "login-dodge",
+  "title": "Catch the button: Sign in section",
+  "about": "A sign-in form whose button runs away until the fields are filled in properly. Then it comes back and holds still.",
+  "kind": "sections",
+  "component": "LoginDodgePage",
+  "reference": "https://dribbble.com/shots/27978069-Catch-the-Button-Modern-Animated-Login-Form-UI-Design",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "login-dodge.module.css",
+    "index.tsx",
+    "runner.ts",
+    "sign-in.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

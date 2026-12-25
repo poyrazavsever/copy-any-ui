@@ -1,0 +1,354 @@
+/* Torn tickets. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --sec-bg: #123b30;
+  --sec-fg: #fbf4e4;
+  --sec-muted: #bfd3c4;
+  --sec-accent: #fbf4e4;
+  --sec-accent-fg: #123b30;
+  --sec-core: #fffaf0;
+  --sec-cast: rgb(3 20 14 / 0.42);
+  --sec-cloth: #d8432b;
+  --sec-cloth-dark: #a52c18;
+  --sec-stitch: #ffd8a8;
+  --sec-cloth-fg: #fffaf0;
+  --font-display: var(--font-tickets), "Arial Narrow", sans-serif;
+  --font-body: var(--font-tickets), system-ui, sans-serif;
+
+  /* One ticket is 300 by 470. */
+  --tw: min(24.5vw, 36svh);
+  --pocket: clamp(150px, 14.5vw, 300px);
+  --gutter: clamp(20px, 3.4vw, 88px);
+
+  box-sizing: border-box;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.season {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 40px;
+  padding: clamp(20px, 3.6vh, 48px) var(--gutter) 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.3vw, 54px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(16px, 1.15vw, 24px);
+  line-height: 1.4;
+  color: var(--sec-muted);
+  text-align: right;
+  text-wrap: balance;
+}
+
+/* ---------- the row ---------- */
+
+.stage {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  min-height: calc(var(--tw) * 1.7);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage[data-held] {
+  cursor: grabbing;
+}
+
+.ticket {
+  position: absolute;
+  left: calc(50% - var(--tw) / 2);
+  top: calc(50% - var(--tw) * 0.7833);
+  width: var(--tw);
+  aspect-ratio: 300 / 470;
+}
+
+.paper {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: var(--font-display);
+}
+
+.cast {
+  fill: var(--sec-cast);
+}
+
+.core {
+  fill: var(--sec-core);
+}
+
+.reverse {
+  fill: #f7f0df;
+}
+
+.fibres {
+  fill: none;
+  stroke: var(--sec-core);
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+}
+
+.holes {
+  stroke: var(--sec-bg);
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 9.7;
+}
+
+.ticket[data-front="true"] .piece * {
+  cursor: grab;
+  touch-action: none;
+}
+
+/* ---------- words ---------- */
+
+.caption {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2vh, 28px);
+  padding: 0 var(--gutter) clamp(20px, 3.6vh, 52px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.caption button {
+  pointer-events: auto;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.6vw, 60px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.name span {
+  font-weight: 400;
+  color: var(--sec-muted);
+}
+
+.what,
+.when {
+  margin: 6px 0 0;
+  font-size: clamp(16px, 1.15vw, 24px);
+  line-height: 1.35;
+}
+
+.when {
+  margin-top: 0;
+  color: var(--sec-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arrow,
+.tear {
+  height: clamp(48px, 3.6vw, 78px);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 3.6vw, 78px);
+  padding: 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--sec-muted);
+  color: var(--sec-fg);
+}
+
+.arrow svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tear {
+  min-width: 11.4em;
+  padding: 0 1.5em;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font: 700 clamp(17px, 1.2vw, 26px) / 1 var(--font-body);
+}
+
+.tear[data-mine] {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--sec-fg);
+  color: var(--sec-fg);
+}
+
+.arrow:active,
+.tear:active {
+  transform: scale(0.96);
+}
+
+.arrow:focus-visible,
+.tear:focus-visible {
+  outline: 3px solid var(--sec-stitch);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .arrow:hover {
+    background: var(--sec-fg);
+    box-shadow: none;
+    color: var(--sec-bg);
+  }
+}
+
+/* ---------- pocket ---------- */
+
+.pocket,
+.pocketBack {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(var(--pocket) * -0.12);
+  width: var(--pocket);
+  height: calc(var(--pocket) * 0.88);
+}
+
+.pocket {
+  z-index: 6;
+  padding: calc(var(--pocket) * 0.13) 0 0 calc(var(--pocket) * 0.12);
+  border-radius: 6px 6px 40px 40px;
+  background: linear-gradient(var(--sec-cloth), var(--sec-cloth-dark));
+  color: var(--sec-cloth-fg);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+/* The seam. */
+.pocket::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--pocket) * 0.05);
+  border: 2px dashed var(--sec-stitch);
+  border-radius: 3px 3px 32px 32px;
+  opacity: 0.75;
+}
+
+.pocket p {
+  position: relative;
+  margin: 0;
+  font-size: clamp(16px, 1.15vw, 24px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.pocket strong {
+  font-weight: 800;
+}
+
+.pocketBack {
+  z-index: 1;
+}
+
+.keep {
+  position: absolute;
+  left: 19%;
+  top: -8%;
+  width: 62%;
+  overflow: visible;
+  font-family: var(--font-display);
+  transform: translateX(var(--shift)) rotate(calc(-90deg + var(--turn)));
+  transition: transform 300ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1000px) {
+  .root {
+    --tw: min(40vw, 34svh);
+  }
+}
+
+@media (max-width: 700px) {
+  .root {
+    --tw: min(62vw, 32svh);
+    --pocket: 132px;
+  }
+
+  .head {
+    flex-direction: column;
+  }
+
+  .lead {
+    text-align: left;
+  }
+
+  .stage {
+    flex: none;
+    height: calc(var(--tw) * 1.74);
+  }
+
+  .season {
+    min-height: max(100svh, 780px);
+  }
+
+  .caption {
+    padding-bottom: 150px;
+  }
+}
+
+@media (max-width: 359px) {
+  .name {
+    font-size: 24px;
+  }
+
+  .tear {
+    min-width: 0;
+    padding: 0 1em;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keep {
+    transition: none;
+  }
+}

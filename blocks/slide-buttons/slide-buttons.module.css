@@ -1,0 +1,138 @@
+/*
+ * Six slide-to-confirm buttons. Each one is a single drawing that is redrawn while it moves; the frame
+ * around it only gives it an edge, a shadow and a focus ring.
+ */
+
+.root {
+  --sec-bg: #e6e3ec;
+  --sec-fg: #2b2738;
+  --sec-muted: #5d5870;
+  --sec-accent: #3259c6;
+  --sec-accent-fg: #ffffff;
+  --sec-shade: 43 34 66;
+  --font-display: var(--font-slide), sans-serif;
+  --font-body: var(--font-slide), sans-serif;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 6.5svh, 76px);
+  justify-content: center;
+  min-height: 100svh;
+  padding: clamp(44px, 7svh, 88px) clamp(20px, 5vw, 80px) clamp(64px, 9svh, 104px);
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.head {
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5.4vw, 92px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  margin: clamp(10px, 1.2vw, 18px) 0 0;
+  color: var(--sec-muted);
+  font-size: clamp(17px, 1.4vw, 23px);
+  text-wrap: balance;
+  line-height: 1.4;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3.6svh, 44px) clamp(20px, 3vw, 52px);
+  width: 100%;
+  max-width: min(1560px, 175svh);
+  margin: 0 auto;
+}
+
+.slider {
+  position: relative;
+  aspect-ratio: 5;
+  overflow: hidden;
+  border-radius: 999px;
+  outline: 0 solid transparent;
+  box-shadow:
+    0 1px 1px rgb(var(--sec-shade) / 0.25),
+    0 6px 12px -2px rgb(var(--sec-shade) / 0.22),
+    0 22px 34px -14px rgb(var(--sec-shade) / 0.42);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+}
+
+/* A lit upper rim and a dark lower one make the pill a solid thing. */
+.slider::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / 0.5),
+    inset 0 -3px 4px rgb(20 10 30 / 0.24),
+    inset 0 0 0 1px rgb(20 10 30 / 0.12);
+  pointer-events: none;
+  content: "";
+}
+
+.slider:active {
+  cursor: grabbing;
+}
+
+.slider:focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 5px;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-anchor: middle;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (width < 720px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+  }
+}

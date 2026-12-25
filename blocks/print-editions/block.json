@@ -1,0 +1,19 @@
+{
+  "name": "print-editions",
+  "title": "Editions of fifty: Shop section",
+  "about": "A black print shop where every poster is drawn by a rule. Turn a dial, your own number of the edition is printed and lands on the wall.",
+  "kind": "sections",
+  "component": "PrintEditionsPage",
+  "reference": "https://www.lapa.ninja/post/fiftyeditions-3/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "index.tsx",
+    "print-editions.module.css",
+    "prints.ts",
+    "shop.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

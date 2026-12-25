@@ -1,0 +1,290 @@
+/* Small planet post. Every colour and font of the interface comes from the custom properties on .root;
+   the sky and the planet are drawn in draw.ts. */
+
+.root {
+  --sec-bg: #bfe3cf;
+  --sec-fg: #173a4a;
+  --sec-muted: #cfe8d8;
+  --sec-accent: #ffbd1f;
+  --sec-accent-fg: #3d2600;
+  --on-planet: #fffaf0;
+  --key: #fffaf0;
+  --font-display: var(--font-planet-round), "Arial Rounded MT Bold", sans-serif;
+  --font-body: var(--font-planet-body), system-ui, sans-serif;
+
+  --h: max(100svh, 540px);
+  --r: min(calc(var(--h) * 0.315), 62vw);
+
+  box-sizing: border-box;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.stage {
+  position: relative;
+  height: var(--h);
+  overflow: hidden;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The whole planet. The words sit in its calm middle. */
+.disc {
+  position: absolute;
+  left: calc(50% - var(--r));
+  top: calc(var(--h) * 0.56 - var(--r));
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--r) * 0.075);
+  text-align: center;
+  color: var(--on-planet);
+}
+
+.title {
+  margin: 0;
+  max-width: 8.6ch;
+  font-family: var(--font-display);
+  font-size: calc(var(--r) * 0.212);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.text {
+  margin: calc(var(--r) * 0.05) auto 0;
+  max-width: 25ch;
+  font-size: max(16px, calc(var(--r) * 0.06));
+  line-height: 1.35;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.text b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.3, 0.7, 0.3, 1.4);
+}
+
+.main svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.main:hover {
+  transform: scale(1.04);
+}
+
+.main:active {
+  transform: scale(0.97);
+}
+
+/* ---------- while playing ---------- */
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score .text {
+  margin-top: calc(var(--r) * 0.02);
+}
+
+.letter {
+  width: calc(var(--r) * 0.33);
+  animation: deal 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.35);
+}
+
+.count {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(var(--r) * 0.5);
+  line-height: 0.9;
+  animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+@keyframes deal {
+  from {
+    transform: translateY(-24%) rotate(-14deg) scale(0.7);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(1.25);
+  }
+}
+
+.pause {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--key);
+  color: var(--sec-fg);
+  cursor: pointer;
+}
+
+.pause svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.keys {
+  position: absolute;
+  left: clamp(20px, 2.8vw, 44px);
+  bottom: clamp(20px, 2.8vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.keys button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 4px 20px 4px 5px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--sec-fg);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease;
+}
+
+.keys button:disabled {
+  color: var(--sec-fg);
+  cursor: default;
+}
+
+.keys button:enabled:active {
+  transform: scale(0.94);
+}
+
+.keys svg {
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--sec-fg);
+  color: var(--key);
+  stroke-width: 2.6;
+}
+
+.main:focus-visible,
+.pause:focus-visible,
+.keys button:focus-visible {
+  outline: 3px solid var(--on-planet);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--sec-fg);
+}
+
+.quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Upright screens: the controls become three big keys under the planet. */
+@media (max-aspect-ratio: 1 / 1) {
+  .root {
+    --r: min(calc(var(--h) * 0.3), 60vw);
+  }
+  .disc {
+    top: calc(var(--h) * 0.475 - var(--r));
+  }
+  .title {
+    font-size: calc(var(--r) * 0.225);
+  }
+  .keys {
+    left: 50%;
+    bottom: 60px;
+    width: min(100% - 28px, 520px);
+    flex-direction: row;
+    transform: translateX(-50%);
+  }
+  .keys button {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-height: 82px;
+    padding: 8px 4px;
+    border-radius: 24px;
+    font-size: 15px;
+    line-height: 1.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .count {
+    animation: none;
+  }
+  .main,
+  .keys button {
+    transition: none;
+  }
+}

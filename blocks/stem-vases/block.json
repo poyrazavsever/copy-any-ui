@@ -1,0 +1,19 @@
+{
+  "name": "stem-vases",
+  "title": "Five stems: Hero section",
+  "about": "A dark hero with steel tubes full of wild flowers. The stems sway when you pass, and you can lift one out and place it elsewhere.",
+  "kind": "heroes",
+  "component": "StemVasesPage",
+  "reference": "https://www.awwwards.com/sites/otto-vase-u-iii",
+  "dependencies": [],
+  "files": [
+    "index.tsx",
+    "plants.ts",
+    "scene.ts",
+    "shaders.ts",
+    "stem-vases.module.css",
+    "stems.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

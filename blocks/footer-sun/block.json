@@ -1,0 +1,19 @@
+{
+  "name": "footer-sun",
+  "title": "Last light: Footer section",
+  "about": "A footer with a huge striped sun going down into the sea. It knows how much of the page is left and says good night.",
+  "kind": "sections",
+  "component": "FooterSunPage",
+  "reference": "https://dribbble.com/shots/28007190-Healthcare-Website-Footer-Design-UI-Newsletter-signup-footer",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "footer-sun.module.css",
+    "index.tsx",
+    "shore.tsx",
+    "sky.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
