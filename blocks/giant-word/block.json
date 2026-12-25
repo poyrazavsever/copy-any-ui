@@ -12,7 +12,14 @@
     "giant-word.module.css",
     "index.tsx"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "giant-word",
+      "files": [
+        "photo.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "hero photo",

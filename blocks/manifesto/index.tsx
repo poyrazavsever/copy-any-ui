@@ -5,13 +5,12 @@ import { type Piece, Statement } from "./statement";
 
 const grotesk = Host_Grotesk({ subsets: ["latin"], variable: "--font-manifesto" });
 
-// Photos: Unsplash, free licence. The photo ids are in the URLs.
-const photo = (id: string) => `https://images.unsplash.com/photo-${id}?w=520&h=280&fit=crop&q=80`;
+// Photos: Unsplash, free licence. The photo ids are with the credits.
 
 const statement: Piece[] = [
   "Good",
   "bread",
-  { src: photo("1509440159596-0249088772ff") },
+  { src: "/blocks/manifesto/bread.webp" },
   "asks",
   "for",
   "a",
@@ -20,11 +19,11 @@ const statement: Piece[] = [
   "a",
   "short",
   "list",
-  { src: photo("1574323347407-f5e1ad6d020b") },
+  { src: "/blocks/manifesto/wheat.webp" },
   "and",
   "a",
   "field",
-  { src: photo("1500382017468-9049fed747ef") },
+  { src: "/blocks/manifesto/field.webp" },
   "you",
   "can",
   "walk to.",

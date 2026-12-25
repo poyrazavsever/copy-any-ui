@@ -11,7 +11,17 @@
     "service-list.tsx",
     "services.module.css"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "services",
+      "files": [
+        "extension.webp",
+        "interior.webp",
+        "kitchen.webp",
+        "stairs.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "four service photos",

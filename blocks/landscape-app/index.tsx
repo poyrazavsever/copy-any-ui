@@ -140,7 +140,7 @@ export default function LandscapeAppHero() {
         {/* biome-ignore lint/performance/noImgElement: a plain image, so the block needs no image config */}
         <img
           className={s.photo}
-          src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=2000&q=80"
+          src="/blocks/landscape-app/green-hills.webp"
           alt="Rolling green hills under soft light"
         />
         <div className={s.shade} aria-hidden="true" />

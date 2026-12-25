@@ -33,7 +33,7 @@ export function ServiceList({ services }: { services: Service[] }) {
             0{i + 1}/
           </span>
           <div className={s.photo}>
-            {/* biome-ignore lint/performance/noImgElement: remote photo in a frame that changes size */}
+            {/* biome-ignore lint/performance/noImgElement: photo in a frame that changes size */}
             <img src={v.photo} alt={v.alt} />
           </div>
           <h3 className={s.title}>

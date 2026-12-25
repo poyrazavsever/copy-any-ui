@@ -12,7 +12,14 @@
     "hero.module.css",
     "index.tsx"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "landscape-app",
+      "files": [
+        "green-hills.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "hero photo",

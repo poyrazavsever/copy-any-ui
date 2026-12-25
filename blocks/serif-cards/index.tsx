@@ -20,8 +20,6 @@ const display = Playfair_Display({
 });
 const body = Inter({ subsets: ["latin"], variable: "--font-serif-cards-body" });
 
-const u = (id: string, w = 2000) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80`;
-
 // Landscape photos from Unsplash: mountain photo-1464822759023-fed622ff2c3b, moon photo-1446941611757-91d2c3bd3d45.
 // The portrait and the avatars are AI-generated (public/blocks/serif-cards/).
 const avatars = [1, 2, 3, 4].map((n) => `/blocks/serif-cards/avatar-${n}.jpg`);
@@ -140,10 +138,10 @@ export default function SerifCardsHero() {
           <div className={`${s.glass} ${s.blankB}`} />
           <div className={`${s.glass} ${s.blankC}`} />
           <div className={`${s.glass} ${s.photoCard} ${s.mountain}`}>
-            <img src={u("1464822759023-fed622ff2c3b", 600)} alt="" />
+            <img src="/blocks/serif-cards/mountain.webp" alt="" />
           </div>
           <div className={`${s.glass} ${s.photoCard} ${s.moon}`}>
-            <img src={u("1446941611757-91d2c3bd3d45", 600)} alt="" />
+            <img src="/blocks/serif-cards/moon.webp" alt="" />
           </div>
           <div className={`${s.glass} ${s.chip} ${s.focus}`}>
             <span className={`${s.chipIcon} ${s.tint1}`}>

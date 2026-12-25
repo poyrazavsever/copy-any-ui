@@ -236,7 +236,7 @@ export function MegaMenu() {
               <div key={c.name} className={s.col} style={{ "--n": n } as CSSProperties}>
                 <a href={`#${m.id}-${n}`} className={s.card}>
                   <span className={s.reveal}>
-                    {/* biome-ignore lint/performance/noImgElement: remote photo in a copy-paste block */}
+                    {/* biome-ignore lint/performance/noImgElement: photo in a copy-paste block */}
                     <img src={c.photo} alt="" />
                     <span className={s.cardName}>{c.name}</span>
                   </span>

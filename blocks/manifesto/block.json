@@ -13,7 +13,16 @@
     "index.tsx",
     "statement.tsx"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "manifesto",
+      "files": [
+        "bread.webp",
+        "field.webp",
+        "wheat.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "three photos in the text",

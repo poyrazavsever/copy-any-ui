@@ -11,7 +11,20 @@
     "work-index.module.css",
     "work-index.tsx"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "work-index",
+      "files": [
+        "fold-house.webp",
+        "headphones.webp",
+        "lamp.webp",
+        "small-jungle.webp",
+        "sofa.webp",
+        "stool.webp",
+        "watches.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "timber-clad house",

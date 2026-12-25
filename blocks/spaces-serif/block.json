@@ -12,7 +12,14 @@
     "index.tsx",
     "spaces-serif.module.css"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "spaces-serif",
+      "files": [
+        "house.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "house photo",

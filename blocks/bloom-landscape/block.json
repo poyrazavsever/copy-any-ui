@@ -12,7 +12,14 @@
     "bloom.module.css",
     "index.tsx"
   ],
-  "pictures": [],
+  "pictures": [
+    {
+      "folder": "bloom-landscape",
+      "files": [
+        "meadow.webp"
+      ]
+    }
+  ],
   "credits": [
     {
       "what": "hero photo",

@@ -9,7 +9,7 @@ const theme = {
   "--sec-bg": "#ffffff",
   "--sec-fg": "#1b2a2a",
   "--sec-muted": "#5f706e",
-  "--sec-soft": "#8fa19e",
+  "--sec-soft": "#849692",
   "--sec-accent": "#ffffff",
   "--sec-accent-fg": "#1b2a2a",
   "--sec-card": "#f5f8f7",

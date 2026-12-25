@@ -179,7 +179,7 @@ export function WorkIndex({
               className={s.layer}
               style={i === start ? { zIndex: 1 } : undefined}
             >
-              {/* biome-ignore lint/performance/noImgElement: remote photo animated by hand */}
+              {/* biome-ignore lint/performance/noImgElement: photo animated by hand */}
               <img src={p.photo} alt="" />
             </div>
           ))}
@@ -205,7 +205,7 @@ export function WorkIndex({
             </a>
             <div className={s.inline}>
               <div>
-                {/* biome-ignore lint/performance/noImgElement: remote photo, only shown on small screens */}
+                {/* biome-ignore lint/performance/noImgElement: photo, only shown on small screens */}
                 <img src={p.photo} alt={p.alt} loading="lazy" />
               </div>
             </div>
