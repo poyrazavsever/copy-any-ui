@@ -73,7 +73,8 @@ export function Accounts() {
           </button>
         </div>
       </div>
-      <ul className={s.rail} ref={rail}>
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling row needs focus to be scrolled with the arrow keys */}
+      <ul className={s.rail} ref={rail} tabIndex={0} aria-label="Accounts">
         {accounts.map((a) => (
           <li key={a.name}>
             <h3>{a.name}</h3>

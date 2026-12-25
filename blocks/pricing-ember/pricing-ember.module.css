@@ -3,6 +3,11 @@
  * heat.tsx. The five --sec-heat colours run from cold coal to white heat.
  */
 
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
 .root {
   --sec-bg: #f7f5f3;
   --sec-fg: #1d1614;

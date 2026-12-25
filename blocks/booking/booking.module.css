@@ -3,6 +3,11 @@
  * as one continuous band. Everything on the right recounts from that band.
  */
 
+.section,
+.section * {
+  box-sizing: border-box;
+}
+
 .section {
   --sec-bg: #efe5d3;
   --sec-fg: #14323b;

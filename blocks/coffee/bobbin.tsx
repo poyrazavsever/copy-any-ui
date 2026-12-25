@@ -225,26 +225,27 @@ export function Bobbin() {
                 </button>
               ))}
             </div>
-            <ul
-              key={group}
-              className={s.items}
+            <div
+              className={s.panel}
               id="bobbin-panel"
               role="tabpanel"
               aria-labelledby={`bobbin-tab-${group}`}
             >
-              {menu[group].map((d) => (
-                <li key={d.name}>
-                  <div>
-                    <h3>{d.name}</h3>
-                    <p>{d.note}</p>
-                  </div>
-                  <b>{pounds(d.price)}</b>
-                  <button type="button" onClick={() => change(d, 1)} aria-label={`Add ${d.name}`}>
-                    <Plus aria-hidden />
-                  </button>
-                </li>
-              ))}
-            </ul>
+              <ul key={group} className={s.items}>
+                {menu[group].map((d) => (
+                  <li key={d.name}>
+                    <div>
+                      <h3>{d.name}</h3>
+                      <p>{d.note}</p>
+                    </div>
+                    <b>{pounds(d.price)}</b>
+                    <button type="button" onClick={() => change(d, 1)} aria-label={`Add ${d.name}`}>
+                      <Plus aria-hidden />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className={s.pair}>
               {/* biome-ignore lint/performance/noImgElement: plain img keeps the block copy-paste friendly */}
               <img

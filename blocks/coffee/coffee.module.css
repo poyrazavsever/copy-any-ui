@@ -355,6 +355,11 @@
     0 -3px;
   transition: mask-position 0.85s cubic-bezier(0.25, 0.7, 0.25, 1);
 }
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
 .items {
   display: grid;
   grid-template-columns: 1fr 1fr;

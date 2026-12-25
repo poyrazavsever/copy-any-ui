@@ -204,7 +204,7 @@
   padding: 0.28rem 0.28rem 0.28rem 1rem;
   border-radius: 999px;
   background: var(--hero-button-soft);
-  color: var(--hero-ink-fg);
+  color: var(--hero-ink);
   font-size: 0.78rem;
   text-decoration: none;
   box-shadow: 0 6px 18px var(--hero-shadow);

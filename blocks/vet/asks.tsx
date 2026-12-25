@@ -49,7 +49,14 @@ export function Asks() {
   };
   return (
     <>
-      <ul className={s.track} ref={track} onScroll={follow}>
+      <ul
+        className={s.track}
+        ref={track}
+        onScroll={follow}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling row needs focus to be scrolled with the arrow keys
+        tabIndex={0}
+        aria-label="Questions and answers"
+      >
         {ASKS.map(([question, answer]) => (
           <li key={question}>
             <h3>{question}</h3>

@@ -248,7 +248,7 @@ export function Thread() {
 
   return (
     <div className={s.talk}>
-      <ol ref={list} className={s.list} role="log" aria-label="Messages from owners">
+      <ol ref={list} className={s.list} aria-live="polite" aria-label="Messages from owners">
         {messages.map((m, i) => {
           const person = m.from === "you" ? null : people[m.from];
           return (
