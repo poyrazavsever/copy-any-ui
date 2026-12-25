@@ -1,0 +1,25 @@
+{
+  "name": "contact-map",
+  "title": "Find the door: Contact section",
+  "about": "A contact page over a city map at night. Choose how you come, and the way to the door draws itself as the town stands up in 3D.",
+  "kind": "sections",
+  "component": "ContactMapPage",
+  "reference": "https://www.pinterest.com/pin/772015561122880552/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "camera.ts",
+    "city.ts",
+    "contact-map.module.css",
+    "flat.tsx",
+    "hours.tsx",
+    "letter.tsx",
+    "index.tsx",
+    "paint.ts",
+    "plan.ts",
+    "town.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

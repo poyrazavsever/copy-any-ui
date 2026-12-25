@@ -1,0 +1,23 @@
+{
+  "name": "game-animals",
+  "title": "Animal beds: Game",
+  "about": "A soft logic puzzle: give every sleepy animal a bed of exactly the right size until the whole floor is covered.",
+  "kind": "games",
+  "component": "GameAnimalsPage",
+  "reference": "https://www.pinterest.com/pin/583568064259895045/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "animals.tsx",
+    "boards.ts",
+    "dough.tsx",
+    "field.tsx",
+    "game-animals.module.css",
+    "game.tsx",
+    "index.tsx",
+    "use-awake.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

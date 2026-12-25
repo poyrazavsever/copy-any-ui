@@ -1,0 +1,18 @@
+{
+  "name": "contact-mail",
+  "title": "Send it off: Contact section",
+  "about": "A plum contact page where your message folds into an airmail envelope, gets a postmark and flies off through the letters.",
+  "kind": "sections",
+  "component": "ContactMailPage",
+  "reference": "https://www.pinterest.com/pin/882142646138142059/",
+  "dependencies": [],
+  "files": [
+    "contact-mail.module.css",
+    "desk.tsx",
+    "index.tsx",
+    "post.ts",
+    "stamp.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,418 @@
+/*
+ * A drawing sheet in pale blue grey with ink lines. In the middle a word set from loose parts, in
+ * the ultramarine case below it the parts that are left.
+ */
+
+.root {
+  --sec-bg: #dce2e8;
+  --sec-fg: #1a1d33;
+  --sec-muted: #4a5068;
+  --sec-accent: #3326f0;
+  --sec-accent-fg: #e9ecff;
+  --sec-line: #8b93a6;
+  --sec-rail: #c1c9d3;
+  --sec-paper: #eef1f4;
+  --font-display: var(--font-modem), sans-serif;
+  --font-body: var(--font-modem), sans-serif;
+  --cut: 34px;
+
+  min-height: 100svh;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: 400 18px / 1.35 var(--font-body);
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root :where(h1, p, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :where(button) {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: -3px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Hairlines are shared: every cell draws its right and lower edge, the sheet the other two. */
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template: 76px clamp(64px, 11svh, 130px) minmax(280px, 1fr) clamp(208px, 27svh, 320px) / repeat(
+      4,
+      minmax(0, 1fr)
+    );
+  grid-template-areas: "top top top top" "strip strip strip strip" "frame frame frame frame" "say nights own panel";
+  min-height: 100svh;
+  padding: 0 clamp(20px, 3.6vw, 72px) clamp(20px, 3.6vw, 52px);
+}
+
+/* ---------- top ---------- */
+
+.top {
+  position: relative;
+  display: flex;
+  grid-area: top;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.top > a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.top svg {
+  height: 42px;
+}
+
+.top nav {
+  display: flex;
+  height: 100%;
+}
+
+.top nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(16px, 2.2vw, 40px);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.top nav a:last-child {
+  padding-right: 0;
+}
+
+.top nav a:hover {
+  color: var(--sec-accent);
+}
+
+.strip {
+  display: grid;
+  grid-area: strip;
+  grid-template-columns: subgrid;
+  border: solid var(--sec-line);
+  border-width: 0 0 1px 1px;
+}
+
+.strip > * {
+  min-width: 0;
+  height: 100%;
+  border-right: 1px solid var(--sec-line);
+}
+
+.print {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------- the word ---------- */
+
+.frame {
+  position: relative;
+  grid-area: frame;
+  border: solid var(--sec-line);
+  border-width: 0 1px 1px;
+}
+
+.first {
+  position: absolute;
+  inset: 0 3.5%;
+  width: 93%;
+  height: 100%;
+}
+
+.frame[data-on] .first {
+  visibility: hidden;
+}
+
+.machine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.machine[data-on] {
+  visibility: visible;
+}
+
+.rails {
+  stroke: var(--sec-rail);
+  stroke-width: 1;
+}
+
+.ticks {
+  stroke: var(--sec-fg);
+  stroke-width: 1.5;
+}
+
+/* ---------- below ---------- */
+
+.say {
+  display: flex;
+  flex-direction: column;
+  grid-area: say;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px;
+  border: solid var(--sec-line);
+  border-width: 0 1px 1px;
+}
+
+.say p {
+  font: 400 clamp(22px, 1.95vw, 36px) / 1.16 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.say a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 24px;
+  background: var(--sec-fg);
+  color: var(--sec-paper);
+  transition: background 0.2s;
+}
+
+.say a:hover {
+  background: var(--sec-accent);
+}
+
+.nights {
+  display: grid;
+  grid-area: nights;
+  border: solid var(--sec-line);
+  border-width: 0 1px 1px 0;
+}
+
+.nights li + li {
+  border-top: 1px solid var(--sec-line);
+}
+
+.nights button {
+  display: grid;
+  grid-template-columns: 66px 1fr;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 56px;
+  padding: 0 20px 0 24px;
+  font-size: 17px;
+  line-height: 1.2;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.nights button span + span {
+  color: var(--sec-muted);
+}
+
+.nights button:hover {
+  background: var(--sec-paper);
+}
+
+.nights button[aria-pressed="true"] {
+  background: var(--sec-fg);
+  color: var(--sec-paper);
+}
+
+.nights button[aria-pressed="true"] span + span {
+  color: inherit;
+}
+
+.own {
+  display: flex;
+  flex-direction: column;
+  grid-area: own;
+  justify-content: space-between;
+  border: solid var(--sec-line);
+  border-width: 0 1px 1px 0;
+  background: var(--sec-paper);
+}
+
+.own label {
+  padding: 24px 24px 0;
+}
+
+.own input {
+  width: 100%;
+  min-width: 0;
+  height: 96px;
+  padding: 20px 24px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--sec-fg);
+  font: 400 clamp(30px, 2.9vw, 52px) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  caret-color: var(--sec-accent);
+}
+
+.own input::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+
+.panel {
+  grid-area: panel;
+  padding: 22px 22px calc(var(--cut) * 0.7);
+  background: var(--sec-accent);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%
+  );
+}
+
+.panel > div {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- other windows ---------- */
+
+@media (max-width: 1100px) {
+  .sheet {
+    grid-template: 72px 84px minmax(300px, 1fr) auto auto / repeat(2, minmax(0, 1fr));
+    grid-template-areas: "top top" "strip strip" "frame frame" "say nights" "own panel";
+    min-height: min(100svh, 1100px);
+  }
+
+  .strip > span {
+    display: none;
+  }
+
+  .say {
+    min-height: 210px;
+  }
+
+  .panel {
+    height: 210px;
+  }
+
+  .own {
+    border-left-width: 1px;
+  }
+
+  .say p {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 619px) {
+  .root {
+    font-size: 17px;
+  }
+
+  .sheet {
+    grid-template: 64px 56px 230px auto auto 180px auto / repeat(2, minmax(0, 1fr));
+    grid-template-areas: "top top" "strip strip" "frame frame" "say say" "own own" "panel panel" "nights nights";
+    padding: 0 16px 24px;
+  }
+
+  .top svg {
+    height: 29px;
+  }
+
+  .top nav a {
+    padding: 0 8px;
+    font-size: 16px;
+  }
+
+  .say {
+    gap: 22px;
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .own label {
+    padding: 18px 20px 0;
+  }
+
+  .own input {
+    height: 72px;
+    padding: 12px 20px 16px;
+    font-size: 34px;
+  }
+
+  .panel {
+    height: 180px;
+    padding: 18px 18px 22px;
+  }
+
+  .nights {
+    border-width: 0 1px 1px;
+  }
+
+  .nights button {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 359px) {
+  .top svg {
+    height: 24px;
+  }
+
+  .top nav a {
+    padding: 0 6px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1900px) {
+  .root {
+    font-size: 22px;
+  }
+
+  .nights button {
+    grid-template-columns: 92px 1fr;
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root :is(a, button) {
+    transition: none;
+  }
+}

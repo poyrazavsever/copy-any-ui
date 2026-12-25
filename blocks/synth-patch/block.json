@@ -1,0 +1,21 @@
+{
+  "name": "synth-patch",
+  "title": "Patch bay: App screen",
+  "about": "An oxblood synthesizer with patch cables. Pull a cable from one socket to another and you hear and see what changed.",
+  "kind": "dashboards",
+  "component": "SynthPatchPage",
+  "reference": "https://www.pinterest.com/pin/423831014931604246/",
+  "dependencies": [],
+  "files": [
+    "cord.ts",
+    "engine.ts",
+    "knob.tsx",
+    "machine.tsx",
+    "index.tsx",
+    "rack.ts",
+    "synth-patch.module.css",
+    "valve.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

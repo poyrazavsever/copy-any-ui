@@ -1,0 +1,28 @@
+{
+  "name": "game-colours",
+  "title": "Colour islands: Game",
+  "about": "A colour game on small islands: mix paint drop by drop until it matches the shore, with as few drops as you can.",
+  "kind": "games",
+  "component": "GameColoursPage",
+  "reference": "https://www.pinterest.com/pin/828521662704334290/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bowl-gl.ts",
+    "bowl.tsx",
+    "chart.tsx",
+    "game-colours.module.css",
+    "game.tsx",
+    "gl.ts",
+    "island-gl.ts",
+    "island.tsx",
+    "land.ts",
+    "index.tsx",
+    "pigments.ts",
+    "ready.ts",
+    "still.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,21 @@
+{
+  "name": "voices-rainbow",
+  "title": "Rows of praise: Testimonials section",
+  "about": "Kind words in rows of soft colour that glide past in opposite directions and stop when you reach for one.",
+  "kind": "sections",
+  "component": "VoicesRainbowPage",
+  "reference": "https://www.pinterest.com/pin/1000080661006178928/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "face.tsx",
+    "letters.ts",
+    "index.tsx",
+    "rows.tsx",
+    "use-belt.ts",
+    "voices-rainbow.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

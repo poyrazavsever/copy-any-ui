@@ -1,0 +1,498 @@
+/*
+ * Half a coloured record at the right edge of a pink page, a blue circle that is also the progress bar, one enormous
+ * name. The record, needle and circle are moved by player.tsx; the letters are melted by ink.ts.
+ */
+
+.root {
+  --sec-bg: #f7cbd3;
+  --sec-fg: #2a1026;
+  --sec-muted: #6f4560;
+  --sec-accent: #2330c9;
+  --sec-accent-fg: #ffffff;
+  --sec-line: #d796a5;
+  --sec-on-vinyl: #f6f4ee;
+  --font-display: var(--font-sleeve-display), sans-serif;
+  --font-body: var(--font-sleeve-body), monospace;
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.3;
+  box-sizing: border-box;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.stage {
+  --edge: clamp(24px, 3.2vw, 88px);
+  /* Radius of the record; the circle is a little wider and touches the top and foot of the page. */
+  --r: min(28.4vw, 44.4svh, 940px);
+  --x: calc(var(--r) * 0.117);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--x) + var(--r) * 1.066 + clamp(28px, 4vw, 110px));
+  grid-template-rows: auto 1fr;
+  min-height: max(100svh, 620px);
+  overflow: hidden;
+}
+
+.stage h1,
+.stage h2,
+.stage p,
+.stage ol {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+  list-style: none;
+}
+
+.stage a {
+  color: inherit;
+}
+
+.stage button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.stage :focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- top ---------- */
+
+.top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(14px, 2.6svh, 40px) var(--edge) 0;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.15vw, 24px);
+}
+
+.top a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 40px;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 1.35em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.top nav {
+  display: flex;
+  gap: 1.9em;
+}
+
+.top nav a:hover,
+.head a:hover {
+  color: var(--sec-accent);
+}
+
+/* ---------- the record ---------- */
+
+.deck {
+  position: absolute;
+  top: 57.8%;
+  right: calc(var(--x) - var(--r));
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin-top: calc(var(--r) * -1);
+}
+
+.slide,
+.spin,
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.slide {
+  will-change: transform;
+}
+
+.spin {
+  will-change: transform;
+}
+
+.spin canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.label {
+  position: absolute;
+  width: 24%;
+  height: 24%;
+  border-radius: 50%;
+}
+
+/* Light from the upper left stays where it is while the record turns below it. */
+.sheen {
+  background: conic-gradient(
+    from 18deg,
+    transparent 0 3%,
+    rgb(255 255 255 / 0.17) 8%,
+    transparent 15% 30%,
+    rgb(255 255 255 / 0.1) 36%,
+    transparent 43% 54%,
+    rgb(255 255 255 / 0.14) 59%,
+    transparent 66% 80%,
+    rgb(255 255 255 / 0.12) 86%,
+    transparent 93%
+  );
+  mask: radial-gradient(closest-side, transparent 24.2%, #000 24.5% 98.5%, transparent 99%);
+}
+
+.song {
+  position: absolute;
+  top: 50%;
+  right: calc(50% + var(--r) * 0.3);
+  color: var(--sec-on-vinyl);
+  font-family: var(--font-display);
+  font-size: max(13px, calc(var(--r) * 0.053));
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.song span {
+  margin-right: 0.2em;
+  font-family: var(--font-body);
+  font-size: 0.7em;
+}
+
+.ring {
+  position: absolute;
+  inset: -5%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.track,
+.done {
+  fill: none;
+  stroke: var(--sec-line);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.done {
+  stroke: var(--sec-accent);
+  stroke-width: 2px;
+}
+
+.arm {
+  stroke: var(--sec-on-vinyl);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.tip {
+  fill: var(--sec-on-vinyl);
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: max(52px, calc(var(--r) * 0.15));
+  height: max(52px, calc(var(--r) * 0.15));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-bg);
+  color: var(--sec-accent) !important;
+  translate: -50% -50%;
+  place-items: center;
+}
+
+.play svg {
+  width: 44%;
+  transition: scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.play:hover svg {
+  scale: 1.14;
+}
+
+.go {
+  fill: currentColor;
+}
+
+.bars {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4px;
+}
+
+.play svg[data-on] .go,
+.play svg:not([data-on]) .bars {
+  display: none;
+}
+
+.knob {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 0;
+  height: 0;
+}
+
+.knob > div {
+  position: absolute;
+  top: -22px;
+  left: calc(var(--r) * 1.066 - 22px);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.knob > div:active {
+  cursor: grabbing;
+}
+
+.knob > div::before {
+  position: absolute;
+  inset: 8px;
+  border: 1.5px solid var(--sec-line);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sec-accent) 0 4.5px, transparent 5.2px) var(--sec-bg);
+  content: "";
+  transition:
+    inset 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s;
+}
+
+.knob > div:hover::before,
+.knob > div:active::before {
+  inset: 4px;
+  border-color: var(--sec-accent);
+}
+
+.time {
+  position: absolute;
+  bottom: clamp(22px, 3.4svh, 48px);
+  right: calc(var(--x) + var(--r) * 0.8);
+  color: var(--sec-muted);
+  font-size: clamp(16px, 1.2vw, 24px);
+  font-variant-numeric: tabular-nums;
+}
+
+.time span {
+  color: var(--sec-fg);
+  font-weight: 500;
+}
+
+/* ---------- the name and the list ---------- */
+
+.side {
+  --no: clamp(36px, 3.4vw, 76px);
+
+  display: flex;
+  flex-direction: column;
+  grid-row: 2;
+  grid-column: 1;
+  padding: clamp(4px, 1.6svh, 24px) 0 clamp(24px, 4svh, 60px) var(--edge);
+}
+
+.title {
+  position: relative;
+}
+
+.title h1 {
+  margin-left: -0.055em;
+  font-family: var(--font-display);
+  font-size: min(13.4vw, 21.5svh);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.835;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.title h1 span {
+  display: block;
+  width: max-content;
+}
+
+.title h1[data-wet] {
+  opacity: 0;
+}
+
+.title canvas {
+  position: absolute;
+  inset: -6% 0 -6% -4%;
+  width: 104%;
+  height: 112%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.title h1[data-wet] + canvas {
+  visibility: visible;
+}
+
+.style {
+  margin: 0.5em 0 0 var(--no) !important;
+  font-size: clamp(16px, 1.15vw, 23px);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: auto 0 0 var(--no);
+  padding-top: 20px;
+}
+
+.head h2 {
+  color: var(--sec-accent);
+  font-size: clamp(17px, 1.3vw, 26px);
+}
+
+.head a {
+  padding: 10px 0;
+  font-size: clamp(15px, 1.05vw, 21px);
+  text-underline-offset: 5px;
+}
+
+.list button {
+  display: grid;
+  grid-template-columns: var(--no) auto minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  padding: clamp(5px, 0.75svh, 12px) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.list svg {
+  width: clamp(54px, 7.6svh, 104px);
+  height: clamp(54px, 7.6svh, 104px);
+  border-radius: 4px;
+}
+
+.no,
+.long {
+  font-size: clamp(14px, 1.1vw, 22px);
+  font-variant-numeric: tabular-nums;
+}
+
+.what {
+  display: grid;
+  padding: 0 clamp(16px, 1.4vw, 28px);
+  font-size: clamp(16px, 1.15vw, 23px);
+  transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.what b {
+  font-weight: 500;
+}
+
+.what span {
+  color: var(--sec-muted);
+  font-size: 0.93em;
+}
+
+.list button:hover .what {
+  translate: 6px 0;
+}
+
+.list [aria-current] .no,
+.list [aria-current] b {
+  color: var(--sec-accent);
+}
+
+/* ---------- upright screens: the record lies above, the name below ---------- */
+
+@media (max-aspect-ratio: 1 / 1) {
+  .stage {
+    --r: min(50vw, 36svh);
+
+    display: flex;
+    flex-direction: column;
+  }
+
+  .deck {
+    position: relative;
+    top: auto;
+    right: auto;
+    flex: none;
+    margin: clamp(20px, 3vh, 40px) calc(var(--x) - var(--r)) 0 auto;
+  }
+
+  .time {
+    top: calc(var(--r) * 2 + 60px);
+    right: auto;
+    bottom: auto;
+    left: var(--edge);
+  }
+
+  .side {
+    flex: 1;
+    padding: clamp(36px, 5vh, 64px) var(--edge) 40px;
+  }
+
+  .title h1 {
+    font-size: 23vw;
+  }
+
+  .style {
+    margin-left: 0 !important;
+  }
+
+  .head {
+    margin: clamp(28px, 4vh, 56px) 0 8px;
+    padding: 0;
+  }
+
+  .list svg {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-aspect-ratio: 1 / 1) and (min-width: 600px) {
+  .stage {
+    --r: min(50vw, 27svh);
+  }
+
+  .title h1 {
+    font-size: min(24.5vw, 18svh);
+  }
+}
+
+@media (max-width: 480px), (max-height: 520px) {
+  .song span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage * {
+    transition: none !important;
+  }
+}

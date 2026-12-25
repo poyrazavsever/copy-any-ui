@@ -1,0 +1,20 @@
+{
+  "name": "cut-folder",
+  "title": "The folder: Hero section",
+  "about": "A pink hero with one see-through red folder standing in the light. Open it and the work slides out.",
+  "kind": "heroes",
+  "component": "CutFolderHero",
+  "reference": "https://www.pinterest.com/pin/1133218325025599292/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cut-folder.module.css",
+    "folder.tsx",
+    "index.tsx",
+    "shape.ts",
+    "works.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,18 @@
+{
+  "name": "super-hero",
+  "title": "Sticker words: Hero section",
+  "about": "A yellow hero with two words stuck on like labels. Peel them off, throw them and the sentence changes.",
+  "kind": "heroes",
+  "component": "SuperHero",
+  "reference": "https://www.pinterest.com/pin/883761126871979102/",
+  "dependencies": [],
+  "files": [
+    "copy.ts",
+    "index.tsx",
+    "paper.ts",
+    "super-hero.module.css",
+    "words.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

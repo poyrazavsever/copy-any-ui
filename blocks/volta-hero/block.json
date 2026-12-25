@@ -1,0 +1,18 @@
+{
+  "name": "volta-hero",
+  "title": "Refuses to sit still: Hero section",
+  "about": "A loud orange hero with a wordmark made of soft letters. Grab one, throw it, and it climbs back into line.",
+  "kind": "heroes",
+  "component": "VoltaHero",
+  "reference": "https://www.pinterest.com/pin/759208449735307681/",
+  "dependencies": [],
+  "files": [
+    "letters.ts",
+    "index.tsx",
+    "soft.ts",
+    "volta-hero.module.css",
+    "word.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

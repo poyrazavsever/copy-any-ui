@@ -1,0 +1,24 @@
+{
+  "name": "checkout-card",
+  "title": "Pay with care: Checkout section",
+  "about": "A small checkout where the card you type on is there in front of you, turning over when you reach the last field.",
+  "kind": "sections",
+  "component": "CheckoutCardPage",
+  "reference": "https://www.pinterest.com/pin/242279654950201609/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "card.tsx",
+    "checkout-card.module.css",
+    "checkout.tsx",
+    "journey.ts",
+    "order.ts",
+    "index.tsx",
+    "receipt.tsx",
+    "scenes.tsx",
+    "tray.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

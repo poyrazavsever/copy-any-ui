@@ -1,0 +1,321 @@
+/*
+ * A headline made of dough on a cherry red table. The h1 is real text; a canvas behind it takes
+ * over its look once the letters have been read from the page.
+ */
+
+.root {
+  --sec-bg: #7d1128;
+  --sec-fg: #ffe9c4;
+  --sec-muted: #ffd3b5;
+  --sec-accent: #bfe8c6;
+  --sec-accent-fg: #14382a;
+  --sec-dough: #ffe3a6;
+  --sec-shade: #f5b45f;
+  --sec-crust: #cf6f2e;
+  --sec-wood: #d98f4e;
+  --sec-wood-light: #f3bf82;
+  --sec-wood-dark: #8a4a22;
+  --font-display: var(--font-dough-display), sans-serif;
+  --font-body: var(--font-dough-body), sans-serif;
+  --edge: 32px;
+  --size: min(24.2vw, max(170px, (100svh - 215px) / 1.97));
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: 400 18px / 1.4 var(--font-body);
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root :where(h1, p) {
+  margin: 0;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :focus-visible {
+  border-radius: 8px;
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 4px;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 0 var(--edge);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+}
+
+.brand {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.top nav {
+  display: flex;
+  gap: 32px;
+}
+
+.top nav a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s;
+}
+
+.top nav a:hover {
+  text-decoration-color: currentColor;
+}
+
+.stage h1 {
+  position: relative;
+  margin: 0 0 auto;
+  font: 400 var(--size) / 0.98 var(--font-display);
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--sec-dough);
+}
+
+.stage h1[data-dough] {
+  color: transparent;
+}
+
+.small {
+  display: none;
+}
+
+.foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 116px;
+  padding-bottom: 20px;
+}
+
+.foot p {
+  max-width: 25em;
+  text-wrap: pretty;
+}
+
+.book {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 60px;
+  padding: 0 30px;
+  border-radius: 30px;
+  background: var(--sec-accent);
+  font-size: 19px;
+  font-weight: 600;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1),
+    border-radius 0.35s;
+}
+
+.root .book {
+  color: var(--sec-accent-fg);
+}
+
+.book:hover {
+  transform: scale(1.05, 0.96);
+}
+
+.book:active {
+  transform: scale(1.1, 0.86);
+}
+
+/* ---------- on the table ---------- */
+
+.badge {
+  position: absolute;
+  width: calc(var(--size) * 0.36);
+  top: calc(84px + var(--size) * 1.44);
+  left: calc(var(--edge) + var(--size) * 1.3);
+  pointer-events: none;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 3px 5px rgba(60, 0, 10, 0.35));
+}
+
+.badge circle {
+  fill: var(--sec-accent);
+}
+
+.badge path {
+  fill: none;
+  stroke: var(--sec-accent-fg);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pin {
+  position: absolute;
+  top: calc(84px - var(--size) * 0.03);
+  left: calc(var(--edge) + var(--size) * 3.66);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--size) * 0.22);
+  height: calc(var(--size) * 1.1);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  transform: rotate(0.2rad);
+  filter: drop-shadow(10px 14px 9px rgba(50, 0, 10, 0.5));
+}
+
+.pin:active {
+  cursor: grabbing;
+}
+
+.knob {
+  flex: none;
+  width: 42%;
+  height: 16%;
+  border-radius: 40% 40% 18% 18% / 32% 32% 8% 8%;
+  background: linear-gradient(90deg, #dff6e2, var(--sec-accent) 35%, #6da57c 92%);
+}
+
+.barrel ~ .knob {
+  border-radius: 18% 18% 40% 40% / 8% 8% 32% 32%;
+}
+
+.barrel {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14% / 4%;
+  background: var(--sec-wood);
+}
+
+/* The grain walks round the barrel, the light stays. */
+.barrel::before {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 9px,
+    rgba(120, 60, 20, 0.24) 9px 10.5px,
+    transparent 10.5px 23px,
+    rgba(255, 220, 170, 0.3) 23px 25px,
+    transparent 25px 34px,
+    rgba(120, 60, 20, 0.16) 34px 37px,
+    transparent 37px 46px
+  );
+  background-position-x: var(--roll, 0);
+  content: "";
+}
+
+.barrel::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(138, 74, 34, 0.35),
+    rgba(255, 232, 196, 0.6) 26%,
+    transparent 52%,
+    rgba(110, 48, 16, 0.75)
+  );
+  content: "";
+}
+
+@media (min-width: 1900px) {
+  .root {
+    --edge: 48px;
+
+    font-size: 22px;
+  }
+}
+
+/* ---------- phones and upright tablets: three short lines ---------- */
+
+@media (max-width: 759px), (max-aspect-ratio: 1 / 1) {
+  .root {
+    --edge: 18px;
+    --size: min(36.8vw, 23svh);
+
+    font-size: 17px;
+  }
+  .top {
+    height: 68px;
+  }
+  .top nav {
+    gap: 18px;
+  }
+  .top nav a:nth-child(2) {
+    display: none;
+  }
+  .small {
+    display: inline;
+  }
+  .wide {
+    display: none;
+  }
+  .top nav a {
+    min-width: 40px;
+  }
+  .badge {
+    width: calc(var(--size) * 0.34);
+    top: calc(68px + var(--size) * 2.07);
+    left: calc(var(--edge) + var(--size) * 0.66);
+  }
+  .pin {
+    top: calc(68px + var(--size) * 3.06);
+    left: auto;
+    right: 46px;
+    width: clamp(40px, 6vw, 56px);
+    height: clamp(200px, 30vw, 270px);
+  }
+  .foot p {
+    max-width: 62%;
+  }
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 72px;
+  }
+}

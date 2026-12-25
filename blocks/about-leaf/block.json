@@ -1,0 +1,23 @@
+{
+  "name": "about-leaf",
+  "title": "Misted window: About us section",
+  "about": "A soft green about page with giant words on a misted greenhouse window. Wipe the glass and the plants behind it come into view.",
+  "kind": "sections",
+  "component": "AboutLeafPage",
+  "reference": "https://www.pinterest.com/pin/47780446041333374/",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "about-leaf.module.css",
+    "glass.ts",
+    "index.tsx",
+    "plants.ts",
+    "pots.tsx",
+    "ready.ts",
+    "still.tsx",
+    "window.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

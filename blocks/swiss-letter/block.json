@@ -1,0 +1,18 @@
+{
+  "name": "swiss-letter",
+  "title": "One big letter: Hero section",
+  "about": "A dark green hero with one giant pink letter that works like a dial. Turn it and headline, grid and text are set again.",
+  "kind": "heroes",
+  "component": "SwissLetterHero",
+  "reference": "https://www.pinterest.com/pin/1113655814129499751/",
+  "dependencies": [],
+  "files": [
+    "glyphs.ts",
+    "index.tsx",
+    "poster.tsx",
+    "settings.ts",
+    "swiss-letter.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

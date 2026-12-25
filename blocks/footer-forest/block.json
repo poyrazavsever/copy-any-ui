@@ -1,0 +1,18 @@
+{
+  "name": "footer-forest",
+  "title": "Watchtower: Footer section",
+  "about": "A footer that is a forest at dusk with a watchtower. Its lamp sweeps through the fog and lights the link you reach for.",
+  "kind": "sections",
+  "component": "FooterForestPage",
+  "reference": "https://www.pinterest.com/pin/575757133609267583/",
+  "dependencies": [],
+  "files": [
+    "draw.ts",
+    "footer-forest.module.css",
+    "forest.tsx",
+    "index.tsx",
+    "scene.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
