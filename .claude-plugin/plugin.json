@@ -1,6 +1,6 @@
 {
   "name": "copy-any-ui",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Restyle an app from a DESIGN.md: colours, motion and fonts, for shadcn/ui, Tailwind, daisyUI, MUI, Mantine, Bootstrap and more.",
   "author": {
     "name": "Poyraz Avsever",
