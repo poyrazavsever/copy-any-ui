@@ -1,0 +1,40 @@
+{
+  "name": "game-cards",
+  "title": "Hand of four: Game screen",
+  "about": "A card table with a hand to play. Fan the cards, drag one onto the cloth and watch the round play out, or build your own deck.",
+  "kind": "games",
+  "component": "GameCardsSection",
+  "reference": "https://en.wikipedia.org/wiki/Playing_card",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "builder.module.css",
+    "builder.tsx",
+    "game-cards.module.css",
+    "game.tsx",
+    "index.tsx",
+    "press.ts",
+    "ready.ts",
+    "rules.ts",
+    "sound.ts",
+    "suits.tsx",
+    "table.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "game-cards",
+      "files": [
+        "deck.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "sheet of the 24 card faces and the back",
+      "source": "Drawn for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

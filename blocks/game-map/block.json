@@ -1,0 +1,42 @@
+{
+  "name": "game-map",
+  "title": "Island of squares: Game screen",
+  "about": "A level map laid out as a spiral board. Throw the dice of your progress, hop to the next square and peek into each one.",
+  "kind": "games",
+  "component": "GameMapSection",
+  "reference": "https://en.wikipedia.org/wiki/Game_of_the_Goose",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.ts",
+    "card.tsx",
+    "drawings.tsx",
+    "game-map.module.css",
+    "game.tsx",
+    "index.tsx",
+    "stage.ts",
+    "state.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "game-map",
+      "files": [
+        "cloud-1.webp",
+        "cloud-2.webp",
+        "island.webp",
+        "mole-back.webp",
+        "mole-front.webp",
+        "squares.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "island, squares, mole and clouds",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

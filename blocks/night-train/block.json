@@ -1,0 +1,53 @@
+{
+  "name": "night-train",
+  "title": "Night train landing page",
+  "about": "A night train page seen from your berth. Pull the blind and the country runs past the window until morning.",
+  "kind": "pages",
+  "component": "NightTrainPage",
+  "reference": "https://en.wikipedia.org/wiki/Sleeping_car",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.tsx",
+    "carriage.tsx",
+    "diner.tsx",
+    "dishes.tsx",
+    "hero.tsx",
+    "journey.ts",
+    "line.tsx",
+    "morning.tsx",
+    "moth.tsx",
+    "night-train.module.css",
+    "night.ts",
+    "index.tsx",
+    "rain.ts",
+    "ready.ts",
+    "shaders.ts",
+    "still.tsx",
+    "trip.tsx",
+    "window.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "night-train",
+      "files": [
+        "dusk.webp",
+        "kelderwick.webp",
+        "low-tarn.webp",
+        "marrowby.webp",
+        "pellmouth.webp",
+        "saint-orla.webp",
+        "sunrise.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "seven views from the window",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

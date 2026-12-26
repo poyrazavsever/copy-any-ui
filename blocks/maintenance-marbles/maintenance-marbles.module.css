@@ -1,0 +1,911 @@
+/* Tansy Prints is shut for repairs. One unit of the drawing is --k wide; words and track share it,
+   so the whole first screen grows and shrinks as one picture. */
+
+.root {
+  --sec-bg: #c5ede8;
+  --sec-fg: #14274a;
+  --sec-muted: #35507a;
+  --sec-accent: #14274a;
+  --sec-accent-fg: #fff;
+  --sec-floor: #14274a;
+  --sec-floor-fg: #fff;
+  --sec-floor-muted: #b4c6e4;
+  --sec-floor-line: #33497a;
+  --sec-wire: #14274a;
+  --sec-wire-back: #3d5c89;
+  --sec-glass: #fff;
+  --sec-red: #ea1f3d;
+  --sec-yellow: #ffb700;
+  --sec-green: #0b9b57;
+  --font-display: var(--font-marbles), system-ui, sans-serif;
+  --font-body: var(--font-marbles), system-ui, sans-serif;
+
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: 400 1.125rem / 1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root h1,
+.root h2,
+.root p,
+.root dl,
+.root dd,
+.root ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root button,
+.root input {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* First screen */
+
+.nav,
+.hero,
+.floor {
+  --k: min(100cqw / 1440, max(100svh, 45rem) / 800);
+}
+
+.nav,
+.hero {
+  position: relative;
+  width: calc(var(--k) * 1440);
+  margin: 0 auto;
+}
+
+.nav {
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 0;
+  padding: 0 calc(var(--k) * 64);
+}
+
+.nav > * {
+  position: relative;
+  top: calc(var(--k) * 48);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: max(1.375rem, var(--k) * 22);
+  letter-spacing: -0.02em;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 2.75rem;
+  /* The lift stands in the corner. */
+  margin-right: calc(var(--k) * 48);
+  color: inherit;
+  font-weight: 500;
+  font-size: max(1.0625rem, var(--k) * 17);
+  text-decoration: underline transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s;
+}
+
+.nav a:hover {
+  text-decoration-color: currentColor;
+}
+
+.nav svg,
+.send svg,
+.letter button svg {
+  width: 1.08em;
+  height: 1.08em;
+}
+
+.hero {
+  height: calc(var(--k) * 800);
+}
+
+.words {
+  position: absolute;
+  top: calc(var(--k) * 106);
+  left: calc(var(--k) * 60);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.words h1 {
+  font-weight: 700;
+  font-size: calc(var(--k) * 116);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  font-variation-settings: "wdth" 92;
+}
+
+.words > p {
+  max-width: calc(var(--k) * 480);
+  margin: calc(var(--k) * 30) 0 0 calc(var(--k) * 4);
+  font-size: max(1rem, var(--k) * 19);
+  line-height: 1.45;
+}
+
+.acts {
+  display: flex;
+  gap: 0.75rem;
+  margin: calc(var(--k) * 26) 0 0 calc(var(--k) * 4);
+}
+
+.acts button {
+  pointer-events: auto;
+}
+
+.root .send,
+.root .letter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: max(2.75rem, var(--k) * 50);
+  padding: 0 1.25rem 0 1.5rem;
+  border: 0;
+  border-radius: 99rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 500;
+  font-size: max(1rem, var(--k) * 17);
+  cursor: pointer;
+}
+
+.send svg {
+  transition: translate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+.send:hover svg {
+  translate: 0 -3px;
+}
+
+.root .sound {
+  display: grid;
+  place-items: center;
+  width: max(2.75rem, var(--k) * 50);
+  height: max(2.75rem, var(--k) * 50);
+  padding: 0;
+  border: 2px solid var(--sec-fg);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.sound svg {
+  width: 42%;
+  height: 42%;
+}
+
+/* The run */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage[data-kind="compact"] {
+  display: none;
+}
+
+.shadow,
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.shadow {
+  translate: calc(var(--k) * 16) calc(var(--k) * 22);
+  opacity: 0.16;
+  filter: blur(calc(var(--k) * 5));
+}
+
+.shadow path {
+  fill: none;
+  stroke: var(--sec-wire);
+  stroke-width: 10;
+}
+
+.shadow circle {
+  fill: var(--sec-wire);
+}
+
+.wire,
+.wireFront,
+.tie,
+.arm {
+  fill: none;
+  stroke: var(--sec-wire);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wire,
+.tie {
+  stroke: var(--sec-wire-back);
+}
+
+.wire {
+  stroke-width: 3.5;
+}
+
+.tie {
+  stroke-width: 2.5;
+}
+
+.arm {
+  stroke-width: 3;
+}
+
+.foot {
+  fill: var(--sec-wire);
+}
+
+.wheel {
+  fill: var(--sec-bg);
+  stroke: var(--sec-wire-back);
+  stroke-width: 3.5;
+}
+
+.bar,
+.barTop {
+  stroke: var(--sec-glass);
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.barTop {
+  stroke: color-mix(in srgb, var(--sec-glass) 72%, var(--sec-wire-back));
+}
+
+.bell {
+  fill: var(--sec-yellow);
+}
+
+.bellRing {
+  fill: none;
+  stroke: var(--sec-glass);
+  stroke-width: 2.5;
+  opacity: 0.8;
+}
+
+.wave {
+  fill: none;
+  stroke: var(--sec-yellow);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.trail {
+  fill: none;
+  stroke: var(--sec-red);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.piece {
+  position: absolute;
+  top: calc(var(--k) * var(--y));
+  left: calc(var(--k) * var(--x));
+  width: calc(var(--k) * 200);
+  height: calc(var(--k) * 200);
+  margin: calc(var(--k) * -100);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* The tube */
+
+.glass {
+  fill: var(--sec-glass);
+  opacity: 0.55;
+}
+
+.glassEdge {
+  stroke: var(--sec-glass);
+  stroke-width: 3;
+}
+
+.mouth {
+  fill: none;
+  stroke: var(--sec-glass);
+  stroke-width: 3;
+}
+
+.gleam,
+.gleamLow {
+  fill: none;
+  stroke: var(--sec-glass);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.gleamLow {
+  stroke-width: 2;
+  opacity: 0.55;
+}
+
+.clamp,
+.clampBack {
+  fill: none;
+  stroke: var(--sec-wire);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.clampBack {
+  stroke: var(--sec-wire-back);
+  stroke-width: 3;
+}
+
+/* Marbles. A finished job is a solid one, a visitor's is clear with a ribbon inside. */
+
+.still,
+.live {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stage[data-running] .still {
+  display: none;
+}
+
+.marble {
+  isolation: isolate;
+  --r: calc(var(--k) * 14);
+  --tint: var(--sec-red);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin: calc(var(--r) * -1);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 66% 74%,
+      color-mix(in srgb, var(--tint) 22%, var(--sec-glass)) 0%,
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 50% 46%,
+      color-mix(in srgb, var(--tint) 10%, var(--sec-glass)) 30%,
+      color-mix(in srgb, var(--tint) 34%, var(--sec-glass)) 72%,
+      color-mix(in srgb, var(--tint) 58%, var(--sec-wire)) 100%
+    );
+}
+
+.marble[data-big] {
+  --r: calc(var(--k) * 23);
+  background:
+    radial-gradient(
+      circle at 68% 78%,
+      color-mix(in srgb, var(--tint) 45%, var(--sec-glass)) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 48% 44%,
+      var(--tint) 42%,
+      color-mix(in srgb, var(--tint) 78%, var(--sec-wire)) 78%,
+      color-mix(in srgb, var(--tint) 52%, var(--sec-wire)) 100%
+    );
+}
+
+.still .marble {
+  top: calc(var(--k) * var(--y));
+  left: calc(var(--k) * var(--x));
+}
+
+.marble[data-tint="yellow"] {
+  --tint: var(--sec-yellow);
+}
+
+.marble[data-tint="green"] {
+  --tint: var(--sec-green);
+}
+
+/* Its coloured light on the wall */
+.marble::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--tint) 60%, var(--sec-wire)) 30%,
+    transparent
+  );
+  opacity: 0.32;
+  translate: 34% 46%;
+}
+
+.marble svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.marble path {
+  fill: var(--tint);
+}
+
+.marble path + path {
+  fill: color-mix(in srgb, var(--tint) 60%, var(--sec-wire));
+}
+
+.marble[data-big] path {
+  fill: color-mix(in srgb, var(--tint) 45%, var(--sec-glass));
+  opacity: 0.62;
+}
+
+.marble[data-big] path + path {
+  fill: color-mix(in srgb, var(--tint) 45%, var(--sec-wire));
+  opacity: 0.45;
+}
+
+/* The window it reflects */
+.marble::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 17% 12% at 32% 25%, var(--sec-glass) 45%, transparent),
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 60%,
+      color-mix(in srgb, var(--sec-glass) 45%, transparent) 88%,
+      transparent 96%
+    );
+}
+
+/* Handles */
+
+.root .lever {
+  position: absolute;
+  top: calc(var(--k) * var(--y));
+  left: calc(var(--k) * var(--x) - 22px);
+  z-index: 2;
+  width: 44px;
+  height: calc(var(--k) * 46 + 22px);
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-origin: 50% 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.root .lever:active {
+  cursor: grabbing;
+}
+
+.root .lever:focus-visible {
+  outline: none;
+}
+
+.lever::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--k) * 16);
+  bottom: 22px;
+  left: calc(50% - var(--k) * 2);
+  width: calc(var(--k) * 4);
+  background: var(--sec-wire);
+}
+
+.lever::after {
+  --size: max(26px, var(--k) * 32);
+  content: "";
+  position: absolute;
+  bottom: calc(22px - var(--size) / 2);
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  border: max(3px, var(--k) * 4) solid var(--sec-wire);
+  border-radius: 50%;
+  background: var(--sec-glass);
+  transition: scale 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.5);
+}
+
+.lever:hover::after,
+.lever:active::after {
+  scale: 1.14;
+}
+
+.lever:focus-visible::after {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.root .look {
+  position: absolute;
+  top: calc(var(--k) * (var(--y) - 24) - max(22px, var(--k) * 27));
+  left: calc(var(--k) * var(--x));
+  z-index: 2;
+  width: calc(var(--k) * var(--w));
+  height: max(44px, var(--k) * 54);
+  opacity: 0;
+  cursor: help;
+  touch-action: pan-y;
+}
+
+.ring {
+  position: absolute;
+  top: calc(var(--k) * var(--y));
+  left: calc(var(--k) * var(--x));
+  width: calc(var(--k) * 46);
+  height: calc(var(--k) * 46);
+  margin: calc(var(--k) * -23);
+  border: max(3px, var(--k) * 4) solid var(--sec-fg);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ring[data-coming] {
+  border-width: 2px;
+  border-style: dashed;
+}
+
+.progress {
+  position: absolute;
+  top: calc(var(--k) * 626);
+  left: calc(var(--k) * 64);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: calc(var(--k) * 588);
+  pointer-events: none;
+}
+
+.count,
+.left {
+  font-weight: 700;
+  font-size: max(1.125rem, var(--k) * 24);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.count span {
+  margin-left: 0.6em;
+  font-weight: 400;
+}
+
+.left {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The floor */
+
+.floor {
+  --gap: clamp(2.5rem, 5cqw, 6rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  gap: 4.5rem var(--gap);
+  padding: 7rem calc(50cqw - var(--k) * 656) 7rem;
+  background: var(--sec-floor);
+  color: var(--sec-floor-fg);
+  font-size: max(1.125rem, var(--k) * 18);
+}
+
+.floor :focus-visible {
+  outline-color: var(--sec-floor-fg);
+}
+
+.floor h2 {
+  margin-bottom: 1.75rem;
+  font-weight: 700;
+  font-size: 2em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.floor section:nth-child(2) {
+  grid-row: span 2;
+}
+
+.works div + div {
+  margin-top: 1.125rem;
+}
+
+.works dt {
+  font-weight: 600;
+}
+
+.works dd {
+  color: var(--sec-floor-muted);
+}
+
+.jobs {
+  display: grid;
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: 3rem;
+}
+
+.jobs li {
+  --tint: var(--sec-red);
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 4.25rem;
+  border-top: 1px solid var(--sec-floor-line);
+  color: var(--sec-floor-muted);
+}
+
+.jobs li:nth-child(6n) {
+  border-bottom: 1px solid var(--sec-floor-line);
+}
+
+.jobs li[data-done] {
+  color: var(--sec-floor-fg);
+}
+
+.jobs li[data-tint="yellow"] {
+  --tint: var(--sec-yellow);
+}
+
+.jobs li[data-tint="green"] {
+  --tint: var(--sec-green);
+}
+
+.jobs li::before {
+  content: "";
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2px solid var(--tint);
+  border-radius: 50%;
+}
+
+.jobs li[data-done]::before {
+  border: 0;
+  background:
+    radial-gradient(ellipse 17% 13% at 32% 27%, var(--sec-glass) 45%, transparent),
+    radial-gradient(
+      circle at 68% 78%,
+      color-mix(in srgb, var(--tint) 45%, var(--sec-glass)),
+      transparent 45%
+    ),
+    var(--tint);
+}
+
+.jobs time {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.letter label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.letter div {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 26rem;
+  padding: 0.3125rem;
+  border-radius: 99rem;
+  background: var(--sec-glass);
+}
+
+.root .letter input {
+  flex: 1;
+  min-width: 0;
+  height: 3rem;
+  padding: 0 0 0 1.25rem;
+  border: 0;
+  background: none;
+  color: var(--sec-fg);
+}
+
+.root .letter input:focus-visible {
+  outline: none;
+}
+
+.letter div:has(input:focus-visible) {
+  outline: 3px solid var(--sec-floor-fg);
+  outline-offset: 3px;
+}
+
+.root .letter button {
+  height: 3rem;
+  font-size: 1.0625rem;
+}
+
+.letter p {
+  margin-top: 0.75rem;
+  color: var(--sec-floor-muted);
+  font-size: 1rem;
+}
+
+.letter p[role="alert"],
+.sent {
+  color: var(--sec-floor-fg);
+}
+
+.sent {
+  max-width: 24rem;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+/* Tablets and phones: words first, then the run seen in a mirror, the tube at its foot */
+
+@media (max-width: 1099px) {
+  .nav {
+    --k: calc(min(100cqw, 54rem) / 720);
+    width: 100%;
+    height: auto;
+    padding: 1rem var(--side) 0;
+  }
+
+  .root {
+    --side: 2.5rem;
+  }
+
+  .nav > * {
+    top: 0;
+  }
+
+  .nav a {
+    margin-right: 0;
+  }
+
+  .hero {
+    --k: calc(min(100cqw, 54rem) / 720);
+    width: 100%;
+    height: auto;
+  }
+
+  .words {
+    position: relative;
+    top: 0;
+    left: 0;
+    padding: 2rem var(--side) 0;
+  }
+
+  .words h1 {
+    font-size: min(17.6cqw, 10rem);
+  }
+
+  .words > p {
+    max-width: 34rem;
+    margin: 1.5rem 0 0;
+    font-size: 1.125rem;
+  }
+
+  .acts {
+    margin: 1.5rem 0 0;
+  }
+
+  .stage[data-kind="wide"] {
+    display: none;
+  }
+
+  .stage[data-kind="compact"] {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: calc(var(--k) * 720);
+    height: calc(var(--k) * 776);
+    margin: 2.5rem auto 0;
+  }
+
+  .progress {
+    position: static;
+    width: calc(var(--k) * 720);
+    margin: 0 auto;
+    padding: 1.25rem calc(var(--k) * 20) 3.5rem;
+  }
+
+  .floor {
+    font-size: 1.125rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem 3rem;
+    padding: 4.5rem var(--side) 7rem;
+  }
+
+  .floor section:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 699px) {
+  .root {
+    --side: 1.25rem;
+  }
+
+  .words {
+    padding-top: 1.25rem;
+  }
+
+  .stage[data-kind="compact"] {
+    margin-top: 2rem;
+  }
+
+  .progress {
+    flex-wrap: wrap;
+    gap: 0.125rem 1.5rem;
+    padding-inline: var(--side);
+  }
+
+  .floor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+
+  .floor section:nth-child(2) {
+    grid-row: auto;
+  }
+
+  .floor h2 {
+    margin-bottom: 1.25rem;
+    font-size: 2rem;
+  }
+
+  .jobs {
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .jobs li {
+    min-height: 3.5rem;
+  }
+
+  .jobs li:nth-child(6) {
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root.root * {
+    transition: none;
+  }
+}

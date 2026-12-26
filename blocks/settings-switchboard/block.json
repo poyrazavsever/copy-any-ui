@@ -1,0 +1,22 @@
+{
+  "name": "settings-switchboard",
+  "title": "Switchboard: Settings page",
+  "about": "Notification settings as an old switchboard. Plug a cord from what happens to where you want to hear it.",
+  "kind": "sections",
+  "component": "SettingsSwitchboardPage",
+  "reference": "https://en.wikipedia.org/wiki/Telephone_switchboard",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cords.ts",
+    "lines.ts",
+    "index.tsx",
+    "settings-switchboard.module.css",
+    "settings.tsx",
+    "switchboard.tsx",
+    "views.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

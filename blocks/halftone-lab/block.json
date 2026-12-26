@@ -1,6 +1,6 @@
 {
   "name": "halftone-lab",
-  "title": "Dot by dot: Print studio page section",
+  "title": "Dot by dot: Print studio page",
   "about": "A print studio page with a picture made of dots. Turn the screen angle, change the ink and lift the magnifier to see how it is built.",
   "kind": "sections",
   "component": "HalftoneLabPage",

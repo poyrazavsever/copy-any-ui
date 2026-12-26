@@ -1,0 +1,26 @@
+{
+  "name": "game-results",
+  "title": "Last lap: Game screen",
+  "about": "The screen after the race. Tin cars roll onto the podium, the times count up and your best lap drives again beside you.",
+  "kind": "games",
+  "component": "GameResultsSection",
+  "reference": "https://en.wikipedia.org/wiki/Tin_toy",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cars.tsx",
+    "confetti.ts",
+    "game-results.module.css",
+    "laps.tsx",
+    "motor.ts",
+    "index.tsx",
+    "podium.tsx",
+    "race.ts",
+    "replay.tsx",
+    "results.tsx",
+    "track.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

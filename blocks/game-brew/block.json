@@ -1,0 +1,41 @@
+{
+  "name": "game-brew",
+  "title": "Copper still: Game screen",
+  "about": "A crafting screen around a copper still. Drop in what you gathered, mind the heat and catch the potion as it drips.",
+  "kind": "games",
+  "component": "GameBrewSection",
+  "reference": "https://en.wikipedia.org/wiki/Alembic",
+  "dependencies": [],
+  "files": [
+    "book.tsx",
+    "colour.ts",
+    "drawings.tsx",
+    "fluid.ts",
+    "game-brew.module.css",
+    "game.tsx",
+    "index.tsx",
+    "potions.ts",
+    "shelf.tsx",
+    "stage.ts",
+    "state.ts",
+    "still.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "game-brew",
+      "files": [
+        "bottle.webp",
+        "fire.webp",
+        "still.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "still, fire and bottle",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

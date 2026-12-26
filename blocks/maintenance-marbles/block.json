@@ -1,0 +1,24 @@
+{
+  "name": "maintenance-marbles",
+  "title": "Marble works: Maintenance page",
+  "about": "A page for when the site is closed for repairs. Marbles run the track, each one a finished job, and you may drop some in.",
+  "kind": "sections",
+  "component": "MaintenanceMarblesPage",
+  "reference": "https://en.wikipedia.org/wiki/Rolling_ball_sculpture",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "jobs.ts",
+    "maintenance-marbles.module.css",
+    "index.tsx",
+    "run.tsx",
+    "runner.ts",
+    "scene.tsx",
+    "sound.ts",
+    "track.ts",
+    "world.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

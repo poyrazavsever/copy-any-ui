@@ -1,0 +1,28 @@
+{
+  "name": "game-dialogue",
+  "title": "Shadow talk: Game screen",
+  "about": "A dialogue screen played by shadow puppets. Choose what to say and the other puppet leans in, laughs or turns away.",
+  "kind": "games",
+  "component": "GameDialogueSection",
+  "reference": "https://en.wikipedia.org/wiki/Shadow_play",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cloth.tsx",
+    "dialogue.tsx",
+    "game-dialogue.module.css",
+    "gestures.ts",
+    "index.tsx",
+    "painter-flat.ts",
+    "painter-gl.ts",
+    "parts.ts",
+    "rig.ts",
+    "set.ts",
+    "story.ts",
+    "theatre.ts",
+    "use-scene.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

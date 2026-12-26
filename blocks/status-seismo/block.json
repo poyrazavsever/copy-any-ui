@@ -1,6 +1,6 @@
 {
   "name": "status-seismo",
-  "title": "Quiet needle: Status page section",
+  "title": "Quiet needle: Status page",
   "about": "A status page kept by a seismograph. A calm service draws a flat line, trouble shakes the pen, and you can drag back through ninety days.",
   "kind": "sections",
   "component": "StatusSeismoPage",

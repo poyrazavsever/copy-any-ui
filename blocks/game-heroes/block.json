@@ -1,0 +1,45 @@
+{
+  "name": "game-heroes",
+  "title": "Nested heroes: Game screen",
+  "about": "A character picker made of nesting dolls. Twist one open to find the next hero inside, with their powers painted on the shell.",
+  "kind": "games",
+  "component": "GameHeroesSection",
+  "reference": "https://en.wikipedia.org/wiki/Matryoshka_doll",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "game-heroes.module.css",
+    "heroes.ts",
+    "lathe.ts",
+    "index.tsx",
+    "paint.ts",
+    "picker.tsx",
+    "ready.ts",
+    "scene.ts",
+    "shaders.ts",
+    "sound.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "game-heroes",
+      "files": [
+        "bram.webp",
+        "juno.webp",
+        "nell.webp",
+        "pearl.webp",
+        "pip.webp",
+        "start.webp",
+        "tuck.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stills of the six dolls",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

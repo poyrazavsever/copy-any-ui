@@ -1,0 +1,50 @@
+{
+  "name": "game-lobby",
+  "title": "Waiting carousel: Game screen",
+  "about": "A lobby where the players ride a carousel until everybody is ready. Pick your animal, invite friends and start the round.",
+  "kind": "games",
+  "component": "GameLobbySection",
+  "reference": "https://en.wikipedia.org/wiki/Carousel",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "animals.ts",
+    "carousel.tsx",
+    "carve.ts",
+    "friends.ts",
+    "game-lobby.module.css",
+    "lobby.ts",
+    "matrix.ts",
+    "organ.ts",
+    "index.tsx",
+    "ready.ts",
+    "ride.ts",
+    "shaders.ts",
+    "stage.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "game-lobby",
+      "files": [
+        "goat.webp",
+        "hare.webp",
+        "hedgehog.webp",
+        "heron.webp",
+        "pig.webp",
+        "ride.webp",
+        "snail.webp",
+        "tortoise.webp",
+        "whale.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "carousel and the eight animals",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "docs-catalogue",
+  "title": "Card catalogue: Docs page",
+  "about": "A documentation page with a drawer of cards. Riffle to what you need and the card becomes the page.",
+  "kind": "sections",
+  "component": "DocsCataloguePage",
+  "reference": "https://en.wikipedia.org/wiki/Library_catalog",
+  "dependencies": [
+    "lucide-react",
+    "quarterday"
+  ],
+  "files": [
+    "article.tsx",
+    "cards.ts",
+    "code.tsx",
+    "docs-catalogue.module.css",
+    "docs.tsx",
+    "drawer.tsx",
+    "index.tsx",
+    "quarterday.ts",
+    "riffle.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
