@@ -1,0 +1,37 @@
+{
+  "name": "kaleido-hero",
+  "title": "Turned glass: Hero section",
+  "about": "A hero you turn like a kaleidoscope. Glass pieces tumble, the mirrors make a flower of them and the headline takes its colours.",
+  "kind": "heroes",
+  "component": "KaleidoHeroPage",
+  "reference": "https://en.wikipedia.org/wiki/Kaleidoscope",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "glass.ts",
+    "kaleido-hero.module.css",
+    "kaleido.tsx",
+    "index.tsx",
+    "scope.ts",
+    "tube.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "kaleido-hero",
+      "files": [
+        "five.webp",
+        "six.webp",
+        "three.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stills with three, five and six mirrors",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

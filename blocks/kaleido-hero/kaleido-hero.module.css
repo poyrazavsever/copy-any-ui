@@ -1,0 +1,500 @@
+/* Ostrey Light Week. One round picture, --r is its radius; everything else is placed from it. */
+
+.root {
+  --hero-bg: #fcfcfe;
+  --hero-fg: #17163b;
+  --hero-muted: #4a4a6d;
+  --hero-paper: #fff;
+  --hero-line: #b4b5d0;
+
+  /* The glass itself, as light falls through it */
+  --glass-vermilion: #ff3a12;
+  --glass-turquoise: #00bdc4;
+  --glass-saffron: #ffb400;
+  --glass-pink: #ff4c98;
+  --glass-ink: #2433b8;
+
+  /* The same colours as ink on the page */
+  --hero-vermilion: #d8300b;
+  --hero-turquoise: #007a85;
+  --hero-saffron: #b56400;
+  --hero-pink: #d31f72;
+  --hero-ink: #2433b8;
+  --hero-accent: var(--hero-vermilion);
+  --hero-accent-fg: #fff;
+
+  --font-display: var(--font-kaleido), system-ui, sans-serif;
+  --font-body: var(--font-kaleido), system-ui, sans-serif;
+
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  font: 400 1.125rem / 1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root h1,
+.root p,
+.root fieldset,
+.root legend {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--hero-fg);
+  outline-offset: 4px;
+}
+
+.nav,
+.hero {
+  --h: max(100svh, 42rem);
+  --r: min(var(--h) * 0.445, 29cqw);
+  --m: max(4rem, 50cqw - var(--r) * 1.68);
+  --cx: calc(100cqw - var(--m) - var(--r) * 1.05);
+  --cy: calc(var(--h) * 0.505);
+}
+
+.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--m) 0;
+  font-weight: 600;
+  font-size: max(1.0625rem, var(--r) * 0.042);
+  pointer-events: none;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  pointer-events: auto;
+}
+
+.nav nav {
+  display: flex;
+  gap: 1.75em;
+}
+
+.nav nav a {
+  text-decoration: underline transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s;
+}
+
+.nav nav a:hover {
+  text-decoration-color: currentColor;
+}
+
+.brand {
+  white-space: nowrap;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero {
+  position: relative;
+  height: var(--h);
+}
+
+.hero[data-hue="vermilion"] {
+  --hero-accent: var(--hero-vermilion);
+}
+
+.hero[data-hue="turquoise"] {
+  --hero-accent: var(--hero-turquoise);
+}
+
+.hero[data-hue="saffron"] {
+  --hero-accent: var(--hero-saffron);
+}
+
+.hero[data-hue="pink"] {
+  --hero-accent: var(--hero-pink);
+}
+
+.hero[data-hue="ink"] {
+  --hero-accent: var(--hero-ink);
+}
+
+/* The picture and the ring you turn it with */
+
+.disc {
+  position: absolute;
+  top: calc(var(--cy) - var(--r));
+  left: calc(var(--cx) - var(--r));
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.disc:active {
+  cursor: grabbing;
+}
+
+.root .disc:focus-visible {
+  outline-offset: calc(var(--r) * 0.09);
+}
+
+.disc img,
+.disc canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.disc img {
+  rotate: var(--flat, 0rad);
+}
+
+.disc canvas {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.disc canvas[data-live] {
+  opacity: 1;
+}
+
+.ring {
+  position: absolute;
+  inset: calc(var(--r) * -0.1);
+  border-radius: 50%;
+}
+
+.ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ring circle {
+  fill: none;
+  stroke: var(--hero-line);
+  stroke-width: 0.7;
+}
+
+.ring i {
+  --size: max(2.25rem, var(--r) * 0.1);
+  position: absolute;
+  top: calc(50% - var(--size) / 2 - var(--r) * 1.055 * 0.574);
+  left: calc(50% - var(--size) / 2 + var(--r) * 1.055 * 0.819);
+  width: var(--size);
+  height: var(--size);
+  border: max(3px, var(--r) * 0.01) solid var(--hero-bg);
+  border-radius: 50%;
+  background: var(--hero-accent);
+  touch-action: none;
+  transition:
+    background 0.9s,
+    scale 0.25s;
+}
+
+.disc:hover .ring i {
+  scale: 1.12;
+}
+
+.disc:active .ring i {
+  scale: 0.94;
+}
+
+/* The words: in the colour of the glass on the page, white where they lie on it */
+
+.words {
+  position: absolute;
+  top: calc(var(--cy) - var(--r) * 0.79);
+  left: var(--m);
+  pointer-events: none;
+}
+
+.words h1,
+.twin {
+  color: var(--hero-accent);
+  font-weight: 800;
+  font-size: calc(var(--r) * 0.44);
+  line-height: 0.83;
+  letter-spacing: -0.055em;
+  font-variation-settings: "wdth" 96;
+  transition: color 0.9s;
+}
+
+.words h1 {
+  margin-left: -0.04em;
+}
+
+.lead {
+  position: absolute;
+  top: calc(var(--cy) + var(--r) * 0.42);
+  left: var(--m);
+}
+
+.lead p {
+  max-width: calc(var(--r) * 1.02);
+  font-size: max(1.0625rem, var(--r) * 0.0475);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.lead div {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: calc(var(--r) * 0.075);
+}
+
+.over {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(var(--r) at var(--cx) var(--cy));
+  pointer-events: none;
+}
+
+.over .twin {
+  margin-left: -0.04em;
+  color: var(--hero-paper);
+  filter: drop-shadow(0 0 0.07em color-mix(in srgb, var(--hero-fg) 50%, transparent));
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625em;
+  min-height: max(3rem, var(--r) * 0.128);
+  padding: 0 1.25em 0 1.5em;
+  border-radius: 99rem;
+  background: var(--hero-accent);
+  color: var(--hero-accent-fg);
+  font-weight: 600;
+  font-size: max(1.0625rem, var(--r) * 0.043);
+  transition: background 0.9s;
+}
+
+.root .go {
+  color: var(--hero-accent-fg);
+}
+
+.go svg,
+.save svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.go svg {
+  transition: translate 0.25s;
+}
+
+.go:hover svg {
+  translate: 0.2em 0;
+}
+
+.root .save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 3rem;
+  font-weight: 600;
+  font-size: max(1.0625rem, var(--r) * 0.043);
+}
+
+.save:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* The mirrors, in the free corner beside the circle */
+
+.mirrors {
+  position: absolute;
+  right: calc(var(--m) - 0.25rem);
+  bottom: 4.5rem;
+  display: flex;
+  font-size: max(1.0625rem, var(--r) * 0.043);
+  font-weight: 600;
+}
+
+.root .mirrors legend {
+  width: 100%;
+  padding: 0 0.6rem 0.125rem 0;
+  text-align: right;
+}
+
+.mirrors label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.6em;
+  height: 2.6em;
+  cursor: pointer;
+}
+
+.mirrors input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mirrors label span {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.3s;
+}
+
+.mirrors input:checked + span {
+  background: var(--hero-fg);
+  color: var(--hero-bg);
+}
+
+.mirrors label:hover input:not(:checked) + span {
+  background: color-mix(in srgb, var(--hero-fg) 9%, transparent);
+}
+
+.mirrors input:focus-visible + span {
+  outline: 3px solid var(--hero-fg);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1200px) {
+  .lead div {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    max-width: calc(var(--r) * 1.02);
+  }
+}
+
+/* Upright screens: the circle below the words, its top edge under the last line */
+
+@media (max-width: 759px), (max-width: 1100px) and (max-aspect-ratio: 1 / 1) {
+  .nav,
+  .hero {
+    --m: max(1.25rem, 4.5cqw);
+    --r: calc(50cqw - var(--m) - 0.25rem);
+    --cx: 50cqw;
+    --cy: calc(5rem + var(--r) * 2.16);
+  }
+
+  .nav {
+    padding-top: 0.75rem;
+  }
+
+  .nav nav {
+    gap: 1.25rem;
+  }
+
+  .nav nav a {
+    min-width: 2.5rem;
+    justify-content: center;
+  }
+
+  .hero {
+    height: auto;
+    padding: calc(var(--cy) + var(--r) * 1.18) var(--m) 5rem;
+  }
+
+  .words {
+    top: 5rem;
+  }
+
+  .words h1,
+  .twin {
+    font-size: calc(var(--r) * 0.54);
+  }
+
+  /* The handle starts low, away from the words. */
+  .ring i {
+    top: calc(50% - var(--size) / 2 + var(--r) * 1.055 * 0.574);
+  }
+
+  .lead {
+    position: static;
+    margin-top: 1.5rem;
+  }
+
+  .lead p {
+    max-width: 30rem;
+    font-size: 1.125rem;
+  }
+
+  .lead div {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    max-width: none;
+    margin-top: 1.25rem;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mirrors {
+    order: -1;
+    position: static;
+    align-items: center;
+    margin-left: -0.25rem;
+  }
+
+  .root .mirrors legend {
+    float: left;
+    width: auto;
+    padding: 0 0.75rem 0 0.25rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .nav {
+    font-size: 0.875rem;
+  }
+
+  .nav nav {
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root.root * {
+    transition: none;
+  }
+}

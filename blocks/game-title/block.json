@@ -1,0 +1,28 @@
+{
+  "name": "game-title",
+  "title": "Paper stage: Game screen",
+  "about": "A title screen built like a paper theatre. The curtain lifts on the last place you saved, and every menu entry changes the set.",
+  "kind": "games",
+  "component": "GameTitleSection",
+  "reference": "https://en.wikipedia.org/wiki/Toy_theater",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "clack.ts",
+    "front.tsx",
+    "game-title.module.css",
+    "index.tsx",
+    "painter-flat.ts",
+    "painter-gl.ts",
+    "panels.tsx",
+    "rail.ts",
+    "sheets.ts",
+    "stage.ts",
+    "story.ts",
+    "title.tsx",
+    "use-pad.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,24 @@
+{
+  "name": "article-flipbook",
+  "title": "Flip book: Article page",
+  "about": "An article with a flip book at its heart. Run your thumb over the corner and the drawings begin to move.",
+  "kind": "sections",
+  "component": "ArticleFlipbookPage",
+  "reference": "https://en.wikipedia.org/wiki/Flip_book",
+  "dependencies": [],
+  "files": [
+    "article-flipbook.module.css",
+    "book.tsx",
+    "dive.ts",
+    "figures.tsx",
+    "flip-context.tsx",
+    "flip.ts",
+    "index.tsx",
+    "paint.ts",
+    "reader.tsx",
+    "sheets.ts",
+    "still.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

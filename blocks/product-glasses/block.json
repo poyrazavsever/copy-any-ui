@@ -1,6 +1,6 @@
 {
   "name": "product-glasses",
-  "title": "Try the lens: Product page section",
+  "title": "Try the lens: Product page",
   "about": "A product page for one pair of sunglasses. Look through the lens and the world behind changes colour.",
   "kind": "sections",
   "component": "ProductGlassesPage",

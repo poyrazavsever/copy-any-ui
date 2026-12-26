@@ -1,0 +1,41 @@
+{
+  "name": "game-chest",
+  "title": "Puzzle box: Game screen",
+  "about": "A reward screen in a wooden puzzle box. Slide the panels in the right order and it opens on what you won.",
+  "kind": "games",
+  "component": "GameChestSection",
+  "reference": "https://en.wikipedia.org/wiki/Puzzle_box",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "drawings.tsx",
+    "game-chest.module.css",
+    "game.tsx",
+    "gl.ts",
+    "mesh.ts",
+    "index.tsx",
+    "paint.ts",
+    "ready.ts",
+    "sound.ts",
+    "stage.ts",
+    "state.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "game-chest",
+      "files": [
+        "open.webp",
+        "shut.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stills of the box, shut and open",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

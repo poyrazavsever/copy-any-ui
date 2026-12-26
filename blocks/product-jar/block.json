@@ -1,6 +1,6 @@
 {
   "name": "product-jar",
-  "title": "Chili jar: Product page section",
+  "title": "Chili jar: Product page",
   "about": "A shop page for a jar of chili crisp with a heat slider that warms the whole page from mild to very hot.",
   "kind": "sections",
   "component": "ProductJarPage",

@@ -1,0 +1,746 @@
+/* Tin on a blue sky. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :is(h1, p, ul, ol, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root :is(button, input) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.screen {
+  --side: clamp(1.25rem, 4.4vw, 6rem);
+  --slant: 4.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(27rem, 40vw, 62rem);
+  height: 100svh;
+  min-height: 44rem;
+}
+
+/* ---------- left: the podium ---------- */
+.stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  padding: clamp(1.75rem, 5svh, 4rem) 0 clamp(1.5rem, 3.6svh, 2.75rem) var(--side);
+}
+
+.head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, min(5.4vw, 10svh), 9rem);
+  font-style: italic;
+  font-variation-settings: "wdth" 128;
+  font-weight: 820;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.root .head p {
+  max-width: 34rem;
+  margin-top: 1.1rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.podium {
+  position: relative;
+  min-height: 0;
+}
+
+.podium > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.strips {
+  position: absolute;
+  inset: -16rem -4rem -7rem calc(var(--side) * -1);
+  pointer-events: none;
+}
+
+.strips canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.toy {
+  cursor: pointer;
+}
+
+.floor {
+  fill: var(--sec-ground);
+}
+
+.box text {
+  fill: var(--sec-accent-fg);
+  font-family: var(--font-body);
+}
+
+.box .boxPlace {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "wdth" 130;
+  font-weight: 860;
+}
+
+.box .boxName {
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.box .boxTime {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.box .boxShort {
+  display: none;
+  font-size: 46px;
+  font-weight: 700;
+}
+
+.root .rewards {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.rewards li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rewards svg {
+  width: 2.25rem;
+}
+
+.go {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  padding-top: clamp(1.1rem, 3svh, 2rem);
+}
+
+.root .go button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 3.25rem;
+  padding: 0 1.35rem;
+  border-radius: 0.55rem;
+  background: var(--sec-panel);
+  font-style: italic;
+  font-variation-settings: "wdth" 112;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: skewX(-8deg);
+  transition: translate 0.18s;
+}
+
+.root .go button:hover {
+  translate: 3px 0;
+}
+
+.root .go button:last-child {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.go svg {
+  width: 1.2rem;
+}
+
+/* ---------- right: the printed sheet ---------- */
+.panel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.25rem, 3.4svh, 2.5rem) clamp(1.25rem, 3.2vw, 4.5rem) 4.5rem
+    calc(var(--slant) + 1rem);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -4px 0 0;
+  background: var(--sec-panel);
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.panel > [role="tabpanel"] {
+  flex: 1;
+  min-height: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.root .tabs button {
+  height: 2.75rem;
+  border-bottom: 3px solid transparent;
+  color: var(--sec-muted);
+  font-size: 1.1875rem;
+  font-style: italic;
+  font-variation-settings: "wdth" 116;
+  font-weight: 700;
+}
+
+.root .tabs button[aria-selected="true"] {
+  border-color: var(--sec-accent);
+  color: var(--sec-fg);
+}
+
+.replay {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.track {
+  flex: 1 1 14rem;
+  display: block;
+  width: 100%;
+  min-height: 9rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.track > path {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.track > .field {
+  fill: var(--sec-bg);
+}
+
+.curb {
+  stroke: var(--sec-accent-fg);
+  stroke-width: 44;
+}
+
+.curbDash {
+  stroke: var(--sec-accent);
+  stroke-width: 42;
+  stroke-dasharray: 9 9;
+}
+
+.road {
+  stroke: var(--sec-road);
+  stroke-width: 34;
+}
+
+.trail {
+  stroke: var(--sec-accent);
+  stroke-width: 6;
+}
+
+.checkA {
+  fill: var(--sec-fg);
+}
+
+.checkB {
+  fill: var(--sec-panel);
+}
+
+.mine {
+  fill: none;
+  stroke: var(--sec-accent);
+  stroke-width: 3;
+}
+
+.ghost {
+  stroke: var(--sec-accent);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+
+.grip {
+  stroke: transparent;
+  stroke-width: 56;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: stroke;
+}
+
+.grip:active {
+  cursor: grabbing;
+}
+
+.said {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.said strong {
+  font-size: 1.625rem;
+  font-style: italic;
+  font-variation-settings: "wdth" 116;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.said span {
+  color: var(--sec-muted);
+}
+
+.root .said button {
+  height: 2.5rem;
+  margin-left: auto;
+  color: var(--sec-accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.deck {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.35rem 0 0.9rem;
+}
+
+.root .play {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--sec-fg);
+  color: var(--sec-panel);
+}
+
+.play svg {
+  width: 1.15rem;
+  fill: currentColor;
+}
+
+.root .rate {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-weight: 700;
+}
+
+.scrub {
+  position: relative;
+}
+
+.root .scrub input {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  padding: 1.1875rem 0;
+  background: linear-gradient(var(--sec-accent) 0 0) no-repeat content-box;
+}
+
+.scrub input::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  background: color-mix(in srgb, var(--sec-fg) 18%, transparent);
+}
+
+.scrub input::-moz-range-track {
+  height: 0.375rem;
+  background: color-mix(in srgb, var(--sec-fg) 18%, transparent);
+}
+
+.scrub input::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.875rem;
+  height: 1.75rem;
+  margin-top: -0.6875rem;
+  border-radius: 0.25rem;
+  background: var(--sec-fg);
+  transform: skewX(-12deg);
+}
+
+.scrub input::-moz-range-thumb {
+  width: 0.875rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--sec-fg);
+}
+
+.scrub b {
+  position: absolute;
+  top: 0.75rem;
+  width: 2px;
+  height: 1.25rem;
+  background: color-mix(in srgb, var(--sec-fg) 30%, transparent);
+}
+
+.rows {
+  --row: clamp(1.95rem, 4.3svh, 4rem);
+  position: relative;
+  flex: none;
+  height: calc(var(--row) * 8);
+}
+
+.rows li {
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: 1.5rem 2.4rem 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--row);
+  padding: 0 0.75rem;
+  border-top: 1px solid var(--sec-line);
+  transition: top 0.42s cubic-bezier(0.25, 1.25, 0.4, 1);
+}
+
+.rows li[data-you] {
+  z-index: 1;
+  border-color: transparent;
+  border-radius: 0.4rem;
+  background: var(--sec-fg);
+  color: var(--sec-panel);
+}
+
+.rows b {
+  font-style: italic;
+  font-weight: 750;
+}
+
+.rows span {
+  overflow: hidden;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rows em {
+  font-style: normal;
+  font-weight: 550;
+}
+
+.rows svg {
+  width: 2.4rem;
+}
+
+.rows li[data-you] svg {
+  padding: 0.1rem;
+  border-radius: 0.3rem;
+  background: var(--sec-panel);
+}
+
+/* ---------- lap times ---------- */
+.laps {
+  height: 100%;
+  margin-top: 1.25rem;
+  overflow: auto;
+}
+
+.laps table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.laps :is(th, td) {
+  height: clamp(2.6rem, 7.6svh, 5rem);
+  padding: 0 0.2rem;
+  white-space: nowrap;
+  border-top: 1px solid var(--sec-line);
+  font-weight: 500;
+  text-align: right;
+}
+
+.laps thead th {
+  border: 0;
+  color: var(--sec-muted);
+  font-size: 1rem;
+}
+
+.laps :is(th, td):first-child {
+  padding-left: 0.75rem;
+  text-align: left;
+}
+
+.laps :is(th, td):last-child {
+  padding-right: 0.75rem;
+}
+
+.laps tbody :is(th, td:last-child) {
+  font-weight: 700;
+}
+
+.laps th i {
+  display: inline-block;
+  width: 0.6rem;
+  height: 1.1rem;
+  margin-right: 0.6rem;
+  border: 1.5px solid var(--sec-fg);
+  border-radius: 0.15rem;
+  vertical-align: -0.15rem;
+  transform: skewX(-12deg);
+}
+
+.laps tr[data-you] :is(th, td) {
+  background: var(--sec-fg);
+  color: var(--sec-panel);
+}
+
+.laps td[data-best="own"] {
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.root .laps td[data-best="race"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 750;
+}
+
+.root .laps p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem 0.75rem;
+  color: var(--sec-muted);
+  font-size: 1rem;
+}
+
+.laps p span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.laps p i {
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--sec-accent);
+}
+
+.laps p i[data-best="own"] {
+  height: 2px;
+  background: var(--sec-fg);
+}
+
+/* ---------- upright screens ---------- */
+@media (max-width: 1080px), (max-aspect-ratio: 1 / 1) {
+  .screen {
+    --slant: 0rem;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+  }
+
+  .stage {
+    grid-template-rows: auto auto auto;
+    padding-right: var(--side);
+  }
+
+  .head h1 {
+    font-size: clamp(1.75rem, 9.4vw, 6.5rem);
+  }
+
+  .podium {
+    aspect-ratio: 880 / 348;
+    margin-top: 2.5rem;
+  }
+
+  .panel {
+    padding: 3.5rem var(--side) 5rem;
+  }
+
+  .panel::before {
+    clip-path: polygon(0 1.75rem, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .replay {
+    height: auto;
+  }
+
+  .track {
+    flex: none;
+    height: auto;
+  }
+
+  .rows {
+    --row: 2.9rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .podium {
+    width: calc(100% + 2rem);
+    margin-left: -1rem;
+  }
+
+  .box :is(.boxName, .boxTime) {
+    display: none;
+  }
+
+  .box .boxShort {
+    display: block;
+  }
+
+  .root .rewards {
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 1rem;
+  }
+
+  .rewards li {
+    gap: 0.35rem;
+  }
+
+  .rewards svg {
+    width: 1.75rem;
+  }
+
+  .go {
+    display: grid;
+    padding-top: 1.75rem;
+  }
+
+  .root .go button {
+    justify-content: center;
+  }
+
+  .said {
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+  }
+
+  .root .said button {
+    flex-basis: 100%;
+    text-align: left;
+  }
+
+  .rows li {
+    gap: 0.6rem;
+    padding: 0 0.6rem;
+  }
+
+  .laps thead span {
+    display: none;
+  }
+
+  .laps table {
+    min-width: 21rem;
+  }
+
+  .laps :is(th, td) {
+    padding: 0 0.1rem;
+    font-size: 0.9375rem;
+  }
+
+  .laps :is(th, td):first-child {
+    padding-left: 0.4rem;
+  }
+
+  .laps :is(th, td):last-child {
+    padding-right: 0.4rem;
+  }
+
+  .laps th i {
+    margin-right: 0.35rem;
+  }
+}
+
+@media (min-width: 1900px) and (min-height: 950px) {
+  .root {
+    font-size: 1.25rem;
+  }
+
+  .root .head p {
+    max-width: 42rem;
+    font-size: 1.4375rem;
+  }
+
+  .rewards svg {
+    width: 2.75rem;
+  }
+
+  .root .go button {
+    height: 4rem;
+    padding: 0 1.75rem;
+  }
+
+  .root .tabs button {
+    font-size: 1.4375rem;
+  }
+
+  .said strong {
+    font-size: 2.125rem;
+  }
+
+  .rows li {
+    grid-template-columns: 2rem 3rem 1fr auto;
+  }
+
+  .rows svg {
+    width: 3rem;
+  }
+
+  .laps :is(p, thead th) {
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

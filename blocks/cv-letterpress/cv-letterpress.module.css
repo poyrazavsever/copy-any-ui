@@ -1,0 +1,596 @@
+.root {
+  min-height: 100svh;
+  padding: clamp(8px, 1.4vw, 28px);
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root :where(h1, h2, h3, p, ul, li, fieldset, legend, address) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  list-style: none;
+}
+
+.root button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the frame that holds the type ---------- */
+
+.forme {
+  --bar: clamp(10px, 1.45vw, 24px);
+  position: relative;
+  max-width: 1840px;
+  min-height: calc(100svh - 2 * clamp(8px, 1.4vw, 28px));
+  margin: 0 auto;
+  border: var(--bar) solid var(--sec-fg);
+  transition: transform 0.12s ease-out;
+}
+
+.forme[data-state="press"] {
+  transform: scale(0.9965);
+}
+
+.sheet {
+  container-type: inline-size;
+  padding: clamp(20px, 2.6vw, 52px) clamp(18px, 3vw, 60px) clamp(72px, 5vw, 96px);
+}
+
+.quoin {
+  position: absolute;
+  left: 100%;
+  width: var(--bar);
+  height: calc(var(--bar) * 4.8);
+  top: 22%;
+  fill: var(--sec-accent);
+}
+
+.quoin:nth-of-type(2) {
+  top: 62%;
+}
+
+.quoin:nth-of-type(3) {
+  left: 30%;
+  top: calc(100% + var(--bar) / 2);
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.quoin path {
+  transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.forme[data-state="loose"] .quoin path:first-child {
+  transform: translateY(-14px);
+}
+
+.forme[data-state="loose"] .quoin path:last-child {
+  transform: translateY(14px);
+}
+
+.tray {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- the name ---------- */
+
+.name {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: var(--sec-accent);
+}
+
+.woods {
+  display: flex;
+  justify-content: space-between;
+  font-size: 27.4cqw;
+  line-height: 0.76;
+  user-select: none;
+}
+
+.woods i {
+  width: 0.06em;
+}
+
+.wood {
+  position: relative;
+  display: block;
+  padding-top: 0.055em;
+  margin-bottom: -0.03em;
+  cursor: grab;
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+.wood::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.02em -0.012em 0.012em;
+  background: var(--sec-accent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.wood[data-held] {
+  color: var(--sec-accent-fg);
+  cursor: grabbing;
+  z-index: 1;
+}
+
+.wood[data-held]::before {
+  opacity: 1;
+}
+
+/* ---------- readings ---------- */
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: clamp(20px, 2.4vw, 44px);
+}
+
+.readings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.root .readings legend {
+  float: left;
+  margin-right: 18px;
+}
+
+.readings label {
+  position: relative;
+}
+
+.readings input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.readings label span {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 20px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.readings input:checked + span {
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.readings input:focus-visible + span {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.print {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+}
+
+.print svg,
+.contact svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- the page ---------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(40px, 6cqw, 110px);
+  margin-top: clamp(28px, 3.4vw, 64px);
+}
+
+.line {
+  position: relative;
+  margin-left: -0.012em;
+}
+
+.root .line {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 7.1cqw, 128px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.root .sort {
+  position: relative;
+  display: inline-block;
+  padding: 0.035em 0.012em 0;
+  font-family: var(--font-display);
+  font-size: inherit;
+  line-height: 0.96;
+  text-transform: uppercase;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+
+/* Out of the frame a letter is a block of metal; pressed, it is ink on paper. */
+.forme[data-state="loose"] .sort {
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+  box-shadow:
+    inset 1px 0 0 #6d5f8c,
+    inset 0 -3px 0 #45366a;
+}
+
+.tray .sort {
+  font-size: clamp(44px, 7.1cqw, 128px);
+}
+
+.root .offer {
+  margin-top: 28px;
+  max-width: 25em;
+  font-size: 20px;
+  line-height: 1.45;
+  color: #c9230d;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: clamp(24px, 2.6vw, 44px);
+  font-size: 20px;
+}
+
+.root .contact {
+  font-size: 20px;
+}
+
+.contact > * {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.root .contact button > span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.said {
+  font-size: 16px;
+}
+
+.root h2 {
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.jobs li + li {
+  margin-top: 24px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 8.2em 1fr auto;
+  gap: 0 20px;
+  align-items: baseline;
+}
+
+.root .head h3 {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.years,
+.place {
+  color: var(--sec-muted);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.root .text {
+  margin: 4px 0 0 calc(8.2em + 20px);
+  max-width: 33em;
+}
+
+.rest {
+  display: grid;
+  grid-template-columns: 10.5em 1fr;
+  gap: 40px 24px;
+  margin-top: clamp(36px, 3.6vw, 64px);
+}
+
+.rest li {
+  line-height: 1.65;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px clamp(24px, 3vw, 48px);
+}
+
+.root .note {
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.note span {
+  display: block;
+}
+
+@media (hover: hover) {
+  .readings input:not(:checked):hover + span {
+    color: #c9230d;
+  }
+
+  .root :is(.print, .contact button, .contact a):hover {
+    color: #c9230d;
+  }
+}
+
+@media (min-width: 1900px) {
+  .root {
+    font-size: 20px;
+  }
+
+  .root :is(.contact, .offer, .head h3) {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .root .line,
+  .tray .sort {
+    font-size: clamp(42px, 8.6cqw, 84px);
+  }
+}
+
+@media (max-width: 640px) {
+  .root .readings legend {
+    float: none;
+    width: 100%;
+  }
+
+  .readings label span {
+    padding: 0 10px;
+    font-size: 22px;
+  }
+
+  .head {
+    grid-template-columns: 1fr;
+  }
+
+  .root .text {
+    margin-left: 0;
+  }
+
+  .rest,
+  .notes {
+    grid-template-columns: 1fr;
+  }
+
+  .skills {
+    columns: 2;
+    column-gap: 20px;
+  }
+
+  .root .line,
+  .tray .sort {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 350px) {
+  .skills {
+    columns: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+  }
+}
+
+/* ---------- on paper: one A4 page, whichever reading is set ---------- */
+
+@page cv {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body:has(.root) {
+    visibility: hidden;
+  }
+
+  .root {
+    page: cv;
+    visibility: visible;
+    width: 210mm;
+    height: 296.5mm;
+    min-height: 0;
+    padding: 14mm 15mm;
+    font-size: 10.6pt;
+    line-height: 1.45;
+    overflow: hidden;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .forme {
+    border: 0;
+    min-height: 0;
+    height: 100%;
+    transform: none;
+  }
+
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+  }
+
+  .root :is(.quoin, .tray, .bar, .contact svg, .said) {
+    display: none;
+  }
+
+  .woods {
+    font-size: 49mm;
+  }
+
+  .columns {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 13mm;
+    margin-top: 9mm;
+  }
+
+  .left {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4mm 12mm;
+    align-items: end;
+  }
+
+  .root .line,
+  .root .sort {
+    transition: none;
+  }
+
+  .root .line {
+    font-size: 34pt;
+  }
+
+  .root .offer {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    max-width: none;
+    margin: 0;
+    font-size: 12pt;
+  }
+
+  .root .contact {
+    margin: 0;
+    font-size: 11pt;
+  }
+
+  .contact > * {
+    min-height: 0;
+  }
+
+  .right {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .root h2 {
+    margin-bottom: 3.5mm;
+    font-size: 18pt;
+  }
+
+  .root .head {
+    grid-template-columns: 34mm 1fr auto;
+    gap: 0 4mm;
+  }
+
+  .root .head h3 {
+    font-size: 12pt;
+  }
+
+  .root .text {
+    margin-left: 38mm;
+    max-width: 112mm;
+  }
+
+  .jobs li + li {
+    margin-top: 6mm;
+  }
+
+  /* The last row stands on the bottom edge of the paper, however short the reading is. */
+  .rest {
+    grid-template-columns: 45mm 1fr;
+    gap: 8mm 0;
+    margin-top: auto;
+  }
+
+  .notes {
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+  }
+
+  .skills {
+    columns: 1;
+  }
+}

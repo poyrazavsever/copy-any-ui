@@ -1,0 +1,64 @@
+{
+  "name": "plant-shop",
+  "title": "Plant shop landing page",
+  "about": "A plant shop page from pressed leaf to living pot. Tell it how much light you have and the right plants stand up.",
+  "kind": "pages",
+  "component": "PlantShopPage",
+  "reference": "https://en.wikipedia.org/wiki/Herbarium",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "basket.tsx",
+    "doctor.tsx",
+    "finder.tsx",
+    "greenhouse.ts",
+    "grow.ts",
+    "hero.tsx",
+    "index.tsx",
+    "plant-shop.module.css",
+    "plant-view.tsx",
+    "plants.ts",
+    "potting.tsx",
+    "stage.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "plant-shop",
+      "files": [
+        "aloe-flat.webp",
+        "aloe-up.webp",
+        "fern-flat.webp",
+        "fern-up.webp",
+        "hero-flat.webp",
+        "hero-up.webp",
+        "ill-patches.webp",
+        "ill-reach.webp",
+        "ill-tips.webp",
+        "ill-wilt.webp",
+        "ill-yellow.webp",
+        "lily-flat.webp",
+        "lily-up.webp",
+        "monstera-flat.webp",
+        "monstera-up.webp",
+        "palm-flat.webp",
+        "palm-up.webp",
+        "pilea-flat.webp",
+        "pilea-up.webp",
+        "pothos-flat.webp",
+        "pothos-up.webp",
+        "snake-flat.webp",
+        "snake-up.webp",
+        "strip.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stills of the plants, pressed and potted",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

@@ -1,0 +1,751 @@
+/* Hand of four. Every colour and font comes from the custom properties set in page.tsx. */
+
+.root {
+  --side: clamp(1.25rem, 4.4vw, 6rem);
+  --cw: clamp(8.5rem, min(13.2vw, 21svh), 21rem);
+  --ch: calc(var(--cw) * 1.4);
+  --fan: 0.74;
+  --mid: 55%;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: max(100svh, 45rem);
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root [hidden] {
+  display: none !important;
+}
+
+.root :where(h1, h2, p, ol, ul, li, fieldset, legend) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root :focus-visible,
+.root input:focus-visible + span {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.root :where(h1, h2, b) {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.hidden,
+.root legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- top ---------- */
+.top {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: clamp(1.5rem, 4.4svh, 2.75rem) var(--side) 0;
+  pointer-events: none;
+}
+
+.top > * {
+  pointer-events: auto;
+}
+
+.top h1 {
+  width: 2.2em;
+  margin: -0.06em auto 0 -0.02em;
+  font-size: clamp(5rem, 8.4vw, 11rem);
+  line-height: 0.82;
+}
+
+.top fieldset {
+  display: flex;
+  padding: 0.25rem;
+  border-radius: 1.5rem;
+  background: var(--sec-light);
+}
+
+.top label {
+  position: relative;
+}
+
+.top input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.top label span {
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  padding: 0 1.05rem;
+  border-radius: 1.25rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.top input:checked + span {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.root .top > button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--sec-light);
+}
+
+.root .top > button[aria-pressed="true"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.top svg {
+  width: 1.25rem;
+}
+
+/* ---------- left ---------- */
+.side {
+  position: absolute;
+  z-index: 4;
+  top: calc(clamp(1.5rem, 4.4svh, 2.75rem) + clamp(5rem, 8.4vw, 11rem) * 1.75 + 1.5rem);
+  bottom: clamp(2.5rem, 6svh, 4rem);
+  left: var(--side);
+  display: flex;
+  flex-direction: column;
+  width: clamp(15rem, 21vw, 32rem);
+  font-size: clamp(1.0625rem, 1.05vw, 1.625rem);
+  pointer-events: none;
+}
+
+.score {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  column-gap: 1.75rem;
+}
+
+.score p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.score b {
+  font-size: 2.125em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.score div {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 0.3125rem;
+  margin-top: 0.6rem;
+}
+
+/* Nine small cards: red for you, dark for the computer. */
+.score i {
+  width: 1.18em;
+  height: 1.65em;
+  border-radius: 0.25em;
+  background: color-mix(in srgb, var(--sec-fg) 15%, transparent);
+  transition: background 0.3s;
+}
+
+.score i[data-by="you"] {
+  background: var(--sec-you);
+}
+
+.score i[data-by="rival"] {
+  background: var(--sec-rival);
+}
+
+.score i[data-by="draw"] {
+  background: linear-gradient(135deg, var(--sec-you) 50%, var(--sec-rival) 50%);
+}
+
+.say {
+  margin: auto 0;
+  padding: 1rem 0;
+}
+
+.say h2 {
+  font-size: clamp(2.25rem, 3.1vw, 4rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.say p {
+  min-height: 2.9em;
+  margin-top: 0.6rem;
+  font-size: 1.125em;
+  text-wrap: pretty;
+}
+
+.ring p {
+  color: var(--sec-muted);
+}
+
+.ring ul {
+  display: flex;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.ring li {
+  display: flex;
+  align-items: center;
+  color: var(--sec-rival);
+}
+
+.ring li[data-suit="kite"],
+.ring li[data-suit="leaf"] {
+  color: #c22f14;
+}
+
+.ring li[data-again] {
+  opacity: 0.45;
+}
+
+.ring svg {
+  width: 1.75em;
+  height: 2em;
+}
+
+.ring li:not(:last-child)::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: 0 0.85rem 0 0.55rem;
+  border: solid var(--sec-fg);
+  border-width: 0.15rem 0.15rem 0 0;
+  transform: rotate(45deg);
+}
+
+/* ---------- the table ---------- */
+.table {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.cloth {
+  position: absolute;
+  top: 37%;
+  left: var(--mid);
+  width: calc(var(--cw) * 3.9);
+  height: calc(var(--ch) + 3.5rem);
+  border-radius: 2.5rem;
+  background: var(--sec-cloth);
+  transform: translate(-50%, -50%);
+  transition: background 0.25s;
+}
+
+.cloth[data-over="true"] {
+  background: var(--sec-light);
+}
+
+.cloth p {
+  position: absolute;
+  top: 50%;
+  width: calc(var(--cw) * 0.84);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.7);
+}
+
+.cloth p[data-side="rival"] {
+  left: 0;
+}
+
+.cloth p[data-side="you"] {
+  right: 0;
+}
+
+.cloth p[data-shown="true"] {
+  opacity: 1;
+  transform: translateY(-50%);
+  transition:
+    opacity 0.2s 0.42s,
+    transform 0.45s 0.42s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.cloth b {
+  display: block;
+  font-size: calc(var(--cw) * 0.5);
+  line-height: 0.9;
+}
+
+.cloth span {
+  display: block;
+  height: 1.5em;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+/* One set of places, for the marks the script measures and for the cards of the first picture. */
+.spot,
+.card,
+.hit {
+  position: absolute;
+  width: var(--cw);
+  height: var(--ch);
+  transform: translate(-50%, -50%);
+}
+
+.spot {
+  visibility: hidden;
+}
+
+.table [data-zone="table"] {
+  top: 37%;
+}
+
+.table [data-zone="table"][data-side="rival"] {
+  left: calc(var(--mid) - var(--cw) * 0.6);
+}
+
+.table [data-zone="table"][data-side="you"] {
+  left: calc(var(--mid) + var(--cw) * 0.6);
+}
+
+.table [data-zone="hand"][data-side="you"],
+.hit {
+  top: calc(100% - var(--ch) * 0.6);
+  left: var(--mid);
+}
+
+.table [data-zone="hand"][data-side="rival"] {
+  top: calc(var(--ch) * -0.2);
+  left: calc(var(--mid) - var(--cw) * 0.45);
+}
+
+.table [data-zone="pile"] {
+  left: calc(100% - var(--side) - var(--cw) / 2);
+}
+
+.table [data-zone="pile"][data-side="you"] {
+  top: calc(100% - var(--ch) * 0.86);
+}
+
+.table [data-zone="pile"][data-side="rival"] {
+  top: 37%;
+}
+
+.table [data-zone="gone"] {
+  top: -50%;
+  left: 50%;
+}
+
+.card {
+  border-radius: calc(var(--cw) * 0.062);
+  background: url("/blocks/game-cards/deck.webp") 0 0 / 500% 500%;
+  box-shadow: 0 0.35rem 0.8rem -0.2rem color-mix(in srgb, var(--sec-rival) 45%, transparent);
+}
+
+.card[data-zone="table"][data-side="rival"] {
+  transform: translate(-50%, -50%) rotate(-0.045rad);
+}
+
+.card[data-zone="table"][data-side="you"] {
+  transform: translate(-50%, -50%) rotate(0.035rad);
+}
+
+.card[data-zone="hand"][data-side="you"],
+.hit {
+  transform: translate(
+      calc(-50% + var(--k) * var(--cw) * var(--fan)),
+      calc(-50% + var(--k) * var(--k) * var(--cw) * 0.05)
+    )
+    rotate(calc(var(--k) * 0.105rad));
+}
+
+.card[data-zone="hand"][data-side="rival"] {
+  transform: translate(
+      calc(-50% + var(--k) * var(--cw) * var(--fan) * 0.62),
+      calc(-50% - var(--k) * var(--k) * var(--cw) * 0.05)
+    )
+    rotate(calc(3.1416rad - var(--k) * 0.105rad));
+}
+
+.card[data-zone="pile"] {
+  transform: translate(calc(-50% - var(--i) * 0.7px), calc(-50% - var(--i) * 1.5px));
+}
+
+/* Its own layer, so the cards in it can never cover the places to touch. */
+.cards {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  inset: 0;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.table[data-live="true"] .canvas {
+  opacity: 1;
+}
+
+.table[data-live="true"] .cards {
+  visibility: hidden;
+}
+
+.root .hit {
+  border-radius: calc(var(--cw) * 0.062);
+  cursor: grab;
+  touch-action: none;
+}
+
+.root .hit:active {
+  cursor: grabbing;
+}
+
+.root .hit:focus-visible {
+  z-index: 2;
+  transform: translate(
+      calc(-50% + var(--k) * var(--cw) * var(--fan)),
+      calc(-50% + var(--k) * var(--k) * var(--cw) * 0.05 - var(--ch) * 0.17)
+    )
+    rotate(calc(var(--k) * 0.026rad)) scale(1.09);
+}
+
+.left {
+  position: absolute;
+  top: calc(100% - var(--ch) * 0.34);
+  left: calc(100% - var(--side) - var(--cw) / 2);
+  font-weight: 550;
+  transform: translateX(-50%);
+}
+
+.end {
+  position: absolute;
+  z-index: 4;
+  top: 37%;
+  left: var(--mid);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--cw) * 4);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.end h2 {
+  font-size: calc(var(--cw) * 0.46);
+  line-height: 0.95;
+}
+
+.end p {
+  margin-top: 0.4rem;
+  font-size: 1.5rem;
+  font-weight: 550;
+}
+
+.root .end button {
+  height: 3.25rem;
+  margin-top: 1rem;
+  padding: 0 1.75rem;
+  border-radius: 1.625rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 600;
+}
+
+/* ---------- the rules, on one card ---------- */
+.rules {
+  width: min(27rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0.875rem;
+  border: 0;
+  border-radius: 1.75rem;
+  background: var(--sec-card);
+  color: var(--sec-accent-fg);
+}
+
+.rules::backdrop {
+  background: color-mix(in srgb, var(--sec-rival) 55%, transparent);
+}
+
+.rules > div {
+  position: relative;
+  padding: 2.25rem 1.75rem 2rem;
+  border-radius: 1.125rem;
+  background: #c22f14;
+}
+
+.rules h2 {
+  font-size: 3.25rem;
+  line-height: 0.95;
+}
+
+.root .rules button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--sec-card);
+  color: var(--sec-fg);
+}
+
+.rules ol {
+  counter-reset: rule;
+  margin-top: 1.5rem;
+}
+
+.rules li {
+  position: relative;
+  padding: 0.75rem 0 0.75rem 2.75rem;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  counter-increment: rule;
+}
+
+.rules li::before {
+  content: counter(rule);
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  font-size: 2.25rem;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.rules p {
+  margin-top: 0.75rem;
+}
+
+/* ---------- smaller ---------- */
+@media (max-width: 1099px) {
+  .root {
+    --cw: clamp(5.5rem, min(23vw, 17svh), 13rem);
+    --mid: 50%;
+    --text: 12rem;
+    display: flex;
+    flex-direction: column;
+    min-height: max(100svh, 46rem);
+  }
+
+  .top {
+    position: relative;
+    align-items: center;
+    padding-top: 1.5rem;
+  }
+
+  .top h1 {
+    width: auto;
+    margin: 0 auto 0 0;
+    font-size: clamp(1.875rem, 7vw, 3.75rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .side {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 2rem;
+    align-items: center;
+    width: auto;
+    padding: 1.25rem var(--side) 0;
+  }
+
+  .say {
+    margin: 0;
+    padding: 0;
+  }
+
+  .ring {
+    display: none;
+  }
+
+  /* The table lies under the whole page, so cards still come and go over its edge. */
+  .cloth {
+    width: min(calc(100% - 2rem), calc(var(--cw) * 4.2));
+    height: calc(var(--ch) + 2rem);
+    border-radius: 1.75rem;
+  }
+
+  .cloth,
+  .end,
+  .table [data-zone="table"] {
+    top: calc(50% + var(--text) / 2 - var(--ch) * 0.58);
+  }
+
+  .table [data-zone="pile"] {
+    left: calc(100% + var(--cw));
+  }
+
+  .table [data-zone="hand"][data-side="rival"] {
+    top: calc(var(--ch) * -0.8);
+  }
+
+  .left {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .root {
+    --cw: clamp(4.75rem, min(27vw, 17svh), 9rem);
+    --text: 15.5rem;
+    --fan: 0.8;
+  }
+
+  .top {
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    padding-top: 1.25rem;
+  }
+
+  .top h1 {
+    font-size: 2.25rem;
+  }
+
+  .top fieldset {
+    order: 2;
+    width: 100%;
+    margin-top: 0.375rem;
+  }
+
+  .top label {
+    flex: 1;
+  }
+
+  .root .top > button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .side {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+
+  .score {
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    column-gap: 0.9rem;
+  }
+
+  .score b {
+    font-size: 1.75rem;
+  }
+
+  .score p {
+    gap: 0.35rem;
+  }
+
+  .score div {
+    grid-column: auto;
+    justify-content: flex-end;
+    gap: 0.1875rem;
+    margin: 0;
+  }
+
+  .score i {
+    width: 0.625rem;
+    height: 1.125rem;
+    border-radius: 0.1875rem;
+  }
+
+  .say h2 {
+    font-size: 1.875rem;
+  }
+
+  .say p {
+    margin-top: 0.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .cloth {
+    width: calc(100% - 1.5rem);
+  }
+
+  .cloth p {
+    width: calc((100% - var(--cw) * 2.3) / 2);
+  }
+
+  .cloth span {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .end {
+    width: calc(100% - 3rem);
+  }
+}
+
+@media (max-width: 359px) {
+  .top h1 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition: none !important;
+  }
+}

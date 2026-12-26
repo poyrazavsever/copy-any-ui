@@ -1,0 +1,971 @@
+/* A paper theatre. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :is(h1, h2, h3, p, ul, ol, li, dl, dt, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root :is(button, input) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.screen {
+  --k: 1;
+  --wing: clamp(21rem, 28.5vw, 46rem);
+  --edge: min(17svh, 9.5rem);
+  --board: clamp(4.75rem, 10svh, 8rem);
+  --pad: clamp(1.75rem, 4.2vw, 5rem);
+  --spring: linear(
+    0,
+    0.012 1.2%,
+    0.05 2.6%,
+    0.42 9.4%,
+    0.72 14.6%,
+    0.94 20%,
+    1.05 25.4%,
+    1.083 30.6%,
+    1.07 36%,
+    1.004 50%,
+    0.99 58%,
+    1
+  );
+  position: relative;
+  height: 100svh;
+  min-height: 40rem;
+}
+
+.screen[data-size="Small"] {
+  --k: 0.9;
+}
+
+.screen[data-size="Large"] {
+  --k: 1.14;
+}
+
+/* ---------- the stage ---------- */
+.stage {
+  position: absolute;
+  inset: 0 0 calc(var(--board) - 1rem) var(--wing);
+  overflow: hidden;
+  background: var(--sec-deep);
+  touch-action: pan-y;
+}
+
+.flat {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.flat img {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - max(180cqh, 120cqw) / 2);
+  width: max(180cqh, 120cqw);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1.8;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 0.5rem 0.75rem color-mix(in srgb, var(--sec-deep) 55%, transparent));
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.stage canvas[data-live] {
+  opacity: 1;
+}
+
+/* ---------- curtain ---------- */
+.curtain {
+  position: absolute;
+  inset: 0 0 var(--board) var(--wing);
+  display: flex;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.curtain span {
+  position: relative;
+  flex: 1;
+  margin: 0 -0.5px;
+  height: 100%;
+  transform: translateY(-86%);
+  transition: transform 1.15s var(--spring);
+  transition-delay: calc(var(--i) * 26ms);
+  background: linear-gradient(
+    90deg,
+    var(--sec-coral-deep),
+    var(--sec-coral) 34%,
+    var(--sec-coral) 58%,
+    var(--sec-coral-dark)
+  );
+  border-radius: 0 0 50% 50% / 0 0 1.75rem 1.75rem;
+  box-shadow: 0 0.75rem 1.5rem color-mix(in srgb, var(--sec-deep) 45%, transparent);
+}
+
+.curtain span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4.25rem;
+  border-radius: inherit;
+  border-bottom: 0.7rem solid var(--sec-accent);
+}
+
+.curtain[data-drop="low"] span {
+  transform: translateY(-66%);
+}
+
+.curtain[data-drop="down"] span {
+  transform: translateY(1%);
+}
+
+/* ---------- the cut front ---------- */
+.edge {
+  position: absolute;
+  inset-block: 0;
+  width: var(--edge);
+  pointer-events: none;
+}
+
+.edgeLeft {
+  left: calc(var(--wing) - 1px);
+}
+
+.edgeRight {
+  right: calc(var(--edge) * -0.36);
+  transform: scaleX(-1);
+}
+
+.edge svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: 100%;
+  overflow: visible;
+}
+
+.edgeFar {
+  translate: 1.75rem 0;
+  fill: var(--sec-wing);
+  filter: drop-shadow(0.5rem 0.25rem 0.9rem color-mix(in srgb, var(--sec-deep) 70%, transparent));
+}
+
+.edgeNear {
+  fill: var(--sec-bg);
+  filter: drop-shadow(0.3rem 0.15rem 0.5rem color-mix(in srgb, var(--sec-deep) 80%, transparent));
+}
+
+.valance {
+  position: absolute;
+  top: 0;
+  left: var(--wing);
+  width: calc(100% - var(--wing));
+  height: 90px;
+  pointer-events: none;
+  filter: drop-shadow(0 0.4rem 0.7rem color-mix(in srgb, var(--sec-deep) 70%, transparent));
+}
+
+.scallop {
+  fill: var(--sec-bg);
+}
+
+.scallopFar {
+  fill: var(--sec-wing);
+}
+
+.scallopDot {
+  fill: var(--sec-accent);
+}
+
+.lights {
+  position: absolute;
+  bottom: calc(var(--board) - 1px);
+  left: var(--wing);
+  width: calc(100% - var(--wing));
+  height: 40px;
+  pointer-events: none;
+  filter: drop-shadow(0 -0.5rem 1.2rem color-mix(in srgb, var(--sec-accent) 55%, transparent));
+}
+
+.shell {
+  fill: var(--sec-accent);
+}
+
+.hood {
+  fill: var(--sec-wing);
+}
+
+/* ---------- what is written on the front ---------- */
+.front {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--wing);
+  background: var(--sec-bg);
+}
+
+.hung {
+  position: absolute;
+  top: 0;
+  left: var(--pad);
+  width: calc(100% - var(--pad) + 1rem);
+  padding-top: clamp(2.5rem, 8.5svh, 5.5rem);
+  transform-origin: 50% 0;
+  transition: transform 0.9s var(--spring);
+}
+
+.strings {
+  position: absolute;
+  top: -30rem;
+  left: 16%;
+  width: 66%;
+  height: calc(30rem + clamp(2.5rem, 8.5svh, 5.5rem) + 1rem);
+  border-inline: 2px solid var(--sec-line);
+}
+
+.logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 27svh;
+  overflow: visible;
+}
+
+.logoBack {
+  fill: var(--sec-coral);
+  stroke: var(--sec-coral);
+  stroke-width: 15;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 7px 7px var(--sec-deep));
+}
+
+.logoFront {
+  fill: var(--sec-accent);
+  filter: drop-shadow(0 4px 2px color-mix(in srgb, var(--sec-coral-dark) 75%, transparent));
+}
+
+.logoLamp circle:first-child {
+  fill: var(--sec-coral);
+}
+
+.menu {
+  position: absolute;
+  top: 43svh;
+  left: 0;
+  width: 100%;
+  --row: clamp(2.9rem, calc(6.9svh * var(--k)), 6.5rem);
+  transition: transform 0.7s var(--spring);
+}
+
+.tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% + 1.75rem);
+  height: var(--row);
+  transition: transform 0.5s var(--spring);
+  filter: drop-shadow(0 0.35rem 0.5rem color-mix(in srgb, var(--sec-deep) 85%, transparent));
+}
+
+.tag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--sec-accent);
+}
+
+.menu button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--row);
+  padding-left: var(--pad);
+  font-family: var(--font-display);
+  font-size: calc(var(--row) * 0.44);
+  line-height: 1;
+  transition: color 0.15s;
+}
+
+.menu button[data-on] {
+  color: var(--sec-accent-fg);
+}
+
+/* The paper tag is the focus mark here; with the keyboard it gets a coral rim. */
+.root .menu button:focus-visible {
+  outline: none;
+}
+
+.menu:has(button:focus-visible) .tag path {
+  stroke: var(--sec-coral);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.hints {
+  position: absolute;
+  bottom: calc(var(--board) / 2 - 0.9rem);
+  left: var(--pad);
+  display: flex;
+  gap: 1.25rem;
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.root kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  margin-right: 0.2rem;
+  padding: 0 0.45rem;
+  border-radius: 0.4rem;
+  background: var(--sec-wing);
+  color: var(--sec-fg);
+  font: 600 0.875rem / 1 var(--font-body);
+}
+
+.root .caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: var(--wing);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--board);
+  padding-left: calc(var(--edge) * 0.95);
+  background: var(--sec-bg);
+  font-size: clamp(1.0625rem, 0.95vw, 1.5rem);
+  color: var(--sec-muted);
+}
+
+.caption::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -30rem 0 0;
+  background: var(--sec-bg);
+}
+
+.caption strong {
+  color: var(--sec-fg);
+  font-family: var(--font-display);
+  font-size: 1.2em;
+  font-weight: 400;
+}
+
+/* ---------- panels ---------- */
+.panel {
+  position: absolute;
+  inset: 0 -1.25rem var(--board) 0;
+  padding: clamp(2rem, 6svh, 4rem) 1.25rem 1rem var(--pad);
+  overflow-y: auto;
+  scrollbar-width: none;
+  font-size: calc(clamp(1.0625rem, 0.9vw, 1.5rem) * var(--k));
+  visibility: hidden;
+}
+
+.panel[data-open] {
+  visibility: visible;
+}
+
+.panel[data-open] > * {
+  animation: rise 0.6s var(--spring) backwards;
+}
+
+.panel[data-open] > :nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.panel[data-open] > :nth-child(n + 3) {
+  animation-delay: 80ms;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(3.5rem);
+  }
+}
+
+.screen:not([data-view="menu"]) .hung {
+  transform: translateY(-115%) rotate(-3deg);
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.8, 0.4);
+}
+
+.screen:not([data-view="menu"]) .menu {
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition:
+    transform 0.3s cubic-bezier(0.5, 0, 0.8, 0.4),
+    visibility 0s 0.3s;
+}
+
+.panel h2 {
+  margin: 0.75rem 0 1.5rem;
+  color: var(--sec-accent);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 2.9vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.root .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  margin-left: -0.35rem;
+  padding: 0 0.75rem 0 0.35rem;
+  border-radius: 0.6rem;
+  color: var(--sec-muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.back:hover {
+  color: var(--sec-fg);
+}
+
+.back svg {
+  width: 1.25rem;
+}
+
+.root .lead {
+  margin-bottom: 1.5rem;
+  color: var(--sec-muted);
+  font-size: 1.125em;
+}
+
+.slots,
+.chapters {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.slots button,
+.chapters button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 0.9rem;
+  background: var(--sec-wing);
+  transition: background 0.15s;
+}
+
+.slots button {
+  gap: 1.1rem;
+  min-height: 5.25rem;
+  padding: 0.75rem 1.15rem;
+}
+
+.root :is(.slots, .chapters, .quit) button:is(:hover, :focus-visible) {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.root :is(.slots, .chapters, .quit) button:is(:hover, :focus-visible) :is(small, em) {
+  color: inherit;
+}
+
+.root .slots button[data-sure] {
+  background: var(--sec-coral-dark);
+  color: var(--sec-fg);
+}
+
+.slots b {
+  font-family: var(--font-display);
+  font-size: 1.9em;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.slots span {
+  flex: 1;
+  min-width: 0;
+}
+
+.slots :is(strong, small),
+.chapters strong {
+  display: block;
+}
+
+.slots strong,
+.chapters strong {
+  font-size: 1.125em;
+  font-weight: 700;
+}
+
+.slots small,
+.chapters small {
+  color: var(--sec-muted);
+  font-size: 0.9375em;
+}
+
+.slots em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.chapters button {
+  gap: 1rem;
+  min-height: 3.9rem;
+  padding: 0.5rem 1.15rem;
+}
+
+.chapters small:first-child {
+  width: 3.1em;
+}
+
+.chapters strong {
+  flex: 1;
+}
+
+.chapters svg {
+  width: 1.2rem;
+  color: var(--sec-muted);
+}
+
+.root .chapters button[aria-disabled="true"] {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--sec-line);
+  color: var(--sec-muted);
+  cursor: default;
+}
+
+.root .chapters button[aria-disabled="true"]:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--sec-accent);
+}
+
+/* ---------- options ---------- */
+.options {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-weight: 600;
+}
+
+.row output {
+  color: var(--sec-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.root .row input {
+  grid-column: 1 / -1;
+  appearance: none;
+  height: 2.75rem;
+  width: 100%;
+  border-radius: 0.6rem;
+  background: linear-gradient(var(--sec-accent) 0 0) no-repeat;
+  background-clip: content-box;
+  background-origin: content-box;
+  padding: 1.1rem 0;
+  box-shadow: none;
+}
+
+.row input::-webkit-slider-runnable-track {
+  height: 0.55rem;
+  background: color-mix(in srgb, var(--sec-line) 80%, transparent);
+}
+
+.row input::-moz-range-track {
+  height: 0.55rem;
+  background: color-mix(in srgb, var(--sec-line) 80%, transparent);
+}
+
+.row input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.25rem;
+  height: 2rem;
+  margin-top: -0.72rem;
+  border-radius: 0.4rem;
+  background: var(--sec-coral);
+}
+
+.row input::-moz-range-thumb {
+  width: 1.25rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: var(--sec-coral);
+}
+
+.root .row input:focus-visible {
+  outline: none;
+}
+
+.row input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.row input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.sizes > span,
+.keys h3 {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.sizes > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0.25rem;
+  border-radius: 0.9rem;
+  background: var(--sec-deep);
+}
+
+.root .sizes button {
+  height: 2.6rem;
+  border-radius: 0.65rem;
+  color: var(--sec-muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+.root .sizes button[aria-checked="true"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.keys ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.keys li button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.6rem 0 0.9rem;
+  border-radius: 0.75rem;
+  background: var(--sec-wing);
+}
+
+.root .keys kbd {
+  margin: 0;
+  background: var(--sec-deep);
+}
+
+.root .keys button[data-asking] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.root .keys button[data-asking] kbd {
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+
+.root .reset {
+  height: 2.75rem;
+  margin-top: 0.25rem;
+  color: var(--sec-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------- credits, quit ---------- */
+.credits {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.credits dt {
+  color: var(--sec-muted);
+}
+
+.credits dd {
+  font-size: 1.375em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.quit {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.quit button {
+  min-height: 3.9rem;
+  padding: 0 1.25rem;
+  border-radius: 0.9rem;
+  background: var(--sec-wing);
+  font-size: 1.125em;
+  font-weight: 700;
+}
+
+/* ---------- in front of the closed curtain ---------- */
+.card {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 var(--board) var(--wing);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 0 1.5rem;
+  text-align: center;
+  animation: card 0.5s 0.55s backwards;
+}
+
+@keyframes card {
+  from {
+    opacity: 0;
+  }
+}
+
+.card p {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--sec-accent);
+}
+
+.root .card button {
+  height: 3.5rem;
+  margin-top: 1rem;
+  padding: 0 1.6rem;
+  border-radius: 0.9rem;
+  background: var(--sec-bg);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+/* ---------- upright screens: the stage above, everything written below it ---------- */
+@media (max-width: 860px), (max-aspect-ratio: 1 / 1) {
+  .screen {
+    --wing: 0px;
+    --stage: max(19rem, 41svh);
+    --edge: calc(var(--stage) * 0.17);
+    --pad: clamp(1.5rem, 7vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .stage,
+  .curtain,
+  .card {
+    inset: 0 0 auto;
+    height: var(--stage);
+  }
+
+  .edge {
+    inset-block: 0 auto;
+    height: var(--stage);
+  }
+
+  .edgeLeft {
+    left: calc(var(--edge) * -0.36);
+  }
+
+  .edgeFar {
+    translate: 0.9rem 0;
+  }
+
+  .valance {
+    height: 60px;
+    margin-top: -26px;
+  }
+
+  .lights {
+    top: calc(var(--stage) - 39px);
+    bottom: auto;
+  }
+
+  .front {
+    position: relative;
+    width: 100%;
+    margin-top: var(--stage);
+    padding-bottom: 1rem;
+  }
+
+  .hung {
+    position: relative;
+    left: auto;
+    width: min(56vw, 18rem);
+    margin: -3.25rem auto 1.25rem;
+    padding: 0;
+  }
+
+  .strings,
+  .hints {
+    display: none;
+  }
+
+  .logo {
+    max-height: none;
+  }
+
+  .menu {
+    position: relative;
+    top: auto;
+    --row: calc(3.1rem * var(--k));
+  }
+
+  .tag {
+    width: min(82%, 24rem);
+  }
+
+  .panel {
+    inset: 0;
+    padding: 1.25rem var(--pad) 1rem;
+  }
+
+  .panel h2 {
+    margin: 0.25rem 0 1rem;
+  }
+
+  .panel[data-open] {
+    position: relative;
+  }
+
+  .screen:not([data-view="menu"]) :is(.hung, .menu) {
+    position: absolute;
+  }
+
+  .screen:not([data-view="menu"]) .hung {
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: translateY(-40svh);
+    visibility: hidden;
+    transition:
+      transform 0.4s cubic-bezier(0.5, 0, 0.8, 0.4),
+      visibility 0s 0.4s;
+  }
+
+  .root .caption {
+    position: relative;
+    left: 0;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    height: auto;
+    padding: 0 var(--pad) 1.5rem;
+    font-size: 1rem;
+  }
+
+  .caption::before {
+    display: none;
+  }
+
+  .caption strong {
+    font-size: 1.0625rem;
+  }
+}
+
+/* A tablet has room for the logo beside the menu. */
+@media (min-width: 600px) and (max-width: 860px), (min-width: 600px) and (max-aspect-ratio: 1 / 1) {
+  .screen {
+    --stage: 52svh;
+  }
+
+  .front {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    align-content: center;
+    align-items: center;
+    padding-block: 2rem;
+  }
+
+  .hung {
+    width: auto;
+    margin: 0 1.5rem 0 var(--pad);
+  }
+
+  .menu {
+    --row: calc(3.6rem * var(--k));
+  }
+
+  .menu button {
+    padding-left: 2rem;
+  }
+
+  .tag {
+    width: calc(100% - var(--pad));
+  }
+
+  .panel[data-open] {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 38rem);
+  }
+
+  .root .caption {
+    padding-bottom: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

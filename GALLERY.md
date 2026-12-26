@@ -1,8 +1,8 @@
-# All 281 designs
+# All 301 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (33) · [Pricing pages](#pricing-pages) (11) · [Dashboards and app screens](#dashboards-and-app-screens) (33) · [Games](#games) (16) · [Heroes](#heroes) (49) · [Sections](#sections) (139)
+[Landing pages](#landing-pages) (36) · [Pricing pages](#pricing-pages) (11) · [Dashboards and app screens](#dashboards-and-app-screens) (34) · [Games](#games) (26) · [Heroes](#heroes) (50) · [Sections](#sections) (144)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -75,6 +75,11 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/stationer"><img alt="Stationery shop landing page" src="assets/blocks/stationer.webp"></a><br><b>Stationery shop landing page</b><br><code>npx copy-any-ui add stationer</code></td>
+    <td width="50%"><a href="blocks/night-train"><img alt="Night train landing page" src="assets/blocks/night-train.webp"></a><br><b>Night train landing page</b><br><code>npx copy-any-ui add night-train</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/kindergarten"><img alt="Kindergarten landing page" src="assets/blocks/kindergarten.webp"></a><br><b>Kindergarten landing page</b><br><code>npx copy-any-ui add kindergarten</code></td>
+    <td width="50%"><a href="blocks/plant-shop"><img alt="Plant shop landing page" src="assets/blocks/plant-shop.webp"></a><br><b>Plant shop landing page</b><br><code>npx copy-any-ui add plant-shop</code></td>
   </tr>
 </table>
 
@@ -175,6 +180,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/dash-loom"><img alt="Woven week: Dashboard" src="assets/blocks/dash-loom.webp"></a><br><b>Woven week: Dashboard</b><br><code>npx copy-any-ui add dash-loom</code></td>
+    <td width="50%"><a href="blocks/split-abacus"><img alt="Fair share: App screen" src="assets/blocks/split-abacus.webp"></a><br><b>Fair share: App screen</b><br><code>npx copy-any-ui add split-abacus</code></td>
   </tr>
 </table>
 
@@ -212,6 +218,26 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/game-tangram"><img alt="Seven pieces: Game" src="assets/blocks/game-tangram.webp"></a><br><b>Seven pieces: Game</b><br><code>npx copy-any-ui add game-tangram</code></td>
     <td width="50%"><a href="blocks/game-mancala"><img alt="Forty-eight stones: Game" src="assets/blocks/game-mancala.webp"></a><br><b>Forty-eight stones: Game</b><br><code>npx copy-any-ui add game-mancala</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-title"><img alt="Paper stage: Game screen" src="assets/blocks/game-title.webp"></a><br><b>Paper stage: Game screen</b><br><code>npx copy-any-ui add game-title</code></td>
+    <td width="50%"><a href="blocks/game-dialogue"><img alt="Shadow talk: Game screen" src="assets/blocks/game-dialogue.webp"></a><br><b>Shadow talk: Game screen</b><br><code>npx copy-any-ui add game-dialogue</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-results"><img alt="Last lap: Game screen" src="assets/blocks/game-results.webp"></a><br><b>Last lap: Game screen</b><br><code>npx copy-any-ui add game-results</code></td>
+    <td width="50%"><a href="blocks/game-skills"><img alt="Trained tree: Game screen" src="assets/blocks/game-skills.webp"></a><br><b>Trained tree: Game screen</b><br><code>npx copy-any-ui add game-skills</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-heroes"><img alt="Nested heroes: Game screen" src="assets/blocks/game-heroes.webp"></a><br><b>Nested heroes: Game screen</b><br><code>npx copy-any-ui add game-heroes</code></td>
+    <td width="50%"><a href="blocks/game-cards"><img alt="Hand of four: Game screen" src="assets/blocks/game-cards.webp"></a><br><b>Hand of four: Game screen</b><br><code>npx copy-any-ui add game-cards</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-brew"><img alt="Copper still: Game screen" src="assets/blocks/game-brew.webp"></a><br><b>Copper still: Game screen</b><br><code>npx copy-any-ui add game-brew</code></td>
+    <td width="50%"><a href="blocks/game-chest"><img alt="Puzzle box: Game screen" src="assets/blocks/game-chest.webp"></a><br><b>Puzzle box: Game screen</b><br><code>npx copy-any-ui add game-chest</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-map"><img alt="Island of squares: Game screen" src="assets/blocks/game-map.webp"></a><br><b>Island of squares: Game screen</b><br><code>npx copy-any-ui add game-map</code></td>
+    <td width="50%"><a href="blocks/game-lobby"><img alt="Waiting carousel: Game screen" src="assets/blocks/game-lobby.webp"></a><br><b>Waiting carousel: Game screen</b><br><code>npx copy-any-ui add game-lobby</code></td>
   </tr>
 </table>
 
@@ -316,6 +342,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/stained-light"><img alt="Coloured light: Hero section" src="assets/blocks/stained-light.webp"></a><br><b>Coloured light: Hero section</b><br><code>npx copy-any-ui add stained-light</code></td>
+    <td width="50%"><a href="blocks/kaleido-hero"><img alt="Turned glass: Hero section" src="assets/blocks/kaleido-hero.webp"></a><br><b>Turned glass: Hero section</b><br><code>npx copy-any-ui add kaleido-hero</code></td>
   </tr>
 </table>
 
@@ -500,7 +527,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/team-shapes"><img alt="Members in shapes: Team section" src="assets/blocks/team-shapes.webp"></a><br><b>Members in shapes: Team section</b><br><code>npx copy-any-ui add team-shapes</code></td>
-    <td width="50%"><a href="blocks/product-jar"><img alt="Chili jar: Product page section" src="assets/blocks/product-jar.webp"></a><br><b>Chili jar: Product page section</b><br><code>npx copy-any-ui add product-jar</code></td>
+    <td width="50%"><a href="blocks/product-jar"><img alt="Chili jar: Product page" src="assets/blocks/product-jar.webp"></a><br><b>Chili jar: Product page</b><br><code>npx copy-any-ui add product-jar</code></td>
   </tr>
   <tr>
     <td width="50%"><a href="blocks/team-badges"><img alt="Badges on a line: Team section" src="assets/blocks/team-badges.webp"></a><br><b>Badges on a line: Team section</b><br><code>npx copy-any-ui add team-badges</code></td>
@@ -540,7 +567,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/voices-rainbow"><img alt="Rows of praise: Testimonials section" src="assets/blocks/voices-rainbow.webp"></a><br><b>Rows of praise: Testimonials section</b><br><code>npx copy-any-ui add voices-rainbow</code></td>
-    <td width="50%"><a href="blocks/product-glasses"><img alt="Try the lens: Product page section" src="assets/blocks/product-glasses.webp"></a><br><b>Try the lens: Product page section</b><br><code>npx copy-any-ui add product-glasses</code></td>
+    <td width="50%"><a href="blocks/product-glasses"><img alt="Try the lens: Product page" src="assets/blocks/product-glasses.webp"></a><br><b>Try the lens: Product page</b><br><code>npx copy-any-ui add product-glasses</code></td>
   </tr>
   <tr>
     <td width="50%"><a href="blocks/bento-robot"><img alt="Little helper: Features section" src="assets/blocks/bento-robot.webp"></a><br><b>Little helper: Features section</b><br><code>npx copy-any-ui add bento-robot</code></td>
@@ -552,7 +579,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/about-plan"><img alt="Blueprint about: About us section" src="assets/blocks/about-plan.webp"></a><br><b>Blueprint about: About us section</b><br><code>npx copy-any-ui add about-plan</code></td>
-    <td width="50%"><a href="blocks/vase-lathe"><img alt="Turned by hand: Product page section" src="assets/blocks/vase-lathe.webp"></a><br><b>Turned by hand: Product page section</b><br><code>npx copy-any-ui add vase-lathe</code></td>
+    <td width="50%"><a href="blocks/vase-lathe"><img alt="Turned by hand: Product page" src="assets/blocks/vase-lathe.webp"></a><br><b>Turned by hand: Product page</b><br><code>npx copy-any-ui add vase-lathe</code></td>
   </tr>
   <tr>
     <td width="50%"><a href="blocks/fold-out"><img alt="Folded programme: Programme section" src="assets/blocks/fold-out.webp"></a><br><b>Folded programme: Programme section</b><br><code>npx copy-any-ui add fold-out</code></td>
@@ -575,7 +602,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
     <td width="50%"><a href="blocks/code-entry"><img alt="Six digits: Verification section" src="assets/blocks/code-entry.webp"></a><br><b>Six digits: Verification section</b><br><code>npx copy-any-ui add code-entry</code></td>
   </tr>
   <tr>
-    <td width="50%"><a href="blocks/halftone-lab"><img alt="Dot by dot: Print studio page section" src="assets/blocks/halftone-lab.webp"></a><br><b>Dot by dot: Print studio page section</b><br><code>npx copy-any-ui add halftone-lab</code></td>
+    <td width="50%"><a href="blocks/halftone-lab"><img alt="Dot by dot: Print studio page" src="assets/blocks/halftone-lab.webp"></a><br><b>Dot by dot: Print studio page</b><br><code>npx copy-any-ui add halftone-lab</code></td>
     <td width="50%"><a href="blocks/box-stack"><img alt="Year in boxes: Year in review section" src="assets/blocks/box-stack.webp"></a><br><b>Year in boxes: Year in review section</b><br><code>npx copy-any-ui add box-stack</code></td>
   </tr>
   <tr>
@@ -587,7 +614,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
     <td width="50%"><a href="blocks/order-lines"><img alt="Down the line: Order tracking section" src="assets/blocks/order-lines.webp"></a><br><b>Down the line: Order tracking section</b><br><code>npx copy-any-ui add order-lines</code></td>
   </tr>
   <tr>
-    <td width="50%"><a href="blocks/status-seismo"><img alt="Quiet needle: Status page section" src="assets/blocks/status-seismo.webp"></a><br><b>Quiet needle: Status page section</b><br><code>npx copy-any-ui add status-seismo</code></td>
+    <td width="50%"><a href="blocks/status-seismo"><img alt="Quiet needle: Status page" src="assets/blocks/status-seismo.webp"></a><br><b>Quiet needle: Status page</b><br><code>npx copy-any-ui add status-seismo</code></td>
     <td width="50%"><a href="blocks/rsvp-pop"><img alt="Pop-up card: Invitation section" src="assets/blocks/rsvp-pop.webp"></a><br><b>Pop-up card: Invitation section</b><br><code>npx copy-any-ui add rsvp-pop</code></td>
   </tr>
   <tr>
@@ -600,6 +627,15 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/footer-chart"><img alt="Safe harbour: Footer section" src="assets/blocks/footer-chart.webp"></a><br><b>Safe harbour: Footer section</b><br><code>npx copy-any-ui add footer-chart</code></td>
+    <td width="50%"><a href="blocks/cv-letterpress"><img alt="Set in type: CV page" src="assets/blocks/cv-letterpress.webp"></a><br><b>Set in type: CV page</b><br><code>npx copy-any-ui add cv-letterpress</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/docs-catalogue"><img alt="Card catalogue: Docs page" src="assets/blocks/docs-catalogue.webp"></a><br><b>Card catalogue: Docs page</b><br><code>npx copy-any-ui add docs-catalogue</code></td>
+    <td width="50%"><a href="blocks/article-flipbook"><img alt="Flip book: Article page" src="assets/blocks/article-flipbook.webp"></a><br><b>Flip book: Article page</b><br><code>npx copy-any-ui add article-flipbook</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/settings-switchboard"><img alt="Switchboard: Settings page" src="assets/blocks/settings-switchboard.webp"></a><br><b>Switchboard: Settings page</b><br><code>npx copy-any-ui add settings-switchboard</code></td>
+    <td width="50%"><a href="blocks/maintenance-marbles"><img alt="Marble works: Maintenance page" src="assets/blocks/maintenance-marbles.webp"></a><br><b>Marble works: Maintenance page</b><br><code>npx copy-any-ui add maintenance-marbles</code></td>
   </tr>
 </table>
 

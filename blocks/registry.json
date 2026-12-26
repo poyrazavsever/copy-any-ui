@@ -198,6 +198,24 @@
     "kind": "pages"
   },
   {
+    "name": "night-train",
+    "title": "Night train landing page",
+    "about": "A night train page seen from your berth. Pull the blind and the country runs past the window until morning.",
+    "kind": "pages"
+  },
+  {
+    "name": "kindergarten",
+    "title": "Kindergarten landing page",
+    "about": "A kindergarten page made of wooden blocks. Build with them at the top, and the same shapes hold the day, the rooms and the fees.",
+    "kind": "pages"
+  },
+  {
+    "name": "plant-shop",
+    "title": "Plant shop landing page",
+    "about": "A plant shop page from pressed leaf to living pot. Tell it how much light you have and the right plants stand up.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -489,6 +507,12 @@
     "name": "stained-light",
     "title": "Coloured light: Hero section",
     "about": "A hero that is a window. Move the sun and its coloured light travels over the wall and across the words.",
+    "kind": "heroes"
+  },
+  {
+    "name": "kaleido-hero",
+    "title": "Turned glass: Hero section",
+    "about": "A hero you turn like a kaleidoscope. Glass pieces tumble, the mirrors make a flower of them and the headline takes its colours.",
     "kind": "heroes"
   },
   {
@@ -1189,7 +1213,7 @@
   },
   {
     "name": "product-jar",
-    "title": "Chili jar: Product page section",
+    "title": "Chili jar: Product page",
     "about": "A shop page for a jar of chili crisp with a heat slider that warms the whole page from mild to very hot.",
     "kind": "sections"
   },
@@ -1417,7 +1441,7 @@
   },
   {
     "name": "product-glasses",
-    "title": "Try the lens: Product page section",
+    "title": "Try the lens: Product page",
     "about": "A product page for one pair of sunglasses. Look through the lens and the world behind changes colour.",
     "kind": "sections"
   },
@@ -1471,7 +1495,7 @@
   },
   {
     "name": "vase-lathe",
-    "title": "Turned by hand: Product page section",
+    "title": "Turned by hand: Product page",
     "about": "A shop page where you shape the vase yourself. Pull its outline in or out and the glass turns on the wheel in front of you.",
     "kind": "sections"
   },
@@ -1561,7 +1585,7 @@
   },
   {
     "name": "halftone-lab",
-    "title": "Dot by dot: Print studio page section",
+    "title": "Dot by dot: Print studio page",
     "about": "A print studio page with a picture made of dots. Turn the screen angle, change the ink and lift the magnifier to see how it is built.",
     "kind": "sections"
   },
@@ -1621,7 +1645,7 @@
   },
   {
     "name": "status-seismo",
-    "title": "Quiet needle: Status page section",
+    "title": "Quiet needle: Status page",
     "about": "A status page kept by a seismograph. A calm service draws a flat line, trouble shakes the pen, and you can drag back through ninety days.",
     "kind": "sections"
   },
@@ -1683,6 +1707,102 @@
     "name": "footer-chart",
     "title": "Safe harbour: Footer section",
     "about": "A footer drawn as a sea chart. A lighthouse sweeps over the links, soundings show the depth and the tide rises with the hour.",
+    "kind": "sections"
+  },
+  {
+    "name": "game-title",
+    "title": "Paper stage: Game screen",
+    "about": "A title screen built like a paper theatre. The curtain lifts on the last place you saved, and every menu entry changes the set.",
+    "kind": "games"
+  },
+  {
+    "name": "game-dialogue",
+    "title": "Shadow talk: Game screen",
+    "about": "A dialogue screen played by shadow puppets. Choose what to say and the other puppet leans in, laughs or turns away.",
+    "kind": "games"
+  },
+  {
+    "name": "game-results",
+    "title": "Last lap: Game screen",
+    "about": "The screen after the race. Tin cars roll onto the podium, the times count up and your best lap drives again beside you.",
+    "kind": "games"
+  },
+  {
+    "name": "game-skills",
+    "title": "Trained tree: Game screen",
+    "about": "A skill tree that is a real tree. Spend a point and a shoot grows along the wire, opens its leaves and bears the skill as fruit.",
+    "kind": "games"
+  },
+  {
+    "name": "game-heroes",
+    "title": "Nested heroes: Game screen",
+    "about": "A character picker made of nesting dolls. Twist one open to find the next hero inside, with their powers painted on the shell.",
+    "kind": "games"
+  },
+  {
+    "name": "game-cards",
+    "title": "Hand of four: Game screen",
+    "about": "A card table with a hand to play. Fan the cards, drag one onto the cloth and watch the round play out, or build your own deck.",
+    "kind": "games"
+  },
+  {
+    "name": "game-brew",
+    "title": "Copper still: Game screen",
+    "about": "A crafting screen around a copper still. Drop in what you gathered, mind the heat and catch the potion as it drips.",
+    "kind": "games"
+  },
+  {
+    "name": "game-chest",
+    "title": "Puzzle box: Game screen",
+    "about": "A reward screen in a wooden puzzle box. Slide the panels in the right order and it opens on what you won.",
+    "kind": "games"
+  },
+  {
+    "name": "game-map",
+    "title": "Island of squares: Game screen",
+    "about": "A level map laid out as a spiral board. Throw the dice of your progress, hop to the next square and peek into each one.",
+    "kind": "games"
+  },
+  {
+    "name": "game-lobby",
+    "title": "Waiting carousel: Game screen",
+    "about": "A lobby where the players ride a carousel until everybody is ready. Pick your animal, invite friends and start the round.",
+    "kind": "games"
+  },
+  {
+    "name": "cv-letterpress",
+    "title": "Set in type: CV page",
+    "about": "A CV set in movable type. Pick what the reader is looking for and the lines are taken apart and set again to fit.",
+    "kind": "sections"
+  },
+  {
+    "name": "docs-catalogue",
+    "title": "Card catalogue: Docs page",
+    "about": "A documentation page with a drawer of cards. Riffle to what you need and the card becomes the page.",
+    "kind": "sections"
+  },
+  {
+    "name": "article-flipbook",
+    "title": "Flip book: Article page",
+    "about": "An article with a flip book at its heart. Run your thumb over the corner and the drawings begin to move.",
+    "kind": "sections"
+  },
+  {
+    "name": "settings-switchboard",
+    "title": "Switchboard: Settings page",
+    "about": "Notification settings as an old switchboard. Plug a cord from what happens to where you want to hear it.",
+    "kind": "sections"
+  },
+  {
+    "name": "split-abacus",
+    "title": "Fair share: App screen",
+    "about": "A bill splitter with an abacus. Slide the beads and everybody's share moves until it comes out even.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "maintenance-marbles",
+    "title": "Marble works: Maintenance page",
+    "about": "A page for when the site is closed for repairs. Marbles run the track, each one a finished job, and you may drop some in.",
     "kind": "sections"
   }
 ]

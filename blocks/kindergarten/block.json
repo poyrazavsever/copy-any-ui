@@ -1,0 +1,59 @@
+{
+  "name": "kindergarten",
+  "title": "Kindergarten landing page",
+  "about": "A kindergarten page made of wooden blocks. Build with them at the top, and the same shapes hold the day, the rooms and the fees.",
+  "kind": "pages",
+  "component": "KindergartenPage",
+  "reference": "https://en.wikipedia.org/wiki/Froebel_gifts",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "blocks.ts",
+    "day-path.tsx",
+    "day.ts",
+    "fees.tsx",
+    "header.tsx",
+    "hero.tsx",
+    "kindergarten.module.css",
+    "mesh.ts",
+    "index.tsx",
+    "painter.ts",
+    "physics.ts",
+    "room-table.tsx",
+    "rooms.ts",
+    "scenes.ts",
+    "set.ts",
+    "table.ts",
+    "toy.ts",
+    "track.ts",
+    "visit.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "kindergarten",
+      "files": [
+        "brick-blue.webp",
+        "brick-red.webp",
+        "day.webp",
+        "garden.webp",
+        "gate.webp",
+        "heap.webp",
+        "house.webp",
+        "marble.webp",
+        "people.webp",
+        "rooms.webp",
+        "train.webp",
+        "tray.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "block buildings, rooms, people and textures",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

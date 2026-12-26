@@ -1,0 +1,40 @@
+{
+  "name": "game-skills",
+  "title": "Trained tree: Game screen",
+  "about": "A skill tree that is a real tree. Spend a point and a shoot grows along the wire, opens its leaves and bears the skill as fruit.",
+  "kind": "games",
+  "component": "GameSkillsSection",
+  "reference": "https://en.wikipedia.org/wiki/Espalier",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "game-skills.module.css",
+    "icons.ts",
+    "leaves.ts",
+    "index.tsx",
+    "shape.ts",
+    "skills.ts",
+    "sound.ts",
+    "trainer.tsx",
+    "vine.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "game-skills",
+      "files": [
+        "plaster.webp",
+        "tree-tall.webp",
+        "tree-wide.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "plaster wall and stills of the tree",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

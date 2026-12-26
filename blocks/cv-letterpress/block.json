@@ -1,0 +1,21 @@
+{
+  "name": "cv-letterpress",
+  "title": "Set in type: CV page",
+  "about": "A CV set in movable type. Pick what the reader is looking for and the lines are taken apart and set again to fit.",
+  "kind": "sections",
+  "component": "CvLetterpress",
+  "reference": "https://en.wikipedia.org/wiki/Letterpress_printing",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "compositor.ts",
+    "cv-letterpress.module.css",
+    "cv.ts",
+    "forme.tsx",
+    "name.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

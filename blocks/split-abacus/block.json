@@ -1,0 +1,22 @@
+{
+  "name": "split-abacus",
+  "title": "Fair share: App screen",
+  "about": "A bill splitter with an abacus. Slide the beads and everybody's share moves until it comes out even.",
+  "kind": "dashboards",
+  "component": "SplitAbacusPage",
+  "reference": "https://en.wikipedia.org/wiki/Abacus",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "abacus.tsx",
+    "beads.ts",
+    "index.tsx",
+    "split-abacus.module.css",
+    "split.tsx",
+    "sums.ts",
+    "threads.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

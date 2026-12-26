@@ -1,0 +1,861 @@
+.root {
+  position: relative;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root :where(h1, h2, p, ol, ul, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.root :where(ol, ul) {
+  list-style: none;
+}
+
+.root :where(button, select, input) {
+  font: inherit;
+  color: inherit;
+}
+
+.root :where(button) {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root :where(button:disabled) {
+  cursor: default;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-gold);
+  outline-offset: 3px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lobby {
+  --edge: clamp(20px, 3.4vw, 64px);
+  position: relative;
+  display: grid;
+  grid-template-columns: 300px 1fr 280px;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    "head . invite"
+    ". . ."
+    "rules . chat"
+    "bar bar bar";
+  column-gap: 24px;
+  min-height: max(700px, 100svh);
+  max-width: 2000px;
+  margin: 0 auto;
+  padding: clamp(24px, 4.2vh, 48px) var(--edge) clamp(22px, 3.6vh, 40px);
+}
+
+/* ---------- the ride ---------- */
+
+.stage {
+  /* Middle and greatest size of the ride, in percent of the stage. The script reads these. */
+  --cx: 50;
+  --cy: 45.5;
+  --wide: 50;
+  --tall: 77;
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  container-type: size;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 0.3s;
+}
+
+.stage canvas:active {
+  cursor: grabbing;
+}
+
+.stage[data-live="true"] canvas {
+  opacity: 1;
+}
+
+.stage[data-flat="true"] canvas {
+  display: none;
+}
+
+/* The ride as it stands in the first moment, rendered by the block itself. */
+.still {
+  --size: min(var(--wide) * 1cqw, var(--tall) * 1cqh);
+  position: absolute;
+  left: calc(var(--cx) * 1%);
+  top: calc(var(--cy) * 1%);
+  width: calc(var(--size) * 1.4286);
+  aspect-ratio: 1;
+  background: url("/blocks/game-lobby/ride.webp") center / 100% 100% no-repeat;
+  mask: radial-gradient(closest-side, #000 84%, transparent);
+  translate: -50% -50%;
+  pointer-events: none;
+  transition: opacity 0.3s 0.3s;
+}
+
+.stage[data-live="true"] .still {
+  opacity: 0;
+}
+
+.tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.stage:not([data-live="true"]) .tag {
+  display: none;
+}
+
+.tag span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
+  background: var(--sec-ink);
+  color: var(--sec-fg);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.tag span[data-me="true"] {
+  background: var(--sec-fg);
+  color: var(--sec-ink);
+}
+
+.tag svg {
+  width: 15px;
+  height: 15px;
+  margin-left: -3px;
+  color: var(--sec-gold);
+  stroke-width: 3.5;
+}
+
+.tag span[data-me="true"] svg {
+  color: var(--sec-accent);
+}
+
+.grip {
+  position: absolute;
+  left: 50%;
+  bottom: 24%;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.root .grip:focus-visible {
+  width: auto;
+  height: auto;
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: var(--sec-ink);
+  opacity: 1;
+  transform: translateX(-50%);
+  z-index: 90;
+}
+
+.count {
+  position: absolute;
+  left: calc(var(--cx) * 1%);
+  top: calc(var(--cy) * 1%);
+  z-index: 80;
+  font-family: var(--font-display);
+  font-size: clamp(150px, 22vw, 330px);
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--sec-accent);
+  -webkit-text-stroke: 0.085em var(--sec-fg);
+  pointer-events: none;
+  translate: -50% -54%;
+  animation: count 1s both;
+}
+
+@keyframes count {
+  from {
+    transform: scale(1.7);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+  32% {
+    transform: none;
+    opacity: 1;
+  }
+  82% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  to {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* ---------- words and controls ---------- */
+
+.head {
+  grid-area: head;
+  position: relative;
+  z-index: 1;
+  width: max-content;
+  pointer-events: none;
+}
+
+.head h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(56px, 6.4vw, 124px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--sec-accent);
+  -webkit-text-stroke: 0.088em var(--sec-fg);
+}
+
+.head p {
+  margin-top: 14px;
+  font-size: 18px;
+}
+
+/* Without WebGL the ride stands still, so the riders are listed. */
+.riders {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.riders li {
+  color: var(--sec-muted);
+}
+
+.riders li[data-ready="true"] {
+  color: var(--sec-gold);
+}
+
+.riders li[hidden] {
+  display: none;
+}
+
+.invite {
+  grid-area: invite;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  gap: 10px;
+  align-content: start;
+}
+
+.code {
+  grid-row: 1;
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 16px 0 20px;
+  border-radius: 24px;
+  background: var(--sec-deep);
+  transition: background 0.2s;
+}
+
+.code b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+
+.root :is(.code, .add, .sound) svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sound {
+  grid-row: 1;
+  grid-column: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--sec-deep);
+  transition: background 0.2s;
+}
+
+.sound[aria-pressed="true"] {
+  background: var(--sec-fg);
+  color: var(--sec-ink);
+}
+
+.add {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--sec-fg);
+  color: var(--sec-ink);
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.add:disabled {
+  background: var(--sec-deep);
+  color: var(--sec-muted);
+  font-weight: 500;
+}
+
+.rules {
+  grid-area: rules;
+  position: relative;
+  align-self: end;
+}
+
+.modes label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.modes input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.modes span {
+  display: block;
+  padding: 7px 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 26px;
+  color: var(--sec-muted);
+  transition: color 0.2s;
+}
+
+.modes input:checked + span {
+  color: var(--sec-gold);
+}
+
+.modes input:focus-visible + span {
+  outline: 3px solid var(--sec-gold);
+  outline-offset: -1px;
+  border-radius: 8px;
+}
+
+.modes p {
+  min-height: 3em;
+  margin-top: 6px;
+  max-width: 250px;
+}
+
+.row {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--sec-muted);
+}
+
+.row > label {
+  flex: none;
+  width: 132px;
+}
+
+.row select {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 6px;
+  padding: 0 34px 0 16px;
+  border: 0;
+  border-radius: 22px;
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 20px) 20px / 6px 6px
+    no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentColor 50%) calc(100% - 14px) 20px / 6px 6px
+    no-repeat,
+    var(--sec-deep);
+  color: var(--sec-fg);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.row option {
+  background: var(--sec-deep);
+}
+
+.rounds {
+  display: grid;
+  grid-template-columns: 44px 36px 44px;
+  align-items: center;
+}
+
+.rounds legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.rounds button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--sec-deep);
+  color: var(--sec-fg);
+}
+
+.rounds button:disabled {
+  opacity: 0.45;
+}
+
+.rounds svg {
+  width: 17px;
+  height: 17px;
+}
+
+.rounds output {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--sec-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.long {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--sec-muted);
+}
+
+.chat {
+  grid-area: chat;
+  position: relative;
+  align-self: end;
+}
+
+.chat ol {
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  max-height: 168px;
+  min-height: 60px;
+  padding: 4px 2px;
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  scrollbar-width: none;
+}
+
+.chat li {
+  animation: line 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.chat li b {
+  margin-right: 4px;
+  font-weight: 600;
+  color: var(--sec-gold);
+}
+
+@keyframes line {
+  from {
+    transform: translateY(10px);
+  }
+}
+
+.phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.phrases button {
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 20px;
+  background: var(--sec-deep);
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+.bar {
+  grid-area: bar;
+  position: relative;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(18px, 3vh, 34px);
+}
+
+.animals {
+  display: flex;
+  gap: 2px;
+  height: 76px;
+  padding: 6px;
+  border-radius: 38px;
+  background: var(--sec-deep);
+}
+
+.animals label {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.animals:disabled label,
+.animals label[data-taken="true"] {
+  cursor: default;
+}
+
+.animals input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.animals img {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 2px;
+  pointer-events: none;
+}
+
+.animals label[data-taken="true"] img {
+  opacity: 0.26;
+  filter: grayscale(0.6);
+}
+
+.animals label:has(input:checked) {
+  background: var(--sec-fg);
+}
+
+.animals label:has(input:focus-visible) {
+  outline: 3px solid var(--sec-gold);
+  outline-offset: 2px;
+}
+
+.ready {
+  width: 220px;
+  height: 76px;
+  border-radius: 38px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-family: var(--font-display);
+  font-size: 20px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.root .ready[aria-pressed="true"] {
+  background: var(--sec-deep);
+  color: var(--sec-fg);
+  font-size: 17px;
+}
+
+.root button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .root :is(.code, .sound, .phrases button, .rounds button):hover:not(:disabled) {
+    background: var(--sec-ink);
+    color: var(--sec-fg);
+  }
+
+  .add:hover:not(:disabled) {
+    background: var(--sec-gold);
+  }
+
+  .modes label:hover input:not(:checked) + span {
+    color: var(--sec-fg);
+  }
+
+  .animals:not(:disabled) label:not([data-taken="true"]):hover {
+    transform: translateY(-5px);
+  }
+
+  .ready:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--sec-accent) 86%, var(--sec-ink));
+  }
+
+  .root .ready[aria-pressed="true"]:hover {
+    background: var(--sec-ink);
+  }
+}
+
+/* While the ride takes off, everything that is not the ride steps back. */
+.lobby :is(.rules, .chat, .invite, .bar, .head) {
+  transition: opacity 0.6s;
+}
+
+.lobby:is([data-phase="go"], [data-phase="round"]) :is(.rules, .chat, .invite, .bar) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- the round begins ---------- */
+
+.start {
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 32px 24px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  text-align: center;
+  clip-path: circle(0 at 50% 44%);
+  visibility: hidden;
+  transition:
+    clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s 0.7s;
+}
+
+.lobby[data-phase="round"] .start {
+  clip-path: circle(120% at 50% 44%);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.start h2 {
+  margin: 12px 0 18px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 7vw, 116px);
+  line-height: 1.08;
+}
+
+.start p {
+  font-size: 20px;
+}
+
+.team {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: clamp(24px, 5vh, 56px) auto;
+}
+
+.team img {
+  width: clamp(64px, 8.4vw, 132px);
+  height: auto;
+}
+
+.start button {
+  height: 56px;
+  padding: 0 30px;
+  border-radius: 28px;
+  background: var(--sec-fg);
+  color: var(--sec-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 1340px) {
+  .stage {
+    --wide: 42;
+  }
+}
+
+@media (min-width: 1180px) and (max-width: 1340px) {
+  .lobby {
+    padding-bottom: 64px;
+  }
+}
+
+/* ---------- smaller screens: the ride gets a place of its own ---------- */
+
+@media (max-width: 1179px) {
+  .lobby {
+    grid-template-columns: 1fr 280px;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "head invite"
+      "stage stage"
+      "bar bar"
+      "rules chat";
+    column-gap: 40px;
+    min-height: 0;
+    padding-block: 32px 72px;
+  }
+
+  .stage {
+    --wide: 86;
+    --tall: 94;
+    --cy: 51;
+    grid-area: stage;
+    position: relative;
+    inset: auto;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    height: clamp(420px, 74vw, 720px);
+  }
+
+  .stage canvas {
+    mask: linear-gradient(#000 95%, transparent);
+  }
+
+  .bar {
+    justify-self: stretch;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .rules,
+  .chat {
+    align-self: start;
+    margin-top: 44px;
+  }
+}
+
+@media (max-width: 700px) {
+  .lobby {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "stage"
+      "bar"
+      "invite"
+      "rules"
+      "chat";
+    padding-block: 26px 96px;
+  }
+
+  .head h1 {
+    font-size: clamp(50px, 17vw, 96px);
+  }
+
+  .head p {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+
+  .stage {
+    --wide: 100;
+    --tall: 98;
+    height: clamp(330px, 100vw, 640px);
+  }
+
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .animals {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    gap: 4px;
+    height: auto;
+    padding: 10px;
+    border-radius: 30px;
+  }
+
+  .animals label {
+    width: 68px;
+    height: 68px;
+    border-radius: 34px;
+  }
+
+  .animals img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .ready {
+    width: 100%;
+    height: 68px;
+  }
+
+  .invite {
+    margin-top: 36px;
+  }
+
+  .rules,
+  .chat {
+    margin-top: 40px;
+  }
+
+  .row > label {
+    flex: 1;
+    max-width: 180px;
+  }
+
+  .chat ol {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
