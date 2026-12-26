@@ -183,6 +183,8 @@ npx copy-any-ui apply harbor --for daisyui
 
 Every kit gets the same colours with the same contrast checks, in light and dark mode, plus motion and fonts.
 
+For shadcn, button sizes follow the project's own React, Vue or Svelte button variants.
+
 **Dark mode** follows your kit's own switch: the `.dark` class for shadcn/ui, HeroUI, Nuxt UI, Radix Themes, MUI and Chakra UI, `data-theme` for daisyUI, `data-bs-theme` for Bootstrap and the colour scheme for Mantine. Tailwind, daisyUI and plain CSS can also follow the system setting; choose with `--dark media` or `--dark class`.
 
 **Without Tailwind,** the theme can live in a file of its own. Name it with `--css src/theme.css` and import it after the kit's CSS.

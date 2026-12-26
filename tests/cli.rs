@@ -106,6 +106,8 @@ fn a_dry_run_shows_the_diff_and_writes_nothing() {
         "--- app/globals.css",
         "+/* copy-any-ui:start */",
         "Would apply Harbor",
+        "+[data-slot=\"button\"].h-8 {\n+  height: 40px;",
+        "+[data-slot=\"button\"].h-7 {\n+  height: 35px;",
         "How Harbor became your theme",
         "Dry run",
     ] {
@@ -113,6 +115,75 @@ fn a_dry_run_shows_the_diff_and_writes_nothing() {
     }
     assert_eq!(app.read("app/globals.css"), before);
     assert!(!app.path(".copy-any-ui").exists());
+}
+
+const BUTTON_DESIGN: &str = r##"---
+version: alpha
+name: Fixture
+colors:
+  primary: "#0055AA"
+  canvas: "#FFFFFF"
+  ink: "#111111"
+components:
+  button-primary:
+    height: 44px
+    padding: 0 20px
+---
+"##;
+
+fn check_button_dry_run(app: &App, rules: &[&str]) {
+    app.write("button-design.md", BUTTON_DESIGN);
+    let before = app.read("src/app.css");
+    let report = app.ok(&["apply", "./button-design.md", "--dry-run"]);
+    for rule in rules {
+        assert!(report.contains(rule), "{rule} is missing from:\n{report}");
+    }
+    assert_eq!(app.read("src/app.css"), before);
+    assert!(!app.path(".copy-any-ui").exists());
+}
+
+#[test]
+fn scales_vue_button_sizes_from_the_configured_ui_alias() {
+    let app = App::new(&[
+        ("package.json", r#"{"dependencies":{"vue":"3"}}"#),
+        ("components.json", r#"{"tailwind":{"css":"src/app.css"},"aliases":{"ui":"@/custom/ui"}}"#),
+        ("src/app.css", "@import \"tailwindcss\";\n"),
+        ("src/custom/ui/button/Button.vue", "<template><button data-slot=\"button\" /></template>"),
+        (
+            "src/custom/ui/button/index.ts",
+            "export const buttonVariants = cva('', {\n  variants: {\n    size: {\n      default: 'h-10 px-4',\n      sm: 'h-6 px-2',\n      icon: 'size-12',\n    },\n  },\n});\n",
+        ),
+    ]);
+    check_button_dry_run(
+        &app,
+        &[
+            "+[data-slot=\"button\"].h-10 {\n+  height: 44px;\n+  padding-inline: 20px;",
+            "+[data-slot=\"button\"].h-6 {\n+  height: 26px;",
+            "+[data-slot=\"button\"].size-12 {\n+  height: 53px;\n+  width: 53px;",
+        ],
+    );
+}
+
+#[test]
+fn scales_svelte_button_sizes_from_the_lib_alias() {
+    let app = App::new(&[
+        ("package.json", r#"{"dependencies":{"svelte":"5"}}"#),
+        ("components.json", r#"{"tailwind":{"css":"src/app.css"},"aliases":{"ui":"$lib/custom/ui"}}"#),
+        ("src/app.css", "@import \"tailwindcss\";\n"),
+        ("src/lib/custom/ui/button/index.ts", "export { default as Button } from './button.svelte';"),
+        (
+            "src/lib/custom/ui/button/button.svelte",
+            "<script lang=\"ts\" module>\n  export const buttonVariants = tv({\n    variants: {\n      size: {\n        default: \"h-11 px-4\",\n        sm: \"h-5.5 px-2 [&[data-mode='compact']]:px-1\",\n        \"icon-custom\": \"size-11\",\n      },\n    },\n  });\n</script>",
+        ),
+    ]);
+    check_button_dry_run(
+        &app,
+        &[
+            "+[data-slot=\"button\"].h-11 {\n+  height: 44px;\n+  padding-inline: 20px;",
+            "+[data-slot=\"button\"].h-5\\.5 {\n+  height: 22px;",
+            "+[data-slot=\"button\"].size-11 {\n+  height: 44px;\n+  width: 44px;",
+        ],
+    );
 }
 
 #[test]
