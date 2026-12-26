@@ -1,6 +1,6 @@
 // Pull requests are squashed, so a pull request's title becomes the commit message on main.
-// This reads the title, puts the emoji in front when it is missing, and labels the pull request
-// so that the release notes can sort it. The rules are in CONTRIBUTING.md, "Commit messages".
+// This checks the title. Where it may write, it also puts a missing emoji in front and labels the
+// pull request, so that the release notes can sort it. The rules are in CONTRIBUTING.md, "Commit messages".
 import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -54,13 +54,13 @@ function help(error, title) {
     `| --- | --- |`,
     ...rows,
     ``,
-    `Leave the emoji out if you like, it is added for you. Edit the title and this check runs again.`,
+    `Leave the emoji out if you like, we add it. Edit the title and this check runs again.`,
     ``,
   ].join("\n");
 }
 
 async function main() {
-  const { GITHUB_TOKEN, GITHUB_REPOSITORY, PR_NUMBER, PR_TITLE, PR_LABELS = "[]", GITHUB_STEP_SUMMARY } = process.env;
+  const { CAN_WRITE, GITHUB_TOKEN, GITHUB_REPOSITORY, PR_NUMBER, PR_TITLE, PR_LABELS = "[]", GITHUB_STEP_SUMMARY } = process.env;
   const result = read(PR_TITLE);
   if (result.error) {
     const text = help(result.error, PR_TITLE);
@@ -69,6 +69,8 @@ async function main() {
     process.exitCode = 1;
     return;
   }
+  console.log(result.title);
+  if (CAN_WRITE !== "true") return;
   const call = async (method, path, body) => {
     const answer = await fetch(`https://api.github.com/repos/${GITHUB_REPOSITORY}/${path}`, {
       method,
@@ -83,7 +85,6 @@ async function main() {
   const drop = now.filter((label) => managed.includes(label) && !result.labels.includes(label));
   if (add.length) await call("POST", `issues/${PR_NUMBER}/labels`, { labels: add });
   for (const label of drop) await call("DELETE", `issues/${PR_NUMBER}/labels/${encodeURIComponent(label)}`);
-  console.log(result.title);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

@@ -1,7 +1,7 @@
 <!--
 The title becomes the commit message: type(scope): what changed
 For example: fix(vue): read button sizes from cva files
-Types: feat, fix, docs, style, perf, refactor, test, ci, chore. The emoji is added for you.
+Types: feat, fix, docs, style, perf, refactor, test, ci, chore. You can leave the emoji to us.
 -->
 
 ## 📝 What this changes

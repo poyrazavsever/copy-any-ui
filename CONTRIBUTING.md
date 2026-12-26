@@ -76,7 +76,7 @@ Pull requests are squashed into one commit, and **the title of the pull request 
 📝 docs: explain how to add a design
 ```
 
-It is `emoji type(scope): what changed`. You can leave the emoji out: a bot adds it, and labels the pull request for the release notes.
+It is `emoji type(scope): what changed`. A check reads the title and tells you if something is missing. You can leave the emoji out, we add it when we merge.
 
 | Emoji | Type       | For                                                 |
 | ----- | ---------- | --------------------------------------------------- |
