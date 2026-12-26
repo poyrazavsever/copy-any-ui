@@ -1,0 +1,21 @@
+{
+  "name": "footer-chart",
+  "title": "Safe harbour: Footer section",
+  "about": "A footer drawn as a sea chart. A lighthouse sweeps over the links, soundings show the depth and the tide rises with the hour.",
+  "kind": "sections",
+  "component": "FooterChartPage",
+  "reference": "https://en.wikipedia.org/wiki/Nautical_chart",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "chart-footer.tsx",
+    "chart.ts",
+    "coast.ts",
+    "footer-chart.module.css",
+    "index.tsx",
+    "tide.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

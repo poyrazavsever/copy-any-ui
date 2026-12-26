@@ -1,0 +1,731 @@
+/* Recipe on the scale. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --sec-bg: #ffffff;
+  --sec-fg: #3c0d0a;
+  --sec-muted: #7a4b45;
+  --sec-accent: #d92a14;
+  --sec-accent-fg: #ffffff;
+  --sec-line: #f0dcd6;
+  --sec-soft: #fff2ec;
+  --sec-green: #0f5f39;
+  --sec-lemon: #ffd23a;
+  --sec-lemon-deep: #d99a00;
+  --font-display: var(--font-recipe-display), "Bodoni MT Black", Georgia, serif;
+  --font-body: var(--font-recipe-body), system-ui, sans-serif;
+  --pad: clamp(20px, 5vw, 120px);
+
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+:where(.root) button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:where(.root) :where(button:disabled) {
+  cursor: default;
+}
+
+:where(.root) :where(button:focus-visible, input:focus-visible + span) {
+  outline: 3px solid var(--sec-green);
+  outline-offset: 3px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- first screen ---------- */
+
+.top {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(360px, 27vw, 520px);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 5vw, 110px);
+  max-width: 2200px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(28px, 4.6svh, 64px) var(--pad) 0;
+}
+
+.title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8.3vw, 184px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  color: var(--sec-accent);
+  text-wrap: balance;
+}
+
+.scale {
+  position: relative;
+  align-self: end;
+  min-width: 0;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  max-height: calc(100svh - 190px);
+  overflow: visible;
+}
+
+.frame {
+  fill: var(--sec-green);
+}
+
+.window {
+  fill: var(--sec-bg);
+}
+
+.marks {
+  stroke: var(--sec-green);
+  stroke-width: 2;
+}
+
+.needle {
+  fill: var(--sec-accent);
+}
+
+.boss,
+.bowl {
+  fill: var(--sec-lemon);
+}
+
+.dish {
+  fill: var(--sec-lemon-deep);
+}
+
+.eye {
+  fill: var(--sec-green);
+}
+
+.cord {
+  fill: none;
+  stroke: var(--sec-green);
+  stroke-width: 2.5;
+}
+
+.pan {
+  font-family: var(--font-display);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.reading {
+  font-family: var(--font-display);
+  font-size: 50px;
+  text-anchor: middle;
+  fill: var(--sec-bg);
+}
+
+.unit {
+  font-size: 30px;
+}
+
+/* ---------- list ---------- */
+
+.side {
+  align-self: end;
+  padding: 28px 0 clamp(28px, 5svh, 56px);
+}
+
+.intro {
+  margin: 0;
+  text-wrap: pretty;
+  color: var(--sec-muted);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.guests {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.guests button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-lemon);
+  transition: scale 0.2s ease;
+}
+
+.guests :where(button):disabled {
+  background: var(--sec-soft);
+  color: var(--sec-muted);
+}
+
+.guests :where(button:enabled):active {
+  scale: 0.92;
+}
+
+.guests svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.6;
+}
+
+.guests output {
+  min-width: 5.4em;
+  text-align: center;
+}
+
+.guests b {
+  margin-right: 2px;
+  font: 400 30px / 1 var(--font-display);
+}
+
+.units {
+  display: flex;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--sec-soft);
+}
+
+.units label {
+  position: relative;
+  cursor: pointer;
+}
+
+.units input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.units span {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.units input:checked + span {
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list :where(li + li) {
+  border-top: 1px solid var(--sec-line);
+}
+
+.list button {
+  display: grid;
+  grid-template-columns: 36px 1fr auto 24px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.icon {
+  justify-self: center;
+  width: 34px;
+  height: 34px;
+  overflow: visible;
+  transition: scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.list button:hover .icon {
+  scale: 1.15;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.amount {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount small {
+  font-size: 15px;
+  color: var(--sec-muted);
+}
+
+.amount b {
+  min-width: 3.4em;
+  font-weight: 700;
+  text-align: right;
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--sec-muted);
+  color: var(--sec-muted);
+}
+
+.tick svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+.list [aria-pressed="true"] .tick {
+  background: var(--sec-green);
+  box-shadow: none;
+  color: var(--sec-bg);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 18px;
+}
+
+.main {
+  min-height: 54px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 27px;
+  background: var(--sec-accent);
+  transition: background 0.2s ease;
+}
+
+.main {
+  color: var(--sec-accent-fg);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.main:hover {
+  background: color-mix(in srgb, var(--sec-accent) 86%, var(--sec-fg));
+}
+
+.quiet {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: var(--sec-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.quiet {
+  font-weight: 600;
+}
+
+/* ---------- method ---------- */
+
+.method {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 96px) clamp(32px, 5vw, 110px);
+  margin: 0;
+  padding: clamp(56px, 7vw, 128px) max(var(--pad), calc(50% - 1100px + var(--pad)));
+  background: var(--sec-lemon);
+  list-style: none;
+}
+
+.method li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.method h3,
+.now h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.method h3 {
+  font-size: clamp(30px, 2.7vw, 48px);
+}
+
+.method p {
+  max-width: 24em;
+  margin: 14px 0 22px;
+  font-size: 18px;
+  text-wrap: pretty;
+}
+
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 0 20px 0 8px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--sec-bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer {
+  font-weight: 700;
+}
+
+.timer svg {
+  width: 32px;
+  height: 32px;
+}
+
+.timer path {
+  fill: var(--sec-accent);
+}
+
+.timer .back {
+  width: 18px;
+  height: 18px;
+}
+
+.track,
+.run {
+  fill: none;
+  stroke: var(--sec-line);
+  stroke-width: 3;
+}
+
+.run {
+  stroke: var(--sec-accent);
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.timer[data-state="done"] {
+  background: var(--sec-green);
+}
+
+.timer[data-state="done"] {
+  color: var(--sec-bg);
+}
+
+.timer[data-state="done"] {
+  padding-left: 20px;
+}
+
+/* ---------- cook along ---------- */
+
+.cook {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 100%;
+  padding: clamp(20px, 3vw, 48px) var(--pad) clamp(24px, 4vw, 56px);
+}
+
+.page header,
+.page footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page :where(header > p) {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.page :where(header > button) {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-bg);
+}
+
+.page :where(header > button) {
+  color: var(--sec-fg);
+}
+
+.others {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.page :where(.timer:not([data-state="done"])) {
+  color: var(--sec-fg);
+}
+
+.now {
+  animation: turn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes turn {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+
+.now h3 {
+  font-size: clamp(52px, 9vw, 190px);
+  line-height: 0.92;
+}
+
+.now p {
+  max-width: 24em;
+  margin: clamp(20px, 2.4vw, 40px) 0 clamp(24px, 3vw, 48px);
+  font-size: clamp(22px, 2.3vw, 42px);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.now .timer {
+  min-height: 72px;
+  padding: 0 32px 0 14px;
+  border-radius: 36px;
+  font-size: 26px;
+}
+
+.now .timer :where(svg:first-child) {
+  width: 46px;
+  height: 46px;
+}
+
+.now .timer[data-state="done"] {
+  padding-left: 32px;
+}
+
+.page footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.page footer button {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.page footer svg {
+  width: 20px;
+  height: 20px;
+}
+
+.page footer :where(button):disabled {
+  visibility: hidden;
+}
+
+.page footer .next {
+  padding: 0 28px;
+  border-radius: 28px;
+  background: var(--sec-lemon);
+}
+
+.page footer .next {
+  color: var(--sec-fg);
+}
+
+.cook button:focus-visible {
+  outline-color: var(--sec-bg);
+}
+
+@media (min-width: 1100px) and (max-height: 840px) {
+  .side {
+    padding: 0 0 20px;
+  }
+
+  .tools {
+    margin-top: 12px;
+  }
+
+  .list {
+    margin-top: 6px;
+  }
+
+  .list button {
+    min-height: 45px;
+  }
+
+  .actions {
+    margin-top: 10px;
+  }
+}
+
+@media (min-width: 1900px) and (min-height: 1000px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) 620px;
+    font-size: 21px;
+  }
+
+  .list button {
+    grid-template-columns: 48px 1fr auto 28px;
+    min-height: 72px;
+  }
+
+  .icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .amount small {
+    font-size: 18px;
+  }
+}
+
+/* ---------- smaller ---------- */
+
+@media (max-width: 1099px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .title {
+    font-size: 8.6vw;
+  }
+
+  /* The scale stays in view while the list is tapped. */
+  .scale {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    align-self: start;
+    margin: 0 calc(var(--pad) * -1);
+    padding: 20px calc(var(--pad) * 0.4) 12px;
+    background: var(--sec-bg);
+  }
+
+  .drawing {
+    max-height: 46svh;
+  }
+
+  .side {
+    padding: 32px 0 64px;
+  }
+
+  .method {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .title {
+    font-size: clamp(44px, 14vw, 90px);
+  }
+
+  .method {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .amount {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 0;
+    line-height: 1.25;
+  }
+
+  .list button {
+    min-height: 58px;
+  }
+
+  .units span {
+    padding: 0 10px;
+  }
+
+  .guests {
+    gap: 6px;
+  }
+
+  .page footer .next {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 379px) {
+  .tools {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition: none;
+    animation: none;
+  }
+}

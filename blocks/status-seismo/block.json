@@ -1,0 +1,19 @@
+{
+  "name": "status-seismo",
+  "title": "Quiet needle: Status page section",
+  "about": "A status page kept by a seismograph. A calm service draws a flat line, trouble shakes the pen, and you can drag back through ninety days.",
+  "kind": "sections",
+  "component": "StatusSeismoPage",
+  "reference": "https://en.wikipedia.org/wiki/Seismometer",
+  "dependencies": [],
+  "files": [
+    "data.ts",
+    "drum.ts",
+    "index.tsx",
+    "seismo.tsx",
+    "status-seismo.module.css",
+    "subscribe.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

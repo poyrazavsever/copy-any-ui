@@ -1,0 +1,20 @@
+{
+  "name": "pendulum-line",
+  "title": "Pendulum drawing: Hero section",
+  "about": "A hero drawn by two swinging pendulums. Pull them, let go and a new figure grows until the swing dies away.",
+  "kind": "heroes",
+  "component": "PendulumLinePage",
+  "reference": "https://en.wikipedia.org/wiki/Harmonograph",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "figure.ts",
+    "harmonograph.tsx",
+    "index.tsx",
+    "pendulum-line.module.css",
+    "sound.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

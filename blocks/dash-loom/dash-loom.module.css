@@ -1,0 +1,864 @@
+/* Woven week: a studio's hours as cloth. Colours and fonts are set on .root. */
+
+.root {
+  box-sizing: border-box;
+  min-height: 100svh;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :where(h1, h2, p, ul, dl, dd, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root :where(button:disabled) {
+  cursor: default;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 2px;
+}
+
+.quietly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(19rem, 24vw, 27rem);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0 clamp(2rem, 4vw, 4.5rem);
+  width: 100%;
+  max-width: 120rem;
+  height: 100svh;
+  min-height: 44rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3svh, 2rem) clamp(1.25rem, 2.8vw, 3rem);
+}
+
+/* ---------- head ---------- */
+.head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0 2rem;
+  padding-bottom: clamp(1rem, 2.6svh, 1.75rem);
+}
+
+.brand {
+  grid-column: 1 / -1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.head h1 {
+  margin-top: clamp(0.5rem, 1.6svh, 1rem);
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 3.1vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.weeks {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-right: -0.75rem;
+}
+
+.weeks span {
+  min-width: 14.5rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.weeks button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.weeks button:hover:not(:disabled) {
+  background: var(--sec-line);
+}
+
+.weeks button:disabled {
+  opacity: 0.3;
+}
+
+.weeks svg {
+  width: 1.375rem;
+}
+
+/* ---------- loom ---------- */
+.loom {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+}
+
+.people {
+  --gap: 12px;
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.people li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.people span,
+.days span {
+  color: var(--sec-muted);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.days {
+  display: grid;
+  grid-template-rows: repeat(4, 18fr) 16fr;
+  padding: 26px 0;
+}
+
+.days li {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.days li[data-today="true"] {
+  font-weight: 700;
+}
+
+.cloth {
+  --gap: 12px;
+  position: relative;
+  min-height: 0;
+}
+
+.cloth canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.still {
+  position: absolute;
+  inset: 26px 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.cloth[data-woven="true"] .still {
+  visibility: hidden;
+}
+
+.still > div {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(4, 18fr) 16fr;
+  background: repeating-linear-gradient(90deg, var(--sec-warp) 0 4px, transparent 4px 8px);
+}
+
+.still span {
+  display: block;
+  min-height: 0;
+}
+
+.still span:not(:last-child) {
+  padding-bottom: 0;
+  height: calc(100% * 16 / 18);
+}
+
+.still i {
+  display: block;
+  height: calc(var(--picks) / 16 * 100%);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 11px, rgb(255 255 255 / 0.28) 11px 13px),
+    repeating-linear-gradient(rgb(0 0 0 / 0) 0 3px, rgb(0 0 0 / 0.2) 5px 6px), var(--yarn);
+  transition: opacity 0.25s;
+}
+
+.still i[data-dim="true"] {
+  opacity: 0.25;
+}
+
+.shuttle {
+  position: absolute;
+  z-index: 2;
+  top: -13px;
+  left: -60px;
+  width: 120px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shuttle svg {
+  display: block;
+  filter: drop-shadow(0 6px 5px rgb(21 37 29 / 0.35));
+}
+
+.shuttle path:first-child {
+  fill: var(--sec-fg);
+}
+
+.shuttle rect {
+  fill: var(--sec-warp);
+}
+
+.shuttle path:last-child {
+  fill: none;
+  stroke: var(--sec-line);
+  stroke-width: 1.5;
+}
+
+.cells {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(4, 18fr) 16fr;
+  cursor: pointer;
+}
+
+.cells > div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.cells > div:not(:last-child) {
+  height: calc(100% * 16 / 18);
+}
+
+.cells > div > div {
+  border-radius: 0.25rem;
+}
+
+.note {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.note > div {
+  position: absolute;
+  bottom: 1.375rem;
+  left: -7.25rem;
+  width: 14.5rem;
+  padding: 0.75rem 0.9375rem 0.8125rem;
+  border-radius: 0.75rem;
+  background: var(--sec-fg);
+  color: var(--sec-accent-fg);
+  font-size: 0.9375rem;
+  box-shadow: 0 0.75rem 1.75rem -0.5rem rgb(21 37 29 / 0.45);
+}
+
+.note[data-under="true"] > div {
+  top: 1.625rem;
+  bottom: auto;
+}
+
+.note[data-side="left"] > div {
+  left: -2.5rem;
+}
+
+.note[data-side="right"] > div {
+  right: -2.5rem;
+  left: auto;
+}
+
+.note p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.note p:first-child {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.note p + p {
+  min-height: 1.625rem;
+}
+
+.note p[data-on="true"] {
+  font-weight: 600;
+}
+
+.note i {
+  width: 1rem;
+  height: 0.375rem;
+  border-radius: 1rem;
+  background: var(--yarn);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+
+.note b {
+  font-variant-numeric: lining-nums;
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+/* ---------- side ---------- */
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.list {
+  margin: -0.25rem -0.75rem 0;
+}
+
+.list button {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  height: clamp(3.125rem, 6.2svh, 4rem);
+  padding: 0 0.75rem;
+  border-radius: 0.75rem;
+  transition: background 0.2s;
+}
+
+.list button[data-near="true"] {
+  background: color-mix(in srgb, var(--sec-line) 45%, transparent);
+}
+
+.list button[aria-pressed="true"] {
+  background: var(--sec-card);
+}
+
+.list button > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.list small {
+  color: var(--sec-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.list b,
+.total b {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* A little hank of the yarn itself. */
+.skein {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.4375rem;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.2), transparent 30% 70%, rgb(0 0 0 / 0.2)),
+    repeating-linear-gradient(
+      -8deg,
+      rgb(255 255 255 / 0.16) 0 1px,
+      transparent 1px 3px,
+      rgb(0 0 0 / 0.24) 3px 4px
+    ),
+    var(--yarn);
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.375rem;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--sec-line);
+  font-weight: 500;
+}
+
+.total b {
+  font-weight: 600;
+}
+
+.ledger,
+.form {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.side h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ledger > p {
+  margin-top: 0.125rem;
+  color: var(--sec-muted);
+}
+
+.ledger > p span {
+  color: var(--sec-fg);
+  font-weight: 600;
+}
+
+/* The budget is a bobbin, the hours are wound on it. */
+.spool {
+  position: relative;
+  display: flex;
+  height: 1.75rem;
+  margin: 0.875rem 0 0.75rem;
+  padding: 0 0.5rem;
+  background: linear-gradient(var(--sec-line), var(--sec-line)) center / 100% 0.375rem no-repeat;
+}
+
+.spool::before,
+.spool::after {
+  content: "";
+  position: absolute;
+  top: -0.125rem;
+  bottom: -0.125rem;
+  left: 0;
+  width: 0.375rem;
+  border-radius: 0.1875rem;
+  background: var(--sec-fg);
+}
+
+.spool::after {
+  right: 0;
+  left: auto;
+}
+
+.spool i {
+  flex: none;
+  width: calc(var(--long) * 100%);
+  background:
+    linear-gradient(rgb(255 255 255 / 0.22), transparent 35% 55%, rgb(0 0 0 / 0.3)),
+    repeating-linear-gradient(97deg, transparent 0 2.5px, rgb(0 0 0 / 0.26) 2.5px 3.5px),
+    var(--yarn);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.spool i:first-child {
+  border-radius: 0.25rem 0 0 0.25rem;
+}
+
+.spool i:last-child {
+  border-radius: 0 0.25rem 0.25rem 0;
+}
+
+.ledger dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.3125rem 0;
+}
+
+.ledger dt span {
+  margin-left: 0.25rem;
+  color: var(--sec-muted);
+}
+
+.ledger dd {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ledger dl > div:last-child {
+  margin-top: 0.3125rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--sec-line);
+  font-weight: 600;
+}
+
+.ledger dl > div:last-child dd {
+  font-weight: 600;
+}
+
+.log {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  align-self: flex-start;
+  justify-self: start;
+  gap: 0.5rem;
+  height: 2.875rem;
+  margin-top: 1rem;
+  padding: 0 1.25rem 0 1rem;
+  border-radius: 1.4375rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 600;
+}
+
+.log svg {
+  width: 1.25rem;
+}
+
+/* ---------- log time ---------- */
+.form header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form header button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.75rem;
+  border-radius: 50%;
+}
+
+.form header button:hover {
+  background: var(--sec-line);
+}
+
+.form header svg {
+  width: 1.375rem;
+}
+
+.form fieldset {
+  display: grid;
+  grid-template-columns: 3rem repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.form legend {
+  float: left;
+  color: var(--sec-muted);
+}
+
+.form label {
+  position: relative;
+}
+
+.form input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.form label span {
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  border-radius: 0.625rem;
+  background: var(--sec-card);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.form label span.dye {
+  background: var(--yarn);
+}
+
+.form input:checked + span {
+  background: var(--sec-fg);
+  color: var(--sec-accent-fg);
+}
+
+.form input:checked + span.dye {
+  background: var(--yarn);
+  box-shadow:
+    0 0 0 2px var(--sec-bg),
+    0 0 0 4px var(--sec-fg);
+}
+
+.form input:focus-visible + span {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 5px;
+}
+
+.much {
+  display: flex;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.much button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--sec-card);
+}
+
+.much button:disabled {
+  opacity: 0.45;
+}
+
+.much svg {
+  width: 1.125rem;
+}
+
+.much output {
+  min-width: 4.25rem;
+  font-variant-numeric: lining-nums;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.much button[type="submit"] {
+  width: auto;
+  margin-left: auto;
+  padding: 0 1.25rem;
+  border-radius: 1.375rem;
+  background: var(--sec-fg);
+  color: var(--sec-accent-fg);
+  font-weight: 600;
+}
+
+.form > p {
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  color: var(--sec-muted);
+}
+
+.form > p button {
+  min-height: 2.5rem;
+  color: var(--sec-fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-height: 860px) and (min-width: 1024px) {
+  .side {
+    padding-bottom: 2.25rem;
+  }
+}
+
+/* ---------- wide ---------- */
+@media (min-width: 2000px) {
+  .root {
+    font-size: 1.25rem;
+  }
+
+  .board {
+    grid-template-columns: minmax(0, 1fr) 34rem;
+    max-width: 156rem;
+  }
+
+  .loom {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .weeks span {
+    min-width: 18.5rem;
+  }
+
+  .people span,
+  .days span,
+  .ledger dd {
+    font-size: 1.375rem;
+  }
+
+  .list button {
+    height: 5rem;
+  }
+
+  .list small,
+  .note > div {
+    font-size: 1.0625rem;
+  }
+
+  .note > div {
+    width: 17rem;
+  }
+
+  .list b,
+  .total b {
+    font-size: 2rem;
+  }
+
+  .side h2 {
+    font-size: 1.625rem;
+  }
+
+  .ledger,
+  .form {
+    margin-top: 3.5rem;
+  }
+
+  .log {
+    height: 3.5rem;
+    margin-top: 1.5rem;
+    padding: 0 1.75rem 0 1.375rem;
+    border-radius: 1.75rem;
+  }
+
+  .form fieldset {
+    grid-template-columns: 4rem repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ---------- narrower ---------- */
+@media (max-width: 1023px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    height: auto;
+    padding-bottom: 5rem;
+  }
+
+  .loom {
+    height: 44rem;
+  }
+
+  .side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: 0 3rem;
+    margin-top: 1.25rem;
+  }
+
+  .ledger,
+  .form {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+    padding: 0.5rem 0 0;
+  }
+
+  .log {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .weeks {
+    justify-content: space-between;
+    margin: 1rem -0.75rem 0;
+  }
+
+  .weeks span {
+    min-width: 0;
+  }
+
+  .loom {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    height: 34rem;
+    margin-top: 0.25rem;
+  }
+
+  .people,
+  .cloth {
+    --gap: 6px;
+  }
+
+  .people li {
+    flex-direction: column;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+
+  .people span,
+  .days span {
+    font-size: 1rem;
+  }
+
+  .days {
+    font-size: 0.9375rem;
+  }
+
+  .side {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .ledger,
+  .form {
+    padding-top: 2rem;
+  }
+
+  .log {
+    align-self: stretch;
+    justify-content: center;
+    height: 3.125rem;
+    border-radius: 1.5625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    transition: none !important;
+  }
+}

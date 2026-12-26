@@ -1,0 +1,628 @@
+/* Pendulum drawing. One flat green, one off-white line. Colours and fonts are set on .root. */
+
+.root {
+  --side: clamp(1.25rem, 2.8vw, 4.5rem);
+  --word: min(17.2vw, 30svh);
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-height: max(100svh, 38rem);
+  padding: 0 var(--side) clamp(1.25rem, 3svh, 2.25rem);
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :where(h1, p, ul, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--hero-fg);
+  outline-offset: 3px;
+}
+
+/* ---------- words ---------- */
+.top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  width: fit-content;
+  padding-top: clamp(1rem, 2.6svh, 1.75rem);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.top nav {
+  display: flex;
+  gap: clamp(1rem, 1.8vw, 1.75rem);
+}
+
+.top nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color 0.2s;
+}
+
+.root .top nav a:hover {
+  text-decoration: underline;
+}
+
+.title {
+  align-self: center;
+  margin-left: -0.055em;
+  font-family: var(--font-display);
+  font-size: var(--word);
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  pointer-events: none;
+}
+
+.words {
+  position: relative;
+  z-index: 2;
+  max-width: 21rem;
+  margin-bottom: clamp(1.5rem, 5svh, 3.5rem);
+}
+
+.words p {
+  margin-bottom: 1.25rem;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.root .book {
+  display: inline-flex;
+  align-items: center;
+  height: 3rem;
+  padding: 0 1.4rem;
+  border-radius: 1.5rem;
+  background: var(--hero-accent);
+  color: var(--hero-accent-fg);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.root .book:hover {
+  background: #fff;
+}
+
+/* ---------- drawing ---------- */
+.works {
+  display: contents;
+}
+
+.box {
+  position: absolute;
+  z-index: 0;
+  top: calc(50% - 2.25rem);
+  left: 62.5%;
+  width: min(51vw, 84svh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.box:active {
+  cursor: grabbing;
+}
+
+.box canvas,
+.stillBox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.7s ease-out;
+}
+
+.still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--hero-fg);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.root .pen {
+  position: absolute;
+  top: calc(50% - 1.5rem);
+  left: calc(50% - 1.5rem);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pen span {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--hero-fg);
+  box-shadow: 0 0 0 0.25rem var(--hero-bg);
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.pen:hover span,
+.pen:active span {
+  transform: scale(1.35);
+}
+
+/* ---------- pendulums ---------- */
+.hang {
+  --x: 0;
+  --y: 0;
+  --share: 1;
+  --turn: 0rad;
+  --long: var(--share);
+  --near: 1;
+  --throw: 92;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  width: 0;
+  height: min(58svh, 36rem);
+  pointer-events: none;
+}
+
+.hangA {
+  --bob: 2.5rem;
+  right: calc(var(--side) + 3.25rem);
+}
+
+.hangB {
+  --bob: 1.875rem;
+  right: calc(var(--side) + 9.5rem);
+}
+
+.hang i {
+  position: absolute;
+  top: 0;
+  left: -0.5px;
+  width: 1px;
+  height: 100%;
+  background: var(--hero-fg);
+  transform: rotate(var(--turn)) scaleY(var(--long));
+  transform-origin: 50% 0;
+}
+
+.root .hang button {
+  position: absolute;
+  top: calc(100% * var(--share));
+  left: -1.75rem;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-top: -1.75rem;
+  border-radius: 50%;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px));
+}
+
+.root .hang button:active {
+  cursor: grabbing;
+}
+
+.hang button span {
+  width: var(--bob);
+  height: var(--bob);
+  border-radius: 50%;
+  background: var(--hero-fg);
+  transform: scale(var(--near));
+}
+
+.hint {
+  position: absolute;
+  z-index: 1;
+  top: calc(min(58svh, 36rem) + 3.25rem);
+  right: var(--side);
+  width: 6.5rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* ---------- controls ---------- */
+.controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem clamp(1rem, 2.4vw, 2.5rem);
+}
+
+.intervals {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: -1rem;
+}
+
+.intervals legend,
+.said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.intervals label {
+  position: relative;
+  cursor: pointer;
+}
+
+.intervals input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.intervals span {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 1.375rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 2.75rem;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.intervals small {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.intervals label:hover span {
+  background: var(--hero-deep);
+}
+
+.root .intervals input:checked + span {
+  background: var(--hero-accent);
+  color: var(--hero-accent-fg);
+}
+
+.intervals input:focus-visible + span {
+  outline: 2px solid var(--hero-fg);
+  outline-offset: 3px;
+}
+
+.keep {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.root .quiet {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 1.375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.root .quiet:hover,
+.root .quiet[aria-pressed="true"] {
+  background: var(--hero-deep);
+}
+
+.quiet svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke-width: 1.75;
+}
+
+.keep ul {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: 0.5rem;
+}
+
+.keep li button {
+  display: block;
+  border-radius: 0.5rem;
+  background: var(--hero-deep);
+  animation: arrive 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+}
+
+.keep li img {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(-1.5rem) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ---------- wide ---------- */
+@media (min-width: 2000px) {
+  .root {
+    font-size: 1.3125rem;
+  }
+
+  .brand {
+    font-size: 1.625rem;
+  }
+
+  .words {
+    max-width: 27rem;
+  }
+
+  .words p {
+    font-size: 1.5rem;
+  }
+
+  .hint {
+    font-size: 1.1875rem;
+    width: 9rem;
+    right: calc(var(--side) - 1.25rem);
+  }
+
+  .intervals span {
+    font-size: 1.3125rem;
+  }
+
+  .intervals small {
+    font-size: 1.125rem;
+  }
+}
+
+/* ---------- narrower ---------- */
+@media (max-width: 1100px) and (min-width: 901px) {
+  .box {
+    left: 60%;
+    width: 48vw;
+  }
+}
+
+@media (max-width: 900px) {
+  .root {
+    --word: min(27vw, 13.5rem);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 5rem;
+  }
+
+  .title {
+    align-self: flex-start;
+    margin-top: clamp(1.75rem, 6vw, 3.5rem);
+  }
+
+  .works {
+    display: block;
+    order: 1;
+  }
+
+  .words {
+    order: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: none;
+    margin: 2.5rem 0 0;
+  }
+
+  .words p {
+    max-width: 24rem;
+    margin: 0;
+  }
+
+  .root .book {
+    flex: none;
+  }
+
+  .box {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: min(100%, 44rem);
+    margin: 0.5rem auto 0;
+    transform: none;
+  }
+
+  .hang {
+    --throw: 66;
+    height: min(58vw, 28rem);
+  }
+
+  .hangA {
+    right: calc(var(--side) + 2.5rem);
+  }
+
+  .hangB {
+    right: calc(var(--side) + 7.5rem);
+  }
+
+  .hint {
+    position: static;
+    width: auto;
+    margin: 0 0 1.25rem;
+    text-align: left;
+  }
+
+  .hint br {
+    display: none;
+  }
+
+  .intervals {
+    margin-left: 0;
+  }
+
+  .controls {
+    justify-content: space-between;
+  }
+
+  .keep {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 560px) {
+  /* The links go below the drawing, the brand stays on top. */
+  .top {
+    display: contents;
+  }
+
+  .brand {
+    align-self: flex-start;
+    margin-top: 1rem;
+  }
+
+  .top nav {
+    order: 3;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--hero-fg) 35%, transparent);
+  }
+
+  .top nav a {
+    justify-content: center;
+    min-width: 2.75rem;
+  }
+
+  .root .quiet {
+    padding: 0 0.7rem;
+  }
+
+  .title {
+    margin-top: 1.5rem;
+    font-size: 30vw;
+  }
+
+  .hang {
+    --throw: 40;
+    height: 60vw;
+  }
+
+  .hangA {
+    --bob: 2rem;
+    right: calc(var(--side) + 1.25rem);
+  }
+
+  .hangB {
+    --bob: 1.5rem;
+    right: calc(var(--side) + 4.25rem);
+  }
+
+  .box {
+    width: calc(100% + var(--side) * 1.4);
+    margin: 0 calc(var(--side) * -0.7);
+  }
+
+  .hint {
+    text-align: center;
+  }
+
+  .intervals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .intervals span {
+    justify-content: center;
+    background: var(--hero-deep);
+    height: 3rem;
+    line-height: 3rem;
+    border-radius: 1.5rem;
+  }
+
+  .controls {
+    justify-content: center;
+  }
+
+  .keep {
+    justify-content: center;
+  }
+
+  .words {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

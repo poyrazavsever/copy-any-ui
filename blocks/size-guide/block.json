@@ -1,0 +1,24 @@
+{
+  "name": "size-guide",
+  "title": "Tape and chalk: Size guide section",
+  "about": "A size guide on the cutting table. Pull the tape around the shirt, watch the pattern pieces grow and get the size that fits.",
+  "kind": "sections",
+  "component": "SizeGuideSection",
+  "reference": "https://en.wikipedia.org/wiki/Pattern_(sewing)",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "guide.tsx",
+    "how-to.tsx",
+    "outlines.ts",
+    "index.tsx",
+    "sheet.tsx",
+    "size-guide.module.css",
+    "sizes.ts",
+    "table.tsx",
+    "tape.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

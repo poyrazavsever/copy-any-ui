@@ -1,8 +1,8 @@
-# All 261 designs
+# All 281 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (30) · [Pricing pages](#pricing-pages) (11) · [Dashboards and app screens](#dashboards-and-app-screens) (30) · [Games](#games) (14) · [Heroes](#heroes) (45) · [Sections](#sections) (131)
+[Landing pages](#landing-pages) (33) · [Pricing pages](#pricing-pages) (11) · [Dashboards and app screens](#dashboards-and-app-screens) (33) · [Games](#games) (16) · [Heroes](#heroes) (49) · [Sections](#sections) (139)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -68,6 +68,13 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/charity"><img alt="Nonprofit landing page" src="assets/blocks/charity.webp"></a><br><b>Nonprofit landing page</b><br><code>npx copy-any-ui add charity</code></td>
     <td width="50%"><a href="blocks/law"><img alt="Law firm landing page" src="assets/blocks/law.webp"></a><br><b>Law firm landing page</b><br><code>npx copy-any-ui add law</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/cinema"><img alt="Independent cinema landing page" src="assets/blocks/cinema.webp"></a><br><b>Independent cinema landing page</b><br><code>npx copy-any-ui add cinema</code></td>
+    <td width="50%"><a href="blocks/museum"><img alt="Museum landing page" src="assets/blocks/museum.webp"></a><br><b>Museum landing page</b><br><code>npx copy-any-ui add museum</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/stationer"><img alt="Stationery shop landing page" src="assets/blocks/stationer.webp"></a><br><b>Stationery shop landing page</b><br><code>npx copy-any-ui add stationer</code></td>
   </tr>
 </table>
 
@@ -162,6 +169,13 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
     <td width="50%"><a href="blocks/dash-car"><img alt="Charging bay: Dashboard" src="assets/blocks/dash-car.webp"></a><br><b>Charging bay: Dashboard</b><br><code>npx copy-any-ui add dash-car</code></td>
     <td width="50%"><a href="blocks/seat-sun"><img alt="Sunny side: App screen" src="assets/blocks/seat-sun.webp"></a><br><b>Sunny side: App screen</b><br><code>npx copy-any-ui add seat-sun</code></td>
   </tr>
+  <tr>
+    <td width="50%"><a href="blocks/inbox-holes"><img alt="Pigeonholes: App screen" src="assets/blocks/inbox-holes.webp"></a><br><b>Pigeonholes: App screen</b><br><code>npx copy-any-ui add inbox-holes</code></td>
+    <td width="50%"><a href="blocks/dash-bees"><img alt="Hive minder: Dashboard" src="assets/blocks/dash-bees.webp"></a><br><b>Hive minder: Dashboard</b><br><code>npx copy-any-ui add dash-bees</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-loom"><img alt="Woven week: Dashboard" src="assets/blocks/dash-loom.webp"></a><br><b>Woven week: Dashboard</b><br><code>npx copy-any-ui add dash-loom</code></td>
+  </tr>
 </table>
 
 ## Games
@@ -194,6 +208,10 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/roof-cat"><img alt="Roof cat: Game" src="assets/blocks/roof-cat.webp"></a><br><b>Roof cat: Game</b><br><code>npx copy-any-ui add roof-cat</code></td>
     <td width="50%"><a href="blocks/game-stitch"><img alt="Cross stitch: Game" src="assets/blocks/game-stitch.webp"></a><br><b>Cross stitch: Game</b><br><code>npx copy-any-ui add game-stitch</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-tangram"><img alt="Seven pieces: Game" src="assets/blocks/game-tangram.webp"></a><br><b>Seven pieces: Game</b><br><code>npx copy-any-ui add game-tangram</code></td>
+    <td width="50%"><a href="blocks/game-mancala"><img alt="Forty-eight stones: Game" src="assets/blocks/game-mancala.webp"></a><br><b>Forty-eight stones: Game</b><br><code>npx copy-any-ui add game-mancala</code></td>
   </tr>
 </table>
 
@@ -290,6 +308,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/poster-lines"><img alt="Lines that trade places: Hero section" src="assets/blocks/poster-lines.webp"></a><br><b>Lines that trade places: Hero section</b><br><code>npx copy-any-ui add poster-lines</code></td>
+    <td width="50%"><a href="blocks/star-atlas"><img alt="Night atlas: Hero section" src="assets/blocks/star-atlas.webp"></a><br><b>Night atlas: Hero section</b><br><code>npx copy-any-ui add star-atlas</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/wave-cut"><img alt="Eight blocks: Hero section" src="assets/blocks/wave-cut.webp"></a><br><b>Eight blocks: Hero section</b><br><code>npx copy-any-ui add wave-cut</code></td>
+    <td width="50%"><a href="blocks/pendulum-line"><img alt="Pendulum drawing: Hero section" src="assets/blocks/pendulum-line.webp"></a><br><b>Pendulum drawing: Hero section</b><br><code>npx copy-any-ui add pendulum-line</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/stained-light"><img alt="Coloured light: Hero section" src="assets/blocks/stained-light.webp"></a><br><b>Coloured light: Hero section</b><br><code>npx copy-any-ui add stained-light</code></td>
   </tr>
 </table>
 
@@ -558,6 +584,22 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/daily-paper"><img alt="Morning edition: Journal section" src="assets/blocks/daily-paper.webp"></a><br><b>Morning edition: Journal section</b><br><code>npx copy-any-ui add daily-paper</code></td>
+    <td width="50%"><a href="blocks/order-lines"><img alt="Down the line: Order tracking section" src="assets/blocks/order-lines.webp"></a><br><b>Down the line: Order tracking section</b><br><code>npx copy-any-ui add order-lines</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/status-seismo"><img alt="Quiet needle: Status page section" src="assets/blocks/status-seismo.webp"></a><br><b>Quiet needle: Status page section</b><br><code>npx copy-any-ui add status-seismo</code></td>
+    <td width="50%"><a href="blocks/rsvp-pop"><img alt="Pop-up card: Invitation section" src="assets/blocks/rsvp-pop.webp"></a><br><b>Pop-up card: Invitation section</b><br><code>npx copy-any-ui add rsvp-pop</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/cookie-drawers"><img alt="Cookie drawers: Cookie consent section" src="assets/blocks/cookie-drawers.webp"></a><br><b>Cookie drawers: Cookie consent section</b><br><code>npx copy-any-ui add cookie-drawers</code></td>
+    <td width="50%"><a href="blocks/recipe-scale"><img alt="On the scale: Recipe section" src="assets/blocks/recipe-scale.webp"></a><br><b>On the scale: Recipe section</b><br><code>npx copy-any-ui add recipe-scale</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/size-guide"><img alt="Tape and chalk: Size guide section" src="assets/blocks/size-guide.webp"></a><br><b>Tape and chalk: Size guide section</b><br><code>npx copy-any-ui add size-guide</code></td>
+    <td width="50%"><a href="blocks/feedback-barometer"><img alt="How's the weather: Feedback section" src="assets/blocks/feedback-barometer.webp"></a><br><b>How's the weather: Feedback section</b><br><code>npx copy-any-ui add feedback-barometer</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/footer-chart"><img alt="Safe harbour: Footer section" src="assets/blocks/footer-chart.webp"></a><br><b>Safe harbour: Footer section</b><br><code>npx copy-any-ui add footer-chart</code></td>
   </tr>
 </table>
 

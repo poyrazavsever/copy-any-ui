@@ -1,0 +1,49 @@
+{
+  "name": "museum",
+  "title": "Museum landing page",
+  "about": "A museum page about creatures too small to see. Turn a glass skeleton, slide the magnification and book a time to visit.",
+  "kind": "pages",
+  "component": "MuseumPage",
+  "reference": "https://en.wikipedia.org/wiki/Kunstformen_der_Natur",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "clay.ts",
+    "collection.tsx",
+    "creatures.ts",
+    "forms.ts",
+    "hero.tsx",
+    "lens-scale.ts",
+    "lens.ts",
+    "member.tsx",
+    "museum.module.css",
+    "index.tsx",
+    "plan.tsx",
+    "use-lens.ts",
+    "visit.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "museum",
+      "files": [
+        "acantharia.webp",
+        "coccolith.webp",
+        "diatom.webp",
+        "hero-drop.webp",
+        "hero-spine.webp",
+        "nassellaria.webp",
+        "phaeodaria.webp",
+        "spumellaria.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stills of the eight sea creatures",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

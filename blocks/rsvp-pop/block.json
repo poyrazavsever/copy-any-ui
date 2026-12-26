@@ -1,0 +1,22 @@
+{
+  "name": "rsvp-pop",
+  "title": "Pop-up card: Invitation section",
+  "about": "An invitation that opens like a pop-up card. A paper garden stands up from the fold, and your answer adds a lantern to it.",
+  "kind": "sections",
+  "component": "RsvpPopPage",
+  "reference": "https://en.wikipedia.org/wiki/Pop-up_book",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bird.ts",
+    "card.tsx",
+    "fold.ts",
+    "invitation.tsx",
+    "index.tsx",
+    "rsvp-pop.module.css",
+    "sheets.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

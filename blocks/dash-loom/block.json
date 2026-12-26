@@ -1,0 +1,24 @@
+{
+  "name": "dash-loom",
+  "title": "Woven week: Dashboard",
+  "about": "A studio's hours woven into cloth. Each project is a colour of yarn, each day a band, and lifting a thread shows where the time went.",
+  "kind": "dashboards",
+  "component": "DashLoomPage",
+  "reference": "https://en.wikipedia.org/wiki/Jacquard_machine",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "dash-loom.module.css",
+    "data.ts",
+    "ledger.tsx",
+    "log-time.tsx",
+    "loom.ts",
+    "index.tsx",
+    "shader.ts",
+    "still.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

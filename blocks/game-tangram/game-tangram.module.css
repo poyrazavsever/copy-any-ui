@@ -1,0 +1,388 @@
+/* Seven pieces on a deep teal table. */
+
+.root {
+  overflow: hidden;
+  background: radial-gradient(
+    120% 110% at 30% 8%,
+    var(--sec-bg-light),
+    var(--sec-bg) 46%,
+    var(--sec-bg-deep)
+  );
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: max(100svh, 38rem);
+  padding: clamp(1.25rem, 3.6vw, 3.25rem) clamp(1.25rem, 4vw, 4rem) clamp(1.25rem, 3svh, 2rem);
+}
+
+.root h2,
+.root p,
+.root ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the drawing fills the whole block, words and buttons lie over it */
+.table {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.head,
+.bar {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.head {
+  display: flex;
+  gap: 1.5rem 3rem;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 5.25rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  animation: greet 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes greet {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+.head p {
+  max-width: 19rem;
+  margin-top: 0.9rem;
+  color: var(--sec-muted);
+}
+
+.shapes {
+  display: flex;
+  gap: 0.25rem;
+  margin: -0.4rem -0.6rem 0 0 !important;
+  pointer-events: auto;
+}
+
+.shapes button {
+  display: block;
+  width: 3.75rem;
+  height: 3.75rem;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 1.1rem;
+  background: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.25s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.shapes button:hover {
+  background: color-mix(in srgb, var(--sec-hole) 45%, transparent);
+}
+
+.shapes button:active {
+  transform: scale(0.92);
+}
+
+.shapes [aria-pressed="true"],
+.shapes [aria-pressed="true"]:hover {
+  background: var(--sec-hole);
+}
+
+.shapes svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shapes path {
+  fill: color-mix(in srgb, var(--sec-muted) 62%, var(--sec-bg));
+  stroke: color-mix(in srgb, var(--sec-muted) 62%, var(--sec-bg));
+  stroke-width: 0.1;
+}
+
+.shapes [aria-pressed="true"] path {
+  fill: var(--sec-fg);
+  stroke: var(--sec-fg);
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 2px;
+}
+
+/* ---------- the table ---------- */
+.lip {
+  fill: color-mix(in srgb, white 22%, transparent);
+}
+
+.goal {
+  fill: var(--sec-hole);
+  stroke: var(--sec-hole);
+  stroke-width: 0.03;
+  stroke-linejoin: round;
+  animation: sink 0.5s ease-out;
+}
+
+@keyframes sink {
+  from {
+    opacity: 0;
+  }
+}
+
+.lip,
+.goal {
+  transition: opacity 0.7s;
+}
+
+.game[data-won] .lip,
+.game[data-won] .goal {
+  opacity: 0.28;
+}
+
+.ghost {
+  fill: color-mix(in srgb, var(--sec-fg) 16%, transparent);
+  stroke: var(--sec-fg);
+  stroke-dasharray: 0.12 0.1;
+  stroke-linejoin: round;
+  stroke-width: 0.04;
+  animation: call 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes call {
+  from {
+    opacity: 0.45;
+  }
+}
+
+.lows {
+  fill: #02262c;
+  fill-opacity: 0.6;
+}
+
+.high {
+  fill: #02262c;
+  opacity: 0;
+}
+
+.piece {
+  cursor: grab;
+  outline: none !important;
+}
+
+/* a group has no box of its own, so the paths have to say it */
+.piece path {
+  touch-action: none;
+}
+
+.piece:active {
+  cursor: grabbing;
+}
+
+.game[data-won] .piece {
+  cursor: default;
+  pointer-events: none;
+}
+
+.piece .high {
+  pointer-events: none;
+}
+
+.body {
+  stroke-linejoin: round;
+  stroke-width: 0.05;
+}
+
+.hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 0;
+}
+
+@media (pointer: coarse), (max-width: 560px) {
+  .hit {
+    stroke-width: 0.36;
+  }
+}
+
+.ring {
+  fill: none;
+  stroke: transparent;
+  stroke-linejoin: round;
+  stroke-width: 0.17;
+}
+
+.piece[data-chosen] .ring {
+  stroke: color-mix(in srgb, var(--sec-fg) 42%, transparent);
+}
+
+.piece[data-called] .ring,
+.piece:focus-visible .ring {
+  stroke: var(--sec-fg);
+}
+
+/* ---------- buttons ---------- */
+.bar {
+  display: flex;
+  gap: 0.5rem;
+  align-self: center;
+}
+
+.bar button {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  height: 3.25rem;
+  padding: 0 1.35rem 0 1.1rem;
+  border: 0;
+  border-radius: 9rem;
+  background: var(--sec-hole);
+  color: var(--sec-fg);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background 0.2s,
+    transform 0.25s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.bar button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--sec-hole) 78%, var(--sec-fg));
+}
+
+.bar button:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.bar button:disabled {
+  color: color-mix(in srgb, var(--sec-fg) 55%, var(--sec-hole));
+  cursor: default;
+}
+
+.bar svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.bar .next,
+.bar .next:not(:disabled):hover {
+  padding: 0 1.2rem 0 1.6rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+@media (max-width: 1023px) {
+  .game {
+    padding-bottom: 4.75rem;
+  }
+
+  .head {
+    flex-direction: column;
+  }
+
+  .shapes {
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  .shapes li {
+    flex: 1 1 0;
+  }
+
+  .shapes button {
+    width: 100%;
+    max-width: 4.5rem;
+    height: 3.5rem;
+    padding: 0.35rem;
+  }
+
+  .head p {
+    max-width: none;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .game {
+    padding: 1.25rem 1rem 4.25rem;
+  }
+
+  .head {
+    gap: 0.75rem;
+  }
+
+  .head p {
+    min-height: 2.8em;
+    font-size: 1rem;
+  }
+
+  .shapes {
+    gap: 0;
+  }
+
+  .shapes button {
+    height: 2.75rem;
+    padding: 0.2rem;
+    border-radius: 0.75rem;
+  }
+
+  .bar {
+    align-self: stretch;
+    gap: 0.35rem;
+  }
+
+  .bar button:not(.next) {
+    flex: 1;
+    flex-direction: column;
+    gap: 0.3rem;
+    justify-content: center;
+    height: 3.6rem;
+    padding: 0;
+    border-radius: 1.1rem;
+    font-size: 0.875rem;
+  }
+
+  .bar .next {
+    flex: 3;
+    justify-content: center;
+    height: 3.6rem;
+    border-radius: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

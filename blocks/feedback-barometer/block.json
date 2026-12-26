@@ -1,0 +1,20 @@
+{
+  "name": "feedback-barometer",
+  "title": "How's the weather: Feedback section",
+  "about": "A feedback form with a barometer. Turn the needle from storm to very dry, say why in one line and the sky behind it agrees.",
+  "kind": "sections",
+  "component": "FeedbackBarometerPage",
+  "reference": "https://en.wikipedia.org/wiki/Barometer",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "barometer.tsx",
+    "feedback-barometer.module.css",
+    "index.tsx",
+    "sky.ts",
+    "weather.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
