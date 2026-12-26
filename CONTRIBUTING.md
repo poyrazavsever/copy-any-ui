@@ -1,12 +1,21 @@
 # Contributing to copy-any-ui
 
-Thanks for helping! This guide gets you from clone to pull request.
+Thanks for helping! 🎉 This guide gets you from clone to pull request.
+
+- [Ways to help](#ways-to-help)
+- [Setup](#setup)
+- [Layout](#layout)
+- [Your first pull request](#your-first-pull-request)
+- [Commit messages](#commit-messages)
+- [What happens next](#what-happens-next)
+- [Add a design](#add-a-design)
+- [Code of conduct](#code-of-conduct)
 
 ## Ways to help
 
-- **Share an idea or a question** in [Discussions](https://github.com/poyrazavsever/copy-any-ui/discussions).
-- **Fix a bug or build a feature.** Look for [`good first issue`](https://github.com/poyrazavsever/copy-any-ui/labels/good%20first%20issue) and [`help wanted`](https://github.com/poyrazavsever/copy-any-ui/labels/help%20wanted).
-- **Add a design to the gallery.** See [Add a design](#add-a-design) below.
+- 💬 **Share an idea or a question** in [Discussions](https://github.com/poyrazavsever/copy-any-ui/discussions).
+- 🐛 **Fix a bug or build a feature.** Look for [`good first issue`](https://github.com/poyrazavsever/copy-any-ui/labels/good%20first%20issue) and [`help wanted`](https://github.com/poyrazavsever/copy-any-ui/labels/help%20wanted).
+- 🎨 **Add a design to the gallery.** See [Add a design](#add-a-design) below.
 
 Planning something bigger? Open an issue first so we can agree on the approach before you write a lot of code.
 
@@ -40,11 +49,58 @@ skills/     what coding agents read
 npm/        the npm package: a launcher and the built program
 ```
 
-## Pull requests
+## Your first pull request
 
-- One change per pull request.
-- Run `cargo fmt`, `cargo clippy --all-targets` and `cargo test` before you push. CI runs them on Linux, macOS and Windows.
-- Fill in the pull request template: what changed, why, and how you checked it.
+1. 🍴 **Fork** the repository and clone your fork.
+2. 🌿 **Make a branch** named after the change, such as `fix/vue-button-sizes` or `feat/svelte-fonts`.
+3. 🛠️ **Make one change.** Two unrelated fixes are two pull requests, and both get merged sooner.
+4. 🧪 **Check it** the way CI does, on Linux, macOS and Windows:
+
+   ```sh
+   cargo fmt
+   cargo clippy --all-targets
+   cargo test
+   ```
+
+5. 🚀 **Open the pull request** and fill in the template. For a visual change, add a picture from before and after.
+
+Pull requests written with the help of an AI tool are welcome. You are the author: read every line, run it, and be ready to answer questions about it.
+
+## Commit messages
+
+Pull requests are squashed into one commit, and **the title of the pull request becomes its message**. So the commits on your branch can look however you like; only the title counts:
+
+```
+✨ feat(blocks): add a night train landing page
+🐛 fix(vue): read button sizes from cva files
+📝 docs: explain how to add a design
+```
+
+It is `emoji type(scope): what changed`. You can leave the emoji out: a bot adds it, and labels the pull request for the release notes.
+
+| Emoji | Type       | For                                                 |
+| ----- | ---------- | --------------------------------------------------- |
+| ✨    | `feat`     | Something new people can use, a block or design too |
+| 🐛    | `fix`      | Something that was broken and works now             |
+| 📝    | `docs`     | README, guides, comments                            |
+| 💄    | `style`    | The look of a block or design, without new parts    |
+| ⚡️    | `perf`     | The same result, faster or smaller                  |
+| ♻️    | `refactor` | Tidier code that does the same                      |
+| ✅    | `test`     | Tests only                                          |
+| 👷    | `ci`       | GitHub Actions and other automation                 |
+| 🔨    | `chore`    | The rest of the housekeeping                        |
+
+Two scopes have an emoji of their own: 🔖 `chore(release)` and ⬆️ `chore(deps)`.
+
+- **The scope is optional.** It names the part you touched, in lower case: `cli`, `lint`, `theme`, `fonts`, `blocks`, `designs`, `skill`, `npm`, or a framework or UI kit such as `vue` or `mui`.
+- **Say what changes for people**, starting with a verb: "add", "read", "keep". No full stop at the end.
+- **A breaking change** gets a `!` before the colon: `feat(cli)!: drop the --old flag`.
+
+## What happens next
+
+- CI runs the checks. If one fails, its log says what to do, and you can push again as often as you need.
+- A maintainer reads the change and may ask for something. Comments are about the code, never about you.
+- Once it is merged, it ships with the next version on npm, and the release notes credit you by name.
 
 ## Add a design
 

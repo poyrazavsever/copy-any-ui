@@ -1,6 +1,6 @@
-name: Design submission
+name: 🎨 Design submission
 description: Propose a design for the gallery, before you open a pull request.
-title: "Design: "
+title: "🎨 Design: "
 labels: ["design-submission", "area: gallery"]
 body:
   - type: markdown

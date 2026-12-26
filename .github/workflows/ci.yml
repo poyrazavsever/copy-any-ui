@@ -26,6 +26,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --check
         if: runner.os == 'Linux'
+      - run: node --test .github/scripts/pr-title.test.mjs
+        if: runner.os == 'Linux'
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo test --locked
       - name: Run it through the npm launcher

@@ -1,0 +1,17 @@
+# Sorts the generated release notes. The labels come from the pull request titles.
+changelog:
+  exclude:
+    labels: ["release"]
+  categories:
+    - title: 💥 Breaking changes
+      labels: ["breaking"]
+    - title: 🎨 New blocks and designs
+      labels: ["blocks", "design-submission"]
+    - title: ✨ New features
+      labels: ["enhancement"]
+    - title: 🐛 Fixes
+      labels: ["bug"]
+    - title: 📝 Docs
+      labels: ["documentation"]
+    - title: 🔧 Under the hood
+      labels: ["*"]
