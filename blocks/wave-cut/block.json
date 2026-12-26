@@ -1,0 +1,37 @@
+{
+  "name": "wave-cut",
+  "title": "Eight blocks: Hero section",
+  "about": "A sea printed in eight colours that slide into place and start to roll. Change the wind, or print it again at dawn, noon or dusk.",
+  "kind": "heroes",
+  "component": "WaveCutHero",
+  "reference": "https://en.wikipedia.org/wiki/Woodblock_printing_in_Japan",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "canvas.ts",
+    "index.tsx",
+    "press.tsx",
+    "print.ts",
+    "sea.ts",
+    "wave-cut.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "wave-cut",
+      "files": [
+        "print-mid.webp",
+        "print-tall.webp",
+        "print.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stills of the print",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

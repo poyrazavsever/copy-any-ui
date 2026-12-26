@@ -1,0 +1,46 @@
+{
+  "name": "stained-light",
+  "title": "Coloured light: Hero section",
+  "about": "A hero that is a window. Move the sun and its coloured light travels over the wall and across the words.",
+  "kind": "heroes",
+  "component": "StainedLightPage",
+  "reference": "https://en.wikipedia.org/wiki/Stained_glass",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "day.ts",
+    "hall.tsx",
+    "notes.ts",
+    "index.tsx",
+    "panes.ts",
+    "room.ts",
+    "shader.ts",
+    "stained-light.module.css",
+    "sun-path.tsx",
+    "view.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "stained-light",
+      "files": [
+        "11-tall.webp",
+        "11.webp",
+        "14-tall.webp",
+        "14.webp",
+        "17-tall.webp",
+        "17.webp",
+        "19-tall.webp",
+        "19.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stills of the hall at four hours",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

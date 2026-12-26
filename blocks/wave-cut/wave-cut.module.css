@@ -1,0 +1,515 @@
+/* A print on a sheet of paper: the page is the sheet, the picture sits in its margins. */
+
+.root {
+  --side: clamp(1rem, 2.2vw, 2.5rem);
+  --rail: 4.25rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--hero-paper);
+  color: var(--hero-fg);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.root :is(a, button, input):focus-visible {
+  outline: 0.125rem solid var(--hero-fg);
+  outline-offset: 0.1875rem;
+}
+
+/* ---------- nav ---------- */
+
+.nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 4.75rem;
+  padding: 0 var(--rail) 0 var(--side);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 1.1875rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.brand svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.links {
+  display: flex;
+  gap: 2rem;
+  margin-left: auto;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+
+.links a:hover,
+.call:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.09375rem;
+  text-underline-offset: 0.3em;
+}
+
+.root .call {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-left: 2rem;
+  font-weight: 650;
+}
+
+/* ---------- the print ---------- */
+
+.print {
+  position: relative;
+  flex: 1;
+  min-height: 34rem;
+  margin: 0 var(--rail) 5.75rem var(--side);
+}
+
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  /* The colours of the print, for the moment before the picture has arrived. */
+  background: linear-gradient(
+    var(--hero-sky),
+    var(--hero-glow) 56%,
+    var(--hero-sea) 56%,
+    var(--hero-deep)
+  );
+}
+
+.canvas {
+  position: absolute;
+  inset: -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 120px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.canvas[data-ready="true"] {
+  opacity: 1;
+}
+
+.grab {
+  position: absolute;
+  inset: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.words {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 5svh, 4rem) clamp(1.5rem, 3.4vw, 4rem) 0;
+  pointer-events: none;
+}
+
+.words h1 {
+  margin: 0 0 0 -0.045em;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(3.25rem, min(9.2vw, 17svh), 13rem);
+  font-weight: 500;
+  line-height: 0.93;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.words h1 span {
+  display: block;
+}
+
+.pitch {
+  width: 20.5rem;
+  flex: none;
+  padding-bottom: 0.75rem;
+}
+
+.pitch p {
+  margin: 0 0 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.42;
+}
+
+.root .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 3.25rem;
+  padding: 0 1.25rem 0 1.5rem;
+  background: var(--hero-accent);
+  color: var(--hero-accent-fg);
+  font-weight: 600;
+  pointer-events: auto;
+}
+
+.go svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.go:hover svg {
+  transform: translateX(0.25rem);
+}
+
+/* The two marks a printer lays every sheet against. */
+.kento {
+  position: absolute;
+  right: -1.125rem;
+  bottom: -1.125rem;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.edge {
+  position: absolute;
+  bottom: -1.125rem;
+  left: 72%;
+  width: 3.5rem;
+  height: 0.125rem;
+  background: currentColor;
+}
+
+/* ---------- eight blocks ---------- */
+
+.inks {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: calc(var(--rail) * -0.5 - 1.375rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root .inks button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.inks li:first-child {
+  margin-top: -0.5rem;
+}
+
+.chip {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 0.125rem var(--ink);
+  transition:
+    background 0.25s,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.inks button:hover .chip {
+  transform: scale(1.14);
+}
+
+.inks button[aria-pressed="false"] .chip {
+  background: transparent;
+}
+
+.tip {
+  position: absolute;
+  right: calc(100% + 0.25rem);
+  padding: 0.25rem 0.625rem;
+  background: var(--hero-paper);
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.inks button:is(:hover, :focus-visible) .tip {
+  opacity: 1;
+}
+
+/* ---------- time and wind ---------- */
+
+.bench {
+  position: absolute;
+  top: calc(100% + 1.75rem);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  height: 2.75rem;
+}
+
+.hours {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hours legend {
+  float: left;
+  padding: 0;
+  color: var(--hero-muted);
+}
+
+.root .hours button {
+  min-width: 2.5rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 550;
+}
+
+.hours button::after {
+  content: "";
+  display: block;
+  height: 0.125rem;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hours button:is(:hover, [aria-pressed="true"])::after {
+  transform: none;
+}
+
+.wind {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.windName,
+.wind output {
+  color: var(--hero-muted);
+}
+
+.wind output b {
+  margin-right: 0.25rem;
+  color: var(--hero-fg);
+  font-weight: 550;
+}
+
+.wind output {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wind input {
+  appearance: none;
+  width: 12rem;
+  height: 2.75rem;
+  margin: 0;
+  background:
+    linear-gradient(var(--hero-fg), var(--hero-fg)) center / 0.125rem 0.625rem no-repeat,
+    linear-gradient(var(--hero-line), var(--hero-line)) center / 100% 0.125rem no-repeat;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.wind input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hero-fg);
+  box-shadow: 0 0 0 0.25rem var(--hero-paper);
+}
+
+.wind input::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hero-fg);
+  box-shadow: 0 0 0 0.25rem var(--hero-paper);
+}
+
+/* ---------- smaller ---------- */
+
+@media (max-width: 76rem) {
+  .pitch {
+    width: 17rem;
+  }
+
+  .bench {
+    gap: 2rem;
+  }
+
+  .wind input {
+    width: 9rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  .print {
+    min-height: 50rem;
+    margin-bottom: 9rem;
+  }
+
+  .words {
+    display: block;
+  }
+
+  .words h1 {
+    font-size: clamp(2.625rem, 13.6vw, 8.5rem);
+  }
+
+  .pitch {
+    width: min(100%, 24rem);
+    margin-top: 1.5rem;
+    padding: 0;
+  }
+
+  .bench {
+    display: grid;
+    gap: 0.25rem;
+    height: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  .root {
+    --rail: var(--side);
+  }
+
+  .nav {
+    height: 4rem;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .root .call {
+    margin-left: auto;
+  }
+
+  .print {
+    min-height: 38rem;
+    margin-bottom: 15.25rem;
+  }
+
+  .words {
+    padding: 1.5rem 1.25rem 0;
+  }
+
+  .pitch {
+    margin-top: 1.125rem;
+  }
+
+  .pitch p {
+    margin-bottom: 1rem;
+    font-size: 1.0625rem;
+  }
+
+  .inks {
+    top: calc(100% + 0.875rem);
+    right: -0.5rem;
+    left: -0.5rem;
+    display: flex;
+  }
+
+  .inks li {
+    flex: 1;
+  }
+
+  .root .inks button {
+    width: 100%;
+    height: 2.75rem;
+  }
+
+  .inks li:first-child {
+    margin: 0;
+  }
+
+  .tip,
+  .edge,
+  .kento {
+    display: none;
+  }
+
+  .bench {
+    top: calc(100% + 4.25rem);
+    right: 0;
+  }
+
+  .hours {
+    justify-content: space-between;
+  }
+
+  .wind {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 1rem;
+  }
+
+  .wind input {
+    width: 100%;
+  }
+
+  .wind output {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none;
+  }
+}

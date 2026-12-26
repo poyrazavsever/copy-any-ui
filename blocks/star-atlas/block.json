@@ -1,0 +1,22 @@
+{
+  "name": "star-atlas",
+  "title": "Night atlas: Hero section",
+  "about": "A hero with a turning map of the night sky. Drag it through the hours and the constellations of the season draw themselves.",
+  "kind": "heroes",
+  "component": "StarAtlasHero",
+  "reference": "https://en.wikipedia.org/wiki/Harmonia_Macrocosmica",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "atlas.tsx",
+    "draw.ts",
+    "index.tsx",
+    "sky.ts",
+    "star-atlas.module.css",
+    "stars.ts",
+    "still.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

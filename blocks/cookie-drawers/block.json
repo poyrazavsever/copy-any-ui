@@ -1,0 +1,20 @@
+{
+  "name": "cookie-drawers",
+  "title": "Cookie drawers: Cookie consent section",
+  "about": "Cookie consent as a small cabinet. Each purpose is a drawer you can look into before you leave it open or push it shut.",
+  "kind": "sections",
+  "component": "CookieDrawersSection",
+  "reference": "https://en.wikipedia.org/wiki/Drawer_(furniture)",
+  "dependencies": [],
+  "files": [
+    "cabinet.tsx",
+    "cookie-drawers.module.css",
+    "cookie.tsx",
+    "drawers.ts",
+    "kites.tsx",
+    "motion.ts",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

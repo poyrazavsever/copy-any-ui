@@ -1,0 +1,30 @@
+{
+  "name": "cinema",
+  "title": "Independent cinema landing page",
+  "about": "A cinema page lit by one projector. Pick a film and its cut-paper scene is thrown onto the screen; choose a time and your seats.",
+  "kind": "pages",
+  "component": "CinemaPage",
+  "reference": "https://en.wikipedia.org/wiki/Magic_lantern",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bar.tsx",
+    "booth.tsx",
+    "cinema.module.css",
+    "data.ts",
+    "dust.ts",
+    "focus.tsx",
+    "glasses.tsx",
+    "hero.tsx",
+    "membership.tsx",
+    "nav.tsx",
+    "index.tsx",
+    "round.tsx",
+    "scenes.tsx",
+    "seats.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

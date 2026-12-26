@@ -180,6 +180,24 @@
     "kind": "pages"
   },
   {
+    "name": "cinema",
+    "title": "Independent cinema landing page",
+    "about": "A cinema page lit by one projector. Pick a film and its cut-paper scene is thrown onto the screen; choose a time and your seats.",
+    "kind": "pages"
+  },
+  {
+    "name": "museum",
+    "title": "Museum landing page",
+    "about": "A museum page about creatures too small to see. Turn a glass skeleton, slide the magnification and book a time to visit.",
+    "kind": "pages"
+  },
+  {
+    "name": "stationer",
+    "title": "Stationery shop landing page",
+    "about": "A stationery shop page with a tray of ink. Drop colours, pull a comb through them and have your own pattern wrapped around a notebook.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -447,6 +465,30 @@
     "name": "poster-lines",
     "title": "Lines that trade places: Hero section",
     "about": "A vermilion exhibition hero with nothing but giant serif words. The words slide along their lines to make room for the one you read.",
+    "kind": "heroes"
+  },
+  {
+    "name": "star-atlas",
+    "title": "Night atlas: Hero section",
+    "about": "A hero with a turning map of the night sky. Drag it through the hours and the constellations of the season draw themselves.",
+    "kind": "heroes"
+  },
+  {
+    "name": "wave-cut",
+    "title": "Eight blocks: Hero section",
+    "about": "A sea printed in eight colours that slide into place and start to roll. Change the wind, or print it again at dawn, noon or dusk.",
+    "kind": "heroes"
+  },
+  {
+    "name": "pendulum-line",
+    "title": "Pendulum drawing: Hero section",
+    "about": "A hero drawn by two swinging pendulums. Pull them, let go and a new figure grows until the swing dies away.",
+    "kind": "heroes"
+  },
+  {
+    "name": "stained-light",
+    "title": "Coloured light: Hero section",
+    "about": "A hero that is a window. Move the sun and its coloured light travels over the wall and across the words.",
     "kind": "heroes"
   },
   {
@@ -1564,5 +1606,83 @@
     "title": "Cross stitch: Game",
     "about": "An embroidery hoop you fill stitch by stitch. Follow the numbers in the margin and a small picture appears in thread.",
     "kind": "games"
+  },
+  {
+    "name": "order-lines",
+    "title": "Down the line: Order tracking section",
+    "about": "Order tracking drawn like an old railway timetable. Every stop is a line, time runs sideways, and your parcel travels the diagonal.",
+    "kind": "sections"
+  },
+  {
+    "name": "game-tangram",
+    "title": "Seven pieces: Game",
+    "about": "The old puzzle with seven pieces. Drag, turn and flip them into the shape; they click together when they fit.",
+    "kind": "games"
+  },
+  {
+    "name": "status-seismo",
+    "title": "Quiet needle: Status page section",
+    "about": "A status page kept by a seismograph. A calm service draws a flat line, trouble shakes the pen, and you can drag back through ninety days.",
+    "kind": "sections"
+  },
+  {
+    "name": "rsvp-pop",
+    "title": "Pop-up card: Invitation section",
+    "about": "An invitation that opens like a pop-up card. A paper garden stands up from the fold, and your answer adds a lantern to it.",
+    "kind": "sections"
+  },
+  {
+    "name": "cookie-drawers",
+    "title": "Cookie drawers: Cookie consent section",
+    "about": "Cookie consent as a small cabinet. Each purpose is a drawer you can look into before you leave it open or push it shut.",
+    "kind": "sections"
+  },
+  {
+    "name": "game-mancala",
+    "title": "Forty-eight stones: Game",
+    "about": "Mancala against the computer. Scoop a cup, drop the glass stones one by one around the board and collect more than half.",
+    "kind": "games"
+  },
+  {
+    "name": "recipe-scale",
+    "title": "On the scale: Recipe section",
+    "about": "A recipe that weighs itself. Change the number of guests and the pans of the scale fill, tip and come back to level.",
+    "kind": "sections"
+  },
+  {
+    "name": "inbox-holes",
+    "title": "Pigeonholes: App screen",
+    "about": "An inbox shaped like a mail room. Letters arrive as envelopes and you throw them into the right pigeonhole, or read them first.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "size-guide",
+    "title": "Tape and chalk: Size guide section",
+    "about": "A size guide on the cutting table. Pull the tape around the shirt, watch the pattern pieces grow and get the size that fits.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-bees",
+    "title": "Hive minder: Dashboard",
+    "about": "A beekeeper's screen where the frame of comb is the chart. Cells fill with honey through the season and a tap shows what each one holds.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "feedback-barometer",
+    "title": "How's the weather: Feedback section",
+    "about": "A feedback form with a barometer. Turn the needle from storm to very dry, say why in one line and the sky behind it agrees.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-loom",
+    "title": "Woven week: Dashboard",
+    "about": "A studio's hours woven into cloth. Each project is a colour of yarn, each day a band, and lifting a thread shows where the time went.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "footer-chart",
+    "title": "Safe harbour: Footer section",
+    "about": "A footer drawn as a sea chart. A lighthouse sweeps over the links, soundings show the depth and the tide rises with the hour.",
+    "kind": "sections"
   }
 ]

@@ -1,0 +1,21 @@
+{
+  "name": "game-tangram",
+  "title": "Seven pieces: Game",
+  "about": "The old puzzle with seven pieces. Drag, turn and flip them into the shape; they click together when they fit.",
+  "kind": "games",
+  "component": "GameTangramPage",
+  "reference": "https://en.wikipedia.org/wiki/Tangram",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "alive.ts",
+    "game-tangram.module.css",
+    "geometry.ts",
+    "index.tsx",
+    "puzzles.ts",
+    "table.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,21 @@
+{
+  "name": "order-lines",
+  "title": "Down the line: Order tracking section",
+  "about": "Order tracking drawn like an old railway timetable. Every stop is a line, time runs sideways, and your parcel travels the diagonal.",
+  "kind": "sections",
+  "component": "OrderLinesPage",
+  "reference": "https://en.wikipedia.org/wiki/Time%E2%80%93distance_diagram",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "data.ts",
+    "icons.tsx",
+    "journey.ts",
+    "order-lines.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

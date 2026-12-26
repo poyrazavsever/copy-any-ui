@@ -1,0 +1,39 @@
+{
+  "name": "game-mancala",
+  "title": "Forty-eight stones: Game",
+  "about": "Mancala against the computer. Scoop a cup, drop the glass stones one by one around the board and collect more than half.",
+  "kind": "games",
+  "component": "GameMancalaSection",
+  "reference": "https://en.wikipedia.org/wiki/Mancala",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "game-mancala.module.css",
+    "game.tsx",
+    "layout-map.ts",
+    "index.tsx",
+    "rules-card.tsx",
+    "rules.ts",
+    "sound.ts",
+    "stage.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "game-mancala",
+      "files": [
+        "board-tall.webp",
+        "board-wide.webp",
+        "stones.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the board and the glass stones",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

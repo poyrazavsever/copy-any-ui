@@ -1,0 +1,23 @@
+{
+  "name": "dash-bees",
+  "title": "Hive minder: Dashboard",
+  "about": "A beekeeper's screen where the frame of comb is the chart. Cells fill with honey through the season and a tap shows what each one holds.",
+  "kind": "dashboards",
+  "component": "DashBeesSection",
+  "reference": "https://en.wikipedia.org/wiki/Honeycomb",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bees.ts",
+    "board.tsx",
+    "cells.ts",
+    "comb.tsx",
+    "dash-bees.module.css",
+    "glass.ts",
+    "index.tsx",
+    "season.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

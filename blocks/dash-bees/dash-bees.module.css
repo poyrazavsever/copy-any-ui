@@ -1,0 +1,667 @@
+/* A frame of comb lies on a pale desk. Colour belongs to what the bees store, the rest keeps quiet. */
+
+.root {
+  --side: clamp(1rem, 2.8vw, 4rem);
+  display: grid;
+  /* The comb is as wide as its height allows, the rest goes to the numbers. */
+  grid-template-columns: minmax(34rem, calc((100svh - 19.25rem) * 1.63)) minmax(19rem, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head hives"
+    "middle side"
+    "season side";
+  gap: 1.25rem clamp(2rem, 3.4vw, 4.5rem);
+  min-height: 100svh;
+  padding: clamp(1.25rem, 3.4svh, 2.75rem) var(--side) clamp(1.25rem, 3svh, 2.5rem);
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 350;
+  line-height: 1.4;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root :where(h1, p, ul, dl, dd, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.root :where(input) {
+  font: inherit;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.soft {
+  color: var(--sec-muted);
+}
+
+/* ---------- head ---------- */
+
+.head {
+  grid-area: head;
+  align-self: end;
+}
+
+.head > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.375rem;
+}
+
+.head h1 {
+  margin-left: -0.04em;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2.125rem, 4.1vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.head p {
+  font-size: clamp(1.0625rem, 1.4vw, 1.75rem);
+}
+
+/* ---------- the four hives ---------- */
+
+.hives {
+  grid-area: hives;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.375rem;
+  align-self: end;
+}
+
+.hives label {
+  position: relative;
+  display: grid;
+  gap: 0.0625rem;
+  padding: 0.5625rem 0.875rem 0.625rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--sec-panel) 45%, var(--sec-bg));
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.hives input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.kilo {
+  font-size: 0.875rem;
+  font-weight: 350;
+  font-variant-numeric: tabular-nums;
+}
+
+.hives label:hover {
+  background: var(--sec-panel);
+}
+
+.hives label:has(input:checked) {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.hives label:has(input:focus-visible),
+.comb:focus-visible,
+.season:has(input:focus-visible) .blooms {
+  outline: 0.1875rem solid var(--sec-fg);
+  outline-offset: 0.1875rem;
+}
+
+/* ---------- the comb ---------- */
+
+.middle {
+  grid-area: middle;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  padding: clamp(0.5rem, 0.9vw, 1rem);
+  border-radius: clamp(1rem, 1.7vw, 1.875rem);
+  background: var(--sec-panel);
+  box-shadow:
+    0 0.0625rem 0.0625rem color-mix(in srgb, var(--sec-fg) 14%, transparent),
+    0 1.5rem 2.75rem -1.25rem color-mix(in srgb, var(--sec-fg) 38%, transparent);
+}
+
+.standing {
+  display: none;
+}
+
+.comb {
+  position: relative;
+  width: 100%;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.still,
+.glass,
+.bees {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glass,
+.bees {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.comb[data-ready="true"] .glass,
+.comb[data-ready] .bees {
+  opacity: 1;
+}
+
+.comb[data-ready="true"] .still {
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+
+.still path {
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.cellEmpty {
+  fill: color-mix(in srgb, var(--sec-wax) 82%, var(--sec-fg));
+  stroke: var(--sec-wax);
+}
+
+.cellHoney {
+  fill: var(--sec-honey);
+  stroke: color-mix(in srgb, var(--sec-honey) 60%, var(--sec-wax));
+}
+
+.cellCap {
+  fill: color-mix(in srgb, var(--sec-honey) 45%, var(--sec-wax));
+  stroke: color-mix(in srgb, var(--sec-honey) 75%, var(--sec-honey-deep));
+}
+
+.cellBrood {
+  fill: var(--sec-brood);
+  stroke: color-mix(in srgb, var(--sec-brood) 72%, var(--sec-wax));
+}
+
+.cellPollen {
+  fill: var(--sec-pollen);
+  stroke: color-mix(in srgb, var(--sec-pollen) 60%, var(--sec-wax));
+}
+
+.still .cellPicked {
+  fill: none;
+  stroke: var(--sec-fg);
+  stroke-width: 3;
+}
+
+.note {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: max-content;
+  max-width: 17rem;
+  padding: 0.6875rem 1rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  pointer-events: none;
+  translate: var(--shift) calc(-100% - 1.5rem);
+  animation: pop 0.28s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.note[data-below="true"] {
+  translate: var(--shift) 1.5rem;
+}
+
+.note b {
+  font-weight: 550;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+}
+
+.legend svg {
+  width: 0.8125rem;
+}
+
+.legend b {
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend [data-kind="1"] svg {
+  fill: var(--sec-honey);
+}
+
+.legend [data-kind="2"] svg {
+  fill: var(--sec-brood);
+}
+
+.legend [data-kind="3"] svg {
+  fill: var(--sec-pollen);
+}
+
+.legend [data-kind="0"] svg {
+  fill: var(--sec-panel);
+  stroke: var(--sec-muted);
+  overflow: visible;
+}
+
+/* ---------- the season ---------- */
+
+.season {
+  grid-area: season;
+  position: relative;
+  align-self: end;
+}
+
+.months {
+  position: relative;
+  height: 1.625rem;
+  color: var(--sec-muted);
+  font-size: 0.875rem;
+}
+
+.months > span {
+  position: absolute;
+  padding-left: 0.0625rem;
+}
+
+.short {
+  display: none;
+}
+
+.blooms {
+  display: flex;
+  gap: 0.125rem;
+  height: 3rem;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.blooms > span {
+  display: grid;
+  place-items: center;
+  flex-basis: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--sec-panel);
+  color: var(--sec-muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.blooms > span[data-past="true"] {
+  background: color-mix(in srgb, var(--sec-panel) 45%, var(--sec-bg));
+}
+
+.blooms > span[data-on="true"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 500;
+}
+
+.knob {
+  position: absolute;
+  bottom: -0.625rem;
+  left: calc(var(--at) * 100%);
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: -0.625rem;
+  border-radius: 50%;
+  background: var(--sec-fg);
+  box-shadow: 0 0 0 0.25rem var(--sec-bg);
+  transition: left 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+  pointer-events: none;
+}
+
+.season input {
+  position: absolute;
+  inset: 1.25rem 0 -0.75rem;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+/* ---------- the right side ---------- */
+
+.side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3.1svh, 2.25rem);
+  padding-top: 0.25rem;
+}
+
+.honey p:first-child {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.honey b {
+  margin-left: -0.05em;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(4rem, 5.6vw, 7.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  font-variant-numeric: tabular-nums;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.facts dt {
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+}
+
+.facts dd {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dance {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dance svg {
+  flex: none;
+  width: 4rem;
+}
+
+.dance .soft {
+  display: block;
+}
+
+.dance p {
+  text-wrap: balance;
+}
+
+.dial {
+  fill: var(--sec-panel);
+}
+
+.sun {
+  fill: var(--sec-pollen);
+}
+
+.hand {
+  transition: rotate 0.9s cubic-bezier(0.3, 1.3, 0.4, 1);
+}
+
+.hand path {
+  fill: none;
+  stroke: var(--sec-fg);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tasks legend {
+  margin-bottom: 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.tasks label {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.5625rem 0;
+  cursor: pointer;
+}
+
+.tasks input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--sec-panel);
+  box-shadow: inset 0 0 0 0.09375rem var(--sec-muted);
+  transition: background 0.2s;
+}
+
+.box svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--sec-accent-fg);
+  stroke-width: 3;
+  scale: 0;
+  transition: scale 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.tasks input:checked + .box {
+  background: var(--sec-accent);
+  box-shadow: none;
+}
+
+.tasks input:checked + .box svg {
+  scale: 1;
+}
+
+.tasks input:checked ~ span:last-child {
+  color: var(--sec-muted);
+}
+
+.tasks input:focus-visible + .box {
+  outline: 0.1875rem solid var(--sec-fg);
+  outline-offset: 0.1875rem;
+}
+
+/* ---------- larger and smaller ---------- */
+
+@media (min-width: 120rem) {
+  .root {
+    font-size: 1.25rem;
+  }
+
+  .kilo,
+  .months,
+  .blooms > span,
+  .facts dt,
+  .note {
+    font-size: 1.125rem;
+  }
+
+  .months {
+    height: 2rem;
+  }
+
+  .facts dd,
+  .honey p:first-child,
+  .tasks legend {
+    font-size: 1.5rem;
+  }
+
+  .dance svg {
+    width: 6rem;
+  }
+
+  .side {
+    max-width: 38rem;
+    gap: 3rem;
+  }
+
+  .hives {
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 64rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "head"
+      "hives"
+      "middle"
+      "season"
+      "side";
+    gap: 1.5rem;
+  }
+
+  .hives {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .frame {
+    width: 100%;
+  }
+
+  .side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem 3rem;
+    padding: 1rem 0 3rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hives {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lying {
+    display: none;
+  }
+
+  .standing {
+    display: block;
+    min-width: 0;
+  }
+
+  .legend {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.375rem 2rem;
+  }
+
+  .blooms > span > span {
+    display: none;
+  }
+
+  .blooms > span[data-on="true"] {
+    background: var(--sec-accent);
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .season > .short {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 500;
+  }
+
+  .knob {
+    top: 3.75rem;
+    bottom: auto;
+  }
+
+  .season input {
+    bottom: 2rem;
+  }
+
+  .side {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .honey b {
+    font-size: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation: none;
+    transition: none;
+  }
+}

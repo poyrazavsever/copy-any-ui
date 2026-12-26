@@ -1,0 +1,22 @@
+{
+  "name": "inbox-holes",
+  "title": "Pigeonholes: App screen",
+  "about": "An inbox shaped like a mail room. Letters arrive as envelopes and you throw them into the right pigeonhole, or read them first.",
+  "kind": "dashboards",
+  "component": "InboxHolesSection",
+  "reference": "https://en.wikipedia.org/wiki/Pigeon-hole_messagebox",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "envelope.tsx",
+    "flight.tsx",
+    "inbox-holes.module.css",
+    "index.tsx",
+    "post.ts",
+    "room.tsx",
+    "sheet.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

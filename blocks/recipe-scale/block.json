@@ -1,0 +1,23 @@
+{
+  "name": "recipe-scale",
+  "title": "On the scale: Recipe section",
+  "about": "A recipe that weighs itself. Change the number of guests and the pans of the scale fill, tip and come back to level.",
+  "kind": "sections",
+  "component": "RecipeScaleSection",
+  "reference": "https://en.wikipedia.org/wiki/Weighing_scale",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "kitchen.tsx",
+    "index.tsx",
+    "recipe-scale.module.css",
+    "recipe.ts",
+    "scale.tsx",
+    "timer.tsx",
+    "world.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

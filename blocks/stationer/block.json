@@ -1,0 +1,51 @@
+{
+  "name": "stationer",
+  "title": "Stationery shop landing page",
+  "about": "A stationery shop page with a tray of ink. Drop colours, pull a comb through them and have your own pattern wrapped around a notebook.",
+  "kind": "pages",
+  "component": "StationerPage",
+  "reference": "https://en.wikipedia.org/wiki/Paper_marbling",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "basket.tsx",
+    "goods.ts",
+    "marble.ts",
+    "index.tsx",
+    "patterns.ts",
+    "sheet.ts",
+    "shelf.tsx",
+    "stationer.module.css",
+    "tray.tsx",
+    "workshops.tsx",
+    "yours.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "stationer",
+      "files": [
+        "paper-battal.webp",
+        "paper-comb.webp",
+        "paper-gelgit.webp",
+        "paper-hatip.webp",
+        "paper-nest.webp",
+        "paper-nonpareil.webp",
+        "step-1.webp",
+        "step-2.webp",
+        "step-3.webp",
+        "step-4.webp",
+        "tray.webp",
+        "word.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the marbled papers, the tray and the steps",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}
