@@ -1,18 +1,18 @@
-name: Bug report
+name: 🐛 Bug report
 description: Something doesn't work the way it should.
 labels: ["bug", "needs-triage"]
 body:
   - type: textarea
     id: what
     attributes:
-      label: What happened?
+      label: 🐛 What happened?
       description: What you did, what you expected, and what happened instead.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
+      label: 📋 Steps to reproduce
       description: The smallest set of steps or a link to a repo that shows the problem.
       placeholder: |
         1. Run `npx copy-any-ui apply ...`
@@ -22,11 +22,50 @@ body:
   - type: input
     id: version
     attributes:
-      label: copy-any-ui version
-      placeholder: "2.0.0"
+      label: 📌 copy-any-ui version
+      description: Run `npx copy-any-ui --version`.
+      placeholder: "2.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 💻 Operating system
+      multiple: true
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: dropdown
+    id: kit
+    attributes:
+      label: 🎨 UI kit
+      multiple: true
+      options:
+        - shadcn/ui
+        - Tailwind CSS
+        - daisyUI
+        - MUI
+        - Mantine
+        - Bootstrap
+        - Another one, or none
   - type: input
     id: env
     attributes:
-      label: Environment
-      description: OS, framework, UI kit.
-      placeholder: "macOS 15, Next.js 16, shadcn/ui"
+      label: 🧱 Framework
+      placeholder: "Next.js 16, Vite with Vue, Laravel..."
+  - type: dropdown
+    id: pr
+    attributes:
+      label: 🙋 Would you like to fix it yourself?
+      options:
+        - Yes, I can open a pull request
+        - No, but I can try out the fix
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: ✅ Before you send it
+      options:
+        - label: I looked through the [open issues](https://github.com/poyrazavsever/copy-any-ui/issues) and this one is new.
+          required: true
+        - label: It also happens with the latest version (`npx copy-any-ui@latest`).
+          required: true
