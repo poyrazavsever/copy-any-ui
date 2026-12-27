@@ -1,8 +1,8 @@
-# All 331 designs
+# All 336 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (42) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (38) · [Games](#games) (29) · [Heroes](#heroes) (56) · [Sections](#sections) (153)
+[Landing pages](#landing-pages) (43) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (38) · [Games](#games) (30) · [Heroes](#heroes) (57) · [Sections](#sections) (155)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -92,6 +92,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/music-school"><img alt="Music school landing page" src="assets/blocks/music-school.webp"></a><br><b>Music school landing page</b><br><code>npx copy-any-ui add music-school</code></td>
     <td width="50%"><a href="blocks/campsite"><img alt="Campsite landing page" src="assets/blocks/campsite.webp"></a><br><b>Campsite landing page</b><br><code>npx copy-any-ui add campsite</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/watch-repair"><img alt="Watch repair landing page" src="assets/blocks/watch-repair.webp"></a><br><b>Watch repair landing page</b><br><code>npx copy-any-ui add watch-repair</code></td>
   </tr>
 </table>
 
@@ -269,6 +272,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/game-skittles"><img alt="Nine down: Game" src="assets/blocks/game-skittles.webp"></a><br><b>Nine down: Game</b><br><code>npx copy-any-ui add game-skittles</code></td>
+    <td width="50%"><a href="blocks/game-pond"><img alt="Hook a duck: Game" src="assets/blocks/game-pond.webp"></a><br><b>Hook a duck: Game</b><br><code>npx copy-any-ui add game-pond</code></td>
   </tr>
 </table>
 
@@ -386,6 +390,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/dye-fold"><img alt="Fold, tie, dip: Hero section" src="assets/blocks/dye-fold.webp"></a><br><b>Fold, tie, dip: Hero section</b><br><code>npx copy-any-ui add dye-fold</code></td>
     <td width="50%"><a href="blocks/semaphore-type"><img alt="Words on arms: Hero section" src="assets/blocks/semaphore-type.webp"></a><br><b>Words on arms: Hero section</b><br><code>npx copy-any-ui add semaphore-type</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/raked-sand"><img alt="Drawn in sand: Hero section" src="assets/blocks/raked-sand.webp"></a><br><b>Drawn in sand: Hero section</b><br><code>npx copy-any-ui add raked-sand</code></td>
   </tr>
 </table>
 
@@ -698,6 +705,10 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/contact-bottle"><img alt="Out with the tide: Contact form section" src="assets/blocks/contact-bottle.webp"></a><br><b>Out with the tide: Contact form section</b><br><code>npx copy-any-ui add contact-bottle</code></td>
+    <td width="50%"><a href="blocks/footer-washing"><img alt="Hung out to dry: Footer section" src="assets/blocks/footer-washing.webp"></a><br><b>Hung out to dry: Footer section</b><br><code>npx copy-any-ui add footer-washing</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/cart-basket"><img alt="Woven as you shop: Shopping basket section" src="assets/blocks/cart-basket.webp"></a><br><b>Woven as you shop: Shopping basket section</b><br><code>npx copy-any-ui add cart-basket</code></td>
   </tr>
 </table>
 

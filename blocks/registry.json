@@ -252,6 +252,12 @@
     "kind": "pages"
   },
   {
+    "name": "watch-repair",
+    "title": "Watch repair landing page",
+    "about": "A watch repair page with an open movement in the middle. Take it apart by scrolling, and put it back by scrolling up.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -585,6 +591,12 @@
     "name": "semaphore-type",
     "title": "Words on arms: Hero section",
     "about": "Type a word and a row of signal towers waves it out. Each one waits for the one before.",
+    "kind": "heroes"
+  },
+  {
+    "name": "raked-sand",
+    "title": "Drawn in sand: Hero section",
+    "about": "Fine sand and three stones. Your pointer is the rake, and the lines flow round whatever stands in their way.",
     "kind": "heroes"
   },
   {
@@ -1983,6 +1995,24 @@
     "name": "contact-bottle",
     "title": "Out with the tide: Contact form section",
     "about": "A contact form that goes to sea. Write, and your note is rolled, corked and carried out past the buoy.",
+    "kind": "sections"
+  },
+  {
+    "name": "game-pond",
+    "title": "Hook a duck: Game",
+    "about": "A ring of little boats goes round the pond. Lower the hook at the right moment and lift one out.",
+    "kind": "games"
+  },
+  {
+    "name": "footer-washing",
+    "title": "Hung out to dry: Footer section",
+    "about": "A footer with the washing out. The links hang on the line and the wind goes through them.",
+    "kind": "sections"
+  },
+  {
+    "name": "cart-basket",
+    "title": "Woven as you shop: Shopping basket section",
+    "about": "A shopping basket that weaves itself higher with every item. When it reaches the rim, delivery is free.",
     "kind": "sections"
   }
 ]

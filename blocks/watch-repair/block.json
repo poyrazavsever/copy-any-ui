@@ -1,0 +1,45 @@
+{
+  "name": "watch-repair",
+  "title": "Watch repair landing page",
+  "about": "A watch repair page with an open movement in the middle. Take it apart by scrolling, and put it back by scrolling up.",
+  "kind": "pages",
+  "component": "WatchRepairPage",
+  "reference": "https://en.wikipedia.org/wiki/Escapement",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bench.tsx",
+    "jobs.ts",
+    "lifted.tsx",
+    "index.tsx",
+    "painter.ts",
+    "parcels.ts",
+    "poses.ts",
+    "post.tsx",
+    "rate.ts",
+    "shapes.ts",
+    "stage.tsx",
+    "status.tsx",
+    "timing.tsx",
+    "watch-repair.module.css",
+    "works.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "watch-repair",
+      "files": [
+        "lifted.webp",
+        "movement.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the movement, closed and lifted",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

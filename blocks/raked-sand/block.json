@@ -1,0 +1,34 @@
+{
+  "name": "raked-sand",
+  "title": "Drawn in sand: Hero section",
+  "about": "Fine sand and three stones. Your pointer is the rake, and the lines flow round whatever stands in their way.",
+  "kind": "heroes",
+  "component": "RakedSandPage",
+  "reference": "https://en.wikipedia.org/wiki/Karesansui",
+  "dependencies": [],
+  "files": [
+    "field.ts",
+    "garden.ts",
+    "index.tsx",
+    "raked-sand.module.css",
+    "sand.tsx",
+    "shaders.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "raked-sand",
+      "files": [
+        "tall.webp",
+        "wide.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the raked sand, wide and tall",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

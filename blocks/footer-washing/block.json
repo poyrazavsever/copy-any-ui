@@ -1,0 +1,20 @@
+{
+  "name": "footer-washing",
+  "title": "Hung out to dry: Footer section",
+  "about": "A footer with the washing out. The links hang on the line and the wind goes through them.",
+  "kind": "sections",
+  "component": "FooterWashingSection",
+  "reference": "https://en.wikipedia.org/wiki/Clothes_line",
+  "dependencies": [],
+  "files": [
+    "cloth.ts",
+    "footer-washing.module.css",
+    "garments.ts",
+    "line.tsx",
+    "loom.ts",
+    "index.tsx",
+    "yard.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

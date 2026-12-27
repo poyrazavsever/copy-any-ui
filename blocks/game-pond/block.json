@@ -1,0 +1,45 @@
+{
+  "name": "game-pond",
+  "title": "Hook a duck: Game",
+  "about": "A ring of little boats goes round the pond. Lower the hook at the right moment and lift one out.",
+  "kind": "games",
+  "component": "GamePondSection",
+  "reference": "https://en.wikipedia.org/wiki/Carnival_game",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "camera.ts",
+    "flat.ts",
+    "game-pond.module.css",
+    "game.tsx",
+    "gl.ts",
+    "mesh.ts",
+    "index.tsx",
+    "pond.ts",
+    "rules.ts",
+    "sound.ts",
+    "stage.ts",
+    "water.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "game-pond",
+      "files": [
+        "boat.webp",
+        "buoy.webp",
+        "fish.webp",
+        "pond-tall.webp",
+        "pond.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the pond, the float, the boat and the fish",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

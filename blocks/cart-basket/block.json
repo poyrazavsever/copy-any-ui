@@ -1,0 +1,46 @@
+{
+  "name": "cart-basket",
+  "title": "Woven as you shop: Shopping basket section",
+  "about": "A shopping basket that weaves itself higher with every item. When it reaches the rim, delivery is free.",
+  "kind": "sections",
+  "component": "CartBasketSection",
+  "reference": "https://en.wikipedia.org/wiki/Basket_weaving",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cart-basket.module.css",
+    "cart.tsx",
+    "flat.ts",
+    "index.tsx",
+    "pile.ts",
+    "produce.ts",
+    "shop.ts",
+    "stage.ts",
+    "view.ts",
+    "weave.ts",
+    "willow.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "cart-basket",
+      "files": [
+        "apple.webp",
+        "aubergine.webp",
+        "basket.webp",
+        "onion.webp",
+        "pear.webp",
+        "squash.webp",
+        "tomato.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the basket and the produce",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}
