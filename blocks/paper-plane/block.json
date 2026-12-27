@@ -1,0 +1,43 @@
+{
+  "name": "paper-plane",
+  "title": "Fold and throw: Hero section",
+  "about": "A flat sheet folds itself into a plane, step by step under your scroll or finger. Then you throw it.",
+  "kind": "heroes",
+  "component": "PaperPlanePage",
+  "reference": "https://en.wikipedia.org/wiki/Paper_plane",
+  "dependencies": [],
+  "files": [
+    "draw.ts",
+    "flight.ts",
+    "fold.ts",
+    "hero.tsx",
+    "index.tsx",
+    "paper-plane.module.css",
+    "space.ts",
+    "steps.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "paper-plane",
+      "files": [
+        "fold-0.webp",
+        "fold-1.webp",
+        "fold-2.webp",
+        "fold-3.webp",
+        "fold-4.webp",
+        "fold-5.webp",
+        "fold-6.webp",
+        "fold-start.webp",
+        "parked.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the sheet at each fold",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

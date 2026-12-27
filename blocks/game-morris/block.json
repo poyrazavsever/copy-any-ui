@@ -1,0 +1,21 @@
+{
+  "name": "game-morris",
+  "title": "Three in a line: Game",
+  "about": "Nine men's morris against a patient computer. Make a line of three and take a stone.",
+  "kind": "games",
+  "component": "GameMorrisSection",
+  "reference": "https://en.wikipedia.org/wiki/Nine_men%27s_morris",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "drawing.tsx",
+    "game-morris.module.css",
+    "game.tsx",
+    "index.tsx",
+    "rules.ts",
+    "stage.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

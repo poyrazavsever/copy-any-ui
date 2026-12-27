@@ -228,6 +228,12 @@
     "kind": "pages"
   },
   {
+    "name": "bike-workshop",
+    "title": "Bike workshop landing page",
+    "about": "A bicycle workshop page with a wheel you can true. Tighten the right spokes until it runs straight.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -537,6 +543,12 @@
     "name": "pinwheel-field",
     "title": "Any wind will do: Hero section",
     "about": "A field of paper pinwheels that catch the wind of your pointer. Sweep across and a wave of turning goes through them.",
+    "kind": "heroes"
+  },
+  {
+    "name": "paper-plane",
+    "title": "Fold and throw: Hero section",
+    "about": "A flat sheet folds itself into a plane, step by step under your scroll or finger. Then you throw it.",
     "kind": "heroes"
   },
   {
@@ -1863,6 +1875,24 @@
     "name": "voices-cans",
     "title": "Tin can talk: Reviews section",
     "about": "Customer voices along a taut string between two cans. Pick a person, pull the string tight and the words arrive.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-solar",
+    "title": "Shadow hours: Dashboard",
+    "about": "A home solar dashboard laid out round a sundial. Move the shadow and the whole house follows the sun.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "game-morris",
+    "title": "Three in a line: Game",
+    "about": "Nine men's morris against a patient computer. Make a line of three and take a stone.",
+    "kind": "games"
+  },
+  {
+    "name": "menu-blind",
+    "title": "Next stop: Full menu section",
+    "about": "A full screen menu on a cloth destination blind. Every link you point at rolls past until its name is in the window.",
     "kind": "sections"
   }
 ]

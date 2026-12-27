@@ -1,0 +1,30 @@
+{
+  "name": "bike-workshop",
+  "title": "Bike workshop landing page",
+  "about": "A bicycle workshop page with a wheel you can true. Tighten the right spokes until it runs straight.",
+  "kind": "pages",
+  "component": "BikeWorkshopPage",
+  "reference": "https://en.wikipedia.org/wiki/Wheelbuilding",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bike-workshop.module.css",
+    "bike.tsx",
+    "booking.tsx",
+    "coast.ts",
+    "courses.tsx",
+    "drive.ts",
+    "fault.tsx",
+    "gears.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "prices.tsx",
+    "rim.ts",
+    "shop.ts",
+    "truing.tsx",
+    "workshop.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

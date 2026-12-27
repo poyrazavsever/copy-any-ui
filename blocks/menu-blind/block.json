@@ -1,0 +1,17 @@
+{
+  "name": "menu-blind",
+  "title": "Next stop: Full menu section",
+  "about": "A full screen menu on a cloth destination blind. Every link you point at rolls past until its name is in the window.",
+  "kind": "sections",
+  "component": "MenuBlindSection",
+  "reference": "https://en.wikipedia.org/wiki/Rollsign",
+  "dependencies": [],
+  "files": [
+    "blind-menu.tsx",
+    "cloth.ts",
+    "menu-blind.module.css",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

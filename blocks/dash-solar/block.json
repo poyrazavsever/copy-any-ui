@@ -1,0 +1,21 @@
+{
+  "name": "dash-solar",
+  "title": "Shadow hours: Dashboard",
+  "about": "A home solar dashboard laid out round a sundial. Move the shadow and the whole house follows the sun.",
+  "kind": "dashboards",
+  "component": "DashSolarSection",
+  "reference": "https://en.wikipedia.org/wiki/Sundial",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "dash-solar.module.css",
+    "dial.tsx",
+    "flow.tsx",
+    "index.tsx",
+    "sun.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
