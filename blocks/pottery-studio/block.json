@@ -1,0 +1,64 @@
+{
+  "name": "pottery-studio",
+  "title": "Pottery studio landing page",
+  "about": "A pottery studio page where you dip the bowl yourself. The glaze runs, the kiln door shuts, and the colour that comes out is not the one that went in.",
+  "kind": "pages",
+  "component": "PotteryStudioPage",
+  "reference": "https://en.wikipedia.org/wiki/Ceramic_glaze",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "classes.tsx",
+    "dip.ts",
+    "firing.tsx",
+    "glaze-list.tsx",
+    "glazes.ts",
+    "hero.tsx",
+    "kiln-curve.ts",
+    "index.tsx",
+    "pot.ts",
+    "pottery-studio.module.css",
+    "prices.tsx",
+    "shelves.tsx",
+    "studio.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "pottery-studio",
+      "files": [
+        "celadon-fired.webp",
+        "celadon-raw.webp",
+        "celadon-still.webp",
+        "cobalt-fired.webp",
+        "cobalt-raw.webp",
+        "cobalt-still.webp",
+        "copper-fired.webp",
+        "copper-raw.webp",
+        "copper-still.webp",
+        "iron-fired.webp",
+        "iron-raw.webp",
+        "iron-still.webp",
+        "kiln-down-1000.webp",
+        "kiln-down-700.webp",
+        "kiln-top.webp",
+        "kiln-up-1000.webp",
+        "kiln-up-700.webp",
+        "shino-fired.webp",
+        "shino-raw.webp",
+        "shino-still.webp",
+        "tenmoku-fired.webp",
+        "tenmoku-raw.webp",
+        "tenmoku-still.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "bowls in six glazes and the kiln at five heats",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

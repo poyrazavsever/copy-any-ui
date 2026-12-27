@@ -1,0 +1,862 @@
+/*
+ * Harbour dashboard. The upper half is one drawing: six wheels, a cord and the paper with the pen.
+ * The lower half reads the same water: the week, sailing times, the berths, wind and moon.
+ */
+
+.root {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--sec-foam);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.root > div {
+  background: linear-gradient(var(--sec-bg) 70%, var(--sec-foam) 70%);
+}
+
+.root :is(h1, h2, p, ul, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- reading ---------- */
+
+.top,
+.stage,
+.panels {
+  width: min(calc(100% - 80px), 2000px);
+}
+
+.root :is(.top, .stage, .panels, .week) {
+  margin-inline: auto;
+}
+
+.root .week {
+  width: min(calc(100% - 48px), 2032px);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 43.53% 310px 1fr auto;
+  align-items: start;
+  padding: 28px 0 18px;
+}
+
+.root h1,
+.level,
+.time {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.level {
+  min-width: 5.9em;
+}
+
+.level span {
+  letter-spacing: -0.03em;
+}
+
+.sum,
+.time span {
+  display: block;
+  margin-top: 6px;
+  color: var(--sec-muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.root .sum {
+  margin-top: 6px;
+}
+
+.sum span + span {
+  margin-left: 10px;
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  transition: transform 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.root .play {
+  color: var(--sec-accent-fg);
+}
+
+.root .play:focus-visible {
+  outline-color: var(--sec-fg);
+}
+
+.play:hover {
+  transform: scale(1.06);
+}
+
+.play:active {
+  transform: scale(0.95);
+}
+
+.play svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+
+.play svg:global(.lucide-play) {
+  transform: translateX(1.5px);
+}
+
+/* ---------- machine ---------- */
+
+.stage {
+  position: relative;
+}
+
+.stage[data-layout="middle"],
+.stage[data-layout="phone"] {
+  display: none;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.svg text {
+  fill: var(--sec-muted);
+}
+
+.svg .turn,
+.svg .value {
+  fill: var(--sec-fg);
+}
+
+.svg .value {
+  font-weight: 500;
+}
+
+.grid {
+  stroke: var(--sec-line);
+  stroke-width: 1;
+}
+
+.disc {
+  fill: var(--sec-wheel);
+}
+
+.wheel .pulley {
+  fill: var(--sec-wheel-2);
+  fill-opacity: 0.75;
+  stroke: var(--sec-bg);
+  stroke-width: 1.5;
+}
+
+.wheel[data-on="true"] .pulley {
+  fill: var(--sec-water);
+}
+
+.track {
+  fill: none;
+  stroke: var(--sec-line);
+  stroke-width: 1;
+}
+
+.arm {
+  stroke: var(--sec-muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.yoke {
+  stroke: var(--sec-muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.hub,
+.pin,
+.stop {
+  fill: var(--sec-fg);
+}
+
+.cord {
+  fill: none;
+  stroke: var(--sec-fg);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.pen {
+  fill: var(--sec-accent);
+}
+
+.need {
+  stroke: var(--sec-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+
+/* Paper stays clear above the water; only the water in a sailing window is tinted. */
+.window {
+  fill: none;
+}
+
+.water {
+  fill: var(--sec-water);
+  fill-opacity: 0.5;
+}
+
+.ahead,
+.done,
+.alone {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ahead {
+  stroke: var(--sec-muted);
+  stroke-width: 1.5;
+}
+
+.done {
+  stroke: var(--sec-fg);
+  stroke-width: 4;
+}
+
+.alone {
+  stroke: var(--sec-accent);
+  stroke-width: 2;
+}
+
+.turns {
+  transition: opacity 0.25s;
+}
+
+.turn {
+  transition: opacity 0.2s;
+}
+
+.turn[data-hid="true"] {
+  opacity: 0;
+}
+
+.turns[data-still="false"] {
+  opacity: 0;
+}
+
+/* The controls lie over the drawing, inside the side padding. */
+.scrub,
+.crank {
+  position: absolute;
+  border: 0;
+  background: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.scrub {
+  border-radius: 14px;
+  cursor: ew-resize;
+}
+
+.crank {
+  padding: 0;
+  border-radius: 50%;
+}
+
+.root .crank {
+  cursor: grab;
+}
+
+.root .crank:active {
+  cursor: grabbing;
+}
+
+/* ---------- week ---------- */
+
+.foam {
+  background: linear-gradient(var(--sec-bg) 84px, var(--sec-foam) 84px);
+  color: var(--sec-ink);
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  color: var(--sec-muted);
+}
+
+.day {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 84px;
+  padding: 12px 16px;
+  border-radius: 18px 18px 0 0;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.day input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.day b {
+  color: var(--sec-fg);
+  font-weight: 500;
+}
+
+.day svg {
+  position: absolute;
+  inset: auto 0 8px;
+  width: 100%;
+  height: 34px;
+  pointer-events: none;
+}
+
+.day path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.day:hover {
+  color: var(--sec-fg);
+}
+
+.day:has(:checked) {
+  background: var(--sec-foam);
+  color: var(--sec-ink);
+}
+
+.day:has(:checked) b {
+  color: inherit;
+}
+
+.day:has(:checked) path {
+  stroke-width: 2.5;
+}
+
+.day:has(:focus-visible) {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: -3px;
+}
+
+/* ---------- panels ---------- */
+
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr) 290px;
+  gap: 64px;
+  padding: 26px 0 28px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.panel h2 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.panel h2 span {
+  float: right;
+  color: var(--sec-ink-muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 25px;
+  letter-spacing: 0;
+}
+
+.small {
+  color: var(--sec-ink-muted);
+  font-size: 15px;
+}
+
+.windows {
+  min-height: 118px;
+}
+
+.root .windows {
+  margin-top: 8px;
+}
+
+.windows li + li {
+  border-top: 1px solid var(--sec-foam-2);
+}
+
+.windows button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.times {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.windows button:hover .times {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.facts {
+  position: relative;
+  color: var(--sec-ink-muted);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.facts em {
+  margin-left: 10px;
+  padding: 3px 9px 4px;
+  border-radius: 20px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.none {
+  padding-top: 11px;
+}
+
+.draught {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  margin-top: auto;
+}
+
+.draught b {
+  font-weight: 500;
+}
+
+.draught span + span {
+  color: var(--sec-ink-muted);
+  font-size: 15px;
+}
+
+.draught input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.draught input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sec-mud);
+}
+
+.draught input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sec-mud);
+}
+
+.draught input::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-ink);
+  appearance: none;
+}
+
+.draught input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-ink);
+}
+
+/* ---------- berths ---------- */
+
+.cut {
+  position: relative;
+}
+
+.cut > svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 166px;
+  border-radius: 0 0 16px 16px;
+}
+
+.root .cut ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.cut button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.cut button svg {
+  width: 100%;
+  height: 166px;
+  margin-bottom: 10px;
+  overflow: visible;
+}
+
+.cut button b {
+  font-weight: 500;
+}
+
+.cut button[aria-pressed="true"] b {
+  text-decoration: underline;
+  text-decoration-color: var(--sec-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.cut button span {
+  color: var(--sec-ink-muted);
+}
+
+.sea {
+  fill: var(--sec-water);
+  fill-opacity: 0.45;
+}
+
+.bed {
+  fill: var(--sec-mud);
+}
+
+.boat path {
+  fill: var(--sec-ink);
+  transition: fill 0.25s;
+}
+
+.boat[data-on="true"] path {
+  fill: var(--sec-accent);
+}
+
+.boat .mast {
+  fill: none;
+  stroke: var(--sec-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.boat[data-on="true"] .mast {
+  fill: none;
+  stroke: var(--sec-accent);
+}
+
+/* ---------- sky ---------- */
+
+.sky {
+  flex-direction: row;
+  gap: 40px;
+}
+
+.sky > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.sky svg {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 18px 0 14px -6px;
+}
+
+.rose {
+  fill: var(--sec-foam-2);
+}
+
+.vane {
+  fill: var(--sec-ink);
+}
+
+.dark {
+  fill: var(--sec-ink);
+}
+
+.lit {
+  fill: var(--sec-foam);
+  stroke: var(--sec-ink);
+  stroke-width: 1.5;
+}
+
+.big {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.root .big + .small {
+  margin-top: 4px;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1240px) and (min-width: 1100px) {
+  .panels {
+    gap: 40px;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr) 260px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .stage[data-layout="wide"],
+  .stage[data-layout="phone"] {
+    display: none;
+  }
+
+  .stage[data-layout="middle"] {
+    display: block;
+  }
+
+  .top {
+    grid-template-columns: 1fr auto;
+    row-gap: 26px;
+    padding-bottom: 26px;
+  }
+
+  .play {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+    margin-top: -6px;
+  }
+
+  .read {
+    grid-row: 2;
+  }
+
+  .time {
+    grid-row: 2;
+    text-align: right;
+  }
+
+  .panels {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 44px 56px;
+    padding-bottom: 84px;
+  }
+
+  .panel:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .day {
+    padding: 12px 10px;
+  }
+
+  .dayTop {
+    display: none;
+  }
+}
+
+@media (max-width: 699px) {
+  .stage[data-layout="middle"] {
+    display: none;
+  }
+
+  .stage[data-layout="phone"] {
+    display: block;
+  }
+
+  .top,
+  .stage,
+  .panels {
+    width: calc(100% - 40px);
+  }
+
+  .root .week {
+    width: calc(100% - 12px);
+  }
+
+  .top {
+    padding-top: 22px;
+  }
+
+  .root h1 {
+    font-size: 30px;
+  }
+
+  .level,
+  .time {
+    font-size: 28px;
+  }
+
+  .level {
+    min-width: 0;
+  }
+
+  .sum span {
+    display: block;
+  }
+
+  .root .sum span + span {
+    margin: 0;
+  }
+
+  .stage {
+    padding-bottom: 18px;
+  }
+
+  .foam {
+    background: linear-gradient(var(--sec-bg) 92px, var(--sec-foam) 92px);
+  }
+
+  .day {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 92px;
+    padding: 8px 0;
+    border-radius: 14px 14px 0 0;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .dayName {
+    text-align: center;
+  }
+
+  .day b {
+    display: block;
+  }
+
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .panel:nth-child(2) {
+    grid-row: auto;
+  }
+
+  .windows {
+    min-height: 0;
+  }
+
+  .draught {
+    margin-top: 22px;
+  }
+
+  .cut {
+    margin-inline: -8px;
+  }
+
+  .cut button svg,
+  .cut > svg {
+    height: 124px;
+  }
+
+  .cut button {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  .level,
+  .time {
+    font-size: 25px;
+  }
+
+  .cut button {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "dash-tides",
+  "title": "Brass tides: Dashboard",
+  "about": "A harbour dashboard where the tide is worked out in front of you. Turn the day forward and six wheels add up to one wave.",
+  "kind": "dashboards",
+  "component": "DashTidesSection",
+  "reference": "https://en.wikipedia.org/wiki/Tide-predicting_machine",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-tides.module.css",
+    "geometry.ts",
+    "harbour.tsx",
+    "machine.tsx",
+    "index.tsx",
+    "panels.tsx",
+    "tide.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

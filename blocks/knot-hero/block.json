@@ -1,0 +1,41 @@
+{
+  "name": "knot-hero",
+  "title": "Pull to tie: Hero section",
+  "about": "One thick rope across the screen and a loose knot in the middle. Pull either end and it draws tight.",
+  "kind": "heroes",
+  "component": "KnotHeroPage",
+  "reference": "https://en.wikipedia.org/wiki/Knot",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "hero.tsx",
+    "knot-hero.module.css",
+    "knots.ts",
+    "index.tsx",
+    "pull.ts",
+    "rope.ts",
+    "ties.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "knot-hero",
+      "files": [
+        "bowline-loose.webp",
+        "bowline-tight.webp",
+        "eight-loose.webp",
+        "eight-tight.webp",
+        "reef-loose.webp",
+        "reef-tight.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "three knots, loose and tight",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

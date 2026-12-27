@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="GALLERY.md"><img alt="See all 301 designs" src="assets/gallery-button.webp" width="100%"></a>
+  <a href="GALLERY.md"><img alt="See all 306 designs" src="assets/gallery-button.webp" width="100%"></a>
 </p>
 
 Copy a whole landing page into your project, or dress the app you already have in a design you love. Two commands:
@@ -27,7 +27,7 @@ npx copy-any-ui add law         # a landing page, its code and pictures
 npx copy-any-ui apply harbor    # a theme for your UI kit
 ```
 
-- **301 website blocks:** 36 landing pages, 11 full pricing pages, 34 dashboards and app screens, 26 games and game screens, 50 heroes and 144 sections, each with a motion of its own.
+- **306 website blocks:** 37 landing pages, 11 full pricing pages, 35 dashboards and app screens, 27 games and game screens, 51 heroes and 145 sections, each with a motion of its own.
 - **Any framework:** blocks drop straight into Next.js. Everywhere else your coding agent rebuilds them in Vue, Svelte, Astro, plain HTML or whatever your project is written in.
 - **90 themes** to start from, or any `DESIGN.md`: your own file, a link, or one of 130+ from awesome-design-md.
 - **Your UI kit:** shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap or plain CSS, found from your project by itself.
@@ -99,7 +99,7 @@ npx copy-any-ui apply harbor    # a theme for your UI kit
   </tr>
 </table>
 
-**[See all 301 designs, with the command for each](GALLERY.md)**
+**[See all 306 designs, with the command for each](GALLERY.md)**
 
 ## Install
 

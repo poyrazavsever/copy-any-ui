@@ -1,8 +1,8 @@
-# All 301 designs
+# All 306 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (36) · [Pricing pages](#pricing-pages) (11) · [Dashboards and app screens](#dashboards-and-app-screens) (34) · [Games](#games) (26) · [Heroes](#heroes) (50) · [Sections](#sections) (144)
+[Landing pages](#landing-pages) (37) · [Pricing pages](#pricing-pages) (11) · [Dashboards and app screens](#dashboards-and-app-screens) (35) · [Games](#games) (27) · [Heroes](#heroes) (51) · [Sections](#sections) (145)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -80,6 +80,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/kindergarten"><img alt="Kindergarten landing page" src="assets/blocks/kindergarten.webp"></a><br><b>Kindergarten landing page</b><br><code>npx copy-any-ui add kindergarten</code></td>
     <td width="50%"><a href="blocks/plant-shop"><img alt="Plant shop landing page" src="assets/blocks/plant-shop.webp"></a><br><b>Plant shop landing page</b><br><code>npx copy-any-ui add plant-shop</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/pottery-studio"><img alt="Pottery studio landing page" src="assets/blocks/pottery-studio.webp"></a><br><b>Pottery studio landing page</b><br><code>npx copy-any-ui add pottery-studio</code></td>
   </tr>
 </table>
 
@@ -182,6 +185,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
     <td width="50%"><a href="blocks/dash-loom"><img alt="Woven week: Dashboard" src="assets/blocks/dash-loom.webp"></a><br><b>Woven week: Dashboard</b><br><code>npx copy-any-ui add dash-loom</code></td>
     <td width="50%"><a href="blocks/split-abacus"><img alt="Fair share: App screen" src="assets/blocks/split-abacus.webp"></a><br><b>Fair share: App screen</b><br><code>npx copy-any-ui add split-abacus</code></td>
   </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-tides"><img alt="Brass tides: Dashboard" src="assets/blocks/dash-tides.webp"></a><br><b>Brass tides: Dashboard</b><br><code>npx copy-any-ui add dash-tides</code></td>
+  </tr>
 </table>
 
 ## Games
@@ -238,6 +244,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/game-map"><img alt="Island of squares: Game screen" src="assets/blocks/game-map.webp"></a><br><b>Island of squares: Game screen</b><br><code>npx copy-any-ui add game-map</code></td>
     <td width="50%"><a href="blocks/game-lobby"><img alt="Waiting carousel: Game screen" src="assets/blocks/game-lobby.webp"></a><br><b>Waiting carousel: Game screen</b><br><code>npx copy-any-ui add game-lobby</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-pegs"><img alt="Last peg standing: Game" src="assets/blocks/game-pegs.webp"></a><br><b>Last peg standing: Game</b><br><code>npx copy-any-ui add game-pegs</code></td>
   </tr>
 </table>
 
@@ -343,6 +352,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/stained-light"><img alt="Coloured light: Hero section" src="assets/blocks/stained-light.webp"></a><br><b>Coloured light: Hero section</b><br><code>npx copy-any-ui add stained-light</code></td>
     <td width="50%"><a href="blocks/kaleido-hero"><img alt="Turned glass: Hero section" src="assets/blocks/kaleido-hero.webp"></a><br><b>Turned glass: Hero section</b><br><code>npx copy-any-ui add kaleido-hero</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/knot-hero"><img alt="Pull to tie: Hero section" src="assets/blocks/knot-hero.webp"></a><br><b>Pull to tie: Hero section</b><br><code>npx copy-any-ui add knot-hero</code></td>
   </tr>
 </table>
 
@@ -636,6 +648,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/settings-switchboard"><img alt="Switchboard: Settings page" src="assets/blocks/settings-switchboard.webp"></a><br><b>Switchboard: Settings page</b><br><code>npx copy-any-ui add settings-switchboard</code></td>
     <td width="50%"><a href="blocks/maintenance-marbles"><img alt="Marble works: Maintenance page" src="assets/blocks/maintenance-marbles.webp"></a><br><b>Marble works: Maintenance page</b><br><code>npx copy-any-ui add maintenance-marbles</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/faq-bellows"><img alt="Squeeze the answer out: FAQ section" src="assets/blocks/faq-bellows.webp"></a><br><b>Squeeze the answer out: FAQ section</b><br><code>npx copy-any-ui add faq-bellows</code></td>
   </tr>
 </table>
 

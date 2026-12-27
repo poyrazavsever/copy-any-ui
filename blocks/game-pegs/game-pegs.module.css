@@ -1,0 +1,484 @@
+/*
+ * Peg solitaire. The board is a container of its own, so every length on it can be written in cqw
+ * and the pegs keep their places at any size.
+ */
+
+.root {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.root :is(h1, p, fieldset) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.root button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr auto auto;
+  column-gap: clamp(32px, 4vw, 90px);
+  width: 100%;
+  max-width: 1760px;
+  margin: auto;
+  padding: 44px 44px 44px 60px;
+}
+
+.root h1 {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 7vw, 128px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- choices ---------- */
+
+.root .puzzles {
+  display: flex;
+  gap: 6px;
+  margin-top: 26px;
+}
+
+.puzzles legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.puzzles label {
+  position: relative;
+}
+
+.puzzles input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.puzzles span {
+  display: block;
+  padding: 10px 20px 11px;
+  border-radius: 40px;
+  background: var(--sec-soft);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.puzzles :checked + span {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.puzzles :focus-visible + span,
+.tools button:focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+/* ---------- score ---------- */
+
+.score {
+  align-self: end;
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 52px);
+  line-height: 1;
+}
+
+.count b {
+  margin-left: -0.03em;
+  font-size: clamp(150px, 17vw, 310px);
+  font-weight: 400;
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+}
+
+.root .best {
+  margin-top: 26px;
+}
+
+.root .note {
+  min-height: 2.7em;
+  max-width: 21em;
+  margin-top: 26px;
+  font-size: 20px;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tools button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 52px;
+  padding: 0 22px 0 18px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--sec-soft);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1),
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.tools button:hover:not(:disabled) {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.tools button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.tools button[data-main="true"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.tools button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.tools svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.6;
+}
+
+/* ---------- board ---------- */
+
+.table {
+  grid-row: 1 / -1;
+  grid-column: 2;
+  align-self: center;
+  width: min(calc(100svh - 88px), 60vw, 1080px);
+}
+
+.area {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  container-type: inline-size;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.area::before {
+  position: absolute;
+  inset: 5% 0 -5% 3%;
+  border-radius: 50%;
+  background: var(--sec-shade);
+  content: "";
+  filter: blur(26px);
+  opacity: 0.75;
+}
+
+.board {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.hole {
+  position: absolute;
+  width: 10.8%;
+  height: 10.8%;
+  margin: -5.4% 0 0 -5.4%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root .hole {
+  cursor: default;
+}
+
+.root .hole[data-free="true"],
+.root .hole[data-goal="true"] {
+  cursor: pointer;
+}
+
+.hole[aria-pressed="true"] {
+  touch-action: none;
+}
+
+.hole::after {
+  position: absolute;
+  inset: 13%;
+  border: 0.45cqw solid var(--sec-glow);
+  border-radius: 50%;
+  content: "";
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.2s,
+    transform 0.35s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.hole[data-goal="true"]::after {
+  opacity: 0.9;
+  transform: none;
+}
+
+.hole[data-goal="true"]:hover::after,
+.hole[data-tip="true"]::after {
+  background: var(--sec-glow);
+}
+
+.hole:focus-visible {
+  outline: 0.4cqw solid var(--sec-glow);
+  outline-offset: -0.35cqw;
+}
+
+.pegs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.peg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.ball,
+.shade {
+  position: absolute;
+  top: -4.4cqw;
+  left: -4.4cqw;
+  width: 8.8cqw;
+  height: 8.8cqw;
+}
+
+.ball {
+  animation: pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+}
+
+.ball svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Light falls through the glass: a dark shadow with a coloured spot in it. */
+.shade {
+  top: -3.6cqw;
+  left: -3.9cqw;
+  border-radius: 50%;
+}
+
+.shade[data-tint="0"] {
+  background: radial-gradient(
+    circle at 56% 60%,
+    rgb(255 196 40 / 0.55),
+    rgb(20 0 24 / 0.72) 52%,
+    transparent 71%
+  );
+}
+
+.shade[data-tint="1"] {
+  background: radial-gradient(
+    circle at 56% 60%,
+    rgb(40 224 160 / 0.5),
+    rgb(20 0 24 / 0.72) 52%,
+    transparent 71%
+  );
+}
+
+.shade[data-tint="2"] {
+  background: radial-gradient(
+    circle at 56% 60%,
+    rgb(64 178 255 / 0.55),
+    rgb(20 0 24 / 0.72) 52%,
+    transparent 71%
+  );
+}
+
+@keyframes pop {
+  from {
+    scale: 0.6;
+  }
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1000px), (max-aspect-ratio: 11 / 10) {
+  .layout {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    gap: 0;
+    max-width: 860px;
+    padding: 36px 36px 84px;
+  }
+
+  .root h1 {
+    font-size: clamp(38px, 10.5vw, 92px);
+  }
+
+  .root .puzzles {
+    grid-column: 1 / -1;
+  }
+
+  .table {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 740px);
+    margin: 34px 0 40px;
+  }
+
+  .count b {
+    font-size: 150px;
+  }
+
+  .score {
+    grid-row: 4 / 6;
+    align-self: start;
+    padding-right: 44px;
+  }
+
+  .root .note {
+    margin-top: 0;
+  }
+
+  .layout {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .root h1 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .layout {
+    padding: 22px 20px 84px;
+  }
+
+  .root h1 br {
+    display: none;
+  }
+
+  .root h1 {
+    font-size: 10.6vw;
+    white-space: nowrap;
+  }
+
+  .root .puzzles {
+    margin-top: 16px;
+  }
+
+  .puzzles span {
+    padding: 8px 16px 9px;
+  }
+
+  .table {
+    width: calc(100% + 32px);
+    margin: 18px -16px 26px;
+  }
+
+  .score {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    padding: 0;
+  }
+
+  .count {
+    gap: 10px;
+    font-size: 26px;
+  }
+
+  .count b {
+    font-size: 84px;
+  }
+
+  .root .best {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  .root .note {
+    grid-column: 1 / -1;
+    min-height: 3em;
+    margin-top: 22px;
+    font-size: 18px;
+  }
+
+  .tools {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+
+  .tools button {
+    flex: 1;
+    justify-content: center;
+    padding: 0 10px 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .hole::after {
+    animation: none;
+    transition: none;
+  }
+}

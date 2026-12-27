@@ -216,6 +216,12 @@
     "kind": "pages"
   },
   {
+    "name": "pottery-studio",
+    "title": "Pottery studio landing page",
+    "about": "A pottery studio page where you dip the bowl yourself. The glaze runs, the kiln door shuts, and the colour that comes out is not the one that went in.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -513,6 +519,12 @@
     "name": "kaleido-hero",
     "title": "Turned glass: Hero section",
     "about": "A hero you turn like a kaleidoscope. Glass pieces tumble, the mirrors make a flower of them and the headline takes its colours.",
+    "kind": "heroes"
+  },
+  {
+    "name": "knot-hero",
+    "title": "Pull to tie: Hero section",
+    "about": "One thick rope across the screen and a loose knot in the middle. Pull either end and it draws tight.",
     "kind": "heroes"
   },
   {
@@ -1803,6 +1815,24 @@
     "name": "maintenance-marbles",
     "title": "Marble works: Maintenance page",
     "about": "A page for when the site is closed for repairs. Marbles run the track, each one a finished job, and you may drop some in.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-tides",
+    "title": "Brass tides: Dashboard",
+    "about": "A harbour dashboard where the tide is worked out in front of you. Turn the day forward and six wheels add up to one wave.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "game-pegs",
+    "title": "Last peg standing: Game",
+    "about": "Peg solitaire on a glossy board. Jump, take, and see how few you can leave.",
+    "kind": "games"
+  },
+  {
+    "name": "faq-bellows",
+    "title": "Squeeze the answer out: FAQ section",
+    "about": "Frequently asked questions in the pleats of a squeezebox. Pull one open and the others fold up tight.",
     "kind": "sections"
   }
 ]

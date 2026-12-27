@@ -1,0 +1,21 @@
+{
+  "name": "game-pegs",
+  "title": "Last peg standing: Game",
+  "about": "Peg solitaire on a glossy board. Jump, take, and see how few you can leave.",
+  "kind": "games",
+  "component": "GamePegsSection",
+  "reference": "https://en.wikipedia.org/wiki/Peg_solitaire",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "drawing.tsx",
+    "game-pegs.module.css",
+    "game.tsx",
+    "index.tsx",
+    "rules.ts",
+    "stage.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

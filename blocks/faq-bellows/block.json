@@ -1,0 +1,20 @@
+{
+  "name": "faq-bellows",
+  "title": "Squeeze the answer out: FAQ section",
+  "about": "Frequently asked questions in the pleats of a squeezebox. Pull one open and the others fold up tight.",
+  "kind": "sections",
+  "component": "FaqBellowsSection",
+  "reference": "https://en.wikipedia.org/wiki/Accordion",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bellows.tsx",
+    "faq-bellows.module.css",
+    "folds.ts",
+    "index.tsx",
+    "reed.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
