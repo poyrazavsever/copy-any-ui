@@ -1,0 +1,21 @@
+{
+  "name": "voices-cans",
+  "title": "Tin can talk: Reviews section",
+  "about": "Customer voices along a taut string between two cans. Pick a person, pull the string tight and the words arrive.",
+  "kind": "sections",
+  "component": "VoicesCansSection",
+  "reference": "https://en.wikipedia.org/wiki/Tin_can_telephone",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "can.tsx",
+    "index.tsx",
+    "phone.tsx",
+    "string.ts",
+    "voices-cans.module.css",
+    "voices.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

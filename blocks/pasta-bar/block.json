@@ -1,0 +1,65 @@
+{
+  "name": "pasta-bar",
+  "title": "Pasta bar landing page",
+  "about": "A pasta bar page that extrudes its own menu. Change the die and the dough comes out in another shape.",
+  "kind": "pages",
+  "component": "PastaBarPage",
+  "reference": "https://en.wikipedia.org/wiki/Pasta",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "bowl.tsx",
+    "heap.ts",
+    "hero.tsx",
+    "holes.tsx",
+    "kitchen.tsx",
+    "matches.tsx",
+    "menu.ts",
+    "nav.tsx",
+    "index.tsx",
+    "pasta-bar.module.css",
+    "press.ts",
+    "shader.ts",
+    "shapes.ts",
+    "stools.tsx",
+    "timer.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "pasta-bar",
+      "files": [
+        "bucatini-coat.webp",
+        "bucatini-heap.webp",
+        "bucatini.webp",
+        "fusilli-coat.webp",
+        "fusilli-heap.webp",
+        "fusilli.webp",
+        "orecchiette-coat.webp",
+        "orecchiette-heap.webp",
+        "orecchiette.webp",
+        "press-bucatini.webp",
+        "press-fusilli.webp",
+        "press-orecchiette.webp",
+        "press-radiatori.webp",
+        "press-rigatoni.webp",
+        "press.webp",
+        "radiatori-coat.webp",
+        "radiatori-heap.webp",
+        "radiatori.webp",
+        "rigatoni-coat.webp",
+        "rigatoni-heap.webp",
+        "rigatoni.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the machine and five pasta shapes",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

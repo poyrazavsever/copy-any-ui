@@ -1,0 +1,981 @@
+/*
+ * Three plans as three levels of a flight of locks, cut open from the side. Everything hangs on
+ * --l1 to --l3, the height of the water in each pound, measured from the top of the stage.
+ * lock.ts moves water, gates and boat from there; without it this is the finished still.
+ */
+
+.root {
+  position: relative;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :is(h2, h3, p, ul, li, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root :is(button, a):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.layout {
+  --edge: clamp(20px, 3.9vw, 72px);
+  --gate-0: clamp(14px, 1.95vw, 44px);
+  --deck: 196px;
+  --stage: clamp(560px, calc(100svh - var(--deck)), 900px);
+  --rise: calc(var(--stage) * 0.145);
+  --l1: calc(var(--stage) - 214px);
+  --l2: calc(var(--l1) - var(--rise));
+  --l3: calc(var(--l2) - var(--rise));
+  --boat: clamp(150px, 16.4vw, 290px);
+
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--stage) auto;
+  min-height: 100svh;
+}
+
+/* ---------- words above the water ---------- */
+
+.intro {
+  position: absolute;
+  z-index: 3;
+  top: clamp(30px, 24svh - 154px, 76px);
+  left: var(--edge);
+  width: calc(66% - var(--edge));
+  pointer-events: none;
+}
+
+.root h2 {
+  max-width: 6.6em;
+  font-family: var(--font-display);
+  font-size: clamp(48px, min(6.1vw, 18svh - 72px), 124px);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.intro p {
+  max-width: 21em;
+  margin-top: 18px;
+  color: var(--sec-muted);
+  font-size: 18px;
+  text-wrap: pretty;
+}
+
+/* ---------- the flight ---------- */
+
+.stage {
+  --tall: 0;
+
+  position: relative;
+  z-index: 1;
+}
+
+.below {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--gate-0);
+  overflow: clip;
+}
+
+.below .water {
+  top: var(--l1);
+}
+
+.plans {
+  position: absolute;
+  inset: 0;
+}
+
+.plan {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--n) * 100% / 3);
+  width: calc(100% / 3);
+}
+
+.plan:nth-child(1) {
+  --n: 0;
+  --level: var(--l1);
+  --top: calc(var(--l2) - 22px);
+}
+
+.plan:nth-child(2) {
+  --n: 1;
+  --level: var(--l2);
+  --top: calc(var(--l3) - 22px);
+}
+
+.plan:nth-child(3) {
+  --n: 2;
+  --level: var(--l3);
+  --top: calc(var(--l3) - 22px);
+}
+
+.wall {
+  position: absolute;
+  inset: var(--top) 0 0;
+  border-top: 8px solid var(--sec-coping);
+  background: var(--sec-wall);
+}
+
+.plan:first-child .wall {
+  left: var(--gate-0);
+}
+
+.water {
+  position: absolute;
+  z-index: 2;
+  top: var(--level);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* Deep enough to be lifted a whole level; the deck below covers the rest. */
+.water::after {
+  position: absolute;
+  inset: 28px 0 calc(var(--rise) * -1);
+  background: var(--sec-water);
+  content: "";
+}
+
+.plan:first-child .water {
+  left: var(--gate-0);
+}
+
+.water svg {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  overflow: visible;
+}
+
+.fill {
+  fill: var(--sec-water);
+}
+
+.shine {
+  fill: none;
+  stroke: var(--sec-surface);
+  stroke-width: 5px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- words in the water ---------- */
+
+.words {
+  position: absolute;
+  z-index: 4;
+  bottom: 28px;
+  left: clamp(20px, 2.6vw, 48px);
+  right: 24px;
+  color: var(--sec-water-fg);
+}
+
+.plan:first-child .words {
+  left: var(--edge);
+}
+
+.plan:last-child .words {
+  right: var(--edge);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.root h3 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.7vw, 46px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.words button {
+  min-height: 44px;
+  padding: 0;
+  text-decoration: underline transparent 3px;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 160ms;
+}
+
+.words button:hover {
+  text-decoration-color: currentColor;
+}
+
+.words button[aria-pressed="true"] {
+  text-decoration-color: var(--sec-surface);
+  cursor: default;
+}
+
+.price {
+  white-space: nowrap;
+}
+
+.price b {
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+.range {
+  margin-top: 6px;
+  font-weight: 650;
+}
+
+.gets {
+  margin-top: 6px;
+}
+
+/* ---------- gates ---------- */
+
+.gate {
+  --open: 0;
+  --lift: 0;
+
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--n) * 100% / 3);
+  width: 0;
+}
+
+.gate[data-gate="0"] {
+  --n: 0;
+  --spout: calc(var(--l1) - var(--l2) - 10px);
+
+  top: calc(var(--l2) - 22px);
+  left: var(--gate-0);
+}
+
+.gate[data-gate="1"] {
+  --n: 1;
+  --spout: calc(var(--l1) - var(--l3) - 14px);
+
+  top: calc(var(--l3) - 22px);
+}
+
+.gate[data-gate="2"] {
+  --n: 2;
+  --spout: calc(var(--l2) - var(--l3) - 14px);
+
+  top: calc(var(--l3) - 22px);
+}
+
+/* The closed gate is cut through, so it shows its thickness; open, it lies flat along the wall. */
+.slab {
+  position: absolute;
+  z-index: 5;
+  inset: -8px auto 0 -8px;
+  width: 16px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, var(--sec-gate) 62%, var(--sec-gate-shade) 62%);
+  opacity: calc((1 - var(--open)) * 20);
+  transform: scaleX(calc(1 - var(--open)));
+}
+
+.leaf {
+  position: absolute;
+  z-index: 0;
+  inset: -4px auto 0 0;
+  width: clamp(46px, 6vw, 104px);
+  background:
+    linear-gradient(var(--sec-gate-shade), var(--sec-gate-shade)) 0 14px / 100% 5px no-repeat,
+    linear-gradient(var(--sec-gate-shade), var(--sec-gate-shade)) 0 70px / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--sec-gate) 0 15%, var(--sec-gate-shade) 15% 16.66%);
+  transform: scaleX(var(--open));
+  transform-origin: 0 0;
+}
+
+.beam {
+  position: absolute;
+  z-index: 0;
+  top: -18px;
+  left: -14px;
+  width: 28px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--sec-gate);
+  box-shadow: inset 7px 0 0 var(--sec-coping);
+}
+
+.paddle {
+  position: absolute;
+  top: var(--spout);
+  left: 4px;
+  width: 8px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--sec-coping);
+  transform: translateY(calc(var(--lift) * -16px));
+}
+
+.spray {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.spray path {
+  fill: none;
+  stroke: var(--sec-surface);
+  stroke-linecap: round;
+}
+
+.spray circle {
+  fill: var(--sec-surface);
+  opacity: 0.75;
+}
+
+/* ---------- boat ---------- */
+
+.boat {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: var(--boat);
+  aspect-ratio: 250 / 112;
+  transform-origin: 50% 70%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.boat:active {
+  cursor: grabbing;
+}
+
+.boat svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Before the engine starts, and without it. */
+.stage:not([data-live]) .boat {
+  top: calc(var(--l1) - var(--plan) * var(--rise) - var(--boat) * 0.312);
+  left: calc(var(--plan) * 100% / 3 + 26px + var(--along) * (100% / 3 - 52px - var(--boat)));
+}
+
+.hull {
+  fill: var(--sec-hull);
+}
+
+.cabin {
+  fill: var(--sec-cabin);
+}
+
+.hat {
+  fill: var(--sec-gate);
+}
+
+.skin {
+  fill: #a8613f;
+}
+
+.port {
+  fill: var(--sec-surface);
+  stroke: var(--sec-hull);
+  stroke-width: 3;
+}
+
+.brass {
+  fill: none;
+  stroke: var(--sec-hull);
+  stroke-width: 5;
+}
+
+.stripe {
+  fill: none;
+  stroke: var(--sec-gate);
+  stroke-width: 4;
+}
+
+.count {
+  position: absolute;
+  top: 28.5%;
+  left: 28%;
+  display: flex;
+  align-items: center;
+  height: 25.5%;
+  gap: 0.3em;
+  font-size: calc(var(--boat) * 0.062);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.count b {
+  font-size: 1.5em;
+  font-weight: 800;
+}
+
+/* ---------- towpath: the controls ---------- */
+
+.deck {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 68px auto;
+  align-items: center;
+  min-height: var(--deck);
+  padding-bottom: 28px;
+  background: var(--sec-bg);
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, 1fr);
+  align-self: stretch;
+  align-items: center;
+  outline: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.track > i {
+  height: 8px;
+  margin: 0 5px;
+  border-radius: 4px;
+  background: var(--sec-wall);
+}
+
+.track > i:first-of-type {
+  margin-left: var(--edge);
+}
+
+.track > i:last-of-type {
+  margin-right: var(--edge);
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: clamp(var(--edge) + 17px, var(--at) * 100%, 100% - var(--edge) - 17px);
+  width: 34px;
+  height: 34px;
+  margin: -17px;
+  border: 9px solid var(--sec-fg);
+  border-radius: 50%;
+  background: var(--sec-coping);
+}
+
+.track:focus-visible .knob {
+  outline: 3px solid var(--sec-gate);
+  outline-offset: 3px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-left: var(--edge);
+}
+
+.stepper button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sec-field);
+  transition: background 160ms;
+}
+
+.stepper button:hover {
+  background: var(--sec-coping);
+}
+
+.stepper button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.stepper svg {
+  width: 20px;
+  height: 20px;
+}
+
+.stepper p {
+  min-width: 6.6em;
+  text-align: center;
+}
+
+.stepper b,
+.total b {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.root .billing {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  margin-left: clamp(20px, 2.6vw, 48px);
+}
+
+.billing legend {
+  float: left;
+  margin-right: 14px;
+}
+
+.billing label {
+  position: relative;
+  cursor: pointer;
+}
+
+.billing input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.billing span {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  padding: 0 22px;
+  background: var(--sec-field);
+  font-weight: 600;
+  transition:
+    background 160ms,
+    color 160ms;
+}
+
+.billing label:first-of-type span {
+  border-radius: 24px 0 0 24px;
+}
+
+.billing label:last-of-type span {
+  border-radius: 0 24px 24px 0;
+}
+
+.billing input:checked + span {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.billing input:focus-visible + span {
+  outline: 3px solid var(--sec-gate);
+  outline-offset: 3px;
+}
+
+.bill {
+  grid-column: 3;
+  grid-row: 2;
+  padding-left: clamp(20px, 2.6vw, 48px);
+}
+
+.total {
+  white-space: nowrap;
+}
+
+.note {
+  margin-top: 4px;
+  color: var(--sec-muted);
+  font-size: 16px;
+}
+
+.cta {
+  display: flex;
+  grid-column: 3;
+  grid-row: 2;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  gap: 10px;
+  height: 56px;
+  margin-right: var(--edge);
+  padding: 0 24px 0 28px;
+  border-radius: 28px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.root .cta:focus-visible {
+  outline-color: var(--sec-gate);
+}
+
+.cta svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 200ms;
+}
+
+.cta:hover svg {
+  transform: translateX(4px);
+}
+
+.shaft {
+  display: none;
+}
+
+/* ---------- large screens ---------- */
+
+@media (min-width: 1800px) {
+  .root {
+    font-size: 20px;
+  }
+
+  .layout {
+    --l1: calc(var(--stage) - 252px);
+    --boat: clamp(290px, 16.4vw, 420px);
+    --stage: clamp(560px, calc(100svh - var(--deck)), 1200px);
+  }
+
+  .intro p {
+    font-size: 21px;
+  }
+}
+
+/* ---------- tablets ---------- */
+
+@media (max-width: 1080px) {
+  .layout {
+    --deck: 236px;
+    --stage: clamp(600px, calc(100svh - var(--deck)), 820px);
+    --l1: calc(var(--stage) - 244px);
+  }
+
+  .head {
+    display: block;
+  }
+
+  .deck {
+    grid-template-rows: 72px 48px auto;
+    row-gap: 20px;
+  }
+
+  .stepper {
+    grid-row: 2;
+    grid-column: 1 / 3;
+  }
+
+  .root .billing {
+    grid-row: 2;
+    grid-column: 2 / 4;
+    justify-self: end;
+    margin-right: var(--edge);
+  }
+
+  .bill {
+    grid-column: 1 / 3;
+    grid-row: 3;
+    padding-left: var(--edge);
+  }
+
+  .cta {
+    grid-row: 3;
+  }
+}
+
+/* ---------- phones: the flight climbs beside one deep shaft ---------- */
+
+@media (max-width: 719px) {
+  .layout {
+    --row: 226px;
+    --stage: calc(var(--row) * 3);
+    --rise: var(--row);
+    --air: 74px;
+    --shaft: clamp(112px, 33vw, 200px);
+    --boat: calc(var(--shaft) - 18px);
+
+    display: block;
+    min-height: 0;
+  }
+
+  .intro {
+    position: static;
+    width: auto;
+    padding: 36px var(--edge) 28px;
+  }
+
+  .root h2 {
+    font-size: clamp(42px, 13.4vw, 84px);
+  }
+
+  .intro p {
+    margin-top: 14px;
+  }
+
+  .stage {
+    --tall: 1;
+
+    height: var(--stage);
+  }
+
+  .below {
+    display: none;
+  }
+
+  .stage .plan:nth-child(n) {
+    --level: var(--air);
+    --top: calc(var(--air) - 14px);
+
+    inset: calc((2 - var(--n)) * var(--row)) var(--shaft) auto 0;
+    width: auto;
+    height: var(--row);
+    overflow: clip;
+  }
+
+  .plan .wall,
+  .plan:first-child .wall {
+    left: 0;
+    border: 0;
+  }
+
+  .plan .water,
+  .plan:first-child .water {
+    left: 0;
+  }
+
+  /* The floor of each pound. */
+  .plan::after {
+    position: absolute;
+    z-index: 5;
+    inset: auto 0 0;
+    height: 8px;
+    background: var(--sec-coping);
+    content: "";
+  }
+
+  .plan .words,
+  .plan:first-child .words,
+  .plan:last-child .words {
+    top: calc(var(--air) + 10px);
+    right: 12px;
+    bottom: auto;
+    left: var(--edge);
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+
+  .root h3 {
+    font-size: 27px;
+  }
+
+  .range,
+  .gets {
+    margin-top: 0;
+  }
+
+  .shaft {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: block;
+    width: var(--shaft);
+    overflow: clip;
+    background: var(--sec-wall);
+  }
+
+  .shaft .water {
+    top: calc(var(--row) * 2 + var(--air));
+  }
+
+  .shaft .water::after {
+    bottom: calc(var(--row) * -2);
+  }
+
+  .stage:not([data-live]) .shaft .water {
+    transform: translateY(calc(var(--plan) * var(--row) * -1));
+  }
+
+  .gate,
+  .gate[data-gate="0"],
+  .gate[data-gate="1"],
+  .gate[data-gate="2"] {
+    --spout: 58px;
+
+    top: calc((2 - var(--n)) * var(--row) + var(--air) - 24px);
+    bottom: auto;
+    left: calc(100% - var(--shaft));
+    height: calc(var(--row) - var(--air) + 24px);
+  }
+
+  .slab {
+    inset: 0 auto 0 -6px;
+    width: 12px;
+  }
+
+  .leaf {
+    right: 0;
+    left: auto;
+    width: 54px;
+    transform-origin: 100% 0;
+  }
+
+  .beam {
+    top: -10px;
+    left: -11px;
+    width: 22px;
+  }
+
+  .paddle {
+    left: 3px;
+    width: 6px;
+  }
+
+  .stage:not([data-live]) .boat {
+    top: calc((2 - var(--plan)) * var(--row) + var(--air) - var(--boat) * 0.312);
+    left: calc(10px + (1 - var(--along)) * (100% - var(--shaft) - 20px - var(--boat)));
+  }
+
+  .boat {
+    touch-action: none;
+  }
+
+  /* The slider and the total stay at hand; paying and starting come at the end of the flight. */
+  .deck {
+    position: sticky;
+    z-index: 6;
+    bottom: -108px;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 56px auto 48px;
+    row-gap: 14px;
+    min-height: 0;
+    padding-bottom: 60px;
+    border-top: 1px solid var(--sec-wall);
+  }
+
+  .stepper {
+    grid-column: 1;
+    gap: 4px;
+  }
+
+  .stepper p {
+    min-width: 62px;
+  }
+
+  .stepper p span {
+    display: none;
+  }
+
+  .stepper button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .stepper b,
+  .total b {
+    font-size: 28px;
+  }
+
+  .bill {
+    grid-row: 2;
+    grid-column: 2;
+    padding: 0 var(--edge) 0 0;
+    text-align: right;
+  }
+
+  .note {
+    margin-top: 0;
+    font-size: 15px;
+  }
+
+  .root .billing {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin: 0 0 0 var(--edge);
+  }
+
+  .billing legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .billing span {
+    padding: 0 14px;
+  }
+
+  .cta {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    height: 48px;
+    padding: 0 16px 0 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .head {
+    gap: 0 8px;
+  }
+
+  .root h3 {
+    font-size: 25px;
+  }
+
+  /* The switch right below says it. */
+  .price span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 370px) {
+  .layout {
+    --row: 250px;
+  }
+}
+
+@media (min-width: 1081px) {
+  .intro p {
+    max-width: min(21em, 33.3vw - var(--edge) - 28px);
+  }
+}

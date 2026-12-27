@@ -1,0 +1,21 @@
+{
+  "name": "pinwheel-field",
+  "title": "Any wind will do: Hero section",
+  "about": "A field of paper pinwheels that catch the wind of your pointer. Sweep across and a wave of turning goes through them.",
+  "kind": "heroes",
+  "component": "PinwheelFieldPage",
+  "reference": "https://en.wikipedia.org/wiki/Pinwheel_(toy)",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "field.tsx",
+    "index.tsx",
+    "paper.ts",
+    "pinwheel-field.module.css",
+    "wheels.ts",
+    "wind.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

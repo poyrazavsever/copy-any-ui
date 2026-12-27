@@ -222,6 +222,12 @@
     "kind": "pages"
   },
   {
+    "name": "pasta-bar",
+    "title": "Pasta bar landing page",
+    "about": "A pasta bar page that extrudes its own menu. Change the die and the dough comes out in another shape.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -525,6 +531,12 @@
     "name": "knot-hero",
     "title": "Pull to tie: Hero section",
     "about": "One thick rope across the screen and a loose knot in the middle. Pull either end and it draws tight.",
+    "kind": "heroes"
+  },
+  {
+    "name": "pinwheel-field",
+    "title": "Any wind will do: Hero section",
+    "about": "A field of paper pinwheels that catch the wind of your pointer. Sweep across and a wave of turning goes through them.",
     "kind": "heroes"
   },
   {
@@ -1833,6 +1845,24 @@
     "name": "faq-bellows",
     "title": "Squeeze the answer out: FAQ section",
     "about": "Frequently asked questions in the pleats of a squeezebox. Pull one open and the others fold up tight.",
+    "kind": "sections"
+  },
+  {
+    "name": "pricing-canal",
+    "title": "Rise a level: Pricing page",
+    "about": "Pricing as a flight of canal locks. Add people to your team and the boat is lifted into the next plan.",
+    "kind": "pricing"
+  },
+  {
+    "name": "cta-dominoes",
+    "title": "One push: Call to action section",
+    "about": "One button, and it is the first domino. Press it and the row runs all the way round to your sign-up form.",
+    "kind": "sections"
+  },
+  {
+    "name": "voices-cans",
+    "title": "Tin can talk: Reviews section",
+    "about": "Customer voices along a taut string between two cans. Pick a person, pull the string tight and the words arrive.",
     "kind": "sections"
   }
 ]

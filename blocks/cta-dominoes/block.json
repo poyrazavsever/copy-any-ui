@@ -1,0 +1,22 @@
+{
+  "name": "cta-dominoes",
+  "title": "One push: Call to action section",
+  "about": "One button, and it is the first domino. Press it and the row runs all the way round to your sign-up form.",
+  "kind": "sections",
+  "component": "CtaDominoesSection",
+  "reference": "https://en.wikipedia.org/wiki/Domino_toppling",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cta-dominoes.module.css",
+    "dominoes.tsx",
+    "index.tsx",
+    "row.ts",
+    "still.tsx",
+    "table.ts",
+    "view.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

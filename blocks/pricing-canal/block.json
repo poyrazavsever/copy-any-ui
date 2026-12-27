@@ -1,0 +1,20 @@
+{
+  "name": "pricing-canal",
+  "title": "Rise a level: Pricing page",
+  "about": "Pricing as a flight of canal locks. Add people to your team and the boat is lifted into the next plan.",
+  "kind": "pricing",
+  "component": "PricingCanalSection",
+  "reference": "https://en.wikipedia.org/wiki/Lock_(water_navigation)",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "flight.tsx",
+    "lock.ts",
+    "index.tsx",
+    "plans.ts",
+    "pricing-canal.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

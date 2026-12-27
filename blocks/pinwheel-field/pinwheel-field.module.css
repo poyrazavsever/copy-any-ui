@@ -1,0 +1,320 @@
+/* Smallwind. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  box-sizing: border-box;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :is(h1, p) {
+  margin: 0;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--hero-fg);
+  outline-offset: 4px;
+}
+
+.hero {
+  --side: clamp(1.25rem, 4.4vw, 6rem);
+  position: relative;
+  height: 100svh;
+  min-height: 38rem;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.pattern {
+  position: absolute;
+}
+
+/* One tenth of the font size is the unit the wheels are measured in; the script reads it too. */
+.still {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  font-size: calc((100vw / 1440 + max(100svh, 38rem) / 900) * 5);
+}
+
+.still i {
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  width: 0;
+  height: calc(100% - var(--y) * 1% + 30px);
+  transform-origin: 50% 100%;
+}
+
+.still i::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(1.4px, var(--r) * 0.0058em);
+  background: var(--hero-stem);
+  transform: translateX(-50%);
+}
+
+.still svg {
+  position: absolute;
+  top: calc(var(--r) * -0.1em);
+  left: calc(var(--r) * -0.1em);
+  width: calc(var(--r) * 0.2em);
+  height: calc(var(--r) * 0.2em);
+  overflow: visible;
+  transform: scale(1.11) scaleX(var(--thin));
+}
+
+.hero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.hero[data-live="true"] canvas {
+  opacity: 1;
+}
+
+.hero[data-live="true"] .still {
+  visibility: hidden;
+  transition: visibility 0s 0.25s;
+}
+
+.nav {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 5.5rem;
+  padding: 0 var(--side);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.brand svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: currentColor;
+}
+
+.nav nav {
+  display: flex;
+  gap: 2.25rem;
+}
+
+.nav nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.nav nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.text {
+  position: absolute;
+  z-index: 2;
+  top: max(6.25rem, 13svh);
+  left: var(--side);
+}
+
+.hero h1 {
+  margin-left: -0.055em;
+  font-family: var(--font-display);
+  font-size: min(14.4vw, 22.8svh, 24rem);
+  font-weight: 300;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
+.text p {
+  max-width: 25em;
+  margin-top: min(4.4svh, 3.5rem);
+  font-size: clamp(1.125rem, 1.45vw, 1.75rem);
+  text-wrap: balance;
+}
+
+.join {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  margin-top: min(3.2svh, 2.5rem);
+  padding: 0 1.625rem;
+  border-radius: 1.625rem;
+  background: var(--hero-accent);
+  font-weight: 500;
+  transition: transform 0.3s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.root .join {
+  color: var(--hero-accent-fg);
+}
+
+.join:hover {
+  transform: scale(1.04);
+}
+
+.reading {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 5.5rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.reading p {
+  color: var(--hero-muted);
+}
+
+.reading b {
+  display: inline-block;
+  min-width: 2.6em;
+  color: var(--hero-fg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.gust {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.125rem 0 0.875rem;
+  border: 0;
+  border-radius: 1.375rem;
+  background: color-mix(in srgb, var(--hero-white) 62%, transparent);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.2s;
+}
+
+.gust:hover {
+  background: var(--hero-white);
+}
+
+.gust svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (max-width: 62.5rem) {
+  .reading {
+    top: 5rem;
+    justify-content: flex-start;
+    height: 3rem;
+    padding: 0 var(--side);
+  }
+
+  .text {
+    top: max(9rem, 15svh);
+  }
+}
+
+/* Phones and upright tablets: the wheels take their second set of places. */
+
+@media (max-width: 50rem), (max-aspect-ratio: 4 / 5) {
+  .hero {
+    min-height: 42rem;
+  }
+
+  .still {
+    z-index: 1;
+    font-size: calc((100vw / 390 + max(100svh, 42rem) / 844) * 5);
+  }
+
+  .still i {
+    --x: var(--tx) !important;
+    --y: var(--ty) !important;
+    --r: var(--tr) !important;
+  }
+
+  .hero h1 {
+    font-size: min(21.5vw, 16svh);
+  }
+
+  .text p {
+    max-width: 21em;
+  }
+
+  .nav nav {
+    gap: 1.25rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .hero {
+    min-height: 45rem;
+  }
+
+  .still {
+    font-size: calc((100vw / 390 + max(100svh, 45rem) / 844) * 5);
+  }
+
+  .reading span {
+    display: none;
+  }
+
+  .reading b {
+    min-width: 2em;
+  }
+
+  .brand {
+    font-size: 1.1875rem;
+  }
+
+  .nav nav {
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+  }
+
+  .gust {
+    display: none;
+  }
+}
