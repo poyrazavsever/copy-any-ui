@@ -1,0 +1,23 @@
+{
+  "name": "habit-knit",
+  "title": "A row a day: App screen",
+  "about": "A habit tracker that knits. Every day you keep adds a row, and the year becomes a scarf.",
+  "kind": "dashboards",
+  "component": "HabitKnitPage",
+  "reference": "https://en.wikipedia.org/wiki/Knitting",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "habit-knit.module.css",
+    "knitting.ts",
+    "index.tsx",
+    "pattern.ts",
+    "still.tsx",
+    "tracker.tsx",
+    "wool.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

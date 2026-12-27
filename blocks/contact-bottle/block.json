@@ -1,0 +1,21 @@
+{
+  "name": "contact-bottle",
+  "title": "Out with the tide: Contact form section",
+  "about": "A contact form that goes to sea. Write, and your note is rolled, corked and carried out past the buoy.",
+  "kind": "sections",
+  "component": "ContactBottlePage",
+  "reference": "https://en.wikipedia.org/wiki/Message_in_a_bottle",
+  "dependencies": [],
+  "files": [
+    "contact-bottle.module.css",
+    "glass.ts",
+    "note.tsx",
+    "index.tsx",
+    "paper.ts",
+    "still.tsx",
+    "voyage.ts",
+    "water.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

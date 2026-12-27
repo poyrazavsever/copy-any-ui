@@ -1,0 +1,236 @@
+/* A pocket knife of features. Colours and fonts come from the custom properties on .root. */
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(46vw, 74svh, 60rem));
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "title stage"
+    "words stage";
+  column-gap: clamp(1.5rem, 3vw, 4rem);
+  min-height: 100svh;
+  padding: clamp(2.5rem, 8svh, 6rem) max(4rem, calc(50vw - 56rem));
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: 400 1.125rem / 1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.root :is(h2, h3, p) {
+  margin: 0;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.title {
+  grid-area: title;
+  max-width: 9ch;
+  font: 600 clamp(3.5rem, 6.7vw, 8.5rem) / 0.94 var(--font-display);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+/* ---------- the knife ---------- */
+.stage {
+  grid-area: stage;
+  align-self: center;
+}
+
+.knife {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tool {
+  cursor: grab;
+  touch-action: none;
+}
+
+.tool[data-held] {
+  cursor: grabbing;
+}
+
+.engraved {
+  fill: var(--handle-dark);
+  font: 700 58px / 1 var(--font-display);
+  letter-spacing: -0.04em;
+  pointer-events: none;
+}
+
+/* ---------- the words ---------- */
+.words {
+  grid-area: words;
+  align-self: end;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 25rem);
+  gap: clamp(2rem, 4.5vw, 6rem);
+  padding-top: 3rem;
+}
+
+.tabs {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+
+.root .tabs button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sec-muted);
+  font: 500 1.625rem / 1 var(--font-display);
+  height: 2.75rem;
+  letter-spacing: -0.025em;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.root .tabs button[aria-selected="true"] {
+  color: var(--sec-accent);
+  font-weight: 700;
+}
+
+.panels {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.5rem);
+}
+
+.panel[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s 0.12s,
+    transform 0.45s 0.12s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.panel h3 {
+  padding-top: 0.5rem;
+  font: 600 1.625rem / 1.1 var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.panel p {
+  margin-top: 0.875rem;
+  text-wrap: pretty;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 3.25rem;
+  margin-top: 1.75rem;
+  padding: 0 1.25rem 0 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.root .cta:focus-visible {
+  border-radius: 0.5rem;
+}
+
+.cta svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@media (hover: hover) {
+  .tabs button:hover {
+    color: var(--sec-fg);
+  }
+
+  .cta:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "title"
+      "stage"
+      "words";
+    padding: 2.5rem clamp(1.25rem, 7vw, 4rem) 6rem;
+  }
+
+  .title {
+    max-width: 11ch;
+    font-size: clamp(3rem, 12vw, 6rem);
+  }
+
+  .stage {
+    justify-self: center;
+    width: min(100%, 38rem);
+  }
+
+  .words {
+    align-self: start;
+    padding-top: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .words {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-top: 0.5rem;
+  }
+
+  .stage {
+    margin-top: 0.5rem;
+  }
+
+  .tabs {
+    grid-row: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 0.375rem;
+  }
+
+  .root .tabs button {
+    min-width: 2.5rem;
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .tabs {
+    justify-content: start;
+    column-gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+  }
+}

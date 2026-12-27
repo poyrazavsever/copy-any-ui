@@ -1,0 +1,22 @@
+{
+  "name": "feature-penknife",
+  "title": "Everything folds out: Features section",
+  "about": "A pocket knife for a list of features. Each blade is one thing the product does, and it opens with a click you can almost feel.",
+  "kind": "sections",
+  "component": "FeaturePenknifePage",
+  "reference": "https://en.wikipedia.org/wiki/Pocketknife",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "feature-penknife.module.css",
+    "features.ts",
+    "knife.tsx",
+    "index.tsx",
+    "pivot.ts",
+    "section.tsx",
+    "tools.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

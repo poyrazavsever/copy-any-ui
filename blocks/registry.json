@@ -246,6 +246,12 @@
     "kind": "pages"
   },
   {
+    "name": "campsite",
+    "title": "Campsite landing page",
+    "about": "A campsite page with a meadow you can choose from. Drag the sun and see which pitch has morning light and which has shade.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -573,6 +579,12 @@
     "name": "dye-fold",
     "title": "Fold, tie, dip: Hero section",
     "about": "A folded cloth goes into the dye and opens as a pattern nobody has seen. Fold it differently and dip again.",
+    "kind": "heroes"
+  },
+  {
+    "name": "semaphore-type",
+    "title": "Words on arms: Hero section",
+    "about": "Type a word and a row of signal towers waves it out. Each one waits for the one before.",
     "kind": "heroes"
   },
   {
@@ -1953,6 +1965,24 @@
     "name": "values-himmeli",
     "title": "In balance: Values section",
     "about": "Company values as a hanging straw mobile. Touch one and all the others have to find a new balance.",
+    "kind": "sections"
+  },
+  {
+    "name": "habit-knit",
+    "title": "A row a day: App screen",
+    "about": "A habit tracker that knits. Every day you keep adds a row, and the year becomes a scarf.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "feature-penknife",
+    "title": "Everything folds out: Features section",
+    "about": "A pocket knife for a list of features. Each blade is one thing the product does, and it opens with a click you can almost feel.",
+    "kind": "sections"
+  },
+  {
+    "name": "contact-bottle",
+    "title": "Out with the tide: Contact form section",
+    "about": "A contact form that goes to sea. Write, and your note is rolled, corked and carried out past the buoy.",
     "kind": "sections"
   }
 ]

@@ -1,0 +1,405 @@
+/* A contact form that goes to sea. Colours and fonts come from the custom properties on .root. */
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root {
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: 400 1.25rem / 1.4 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.root :is(h2, h3, p) {
+  margin: 0;
+}
+
+.root :is(input, textarea, button) {
+  color: inherit;
+  font: inherit;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 27rem) minmax(0, 1fr);
+  column-gap: clamp(2rem, 4vw, 5rem);
+  align-items: start;
+  min-height: max(100svh, 47rem);
+  padding: clamp(2.5rem, 7svh, 6rem) max(4rem, calc(50vw - 52rem));
+}
+
+/* ---------- the sea ---------- */
+.sea {
+  position: absolute;
+  inset: 49% 0 0;
+}
+
+.still,
+.still svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stage[data-drawn] .canvas {
+  opacity: 1;
+}
+
+.stage[data-drawn] :is(.still, .buoy svg, .bottle svg) {
+  visibility: hidden;
+}
+
+/* The engine reads place and size of both from here. */
+.bottle {
+  position: absolute;
+  top: 62%;
+  right: max(3.5vw, calc(50vw - 56rem));
+  width: clamp(18rem, 27vw, 32rem);
+  aspect-ratio: 384 / 200;
+  margin-top: calc(clamp(18rem, 27vw, 32rem) * -0.26);
+  cursor: grab;
+  touch-action: none;
+}
+
+.bottle:active {
+  cursor: grabbing;
+}
+
+.stage:not([data-phase="write"]) .bottle {
+  pointer-events: none;
+}
+
+/* Without a canvas the bottle is simply gone once the note is sent. */
+.stage[data-phase="sent"]:not([data-drawn]) .bottle {
+  visibility: hidden;
+}
+
+.bottle svg,
+.buoy svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.buoy {
+  position: absolute;
+  top: calc(20% - 4.5rem);
+  left: 84%;
+  width: 3rem;
+}
+
+/* ---------- words ---------- */
+.words,
+.desk {
+  position: relative;
+}
+
+.words {
+  max-width: 34rem;
+}
+
+.words h2 {
+  font: 800 clamp(3.75rem, 6.6vw, 8rem) / 0.86 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.words p {
+  max-width: 24rem;
+  margin-top: 1.5rem;
+  text-wrap: pretty;
+}
+
+.root .direct {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+  margin-top: 1rem;
+}
+
+.direct a {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.direct a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------- the note ---------- */
+.desk {
+  display: grid;
+}
+
+.form {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.paper {
+  display: grid;
+  width: 100%;
+  padding: 1.75rem 2rem 2rem;
+  background: var(--paper);
+  color: var(--paper-fg);
+}
+
+.paper :focus-visible {
+  outline: 0;
+}
+
+.field {
+  display: grid;
+  margin-bottom: 1.125rem;
+}
+
+.long {
+  margin-bottom: 0;
+}
+
+.field label {
+  color: var(--paper-muted);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.root .field :is(input, textarea) {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--paper-line);
+  border-radius: 0;
+  background: none;
+  font-weight: 500;
+  font-size: 1.375rem;
+}
+
+.field input {
+  height: 2.5rem;
+}
+
+.field textarea {
+  height: calc(1.9rem * 6);
+  background-image: linear-gradient(transparent calc(1.9rem - 1px), var(--paper-line) 0) !important;
+  background-attachment: local !important;
+  background-size: 100% 1.9rem !important;
+  line-height: 1.9rem;
+  resize: none;
+}
+
+.field :is(input, textarea):focus {
+  border-bottom-color: var(--paper-fg);
+  box-shadow: 0 2px 0 var(--paper-fg);
+}
+
+.field [aria-invalid] {
+  border-bottom-color: var(--paper-wrong) !important;
+  box-shadow: 0 1px 0 var(--paper-wrong);
+}
+
+.root .wrong {
+  margin-top: 0.375rem;
+  color: var(--paper-wrong);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.root :is(.send, .thanks button) {
+  height: 3.5rem;
+  padding: 0 1.875rem 0.125rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 800;
+  font-size: 1.375rem;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.root :is(.send, .thanks button):active {
+  transform: scale(0.96);
+}
+
+.root :is(.send, .thanks button):focus-visible {
+  outline-color: var(--sec-fg);
+}
+
+.stage:not([data-phase="write"]) .paper {
+  visibility: hidden;
+}
+
+.stage:not([data-phase="write"]) .send {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0s 0.25s;
+}
+
+.stage[data-phase="write"] .paper {
+  animation: lay 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.thanks {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.thanks h3 {
+  font: 800 clamp(2.75rem, 4.2vw, 4.25rem) / 0.95 var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.thanks h3:focus {
+  outline: 0;
+}
+
+.thanks p {
+  max-width: 23rem;
+  margin-top: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.thanks button {
+  margin-top: 1.75rem;
+}
+
+@keyframes lay {
+  from {
+    transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+@media (max-width: 1239px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+    padding: 3rem clamp(1.25rem, 5vw, 4rem) 21rem;
+  }
+
+  .words h2 {
+    font-size: clamp(3.5rem, 9vw, 5.5rem);
+  }
+
+  .sea {
+    inset: auto 0 0;
+    height: 27rem;
+  }
+
+  .bottle {
+    right: 8%;
+    width: 21rem;
+    margin-top: -5.4rem;
+  }
+
+  .buoy {
+    left: 30%;
+  }
+}
+
+@media (max-width: 760px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+    padding: 2rem 1.25rem 22rem;
+  }
+
+  .words h2 {
+    font-size: clamp(3.25rem, 17vw, 5rem);
+  }
+
+  .words p {
+    margin-top: 1rem;
+  }
+
+  .root .direct {
+    margin-top: 0.5rem;
+  }
+
+  .sea {
+    height: 21rem;
+  }
+
+  .bottle {
+    right: 5%;
+    width: min(17.5rem, 78vw);
+    margin-top: calc(min(17.5rem, 78vw) * -0.26);
+  }
+
+  .buoy {
+    top: calc(20% - 3.4rem);
+    left: 66%;
+    width: 2.25rem;
+  }
+
+  .paper {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  .thanks h3 {
+    font-size: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

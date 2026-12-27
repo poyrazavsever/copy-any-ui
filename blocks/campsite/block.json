@@ -1,0 +1,31 @@
+{
+  "name": "campsite",
+  "title": "Campsite landing page",
+  "about": "A campsite page with a meadow you can choose from. Drag the sun and see which pitch has morning light and which has shade.",
+  "kind": "pages",
+  "component": "CampsitePage",
+  "reference": "https://en.wikipedia.org/wiki/Tent",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.ts",
+    "campsite.module.css",
+    "day.ts",
+    "gear.tsx",
+    "hero.tsx",
+    "meadow.ts",
+    "nights.tsx",
+    "packing.tsx",
+    "index.tsx",
+    "pitches.tsx",
+    "road.tsx",
+    "scenery.ts",
+    "stay.tsx",
+    "sun.ts",
+    "tent-art.tsx",
+    "tent.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,21 @@
+{
+  "name": "semaphore-type",
+  "title": "Words on arms: Hero section",
+  "about": "Type a word and a row of signal towers waves it out. Each one waits for the one before.",
+  "kind": "heroes",
+  "component": "SemaphoreTypeHero",
+  "reference": "https://en.wikipedia.org/wiki/Optical_telegraph",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "alphabet.ts",
+    "hills.ts",
+    "index.tsx",
+    "relay.ts",
+    "semaphore-type.module.css",
+    "signal.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

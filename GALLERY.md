@@ -1,8 +1,8 @@
-# All 326 designs
+# All 331 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (41) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (37) · [Games](#games) (29) · [Heroes](#heroes) (55) · [Sections](#sections) (151)
+[Landing pages](#landing-pages) (42) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (38) · [Games](#games) (29) · [Heroes](#heroes) (56) · [Sections](#sections) (153)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -91,6 +91,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/music-school"><img alt="Music school landing page" src="assets/blocks/music-school.webp"></a><br><b>Music school landing page</b><br><code>npx copy-any-ui add music-school</code></td>
+    <td width="50%"><a href="blocks/campsite"><img alt="Campsite landing page" src="assets/blocks/campsite.webp"></a><br><b>Campsite landing page</b><br><code>npx copy-any-ui add campsite</code></td>
   </tr>
 </table>
 
@@ -203,6 +204,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/dash-kitchen"><img alt="On the rail: App screen" src="assets/blocks/dash-kitchen.webp"></a><br><b>On the rail: App screen</b><br><code>npx copy-any-ui add dash-kitchen</code></td>
+    <td width="50%"><a href="blocks/habit-knit"><img alt="A row a day: App screen" src="assets/blocks/habit-knit.webp"></a><br><b>A row a day: App screen</b><br><code>npx copy-any-ui add habit-knit</code></td>
   </tr>
 </table>
 
@@ -383,6 +385,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/dye-fold"><img alt="Fold, tie, dip: Hero section" src="assets/blocks/dye-fold.webp"></a><br><b>Fold, tie, dip: Hero section</b><br><code>npx copy-any-ui add dye-fold</code></td>
+    <td width="50%"><a href="blocks/semaphore-type"><img alt="Words on arms: Hero section" src="assets/blocks/semaphore-type.webp"></a><br><b>Words on arms: Hero section</b><br><code>npx copy-any-ui add semaphore-type</code></td>
   </tr>
 </table>
 
@@ -691,6 +694,10 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/values-himmeli"><img alt="In balance: Values section" src="assets/blocks/values-himmeli.webp"></a><br><b>In balance: Values section</b><br><code>npx copy-any-ui add values-himmeli</code></td>
+    <td width="50%"><a href="blocks/feature-penknife"><img alt="Everything folds out: Features section" src="assets/blocks/feature-penknife.webp"></a><br><b>Everything folds out: Features section</b><br><code>npx copy-any-ui add feature-penknife</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/contact-bottle"><img alt="Out with the tide: Contact form section" src="assets/blocks/contact-bottle.webp"></a><br><b>Out with the tide: Contact form section</b><br><code>npx copy-any-ui add contact-bottle</code></td>
   </tr>
 </table>
 

@@ -1,0 +1,605 @@
+/* A scarf with one row a day. Colours, wools and fonts come from the custom properties on .root. */
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(17rem, 1fr) minmax(0, max(41rem, 32vw)) minmax(17rem, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "lead stage side"
+    "numbers stage side";
+  column-gap: clamp(1.5rem, 3vw, 4rem);
+  min-height: 100svh;
+  padding: 0 max(2.5rem, calc(50vw - max(46rem, 39vw)));
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: 500 1.0625rem / 1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.root :is(h1, p, fieldset, legend) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.root :is(button, textarea) {
+  color: inherit;
+  font: inherit;
+}
+
+.root button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- today ---------- */
+.lead {
+  position: sticky;
+  top: 0;
+  grid-area: lead;
+  align-self: start;
+  padding-top: 2.25rem;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.lead h1 {
+  margin-top: clamp(3rem, 11svh, 7rem);
+  font: 900 clamp(4rem, 6.4vw, 6.25rem) / 0.95 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.date {
+  margin-top: 0.75rem !important;
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.actions {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: 1.75rem;
+}
+
+.root .primary {
+  min-width: 11.5rem;
+  height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 2rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 900;
+  white-space: nowrap;
+  transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.root .round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--sec-field);
+  transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.round svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  stroke-width: 2.6;
+}
+
+.round:disabled {
+  color: var(--sec-line);
+  cursor: default;
+}
+
+.primary:active,
+.round:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* ---------- the scarf ---------- */
+.stage {
+  /* One stitch is a fortieth of the scarf; a row is 0.78 stitches tall, as in wool.ts. */
+  --st: calc(84cqw / 40);
+  --rh: calc(var(--st) * 0.78);
+  position: relative;
+  grid-area: stage;
+  container-type: inline-size;
+}
+
+.canvas {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.canvas canvas {
+  display: block;
+  width: 100%;
+}
+
+.stage[data-drawn] .canvas {
+  opacity: 1;
+}
+
+.heads {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 84cqw;
+  margin: 0 auto !important;
+  padding-top: 2.25rem !important;
+}
+
+.root .habit {
+  display: grid;
+  justify-items: center;
+  border-radius: 1.25rem;
+}
+
+.name {
+  font-weight: 900;
+  font-size: clamp(1.0625rem, 3.6cqw, 1.375rem);
+  line-height: 1.2;
+}
+
+.count {
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.ball {
+  position: relative;
+  width: clamp(3.25rem, 13cqw, 5.5rem);
+  aspect-ratio: 1;
+  margin-top: 0.75rem;
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.wound {
+  display: block;
+  height: 100%;
+}
+
+.wound svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tick {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 42%;
+  height: 42%;
+  margin: auto;
+  border: 3px solid var(--sec-bg);
+  border-radius: 50%;
+  background: var(--sec-fg);
+  color: var(--sec-fg);
+  transition:
+    background 0.2s,
+    transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.tick svg {
+  width: 56%;
+  height: 56%;
+  stroke-width: 4;
+  transform: scale(0);
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.habit[aria-pressed="true"] .tick {
+  background: var(--sec-bg);
+}
+
+.habit[aria-pressed="true"] .tick svg {
+  transform: none;
+}
+
+.habit:active .ball {
+  transform: scale(0.94);
+}
+
+.hang {
+  position: relative;
+  width: 84cqw;
+  height: calc(var(--rh) * (var(--rows) + 1) + var(--st) * 8);
+  margin: 13cqw auto 0;
+}
+
+.still {
+  position: absolute;
+  top: calc(var(--st) * 0.62);
+  left: 0;
+  width: 100%;
+}
+
+.still svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.stage[data-drawn] .still {
+  visibility: hidden;
+}
+
+/* The needle of the drawn scarf. */
+.still::before {
+  position: absolute;
+  top: calc(var(--st) * -0.98);
+  left: calc(var(--st) * -3);
+  width: calc(100% + var(--st) * 5);
+  height: calc(var(--st) * 0.72);
+  border-radius: 1rem;
+  background: var(--needle);
+  content: "";
+}
+
+.pick {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--st) * 0.62);
+  left: 0;
+  width: 100%;
+  height: calc(var(--rh) * (var(--rows) + 1));
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.band {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--st) * 0.62 + var(--rh) * var(--row) - 2px);
+  left: calc(var(--st) * -0.8);
+  width: calc(100% + var(--st) * 1.6);
+  height: calc(var(--rh) + 4px);
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 3px var(--sec-fg);
+  pointer-events: none;
+}
+
+.chip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.625rem);
+  display: grid;
+  padding: 0.5rem 1rem 0.625rem;
+  border-radius: 1rem;
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.chip b {
+  font-weight: 900;
+}
+
+.month {
+  position: absolute;
+  top: calc(var(--st) * 0.62 + var(--rh) * (var(--row) + 0.5));
+  left: calc(100% + var(--st) * 0.9);
+  color: var(--sec-muted);
+  font-weight: 700;
+  font-size: clamp(0.8125rem, 2.4cqw, 0.9375rem);
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.span {
+  position: absolute;
+  top: calc(var(--st) * 0.62);
+  left: calc(var(--st) * -1.8);
+  width: 4px;
+  height: calc(var(--rh) * var(--count));
+  border-radius: 2px;
+  background: var(--sec-fg);
+  transition: height 0.6s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+/* ---------- counts ---------- */
+.numbers {
+  position: sticky;
+  bottom: 0;
+  grid-area: numbers;
+  align-self: end;
+  padding: 2rem 0 2.5rem;
+}
+
+.ranges,
+.patterns {
+  display: flex;
+}
+
+.ranges {
+  width: fit-content;
+  padding: 0.25rem !important;
+  border-radius: 2rem;
+  background: var(--sec-field);
+}
+
+.ranges label,
+.patterns label {
+  position: relative;
+  cursor: pointer;
+}
+
+.ranges input,
+.patterns input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ranges span {
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  padding: 0 1.125rem;
+  border-radius: 2rem;
+  font-weight: 700;
+}
+
+.ranges input:checked + span {
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.ranges input:focus-visible + span,
+.patterns input:focus-visible + span {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.run {
+  max-width: 19rem;
+  margin-top: 1.25rem !important;
+  text-wrap: pretty;
+}
+
+.run b {
+  font-weight: 900;
+}
+
+.kind {
+  max-width: 19rem;
+  margin-top: 0.375rem !important;
+  color: var(--sec-muted);
+}
+
+/* ---------- pattern and note ---------- */
+.side {
+  position: sticky;
+  top: 0;
+  grid-area: side;
+  align-self: start;
+  display: grid;
+  gap: 2.5rem;
+  padding: 2.25rem 0 5rem;
+}
+
+.patterns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 7.5rem));
+  gap: 1rem;
+}
+
+.patterns legend,
+.note label {
+  margin-bottom: 0.75rem;
+  font-weight: 900;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.patterns label {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+}
+
+.swatch {
+  display: block;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.swatch svg {
+  display: block;
+  width: 100%;
+}
+
+.patterns input:checked + .swatch {
+  box-shadow:
+    0 0 0 3px var(--sec-bg),
+    0 0 0 6px var(--sec-fg);
+}
+
+.patterns input:checked ~ span:last-child {
+  font-weight: 900;
+}
+
+.note {
+  display: grid;
+  max-width: 19rem;
+}
+
+.note textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--sec-field);
+  line-height: 1.5;
+  resize: none;
+}
+
+.note textarea::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .habit:hover .ball {
+    transform: translateY(-3px);
+  }
+
+  .habit:hover:active .ball {
+    transform: scale(0.94);
+  }
+}
+
+@media (max-width: 1179px) {
+  .root {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas:
+      "lead lead"
+      "stage stage"
+      "numbers side";
+    padding: 0 clamp(1.25rem, 6vw, 4rem);
+  }
+
+  .lead,
+  .numbers,
+  .side {
+    position: static;
+  }
+
+  .lead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding-top: 1.75rem;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+
+  .lead h1 {
+    margin-top: 1.75rem;
+  }
+
+  .date {
+    grid-row: 3;
+  }
+
+  .actions {
+    grid-row: 2 / 4;
+    grid-column: 2;
+  }
+
+  .numbers,
+  .side {
+    align-self: start;
+    padding: 2.5rem 0 5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "lead"
+      "stage"
+      "numbers"
+      "side";
+  }
+
+  .lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions {
+    grid-row: auto;
+    grid-column: 1;
+    margin-top: 1.25rem;
+  }
+
+  .root .primary {
+    flex: 1;
+  }
+
+  .stage {
+    margin: 0 -0.5rem;
+  }
+
+  .heads {
+    padding-top: 1.75rem !important;
+  }
+
+  .hang {
+    margin-top: 17cqw;
+  }
+
+  .numbers {
+    padding: 2rem 0 0;
+  }
+
+  .run,
+  .kind,
+  .note {
+    max-width: none;
+  }
+
+  .patterns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+  }
+}
