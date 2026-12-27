@@ -240,6 +240,12 @@
     "kind": "pages"
   },
   {
+    "name": "music-school",
+    "title": "Music school landing page",
+    "about": "A music school page with a paper roll running through it. Punch a hole and it becomes a note.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -561,6 +567,12 @@
     "name": "glass-breath",
     "title": "Hold your breath: Hero section",
     "about": "Press and hold to blow a glass. Let go and it cools into the lamp on sale.",
+    "kind": "heroes"
+  },
+  {
+    "name": "dye-fold",
+    "title": "Fold, tie, dip: Hero section",
+    "about": "A folded cloth goes into the dye and opens as a pattern nobody has seen. Fold it differently and dip again.",
     "kind": "heroes"
   },
   {
@@ -1923,6 +1935,24 @@
     "name": "product-spice",
     "title": "Grind your own: Product page",
     "about": "A spice shop product page where you mix the tin yourself. Pour, watch the heaps grow and grind them together.",
+    "kind": "sections"
+  },
+  {
+    "name": "game-skittles",
+    "title": "Nine down: Game",
+    "about": "A lane, a wooden ball and nine pins. Flick it with a curve and watch them argue about falling.",
+    "kind": "games"
+  },
+  {
+    "name": "pricing-scoops",
+    "title": "By the scoop: Pricing page",
+    "about": "Pricing you stack yourself. Every feature is a scoop, and the cone bends a little more with each one.",
+    "kind": "pricing"
+  },
+  {
+    "name": "values-himmeli",
+    "title": "In balance: Values section",
+    "about": "Company values as a hanging straw mobile. Touch one and all the others have to find a new balance.",
     "kind": "sections"
   }
 ]

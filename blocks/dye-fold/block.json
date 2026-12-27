@@ -1,0 +1,37 @@
+{
+  "name": "dye-fold",
+  "title": "Fold, tie, dip: Hero section",
+  "about": "A folded cloth goes into the dye and opens as a pattern nobody has seen. Fold it differently and dip again.",
+  "kind": "heroes",
+  "component": "DyeFoldPage",
+  "reference": "https://en.wikipedia.org/wiki/Shibori",
+  "dependencies": [],
+  "files": [
+    "dye-fold.module.css",
+    "dyeing.ts",
+    "flat.ts",
+    "gl.ts",
+    "hero.tsx",
+    "index.tsx",
+    "studio.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "dye-fold",
+      "files": [
+        "cloths.webp",
+        "spiral.webp",
+        "square.webp",
+        "triangle.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the dyed cloths",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

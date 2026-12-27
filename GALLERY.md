@@ -1,8 +1,8 @@
-# All 321 designs
+# All 326 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (40) · [Pricing pages](#pricing-pages) (12) · [Dashboards and app screens](#dashboards-and-app-screens) (37) · [Games](#games) (28) · [Heroes](#heroes) (54) · [Sections](#sections) (150)
+[Landing pages](#landing-pages) (41) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (37) · [Games](#games) (29) · [Heroes](#heroes) (55) · [Sections](#sections) (151)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -89,6 +89,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
     <td width="50%"><a href="blocks/bike-workshop"><img alt="Bike workshop landing page" src="assets/blocks/bike-workshop.webp"></a><br><b>Bike workshop landing page</b><br><code>npx copy-any-ui add bike-workshop</code></td>
     <td width="50%"><a href="blocks/climbing-gym"><img alt="Climbing gym landing page" src="assets/blocks/climbing-gym.webp"></a><br><b>Climbing gym landing page</b><br><code>npx copy-any-ui add climbing-gym</code></td>
   </tr>
+  <tr>
+    <td width="50%"><a href="blocks/music-school"><img alt="Music school landing page" src="assets/blocks/music-school.webp"></a><br><b>Music school landing page</b><br><code>npx copy-any-ui add music-school</code></td>
+  </tr>
 </table>
 
 ## Pricing pages
@@ -117,6 +120,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/pricing-meadow"><img alt="Meadow plans: Pricing page" src="assets/blocks/pricing-meadow.webp"></a><br><b>Meadow plans: Pricing page</b><br><code>npx copy-any-ui add pricing-meadow</code></td>
     <td width="50%"><a href="blocks/pricing-canal"><img alt="Rise a level: Pricing page" src="assets/blocks/pricing-canal.webp"></a><br><b>Rise a level: Pricing page</b><br><code>npx copy-any-ui add pricing-canal</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/pricing-scoops"><img alt="By the scoop: Pricing page" src="assets/blocks/pricing-scoops.webp"></a><br><b>By the scoop: Pricing page</b><br><code>npx copy-any-ui add pricing-scoops</code></td>
   </tr>
 </table>
 
@@ -259,6 +265,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
     <td width="50%"><a href="blocks/game-pegs"><img alt="Last peg standing: Game" src="assets/blocks/game-pegs.webp"></a><br><b>Last peg standing: Game</b><br><code>npx copy-any-ui add game-pegs</code></td>
     <td width="50%"><a href="blocks/game-morris"><img alt="Three in a line: Game" src="assets/blocks/game-morris.webp"></a><br><b>Three in a line: Game</b><br><code>npx copy-any-ui add game-morris</code></td>
   </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-skittles"><img alt="Nine down: Game" src="assets/blocks/game-skittles.webp"></a><br><b>Nine down: Game</b><br><code>npx copy-any-ui add game-skittles</code></td>
+  </tr>
 </table>
 
 ## Heroes
@@ -371,6 +380,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/paper-plane"><img alt="Fold and throw: Hero section" src="assets/blocks/paper-plane.webp"></a><br><b>Fold and throw: Hero section</b><br><code>npx copy-any-ui add paper-plane</code></td>
     <td width="50%"><a href="blocks/glass-breath"><img alt="Hold your breath: Hero section" src="assets/blocks/glass-breath.webp"></a><br><b>Hold your breath: Hero section</b><br><code>npx copy-any-ui add glass-breath</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dye-fold"><img alt="Fold, tie, dip: Hero section" src="assets/blocks/dye-fold.webp"></a><br><b>Fold, tie, dip: Hero section</b><br><code>npx copy-any-ui add dye-fold</code></td>
   </tr>
 </table>
 
@@ -676,6 +688,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/stats-threads"><img alt="Numbers in thread: Numbers section" src="assets/blocks/stats-threads.webp"></a><br><b>Numbers in thread: Numbers section</b><br><code>npx copy-any-ui add stats-threads</code></td>
     <td width="50%"><a href="blocks/product-spice"><img alt="Grind your own: Product page" src="assets/blocks/product-spice.webp"></a><br><b>Grind your own: Product page</b><br><code>npx copy-any-ui add product-spice</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/values-himmeli"><img alt="In balance: Values section" src="assets/blocks/values-himmeli.webp"></a><br><b>In balance: Values section</b><br><code>npx copy-any-ui add values-himmeli</code></td>
   </tr>
 </table>
 

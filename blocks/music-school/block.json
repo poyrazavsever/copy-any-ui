@@ -1,0 +1,29 @@
+{
+  "name": "music-school",
+  "title": "Music school landing page",
+  "about": "A music school page with a paper roll running through it. Punch a hole and it becomes a note.",
+  "kind": "pages",
+  "component": "MusicSchoolPage",
+  "reference": "https://en.wikipedia.org/wiki/Piano_roll",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "concert.tsx",
+    "drawings.tsx",
+    "header.tsx",
+    "hero.tsx",
+    "instruments.tsx",
+    "music-school.module.css",
+    "music.ts",
+    "index.tsx",
+    "prices.tsx",
+    "school.ts",
+    "sound.ts",
+    "state.tsx",
+    "teachers.tsx",
+    "timetable.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

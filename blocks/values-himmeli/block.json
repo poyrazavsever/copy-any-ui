@@ -1,0 +1,22 @@
+{
+  "name": "values-himmeli",
+  "title": "In balance: Values section",
+  "about": "Company values as a hanging straw mobile. Touch one and all the others have to find a new balance.",
+  "kind": "sections",
+  "component": "ValuesHimmeliSection",
+  "reference": "https://en.wikipedia.org/wiki/Himmeli",
+  "dependencies": [],
+  "files": [
+    "himmeli.tsx",
+    "mobile.ts",
+    "index.tsx",
+    "ready.ts",
+    "room.ts",
+    "scene.ts",
+    "values-himmeli.module.css",
+    "values.ts",
+    "view.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

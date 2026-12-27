@@ -1,0 +1,43 @@
+{
+  "name": "pricing-scoops",
+  "title": "By the scoop: Pricing page",
+  "about": "Pricing you stack yourself. Every feature is a scoop, and the cone bends a little more with each one.",
+  "kind": "pricing",
+  "component": "PricingScoopsSection",
+  "reference": "https://en.wikipedia.org/wiki/Ice_cream_cone",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "builder.tsx",
+    "menu.ts",
+    "index.tsx",
+    "pricing-scoops.module.css",
+    "tower.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "pricing-scoops",
+      "files": [
+        "apricot.webp",
+        "blackcurrant.webp",
+        "blueberry.webp",
+        "cherry.webp",
+        "cone.webp",
+        "cream.webp",
+        "raspberry.webp",
+        "shade.webp",
+        "stand.webp",
+        "stracciatella.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the scoops, the cone and the stand",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

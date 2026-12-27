@@ -1,0 +1,313 @@
+/* A straw mobile in a clear cold room. All colours and fonts are set on .root. */
+
+.root {
+  --side: clamp(1.25rem, 3.4vw, 5rem);
+  --tall: max(100svh, 42rem);
+  /* One hundredth of the big octahedron's hand width, and where its thread comes down. */
+  --unit: min(0.00155 * var(--tall), 0.105vw);
+  position: relative;
+  box-sizing: border-box;
+  min-height: var(--tall);
+  overflow: clip;
+  background: radial-gradient(90% 110% at 30% 0%, var(--sec-high), var(--sec-bg) 70%);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :is(h1, p) {
+  margin: 0;
+}
+
+.root button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ---------- the room ---------- */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: come 0.5s;
+}
+
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+
+.still {
+  position: absolute;
+  top: var(--drop, 11svh);
+  left: calc(var(--middle, 66%) - 500 * var(--unit));
+  width: calc(1000 * var(--unit));
+  height: calc(600 * var(--unit));
+  overflow: visible;
+}
+
+.stage[data-live] .still {
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+
+.shadow {
+  fill: none;
+  stroke: var(--sec-shade);
+  stroke-linecap: round;
+  stroke-width: 7;
+  opacity: 0.1;
+}
+
+.thread {
+  fill: none;
+  stroke: var(--sec-accent);
+  stroke-width: 2;
+}
+
+.straw {
+  fill: var(--sec-straw);
+  stroke: var(--sec-straw-deep);
+  stroke-width: 0.7;
+}
+
+.far {
+  fill: color-mix(in srgb, var(--sec-straw) 78%, var(--sec-bg));
+  stroke: color-mix(in srgb, var(--sec-straw-deep) 60%, var(--sec-bg));
+  stroke-width: 0.7;
+}
+
+.chosen {
+  fill: var(--sec-glow);
+  stroke: var(--sec-straw-deep);
+  stroke-width: 0.7;
+}
+
+/* ---------- words ---------- */
+
+.top,
+.words {
+  position: absolute;
+  left: var(--side);
+  pointer-events: none;
+}
+
+.top {
+  top: clamp(1.75rem, 5svh, 3.5rem);
+}
+
+.top h1 {
+  max-width: 5.6em;
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 6.9vw, 9.5rem);
+  font-weight: 200;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.root .top p {
+  margin-top: 1.25rem;
+  font-weight: 500;
+}
+
+.words {
+  bottom: calc(clamp(1.5rem, 5svh, 3rem) + 5.25rem);
+  display: grid;
+  width: min(30rem, 34vw);
+}
+
+.panel {
+  grid-area: 1 / 1;
+  align-self: end;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0s 0.2s;
+}
+
+.panel[data-on] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s 0.15s,
+    transform 0.8s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.says {
+  font-size: clamp(1.75rem, 2.5vw, 3rem);
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.costs {
+  max-width: 25rem;
+  color: var(--sec-muted);
+  text-wrap: pretty;
+}
+
+.root .costs {
+  margin-top: 1.25rem;
+}
+
+.costs strong {
+  display: block;
+  color: var(--sec-fg);
+  font-weight: 600;
+}
+
+/* ---------- the five names ---------- */
+
+.tabs {
+  position: absolute;
+  bottom: clamp(1.5rem, 5svh, 3rem);
+  left: var(--side);
+  display: flex;
+  gap: clamp(1.25rem, 2.2vw, 2.5rem);
+}
+
+.root .tabs button {
+  position: relative;
+  min-width: 2.5rem;
+  height: 2.75rem;
+  color: var(--sec-muted);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.root .tabs button[aria-selected="true"] {
+  color: var(--sec-fg);
+}
+
+/* The thread the chosen one hangs on. */
+.tabs button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--sec-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.tabs button[aria-selected="true"]::after {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .root .tabs button:hover {
+    color: var(--sec-fg);
+  }
+}
+
+/* ---------- narrow: the mobile on top, words below ---------- */
+
+@media (max-width: 899px) {
+  .root {
+    --room: min(56svh, 116vw);
+    --unit: calc(var(--room) / 620);
+    --drop: 2.75rem;
+    --middle: 50%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--side) 5.5rem;
+  }
+
+  .top,
+  .words,
+  .tabs {
+    position: static;
+  }
+
+  .top h1 {
+    max-width: 6.4em;
+    font-size: clamp(3.25rem, 14vw, 7rem);
+  }
+
+  .stage {
+    position: relative;
+    inset: auto;
+    height: var(--room);
+    margin: 0 calc(-1 * var(--side));
+    overflow: visible;
+  }
+
+  .stage canvas {
+    height: 100%;
+  }
+
+  .top {
+    order: 1;
+    margin-top: 0.5rem;
+  }
+
+  .tabs {
+    order: 2;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .words {
+    order: 3;
+    width: auto;
+    margin-top: 1.5rem;
+  }
+
+  .panel {
+    align-self: start;
+  }
+}
+
+@media (max-width: 399px) {
+  .root .tabs button {
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage canvas,
+  .panel,
+  .panel[data-on],
+  .tabs button::after {
+    animation: none;
+    transition: none;
+  }
+}

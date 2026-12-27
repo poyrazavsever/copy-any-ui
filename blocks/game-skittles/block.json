@@ -1,0 +1,26 @@
+{
+  "name": "game-skittles",
+  "title": "Nine down: Game",
+  "about": "A lane, a wooden ball and nine pins. Flick it with a curve and watch them argue about falling.",
+  "kind": "games",
+  "component": "GameSkittlesSection",
+  "reference": "https://en.wikipedia.org/wiki/Skittles_(sport)",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "game-skittles.module.css",
+    "game.tsx",
+    "lane.ts",
+    "index.tsx",
+    "physics.ts",
+    "ready.ts",
+    "rules.ts",
+    "scene.ts",
+    "sound.ts",
+    "still.tsx",
+    "view.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,560 @@
+/* A cone you stack yourself. In the tower 1em is the radius of a scoop; colours and fonts sit on .root. */
+
+.root {
+  --side: clamp(1.25rem, 2.8vw, 4rem);
+  --tall: max(100svh, 45rem);
+  position: relative;
+  box-sizing: border-box;
+  min-height: var(--tall);
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :is(h1, p, ul, li, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.layout {
+  display: grid;
+  grid-template-areas:
+    "intro stage menu"
+    "cones stage menu";
+  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr) minmax(0, 25.5rem);
+  grid-template-rows: 1fr auto;
+  max-width: 112rem;
+  min-height: var(--tall);
+  margin: 0 auto;
+  padding: 0 var(--side);
+}
+
+/* ---------- words ---------- */
+
+.intro {
+  grid-area: intro;
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(1.5rem, 5svh, 3.5rem);
+}
+
+.intro h1 {
+  max-width: 4em;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7.6vw, 8.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.84;
+}
+
+.root .intro p {
+  max-width: 21rem;
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+/* ---------- the tower ---------- */
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+}
+
+.tower {
+  position: absolute;
+  bottom: 5.5rem;
+  left: 50%;
+  width: 0;
+  height: 0;
+  font-size: clamp(
+    1.5rem,
+    calc((var(--room, var(--tall)) - 7rem) / (var(--count) * 1.222 + 3.15)),
+    var(--most, 6.75rem)
+  );
+  transition: font-size 0.7s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+/* The picture of the cone, cut into slices that can each lean a little further. */
+.slice {
+  position: absolute;
+  top: -0.104em;
+  left: -1.6em;
+  width: 3.2em;
+  height: 0.208em;
+  background:
+    url("/blocks/pricing-scoops/cone.webp") 0 calc(var(--i) * -0.2em + 0.004em) / 3.2em 4.4em
+    no-repeat;
+}
+
+.stand {
+  position: absolute;
+  top: -2.8em;
+  left: -1.6em;
+  width: 3.2em;
+  max-width: none;
+  height: 5.4em;
+}
+
+.scoop {
+  position: absolute;
+  top: -1.25em;
+  left: -1.45em;
+  width: 2.9em;
+  height: 3.05em;
+  transform-origin: 50% 1.25em;
+}
+
+.scoop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.scoop img,
+.stand {
+  pointer-events: none;
+  user-select: none;
+}
+
+.hit {
+  position: absolute;
+  top: 0.25em;
+  left: 0.45em;
+  width: 2em;
+  height: 1.9em;
+  border-radius: 50% 50% 35% 35%;
+  cursor: pointer;
+}
+
+/* ---------- ready cones ---------- */
+
+.root .cones {
+  grid-area: cones;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 20rem;
+  padding-bottom: clamp(1.25rem, 4svh, 2.5rem);
+}
+
+.root .cones legend {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.cones label,
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 0.75rem;
+  align-items: baseline;
+}
+
+.cones label {
+  position: relative;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--sec-line);
+  cursor: pointer;
+}
+
+.cones input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.cones label::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.875rem;
+  border-radius: 0.875rem;
+  background: var(--sec-card);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cones label:has(input:checked)::before {
+  opacity: 1;
+}
+
+.cones label:has(input:focus-visible)::before {
+  outline: 3px solid var(--sec-accent);
+}
+
+.cones label > span {
+  position: relative;
+}
+
+.name {
+  font-size: 1.0625rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.price {
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.about {
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+/* ---------- the menu ---------- */
+
+.menu {
+  grid-area: menu;
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: 1.5rem 0 4.75rem;
+}
+
+.pace {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  border-radius: 1.5rem;
+  background: var(--sec-card);
+}
+
+.root .pace {
+  padding: 4px;
+}
+
+.pace label {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+.pace input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.pace span {
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  padding: 0 1.125rem;
+  border-radius: 1.25rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pace input:checked + span {
+  background: var(--sec-fg);
+  color: var(--sec-accent-fg);
+}
+
+.pace input:focus-visible + span {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 5px;
+}
+
+.root .list {
+  display: grid;
+  gap: 4px;
+  margin-top: 0.875rem;
+}
+
+.root .row {
+  position: relative;
+  grid-template-columns: 3rem 1fr auto 1.75rem;
+  width: 100%;
+  min-height: 3.625rem;
+  padding: 0.5rem 0.875rem 0.5rem 0.5rem;
+  border-radius: 1.125rem;
+  transition: background-color 0.2s;
+}
+
+.root .row[data-on] {
+  background: var(--sec-card);
+}
+
+.row img {
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 3rem;
+  height: 2.625rem;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.row .price {
+  grid-area: 1 / 3 / 3 / 4;
+  align-self: center;
+}
+
+.row .about {
+  grid-area: 2 / 2;
+}
+
+.mark {
+  display: grid;
+  grid-area: 1 / 4 / 3 / 5;
+  align-self: center;
+  justify-self: end;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--sec-line);
+}
+
+.mark svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 3;
+}
+
+[data-on] > .mark {
+  background: var(--sec-accent);
+  box-shadow: none;
+  color: var(--sec-accent-fg);
+}
+
+/* ---------- the sum ---------- */
+
+.order {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.sum {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sum strong {
+  font-size: 3.75rem;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.root .words {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-height: 2.9em;
+  margin-top: 0.75rem;
+  text-wrap: pretty;
+}
+
+.root .take {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  height: 3.5rem;
+  min-width: 11rem;
+  padding: 0 1.5rem;
+  border-radius: 1.75rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 1.125rem;
+  font-weight: 750;
+  transition:
+    background-color 0.2s,
+    transform 0.15s;
+}
+
+.root .take:hover,
+.root .take[data-done] {
+  background: var(--sec-fg);
+}
+
+.root .take:active {
+  transform: scale(0.97);
+}
+
+.take svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 3;
+}
+
+@media (hover: hover) {
+  .root button.row:hover {
+    background: var(--sec-card);
+  }
+}
+
+@media (max-height: 860px) and (min-width: 1200px) {
+  .root .row {
+    min-height: 3.25rem;
+    padding-block: 0.3125rem;
+  }
+
+  .menu {
+    padding-top: 1rem;
+  }
+}
+
+/* ---------- narrower: the tower beside the menu, words above ---------- */
+
+@media (max-width: 1199px) {
+  .layout {
+    --most: 5.5rem;
+    grid-template-areas:
+      "intro intro"
+      "stage menu"
+      "stage cones";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+    grid-template-rows: auto auto auto;
+    gap: 1.5rem 1rem;
+  }
+
+  .intro h1 {
+    max-width: none;
+  }
+
+  .root .intro p {
+    max-width: 32rem;
+    margin-top: 1.25rem;
+  }
+
+  .stage {
+    --room: min(78svh, 50rem);
+  }
+
+  .menu {
+    align-self: start;
+    padding: 0;
+  }
+
+  .root .cones {
+    max-width: none;
+    padding-bottom: 5rem;
+  }
+}
+
+/* On a phone the tower stays in sight while the menu moves under the thumb. */
+@media (max-width: 719px) {
+  .layout {
+    --most: 4.25rem;
+    grid-template-areas:
+      "intro"
+      "stage"
+      "menu"
+      "cones";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .intro h1 {
+    max-width: 5em;
+    font-size: clamp(3.5rem, 19vw, 5.5rem);
+  }
+
+  .stage {
+    --room: 44svh;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 44svh;
+    margin: 1rem calc(-1 * var(--side)) 0;
+    overflow: clip;
+    background: var(--sec-bg);
+  }
+
+  .tower {
+    bottom: 3.25rem;
+  }
+
+  .menu {
+    padding-top: 0.5rem;
+  }
+
+  .pace {
+    margin: 0 auto;
+  }
+
+  .root .cones {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 719px) {
+  .sum strong {
+    font-size: 2.875rem;
+  }
+  .tower {
+    font-size: clamp(
+      1.4rem,
+      calc((var(--room) - 4.25rem) / (var(--count) * 1.222 + 3.15)),
+      var(--most)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tower,
+  .root .row,
+  .root .take {
+    transition: none;
+  }
+}
