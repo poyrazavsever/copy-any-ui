@@ -234,6 +234,12 @@
     "kind": "pages"
   },
   {
+    "name": "climbing-gym",
+    "title": "Climbing gym landing page",
+    "about": "A climbing gym page with this week's wall on it. Pick a grade and the route lights up, hold by hold.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -549,6 +555,12 @@
     "name": "paper-plane",
     "title": "Fold and throw: Hero section",
     "about": "A flat sheet folds itself into a plane, step by step under your scroll or finger. Then you throw it.",
+    "kind": "heroes"
+  },
+  {
+    "name": "glass-breath",
+    "title": "Hold your breath: Hero section",
+    "about": "Press and hold to blow a glass. Let go and it cools into the lamp on sale.",
     "kind": "heroes"
   },
   {
@@ -1893,6 +1905,24 @@
     "name": "menu-blind",
     "title": "Next stop: Full menu section",
     "about": "A full screen menu on a cloth destination blind. Every link you point at rolls past until its name is in the window.",
+    "kind": "sections"
+  },
+  {
+    "name": "stats-threads",
+    "title": "Numbers in thread: Numbers section",
+    "about": "Four numbers drawn with one thread between nails. Change the year and the thread finds its way to the new figure.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-kitchen",
+    "title": "On the rail: App screen",
+    "about": "A kitchen screen for a full Friday night. Tickets slide along the rail and the dishes that belong together finish together.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "product-spice",
+    "title": "Grind your own: Product page",
+    "about": "A spice shop product page where you mix the tin yourself. Pour, watch the heaps grow and grind them together.",
     "kind": "sections"
   }
 ]

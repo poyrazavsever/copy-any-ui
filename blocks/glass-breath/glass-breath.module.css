@@ -1,0 +1,481 @@
+/* Sivell, glass lamps. The stage is one square box: the drawn still and the canvas fill it alike. */
+
+.root {
+  --side: clamp(1.25rem, 4.4vw, 7rem);
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  min-height: max(100svh, 40rem);
+  padding: 0 var(--side);
+  overflow: hidden;
+  background:
+    radial-gradient(62% 80% at 66% 46%, var(--hero-bg-light), transparent 72%),
+    linear-gradient(var(--hero-bg), var(--hero-bg-deep));
+  color: var(--hero-fg);
+  font: 400 1.0625rem / 1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :is(h1, h2, p, fieldset, legend) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--hero-fg);
+  outline-offset: 4px;
+}
+
+.hiddenText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 6rem;
+}
+
+.brand {
+  padding: 0.5rem 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 200;
+  letter-spacing: -0.02em;
+}
+
+.header nav {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+}
+
+.header nav a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  text-underline-offset: 0.4em;
+  text-decoration: underline transparent 1px;
+  transition: text-decoration-color 0.2s;
+}
+
+.header nav a:hover {
+  text-decoration-color: currentColor;
+}
+
+.stage {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 67%;
+  height: 104%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.stage[data-down] {
+  cursor: grabbing;
+}
+
+.stage :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stage img {
+  transform-origin: 50% 19%;
+}
+
+.stage canvas {
+  opacity: 0;
+}
+
+.stage[data-ready] canvas {
+  opacity: 1;
+}
+
+.stage[data-ready] img {
+  opacity: 0;
+}
+
+.words {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  width: min(34rem, 42vw);
+  pointer-events: none;
+}
+
+.words h1 {
+  width: min(50rem, 47vw);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, min(5.7vw, 10svh), 9rem);
+  font-weight: 200;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.words h1 span {
+  display: block;
+  white-space: nowrap;
+}
+
+.words > p {
+  max-width: 28rem;
+  margin-top: 1.75rem;
+  color: var(--hero-muted);
+}
+
+.blow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 2rem;
+}
+
+.hold {
+  position: relative;
+  min-height: 3.5rem;
+  padding: 0 2rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.75rem;
+  background: var(--hero-accent);
+  color: var(--hero-accent-fg);
+  font-weight: 500 !important;
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.hold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffc27a;
+  opacity: 0;
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition:
+    opacity 0.5s,
+    scale 0s 0.5s;
+}
+
+.hold[data-down]::before {
+  opacity: 1;
+  scale: 1 1;
+  transition: scale var(--breath) linear;
+}
+
+.hold span {
+  position: relative;
+}
+
+.note {
+  min-width: 13.5rem;
+  color: var(--hero-muted);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lamp {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+  gap: 0 clamp(1.5rem, 3vw, 3.5rem);
+  align-items: center;
+  padding: 1.5rem 0 2rem;
+  pointer-events: none;
+}
+
+.lamp > * {
+  pointer-events: auto;
+}
+
+.facts {
+  min-width: 19rem;
+  transition: opacity 0.3s;
+}
+
+.lamp[data-working] :is(.facts, .keep) {
+  opacity: 0.55;
+}
+
+.facts h2 {
+  font: 500 1.125rem / 1.4 var(--font-body);
+}
+
+.facts p,
+.small {
+  color: var(--hero-muted);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.colours {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.colours label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+}
+
+.colours input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.colours label::before {
+  content: "";
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--glass);
+  box-shadow:
+    0 0 0 0.1875rem var(--hero-bg-deep),
+    0 0 0 0.3125rem transparent;
+  transition: box-shadow 0.2s;
+}
+
+.colours label:has(:checked)::before {
+  box-shadow:
+    0 0 0 0.1875rem var(--hero-bg-deep),
+    0 0 0 0.3125rem var(--hero-fg);
+}
+
+.colours label:has(:focus-visible) {
+  outline: 2px solid var(--hero-fg);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.colours [data-colour="rose"] {
+  --glass: var(--hero-rose);
+}
+
+.colours [data-colour="green"] {
+  --glass: var(--hero-green);
+}
+
+.colours [data-colour="both"] {
+  --glass: linear-gradient(var(--hero-rose) 50%, var(--hero-green) 50%);
+}
+
+.keep {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 1px solid var(--hero-muted);
+  border-radius: 1.5rem;
+  background: transparent;
+  color: var(--hero-fg);
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    opacity 0.3s;
+}
+
+.keep strong {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.keep:hover:not(:disabled),
+.keep[aria-pressed="true"] {
+  background: var(--hero-fg);
+  color: var(--hero-bg);
+}
+
+.keep:disabled {
+  cursor: default;
+}
+
+.small {
+  max-width: 17rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 75rem) {
+  .lamp {
+    grid-template-columns: auto auto 1fr;
+  }
+
+  .keep {
+    justify-self: start;
+  }
+
+  .small {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin-top: 0.75rem;
+  }
+}
+
+@media (min-width: 137.5rem) {
+  .header,
+  .words > p,
+  .blow,
+  .lamp {
+    zoom: 1.4;
+  }
+}
+
+/* narrower: the lamp on top, the words under it */
+
+@media (max-width: 56rem) {
+  .root {
+    --lamp: min(112vw, 62svh, 46rem);
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    background:
+      radial-gradient(80% 34rem at 50% 16rem, var(--hero-bg-light), transparent 80%),
+      linear-gradient(var(--hero-bg), var(--hero-bg-deep));
+  }
+
+  .header {
+    height: 4.5rem;
+  }
+
+  .stage {
+    left: 50%;
+    height: var(--lamp);
+  }
+
+  .words,
+  .words h1 {
+    width: auto;
+  }
+
+  .words {
+    margin-top: calc(var(--lamp) * 0.86 - 4.5rem);
+  }
+
+  .words h1 {
+    font-size: clamp(2.25rem, 11.4vw, 5.5rem);
+  }
+
+  .words > p {
+    max-width: 34rem;
+    margin-top: 1rem;
+  }
+
+  .blow {
+    margin-top: 1.5rem;
+  }
+
+  .lamp {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--hero-line);
+  }
+}
+
+@media (max-width: 40rem) {
+  .header nav {
+    gap: 1rem;
+  }
+
+  .hold {
+    width: 100%;
+  }
+
+  .note {
+    width: 100%;
+    text-align: center;
+  }
+
+  .lamp {
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding-bottom: 5rem;
+  }
+
+  .facts {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .keep {
+    order: 1;
+    justify-self: stretch;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+  }
+
+  .colours {
+    order: 2;
+  }
+
+  .small {
+    order: 3;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hold::before {
+    display: none;
+  }
+
+  .root * {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .header nav {
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "dash-kitchen",
+  "title": "On the rail: App screen",
+  "about": "A kitchen screen for a full Friday night. Tickets slide along the rail and the dishes that belong together finish together.",
+  "kind": "dashboards",
+  "component": "DashKitchenSection",
+  "reference": "https://en.wikipedia.org/wiki/Brigade_de_cuisine",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "dash-kitchen.module.css",
+    "kitchen.ts",
+    "index.tsx",
+    "rail.tsx",
+    "spike.tsx",
+    "times.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

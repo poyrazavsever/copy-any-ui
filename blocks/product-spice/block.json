@@ -1,0 +1,22 @@
+{
+  "name": "product-spice",
+  "title": "Grind your own: Product page",
+  "about": "A spice shop product page where you mix the tin yourself. Pour, watch the heaps grow and grind them together.",
+  "kind": "sections",
+  "component": "ProductSpiceSection",
+  "reference": "https://en.wikipedia.org/wiki/Spice_mix",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "grains.ts",
+    "index.tsx",
+    "product-spice.module.css",
+    "shop.tsx",
+    "spices.ts",
+    "tray-view.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,363 @@
+/*
+ * Four figures in string art. The numbers are the whole picture: no cards, no rules, one board.
+ * --h is the height of the two large figures; everything else is measured from it.
+ */
+
+.root {
+  --h: min(26.5vw, 37.6svh);
+  --low: calc(var(--h) * 0.52);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: 36px 56px;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-stretch: 78%;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.head,
+.board {
+  width: 100%;
+  max-width: max(1080px, calc(var(--h) * 3.75));
+  margin-inline: auto;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+  margin-bottom: clamp(28px, 4.6svh, 60px);
+}
+
+.title {
+  max-width: 13em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.7vw, 60px);
+  font-weight: 700;
+  font-stretch: 72%;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* ---------- years ---------- */
+
+.years {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(5, 1fr);
+  width: min(440px, 46%);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 38px;
+  overflow: visible;
+}
+
+.picker polyline {
+  fill: none;
+  stroke: var(--sec-accent);
+  stroke-linejoin: round;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+}
+
+.year {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 72px;
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+}
+
+.year input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* The nail. The chosen one goes down and takes the thread with it. */
+.year::before {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--sec-glint) 0 22%, var(--sec-brass) 46%);
+  box-shadow: 1px 2px 0 var(--sec-shade);
+  content: "";
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.year:hover::before {
+  transform: translateY(3px);
+}
+
+.year:has(:checked)::before {
+  transform: translateY(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year::before {
+    transition: none;
+  }
+}
+
+/* The two nails the thread is tied to. */
+.years::before,
+.years::after {
+  position: absolute;
+  top: 10px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  content: "";
+}
+
+.years::after {
+  right: -4px;
+  left: auto;
+}
+
+.year span {
+  padding: 0 6px;
+  border-radius: 4px;
+  color: var(--sec-muted);
+  transition: color 0.2s;
+}
+
+.year:hover span,
+.year:has(:checked) span {
+  color: var(--sec-fg);
+}
+
+.year:has(:checked) span {
+  font-weight: 750;
+}
+
+.year:has(:focus-visible) span {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- the board ---------- */
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--h) * 1.1);
+  row-gap: clamp(26px, 4.4svh, 56px);
+  column-gap: 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  --size: var(--low);
+  --thread: var(--sec-fg);
+
+  min-width: 0;
+}
+
+.cell[data-id="repaired"] {
+  --size: var(--h);
+}
+
+.cell[data-id="volunteers"] {
+  --size: var(--h);
+  --thread: var(--sec-accent);
+}
+
+.cell[data-id="kilos"],
+.cell[data-id="cost"] {
+  --thread: var(--sec-muted);
+}
+
+.figure {
+  position: relative;
+  height: var(--size);
+  touch-action: pan-y;
+}
+
+.canvas {
+  position: absolute;
+  width: calc(100% + 48px);
+  height: calc(100% + 114px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.board[data-ready] .canvas {
+  visibility: visible;
+}
+
+.still {
+  display: block;
+  width: calc(var(--size) * 3);
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.board[data-ready] .still {
+  visibility: hidden;
+}
+
+.still path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.thread {
+  stroke: var(--thread);
+  stroke-width: 1.1px;
+}
+
+.shade {
+  stroke: var(--sec-shade);
+  stroke-width: 1.1px;
+  transform: translate(0.25px, 0.45px);
+}
+
+.nails {
+  stroke: var(--sec-brass);
+  stroke-width: 3.6px;
+}
+
+.cell[data-id="kilos"] .nails,
+.cell[data-id="cost"] .nails {
+  stroke-width: 2.6px;
+}
+
+.label {
+  position: relative;
+  width: fit-content;
+  margin: calc(var(--size) * 0.055 + 12px) 0 0;
+  font-size: clamp(18px, calc(var(--h) * 0.064), 36px);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.change {
+  display: block;
+  color: var(--sec-muted);
+  font-size: clamp(16px, calc(var(--h) * 0.049), 28px);
+  font-weight: 450;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .root {
+    padding-inline: 32px;
+  }
+
+  .head {
+    max-width: none;
+  }
+
+  .board {
+    column-gap: 20px;
+  }
+}
+
+/* ---------- upright screens: one column, the two short figures share the last row ---------- */
+
+@media (max-width: 680px), (max-width: 1000px) and (orientation: portrait) {
+  .root {
+    --h: min(41vw, 25svh);
+    --low: min(33.5vw, 20svh);
+    --least: min(24vw, 14.5svh);
+
+    padding-block: 40px 88px;
+  }
+
+  .board {
+    grid-template-columns: var(--least) minmax(0, 1fr);
+    row-gap: 34px;
+    column-gap: 6vw;
+  }
+
+  .cell[data-id="repaired"],
+  .cell[data-id="kilos"] {
+    grid-column: 1 / -1;
+  }
+
+  .cell[data-id="kilos"] {
+    order: 1;
+  }
+
+  .cell[data-id="volunteers"],
+  .cell[data-id="cost"] {
+    --size: var(--least);
+
+    order: 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .root {
+    --h: 41vw;
+    --low: 33.5vw;
+    --least: 24vw;
+
+    padding-inline: 20px;
+  }
+
+  .head {
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .years {
+    width: calc(100% - 8px);
+    margin-inline: 4px;
+  }
+
+  .board {
+    column-gap: 5vw;
+  }
+}

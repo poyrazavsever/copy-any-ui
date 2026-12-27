@@ -1,0 +1,871 @@
+/*
+ * A spice shop in one screen: a white enamel tray on loud magenta. The tray is the picture, the shelf
+ * under it is the control, and the tin on the right is the result.
+ */
+
+.root {
+  box-sizing: border-box;
+  min-height: 100svh;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.root button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root :is(button, input):focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page {
+  display: grid;
+  grid-template-areas:
+    "nav nav"
+    "head side"
+    "work side"
+    "shelf side";
+  grid-template-rows: auto auto auto auto;
+  grid-template-columns: minmax(0, 1fr) clamp(316px, 35svh, 480px);
+  align-content: space-between;
+  row-gap: 12px;
+  column-gap: clamp(40px, 5vw, 96px);
+  width: 100%;
+  max-width: max(1180px, calc(146svh + 96px));
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 18px 56px 22px;
+}
+
+/* ---------- top ---------- */
+
+.nav {
+  display: flex;
+  grid-area: nav;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+.basketRoot {
+  position: relative;
+  z-index: 3;
+}
+
+.basketButton {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  margin-right: -14px;
+  padding: 2px 14px 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+}
+
+.root .basketButton {
+  font-weight: 650;
+}
+
+.basketButton:hover {
+  background: var(--sec-deep);
+}
+
+.basketButton svg {
+  width: 21px;
+  height: 21px;
+  margin-top: -3px;
+}
+
+.basketButton span {
+  font-variant-numeric: tabular-nums;
+}
+
+.basket {
+  position: absolute;
+  top: 52px;
+  right: -14px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--sec-enamel);
+  box-shadow: 0 18px 40px -12px color-mix(in srgb, var(--sec-ink) 60%, transparent);
+  color: var(--sec-ink);
+}
+
+.basket p {
+  margin: 0;
+}
+
+.basket ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.basket li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 15px;
+}
+
+.basket li i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.basket li span {
+  flex: 1;
+}
+
+.basket li strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.basket b {
+  font-variant-numeric: tabular-nums;
+}
+
+.basket li button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  margin-right: -10px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.basket li svg {
+  width: 18px;
+  height: 18px;
+}
+
+.basket .sum {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sec-enamel-shade);
+  font-size: 17px;
+}
+
+.title {
+  grid-area: head;
+  margin: 0 0 0 -0.04em;
+  font-family: var(--font-display);
+  font-size: clamp(44px, min(7.5vw, 11.6svh), 190px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.blends {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.blends button {
+  height: 40px;
+  padding: 3px 14px 0;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  white-space: nowrap;
+}
+
+.root .blends button {
+  font-weight: 650;
+}
+
+.blends button:hover {
+  background: var(--sec-deep);
+}
+
+.root .blends [aria-pressed="true"] {
+  background: var(--sec-ink);
+}
+
+/* ---------- the tray ---------- */
+
+.work {
+  grid-area: work;
+}
+
+.tray {
+  position: relative;
+}
+
+.basin {
+  position: relative;
+  aspect-ratio: 176 / 80;
+  border-radius: 10px 10px 34px 34px;
+  background:
+    linear-gradient(
+      to right,
+      var(--sec-enamel-shade),
+      transparent 3%,
+      transparent 97%,
+      var(--sec-enamel-shade)
+    ),
+    linear-gradient(to top, var(--sec-enamel-shade), var(--sec-enamel) 24%);
+  box-shadow:
+    0 0 0 9px var(--sec-enamel),
+    0 0 0 12px var(--sec-ink),
+    0 30px 44px -14px color-mix(in srgb, var(--sec-ink) 62%, transparent);
+}
+
+.canvas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% * 90 / 80);
+  border-radius: 0 0 34px 34px;
+  mask-image: linear-gradient(transparent, #000 11%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 0 34px 34px;
+  stroke-linecap: round;
+  stroke-width: 1.7;
+}
+
+.basin[data-ready] .canvas {
+  visibility: visible;
+}
+
+.basin[data-ready] .still {
+  visibility: hidden;
+}
+
+/* ---------- the grinder ---------- */
+
+.grinder {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 60px;
+  background: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.root .grinder {
+  flex-direction: row-reverse;
+  color: var(--sec-ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.grinder svg {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--sec-ink);
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.grinder:hover svg {
+  transform: scale(1.04);
+}
+
+.grinder[data-on] svg {
+  transform: scale(0.95);
+}
+
+.ring,
+.ringOn {
+  fill: none;
+  stroke-width: 6;
+}
+
+.ring {
+  stroke: color-mix(in srgb, var(--sec-enamel) 18%, transparent);
+}
+
+.ringOn {
+  stroke: var(--sec-accent);
+  stroke-dasharray: var(--fine) 1;
+  transform: rotate(-90deg);
+  transform-origin: 60px 60px;
+}
+
+.crank {
+  animation: turn 0.42s linear infinite paused;
+  transform: rotate(38deg);
+  transform-origin: 60px 60px;
+  fill: var(--sec-enamel);
+  stroke: var(--sec-enamel);
+  stroke-width: 7;
+}
+
+.crank circle {
+  stroke: none;
+}
+
+.crank .knob {
+  fill: var(--sec-accent);
+}
+
+.grinder[data-on] .crank {
+  animation-play-state: running;
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(38deg);
+  }
+
+  to {
+    transform: rotate(398deg);
+  }
+}
+
+/* ---------- what is in the tray, right under each heap ---------- */
+
+.slots {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slots li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.slots span {
+  min-width: 62px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.slots strong {
+  display: block;
+  white-space: nowrap;
+  font-weight: 750;
+}
+
+.slots button + span {
+  flex: none;
+}
+
+.slots [data-empty] {
+  color: var(--sec-muted);
+}
+
+.slots button {
+  display: grid;
+  flex: none;
+  width: 36px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.slots button:hover {
+  background: var(--sec-deep);
+}
+
+.slots svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.6;
+}
+
+/* ---------- the shelf ---------- */
+
+.shelf {
+  grid-area: shelf;
+}
+
+.shelf ul {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  margin: 0 -10px;
+  padding: 0;
+  list-style: none;
+}
+
+.shelf button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.root .shelf button {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.shelf [data-used] span {
+  font-weight: 750;
+}
+
+.dish {
+  width: min(72px, 82%);
+  border-radius: 50%;
+  box-shadow: 0 8px 12px -5px color-mix(in srgb, var(--sec-ink) 60%, transparent);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.shelf button:hover .dish {
+  transform: translateY(-4px);
+}
+
+.shelf button:active .dish {
+  transform: translateY(-2px) rotate(-14deg);
+}
+
+.dishRim {
+  fill: var(--sec-enamel);
+}
+
+.dishEdge {
+  fill: none;
+  stroke: var(--sec-enamel);
+  stroke-width: 5;
+}
+
+.note {
+  min-height: 1.35em;
+  margin: 14px 0 0;
+  color: var(--sec-muted);
+}
+
+/* ---------- the tin ---------- */
+
+.side {
+  display: flex;
+  flex-direction: column;
+  grid-area: side;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.tin {
+  display: block;
+  width: min(100%, 31svh);
+  min-width: 200px;
+  margin: 0 auto;
+}
+
+.tinShade {
+  fill: var(--sec-deep);
+}
+
+.tinBody {
+  fill: var(--sec-enamel);
+}
+
+.lidSide {
+  fill: var(--sec-ink);
+}
+
+.lidTop {
+  fill: color-mix(in srgb, var(--sec-ink) 86%, var(--sec-enamel));
+}
+
+.lidDip {
+  fill: var(--sec-ink);
+}
+
+.tinName {
+  fill: var(--sec-bg);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.tinGrams {
+  fill: var(--sec-ink);
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.name span {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.name input {
+  width: 100%;
+  height: 50px;
+  padding: 4px 16px 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sec-enamel);
+  color: var(--sec-ink);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.tastes {
+  display: grid;
+  gap: 5px;
+  margin: 4px 0;
+}
+
+.tastes div {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  align-items: center;
+}
+
+.tastes dt {
+  padding-top: 2px;
+}
+
+.tastes dd {
+  height: 10px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--sec-deep);
+}
+
+.tastes dd::before {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--sec-enamel);
+  transform: translateX(calc((var(--much) - 1) * 100%));
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+  content: "";
+}
+
+.buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  padding: 4px 24px 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--sec-accent);
+}
+
+.root .buy {
+  color: var(--sec-accent-fg);
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.root .buy:focus-visible {
+  outline-color: var(--sec-enamel);
+}
+
+.buy b {
+  font-size: 23px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.buy:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.about {
+  margin: -4px 0 0;
+  color: var(--sec-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---------- tablet: the tin and its label go below the shelf ---------- */
+
+@media (max-width: 1100px) {
+  .page {
+    grid-template-areas: "nav" "head" "work" "shelf" "side";
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+    align-content: start;
+    padding: 18px 40px 84px;
+  }
+
+  .title {
+    font-size: min(11.3vw, 116px);
+  }
+
+  .side {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: center;
+  }
+
+  .tin {
+    grid-row: 1 / 5;
+    width: 100%;
+  }
+}
+
+@media (max-width: 1400px) {
+  .root .shelf button {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1240px) {
+  .slots li {
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 2px 12px;
+  }
+
+  .slots li > span {
+    order: -1;
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .slots button {
+    width: 40px;
+  }
+}
+
+@media (max-width: 860px) {
+  .shelf ul {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+
+  .root .shelf button {
+    font-size: 14px;
+  }
+}
+
+/* ---------- phone: tray, shelf, then what is in the tray ---------- */
+
+@media (max-width: 700px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 14px 20px 84px;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .blends {
+    flex-wrap: wrap;
+    order: 1;
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+  }
+
+  .blends button {
+    padding-inline: 12px;
+  }
+
+  .title {
+    font-size: min(20.5vw, 110px);
+    line-height: 0.84;
+    white-space: normal;
+  }
+
+  .work {
+    display: contents;
+  }
+
+  .tray {
+    order: 0;
+    margin: 8px -8px 0;
+  }
+
+  .basin {
+    border-radius: 7px 7px 22px 22px;
+    box-shadow:
+      0 0 0 6px var(--sec-enamel),
+      0 0 0 8px var(--sec-ink),
+      0 20px 30px -12px color-mix(in srgb, var(--sec-ink) 62%, transparent);
+  }
+
+  .canvas,
+  .still {
+    border-radius: 0 0 22px 22px;
+  }
+
+  .grinder {
+    top: 6px;
+    right: 6px;
+    gap: 8px;
+  }
+
+  .root .grinder {
+    font-size: 15px;
+  }
+
+  .grinder svg {
+    width: 68px;
+    height: 68px;
+  }
+
+  .shelf {
+    order: 1;
+    margin-top: 10px;
+  }
+
+  .dish {
+    width: 54px;
+  }
+
+  .root .shelf button {
+    font-size: 13px;
+  }
+
+  .slots {
+    order: 2;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 -8px;
+  }
+
+  .slots li {
+    flex-wrap: nowrap;
+    align-content: center;
+    gap: 0;
+    justify-content: space-between;
+    min-height: 48px;
+    border-top: 1px solid color-mix(in srgb, var(--sec-enamel) 26%, transparent);
+  }
+
+  .slots li > span {
+    display: flex;
+    flex: 1 1 0;
+    width: auto;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-size: 17px;
+  }
+
+  .slots li > button:first-child {
+    order: 1;
+  }
+
+  .slots li > button:last-child {
+    order: 2;
+  }
+
+  .slots [data-empty] > span {
+    padding-left: 10px;
+  }
+
+  .slots button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .side {
+    display: flex;
+    order: 3;
+    align-items: stretch;
+    margin-top: 12px;
+  }
+
+  .tin {
+    width: 230px;
+  }
+}
+
+@media (max-width: 350px) {
+  .shelf ul {
+    margin-inline: -14px;
+  }
+
+  .root .shelf button {
+    letter-spacing: -0.045em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crank,
+  .grinder svg,
+  .dish,
+  .tastes dd::before {
+    transition: none;
+    animation: none;
+  }
+}

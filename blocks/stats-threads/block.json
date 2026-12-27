@@ -1,0 +1,19 @@
+{
+  "name": "stats-threads",
+  "title": "Numbers in thread: Numbers section",
+  "about": "Four numbers drawn with one thread between nails. Change the year and the thread finds its way to the new figure.",
+  "kind": "sections",
+  "component": "StatsThreadsSection",
+  "reference": "https://en.wikipedia.org/wiki/String_art",
+  "dependencies": [],
+  "files": [
+    "board.tsx",
+    "index.tsx",
+    "stats-threads.module.css",
+    "thread.ts",
+    "winder.ts",
+    "years.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

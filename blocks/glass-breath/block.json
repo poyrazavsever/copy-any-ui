@@ -1,0 +1,35 @@
+{
+  "name": "glass-breath",
+  "title": "Hold your breath: Hero section",
+  "about": "Press and hold to blow a glass. Let go and it cools into the lamp on sale.",
+  "kind": "heroes",
+  "component": "GlassBreathPage",
+  "reference": "https://en.wikipedia.org/wiki/Glassblowing",
+  "dependencies": [],
+  "files": [
+    "glass-breath.module.css",
+    "glass.ts",
+    "lamp.ts",
+    "index.tsx",
+    "shader.ts",
+    "studio.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "glass-breath",
+      "files": [
+        "both.webp",
+        "green.webp",
+        "rose.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the finished lamp in three colours",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "climbing-gym",
+  "title": "Climbing gym landing page",
+  "about": "A climbing gym page with this week's wall on it. Pick a grade and the route lights up, hold by hold.",
+  "kind": "pages",
+  "component": "ClimbingGymPage",
+  "reference": "https://en.wikipedia.org/wiki/Bouldering",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "body.ts",
+    "busy.tsx",
+    "climber.ts",
+    "climbing-gym.module.css",
+    "costs.ts",
+    "courses.tsx",
+    "figure.tsx",
+    "first-visit.tsx",
+    "header.tsx",
+    "hold-picture.tsx",
+    "hours.ts",
+    "kids.tsx",
+    "index.tsx",
+    "plan.ts",
+    "prices.tsx",
+    "routes.ts",
+    "visit.tsx",
+    "wall.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "climbing-gym",
+      "files": [
+        "holds.webp",
+        "volumes.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "holds and volumes of the wall",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}
