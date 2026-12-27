@@ -1,0 +1,32 @@
+{
+  "name": "bookshop",
+  "title": "Bookshop landing page",
+  "about": "A bookshop page that begins with a full shelf. Pull a book by its spine and it turns its cover to you.",
+  "kind": "pages",
+  "component": "BookshopPage",
+  "reference": "https://en.wikipedia.org/wiki/Bookbinding",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "books.ts",
+    "bookshop.module.css",
+    "children.tsx",
+    "choice.tsx",
+    "covers.tsx",
+    "evenings.tsx",
+    "hero.tsx",
+    "hours.tsx",
+    "order.tsx",
+    "index.tsx",
+    "plan.ts",
+    "reader.tsx",
+    "second-hand.tsx",
+    "shelf.ts",
+    "shop.tsx",
+    "spine.tsx",
+    "top.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

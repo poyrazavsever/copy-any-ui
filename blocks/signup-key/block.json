@@ -1,0 +1,21 @@
+{
+  "name": "signup-key",
+  "title": "Cut your own key: Sign-up form section",
+  "about": "A sign-up form that cuts a key while you type your password. A better password makes a more complicated key.",
+  "kind": "sections",
+  "component": "SignupKeyPage",
+  "reference": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "lock.tsx",
+    "locksmith.ts",
+    "index.tsx",
+    "sign-up.tsx",
+    "signup-key.module.css",
+    "strength.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

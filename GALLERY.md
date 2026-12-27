@@ -1,8 +1,8 @@
-# All 336 designs
+# All 341 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (43) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (38) · [Games](#games) (30) · [Heroes](#heroes) (57) · [Sections](#sections) (155)
+[Landing pages](#landing-pages) (44) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (39) · [Games](#games) (30) · [Heroes](#heroes) (58) · [Sections](#sections) (157)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -95,6 +95,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/watch-repair"><img alt="Watch repair landing page" src="assets/blocks/watch-repair.webp"></a><br><b>Watch repair landing page</b><br><code>npx copy-any-ui add watch-repair</code></td>
+    <td width="50%"><a href="blocks/bookshop"><img alt="Bookshop landing page" src="assets/blocks/bookshop.webp"></a><br><b>Bookshop landing page</b><br><code>npx copy-any-ui add bookshop</code></td>
   </tr>
 </table>
 
@@ -208,6 +209,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/dash-kitchen"><img alt="On the rail: App screen" src="assets/blocks/dash-kitchen.webp"></a><br><b>On the rail: App screen</b><br><code>npx copy-any-ui add dash-kitchen</code></td>
     <td width="50%"><a href="blocks/habit-knit"><img alt="A row a day: App screen" src="assets/blocks/habit-knit.webp"></a><br><b>A row a day: App screen</b><br><code>npx copy-any-ui add habit-knit</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-cues"><img alt="Lights, go: Dashboard" src="assets/blocks/dash-cues.webp"></a><br><b>Lights, go: Dashboard</b><br><code>npx copy-any-ui add dash-cues</code></td>
   </tr>
 </table>
 
@@ -393,6 +397,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/raked-sand"><img alt="Drawn in sand: Hero section" src="assets/blocks/raked-sand.webp"></a><br><b>Drawn in sand: Hero section</b><br><code>npx copy-any-ui add raked-sand</code></td>
+    <td width="50%"><a href="blocks/zoetrope-hero"><img alt="Faster, and it runs: Hero section" src="assets/blocks/zoetrope-hero.webp"></a><br><b>Faster, and it runs: Hero section</b><br><code>npx copy-any-ui add zoetrope-hero</code></td>
   </tr>
 </table>
 
@@ -709,6 +714,10 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/cart-basket"><img alt="Woven as you shop: Shopping basket section" src="assets/blocks/cart-basket.webp"></a><br><b>Woven as you shop: Shopping basket section</b><br><code>npx copy-any-ui add cart-basket</code></td>
+    <td width="50%"><a href="blocks/timeline-rings"><img alt="Ring by ring: Timeline section" src="assets/blocks/timeline-rings.webp"></a><br><b>Ring by ring: Timeline section</b><br><code>npx copy-any-ui add timeline-rings</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/signup-key"><img alt="Cut your own key: Sign-up form section" src="assets/blocks/signup-key.webp"></a><br><b>Cut your own key: Sign-up form section</b><br><code>npx copy-any-ui add signup-key</code></td>
   </tr>
 </table>
 

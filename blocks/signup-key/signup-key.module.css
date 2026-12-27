@@ -1,0 +1,411 @@
+/* A form that cuts a key. Colours and fonts come from the custom properties on .root. */
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root {
+  --scene: min(62vw, 78rem);
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: 400 1.0625rem / 1.45 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.root :is(h2, p, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root :is(button, input) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.root button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.root .srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- words and form ---------- */
+.words {
+  z-index: 1;
+  width: min(25rem, 29vw);
+  margin-left: max(4.5vw, calc(100vw - var(--scene) - 38rem));
+  align-self: start;
+  padding: max(2rem, 50svh - 22.75rem) 0 2rem;
+}
+
+.root .words h2 {
+  font: 600 clamp(2.75rem, 4.3vw, 4.5rem) / 0.98 var(--font-display);
+  letter-spacing: -0.035em;
+  outline: none;
+  text-wrap: balance;
+}
+
+.root .lead {
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+.words form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 500;
+}
+
+.root .field input {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  padding: 0 0.875rem;
+  border: 1.5px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--sec-field);
+}
+
+.root .field input:focus-visible {
+  border-color: var(--sec-fg);
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 0;
+}
+
+.root .field input[aria-invalid] {
+  border-color: var(--sec-error);
+}
+
+.secret {
+  position: relative;
+}
+
+.root .secret input {
+  padding-right: 3.25rem;
+}
+
+.root .secret input::-ms-reveal {
+  display: none;
+}
+
+.root .secret button {
+  display: grid;
+  position: absolute;
+  top: 0;
+  right: 0;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+}
+
+.secret svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.root .error {
+  margin-top: 0.375rem;
+  color: var(--sec-error);
+  font-weight: 500;
+}
+
+.root .checks {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+
+.checks li {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  color: var(--sec-muted);
+}
+
+.checks li[data-ok] {
+  color: var(--sec-fg);
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--sec-line);
+}
+
+.tick svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  opacity: 0;
+  stroke-width: 3.5;
+  transform: scale(0.4);
+  transition:
+    opacity 0.15s,
+    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.checks li[data-ok] .tick {
+  background: var(--sec-fg);
+  box-shadow: none;
+  color: var(--sec-accent-fg);
+}
+
+.checks li[data-ok] svg {
+  opacity: 1;
+  transform: none;
+}
+
+.root .advice {
+  margin-top: 0.75rem;
+  color: var(--sec-muted);
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
+.root .submit {
+  height: 3.25rem;
+  margin-top: 0.25rem;
+  padding: 0 1.75rem;
+  border-radius: 0.5rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 500;
+  font-size: 1.125rem;
+  transition: background 0.15s;
+}
+
+.root form .submit {
+  width: 100%;
+}
+
+.root .words > .submit {
+  margin-top: 1.75rem;
+}
+
+.root .submit:hover {
+  background: color-mix(in oklab, var(--sec-accent), var(--sec-accent-fg) 14%);
+}
+
+.root :focus-visible:not(input, h2) {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+/* ---------- key and lock ---------- */
+.scene {
+  position: absolute;
+  top: calc(50% - var(--scene) / 2);
+  right: 0;
+  width: var(--scene);
+  height: var(--scene);
+  pointer-events: none;
+}
+
+.lock {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.body {
+  fill: var(--enamel);
+}
+
+.rim {
+  stroke: var(--plug-light);
+  stroke-width: 2;
+}
+
+.shaft,
+.keyway {
+  fill: var(--enamel-dark);
+}
+
+.spring {
+  fill: none;
+  stroke: #a9b7d6;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.shear {
+  stroke: var(--sec-bg);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+  opacity: 0.55;
+  transition:
+    opacity 0.2s,
+    stroke 0.2s;
+}
+
+.lock[data-true] .shear {
+  stroke: var(--brass-light);
+  stroke-dasharray: none;
+  stroke-width: 2.5;
+  opacity: 1;
+}
+
+.pin[data-off] path {
+  fill: #ff7d9b;
+}
+
+.brass {
+  fill: url("#key-brass");
+  fill-rule: evenodd;
+}
+
+.groove {
+  stroke: var(--brass-dark);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.shine {
+  fill: none;
+  stroke: #fff3cd;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.rail,
+.arm {
+  stroke: var(--sec-fg);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.steel,
+.hub {
+  fill: var(--sec-fg);
+}
+
+.wheel {
+  fill: #eef1ff;
+  stroke: var(--sec-fg);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.chip {
+  fill: var(--brass);
+}
+
+.drawer {
+  fill: var(--sec-fg);
+}
+
+.sheet {
+  fill: #f7f8ff;
+}
+
+.ink {
+  fill: none;
+  stroke: #9aa6dc;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.envelope {
+  fill: none;
+  stroke: #b9c3ef;
+  stroke-width: 3;
+}
+
+.papers g:nth-child(2) .sheet {
+  fill: #dfe5ff;
+}
+
+.seal,
+.sun {
+  fill: var(--brass);
+}
+
+.frame {
+  fill: #a9d6da;
+}
+
+.hill {
+  fill: var(--plug);
+}
+
+/* ---------- narrower: the key stays in sight while somebody types ---------- */
+@media (max-width: 1000px) {
+  .root {
+    display: block;
+    overflow: visible;
+  }
+
+  .scene {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+    height: 39vw;
+    overflow: hidden;
+    background: var(--sec-bg);
+  }
+
+  .lock {
+    position: absolute;
+    top: -20vw;
+    right: 0;
+    width: 97vw;
+    height: 97vw;
+  }
+
+  .words {
+    width: min(30rem, 100% - 2.5rem);
+    margin: 0 auto;
+    padding: 1.5rem 0 5.5rem;
+  }
+
+  .root .words h2 {
+    font-size: clamp(2.5rem, 10vw, 3.75rem);
+  }
+
+  .field {
+    scroll-margin-top: 42vw;
+  }
+
+  .field input {
+    scroll-margin-top: 50vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick svg,
+  .shear {
+    transition: none;
+  }
+}

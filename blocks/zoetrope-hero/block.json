@@ -1,0 +1,21 @@
+{
+  "name": "zoetrope-hero",
+  "title": "Faster, and it runs: Hero section",
+  "about": "A drum of still drawings and a row of slots. Spin it fast enough and the animal inside begins to run.",
+  "kind": "heroes",
+  "component": "ZoetropeHero",
+  "reference": "https://en.wikipedia.org/wiki/Zoetrope",
+  "dependencies": [],
+  "files": [
+    "drum-shape.ts",
+    "drum.ts",
+    "figure.tsx",
+    "index.tsx",
+    "rig.ts",
+    "spin.tsx",
+    "still.tsx",
+    "zoetrope-hero.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

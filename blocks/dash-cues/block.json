@@ -1,0 +1,23 @@
+{
+  "name": "dash-cues",
+  "title": "Lights, go: Dashboard",
+  "about": "A show control screen for one evening. Press go and the bars fly, the lights change and the clock knows how late you are.",
+  "kind": "dashboards",
+  "component": "DashCuesPage",
+  "reference": "https://en.wikipedia.org/wiki/Fly_system",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-cues.module.css",
+    "desk.tsx",
+    "mover.ts",
+    "index.tsx",
+    "pieces.tsx",
+    "show.ts",
+    "sound.ts",
+    "stage.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

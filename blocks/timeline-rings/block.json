@@ -1,0 +1,21 @@
+{
+  "name": "timeline-rings",
+  "title": "Ring by ring: Timeline section",
+  "about": "A company history told by the rings of a tree. Wide ones were good years, and you can walk from the bark to the core.",
+  "kind": "sections",
+  "component": "TimelineRingsPage",
+  "reference": "https://en.wikipedia.org/wiki/Dendrochronology",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "disc.tsx",
+    "index.tsx",
+    "timeline-rings.module.css",
+    "walk.tsx",
+    "wood.ts",
+    "years.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

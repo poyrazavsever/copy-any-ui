@@ -258,6 +258,12 @@
     "kind": "pages"
   },
   {
+    "name": "bookshop",
+    "title": "Bookshop landing page",
+    "about": "A bookshop page that begins with a full shelf. Pull a book by its spine and it turns its cover to you.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -597,6 +603,12 @@
     "name": "raked-sand",
     "title": "Drawn in sand: Hero section",
     "about": "Fine sand and three stones. Your pointer is the rake, and the lines flow round whatever stands in their way.",
+    "kind": "heroes"
+  },
+  {
+    "name": "zoetrope-hero",
+    "title": "Faster, and it runs: Hero section",
+    "about": "A drum of still drawings and a row of slots. Spin it fast enough and the animal inside begins to run.",
     "kind": "heroes"
   },
   {
@@ -2013,6 +2025,24 @@
     "name": "cart-basket",
     "title": "Woven as you shop: Shopping basket section",
     "about": "A shopping basket that weaves itself higher with every item. When it reaches the rim, delivery is free.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-cues",
+    "title": "Lights, go: Dashboard",
+    "about": "A show control screen for one evening. Press go and the bars fly, the lights change and the clock knows how late you are.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "timeline-rings",
+    "title": "Ring by ring: Timeline section",
+    "about": "A company history told by the rings of a tree. Wide ones were good years, and you can walk from the bark to the core.",
+    "kind": "sections"
+  },
+  {
+    "name": "signup-key",
+    "title": "Cut your own key: Sign-up form section",
+    "about": "A sign-up form that cuts a key while you type your password. A better password makes a more complicated key.",
     "kind": "sections"
   }
 ]
