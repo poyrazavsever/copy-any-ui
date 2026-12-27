@@ -1,0 +1,20 @@
+{
+  "name": "roadmap-quilt",
+  "title": "Patch by patch: Roadmap section",
+  "about": "A product roadmap sewn as a quilt. Finished work is stitched in, the next patches are pinned, and ideas are still on the table.",
+  "kind": "sections",
+  "component": "RoadmapQuiltSection",
+  "reference": "https://en.wikipedia.org/wiki/Patchwork",
+  "dependencies": [],
+  "files": [
+    "blocks.tsx",
+    "cloth.ts",
+    "data.ts",
+    "index.tsx",
+    "quilt.tsx",
+    "roadmap-quilt.module.css",
+    "thread.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

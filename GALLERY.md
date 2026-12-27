@@ -1,8 +1,8 @@
-# All 341 designs
+# All 346 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (44) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (39) · [Games](#games) (30) · [Heroes](#heroes) (58) · [Sections](#sections) (157)
+[Landing pages](#landing-pages) (45) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (39) · [Games](#games) (31) · [Heroes](#heroes) (59) · [Sections](#sections) (159)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -96,6 +96,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/watch-repair"><img alt="Watch repair landing page" src="assets/blocks/watch-repair.webp"></a><br><b>Watch repair landing page</b><br><code>npx copy-any-ui add watch-repair</code></td>
     <td width="50%"><a href="blocks/bookshop"><img alt="Bookshop landing page" src="assets/blocks/bookshop.webp"></a><br><b>Bookshop landing page</b><br><code>npx copy-any-ui add bookshop</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/tea-house"><img alt="Tea house landing page" src="assets/blocks/tea-house.webp"></a><br><b>Tea house landing page</b><br><code>npx copy-any-ui add tea-house</code></td>
   </tr>
 </table>
 
@@ -278,6 +281,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
     <td width="50%"><a href="blocks/game-skittles"><img alt="Nine down: Game" src="assets/blocks/game-skittles.webp"></a><br><b>Nine down: Game</b><br><code>npx copy-any-ui add game-skittles</code></td>
     <td width="50%"><a href="blocks/game-pond"><img alt="Hook a duck: Game" src="assets/blocks/game-pond.webp"></a><br><b>Hook a duck: Game</b><br><code>npx copy-any-ui add game-pond</code></td>
   </tr>
+  <tr>
+    <td width="50%"><a href="blocks/game-ladder"><img alt="One letter at a time: Game" src="assets/blocks/game-ladder.webp"></a><br><b>One letter at a time: Game</b><br><code>npx copy-any-ui add game-ladder</code></td>
+  </tr>
 </table>
 
 ## Heroes
@@ -398,6 +404,9 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/raked-sand"><img alt="Drawn in sand: Hero section" src="assets/blocks/raked-sand.webp"></a><br><b>Drawn in sand: Hero section</b><br><code>npx copy-any-ui add raked-sand</code></td>
     <td width="50%"><a href="blocks/zoetrope-hero"><img alt="Faster, and it runs: Hero section" src="assets/blocks/zoetrope-hero.webp"></a><br><b>Faster, and it runs: Hero section</b><br><code>npx copy-any-ui add zoetrope-hero</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/anamorph-hero"><img alt="Seen from the side: Hero section" src="assets/blocks/anamorph-hero.webp"></a><br><b>Seen from the side: Hero section</b><br><code>npx copy-any-ui add anamorph-hero</code></td>
   </tr>
 </table>
 
@@ -718,6 +727,10 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/signup-key"><img alt="Cut your own key: Sign-up form section" src="assets/blocks/signup-key.webp"></a><br><b>Cut your own key: Sign-up form section</b><br><code>npx copy-any-ui add signup-key</code></td>
+    <td width="50%"><a href="blocks/gift-cloth"><img alt="Wrapped in one cloth: Gift options section" src="assets/blocks/gift-cloth.webp"></a><br><b>Wrapped in one cloth: Gift options section</b><br><code>npx copy-any-ui add gift-cloth</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/roadmap-quilt"><img alt="Patch by patch: Roadmap section" src="assets/blocks/roadmap-quilt.webp"></a><br><b>Patch by patch: Roadmap section</b><br><code>npx copy-any-ui add roadmap-quilt</code></td>
   </tr>
 </table>
 

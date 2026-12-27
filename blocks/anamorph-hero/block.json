@@ -1,0 +1,41 @@
+{
+  "name": "anamorph-hero",
+  "title": "Seen from the side: Hero section",
+  "about": "A smear of colour on a table and a mirror cylinder in the middle. In the mirror the smear is a picture.",
+  "kind": "heroes",
+  "component": "AnamorphHeroPage",
+  "reference": "https://en.wikipedia.org/wiki/Anamorphosis",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "anamorph-hero.module.css",
+    "illusion.tsx",
+    "optics.ts",
+    "index.tsx",
+    "paper.ts",
+    "pictures.ts",
+    "stage.ts",
+    "ticket.tsx",
+    "views.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "anamorph-hero",
+      "files": [
+        "boo.webp",
+        "flamingo.webp",
+        "fox.webp",
+        "octopus.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the table with the mirror and its four pictures",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

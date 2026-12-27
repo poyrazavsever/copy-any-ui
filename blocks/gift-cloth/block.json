@@ -1,0 +1,50 @@
+{
+  "name": "gift-cloth",
+  "title": "Wrapped in one cloth: Gift options section",
+  "about": "Gift wrapping without paper. Choose a cloth, and it folds itself round the box and ties its own knot.",
+  "kind": "sections",
+  "component": "GiftClothSection",
+  "reference": "https://en.wikipedia.org/wiki/Furoshiki",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cloth.ts",
+    "cloths.ts",
+    "draw.ts",
+    "gift-cloth.module.css",
+    "mesh.ts",
+    "index.tsx",
+    "shapes.ts",
+    "stage.ts",
+    "table.tsx",
+    "wrap.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "gift-cloth",
+      "files": [
+        "bottle-arches.webp",
+        "bottle-pebbles.webp",
+        "bottle-tiles.webp",
+        "bottle-waves.webp",
+        "bowl-arches.webp",
+        "bowl-pebbles.webp",
+        "bowl-tiles.webp",
+        "bowl-waves.webp",
+        "box-arches.webp",
+        "box-pebbles.webp",
+        "box-tiles.webp",
+        "box-waves.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the wrapped presents in four cloths",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

@@ -1,0 +1,781 @@
+/*
+ * A word ladder. The stage is a size container: the pitch of the rungs follows from its height and
+ * the number of rungs, and every length on the ladder is a share of one tile.
+ */
+
+.root {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root :is(h1, p, pre) {
+  min-width: 0;
+  margin: 0;
+}
+
+.root button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root button:focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.root button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.layout {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px clamp(32px, 4vw, 96px);
+  width: 100%;
+  height: 100svh;
+  min-height: 680px;
+  max-height: 1400px;
+  max-width: 1960px;
+  margin: auto;
+  padding: 0 60px;
+}
+
+/* ---------- words ---------- */
+
+.head {
+  padding-top: clamp(40px, 7svh, 88px);
+}
+
+.root h1 {
+  max-width: 6.2em;
+  margin-left: -0.04em;
+  font-family: var(--font-display);
+  font-size: clamp(56px, min(6.4vw, 11.4svh), 128px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.root .lead {
+  max-width: 25em;
+  margin-top: 24px;
+  font-size: clamp(20px, 1.5vw, 26px);
+}
+
+.lead strong {
+  font-weight: 700;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+.pager button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--sec-key);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.pager svg {
+  width: 24px;
+  stroke-width: 2.8;
+}
+
+/* ---------- panel ---------- */
+
+.panel {
+  align-self: end;
+  width: 100%;
+  max-width: 640px;
+  padding-bottom: clamp(32px, 5svh, 60px);
+}
+
+.root .note {
+  min-height: 1.35em;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.keys {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.keys > div {
+  display: flex;
+  gap: 8px;
+}
+
+.keys > div:nth-child(2) {
+  padding-left: 5%;
+}
+
+.keys > div:nth-child(3) {
+  padding-left: 15%;
+}
+
+.root .keys button {
+  flex: 0 0 calc((100% - 72px) / 10);
+  height: clamp(44px, 6svh, 56px);
+  border-radius: 12px;
+  background: var(--sec-key);
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1),
+    background-color 0.2s,
+    color 0.2s;
+}
+
+/* Nine keys stand in a narrower row than ten, so their width is worked out from that row. */
+.root .keys > div:nth-child(2) button {
+  flex-basis: calc((100% - 64px) / 9);
+  max-width: calc((100% / 0.95 - 72px) / 10);
+}
+
+.root .keys > div:nth-child(3) button {
+  flex-basis: calc((100% / 0.85 - 72px) / 10);
+}
+
+.root :is(.keys, .tools, .pager) button:hover:not(:disabled) {
+  background: var(--sec-fg);
+  color: var(--sec-wood);
+}
+
+.root :is(.keys, .tools) button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.root .keys button[data-tip="true"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.root .tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 52px;
+  height: 52px;
+  padding: 0 20px 0 16px;
+  border-radius: 12px;
+  background: var(--sec-key);
+  font-weight: 700;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1),
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.root .tools button[aria-label] {
+  padding: 0;
+}
+
+.root .tools button[data-main="true"] {
+  padding: 0 16px 0 20px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.tools svg {
+  width: 22px;
+  stroke-width: 2.5;
+}
+
+.result pre {
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  user-select: all;
+}
+
+/* ---------- ladder ---------- */
+
+.stage {
+  position: relative;
+  grid-row: 1 / -1;
+  grid-column: 2;
+  min-width: 0;
+  margin: clamp(36px, 6svh, 70px) 0 clamp(20px, 3svh, 40px);
+  container-type: size;
+}
+
+.ladder {
+  /* Rungs with words keep room for a finger; empty ones move together when space is short. */
+  --pitch: max(100cqh / var(--rows), 46px);
+  --empty: min(
+    var(--pitch),
+    max(16px, (100cqh - (var(--rows) - var(--spare)) * var(--pitch)) / max(var(--spare), 1))
+  );
+  --tile: min(var(--pitch) * 0.83, 100cqw / 6.7, 148px);
+  --unit: calc(var(--tile) / 100);
+
+  position: absolute;
+  inset: 0;
+  transform: rotate(3deg);
+}
+
+.rail {
+  position: absolute;
+  top: calc(var(--pitch) / 2 - var(--unit) * 72);
+  bottom: -100vh;
+  left: calc(50% - var(--unit) * 271);
+  z-index: 1;
+  width: calc(var(--unit) * 26);
+  border-radius: calc(var(--unit) * 13);
+  background: linear-gradient(90deg, var(--sec-wood) 62%, var(--sec-wood-low) 62%);
+  box-shadow: calc(var(--unit) * 16) calc(var(--unit) * 14) 0 var(--sec-shade);
+}
+
+.rail[data-side="right"] {
+  left: calc(50% + var(--unit) * 245);
+}
+
+.rung,
+.cat {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--pitch);
+  transform: translateY(
+    calc(
+      min(var(--row), var(--spare)) *
+      var(--empty) +
+      max(0, var(--row) - var(--spare)) *
+      var(--pitch)
+    )
+  );
+}
+
+.rung {
+  transition: transform 0.5s cubic-bezier(0.3, 1.2, 0.4, 1);
+  width: calc(var(--unit) * 610);
+  margin-left: calc(var(--unit) * -305);
+}
+
+.swing {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: var(--tile);
+  margin-top: calc(var(--tile) / -2);
+  transform-origin: 9% 50%;
+}
+
+.bar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 22;
+}
+
+.barShade {
+  stroke: var(--sec-shade);
+  transform: translate(16px, 15px);
+}
+
+.barLow {
+  stroke: var(--sec-wood-low);
+}
+
+.barTop {
+  stroke: var(--sec-wood);
+  stroke-width: 14;
+  transform: translateY(-4px);
+}
+
+.word {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--unit) * 10);
+}
+
+.slot {
+  width: var(--tile);
+  height: var(--tile);
+  perspective: calc(var(--tile) * 5);
+}
+
+.root .tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--unit) * 17);
+  background: none;
+  transform-style: preserve-3d;
+}
+
+/* Thick enamel: a dark lip below, a bright line where the glaze runs over the edge. */
+.tile b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: calc(var(--unit) * 2);
+  border-radius: inherit;
+  background: var(--sec-tile);
+  box-shadow:
+    inset 0 calc(var(--unit) * -8) 0 var(--sec-tile-low),
+    calc(var(--unit) * 7) calc(var(--unit) * 8) 0 var(--sec-shade);
+  color: var(--sec-fg);
+  font-family: var(--font-display);
+  font-size: calc(var(--unit) * 66);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  backface-visibility: hidden;
+}
+
+.tile .back {
+  box-shadow: inset 0 calc(var(--unit) * -8) 0 var(--sec-tile-low);
+  transform: rotateX(180deg);
+}
+
+.tile[data-turned="true"] b:first-child,
+.tile[data-bad="true"] .back,
+.tile[data-lit="true"] b {
+  background: var(--sec-accent);
+  box-shadow:
+    inset 0 calc(var(--unit) * -8) 0 var(--sec-accent-low),
+    calc(var(--unit) * 7) calc(var(--unit) * 8) 0 var(--sec-shade);
+  color: var(--sec-accent-fg);
+}
+
+.rung[data-kind="goal"] .tile:not([data-lit="true"]) b {
+  background: var(--sec-fg);
+  box-shadow:
+    inset 0 calc(var(--unit) * -8) 0 var(--sec-fg-low),
+    calc(var(--unit) * 7) calc(var(--unit) * 8) 0 var(--sec-shade);
+  color: var(--sec-wood);
+}
+
+.rung[data-kind="goal"] .tile b {
+  transition:
+    background-color 0.3s 0.35s,
+    color 0.3s 0.35s;
+}
+
+/* The rung you are working on is not fixed yet: it hangs a little askew. */
+.rung[data-kind="loose"] .swing {
+  rotate: 2.4deg;
+  animation: arrive 0.75s 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+.rung[data-kind="loose"] .tile {
+  border-radius: calc(var(--unit) * 17);
+  transition: translate 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.rung[data-kind="loose"] .tile:hover {
+  translate: 0 -4%;
+}
+
+.rung[data-kind="loose"] .tile[aria-pressed="true"] {
+  translate: 0 -9%;
+}
+
+.rung[data-kind="loose"] .tile[aria-pressed="true"] b {
+  box-shadow:
+    inset 0 calc(var(--unit) * -8) 0 var(--sec-tile-low),
+    0 0 0 calc(var(--unit) * 7) var(--sec-accent),
+    calc(var(--unit) * 9) calc(var(--unit) * 20) 0 var(--sec-shade);
+}
+
+.root .rung .tile:focus-visible {
+  outline: calc(var(--unit) * 6) solid var(--sec-fg);
+  outline-offset: calc(var(--unit) * 7);
+}
+
+.root .rung .tile[data-bad="true"] {
+  animation: refuse 0.95s backwards;
+}
+
+.rung[data-fresh="true"] .swing {
+  animation: fix 0.55s 0.12s cubic-bezier(0.3, 1.9, 0.5, 1) backwards;
+}
+
+.rung[data-fresh="true"] .tile[data-turned="true"] {
+  animation: flip 0.62s cubic-bezier(0.35, 1.35, 0.5, 1) backwards;
+}
+
+@keyframes arrive {
+  from {
+    rotate: 13deg;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes fix {
+  from {
+    rotate: 2.4deg;
+  }
+}
+
+@keyframes flip {
+  from {
+    transform: rotateX(-180deg);
+  }
+}
+
+@keyframes refuse {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.35, 1.35, 0.5, 1);
+  }
+  38%,
+  66% {
+    transform: rotateX(180deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  100% {
+    transform: rotateX(360deg);
+  }
+}
+
+/* The last word runs once along the top. */
+.ladder[data-done="true"] .rung[data-kind="goal"] .tile {
+  animation: cheer 0.7s 0.95s cubic-bezier(0.3, 0.6, 0.4, 1) backwards;
+}
+
+.ladder[data-done="true"] .slot:nth-child(2) .tile {
+  animation-delay: 1.03s;
+}
+
+.ladder[data-done="true"] .slot:nth-child(3) .tile {
+  animation-delay: 1.11s;
+}
+
+.ladder[data-done="true"] .slot:nth-child(4) .tile {
+  animation-delay: 1.19s;
+}
+
+@keyframes cheer {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(-34%) rotateX(180deg);
+  }
+  80% {
+    transform: translateY(6%) rotateX(360deg);
+  }
+}
+
+/* ---------- cat ---------- */
+
+.cat {
+  z-index: 3;
+  width: calc(var(--unit) * 118);
+  margin-left: calc(var(--unit) * 206);
+  pointer-events: none;
+}
+
+.cat svg {
+  position: absolute;
+  bottom: calc(50% + var(--unit) * 8);
+  left: 0;
+  width: 100%;
+  margin-bottom: -28%;
+  overflow: visible;
+  fill: var(--sec-cat);
+  transform-origin: 50% 81%;
+}
+
+.cat [data-pose="leap"] {
+  opacity: 0;
+}
+
+.tail,
+.limb {
+  fill: none;
+  stroke: var(--sec-cat);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.limb {
+  stroke-width: 15;
+}
+
+.tail {
+  transform-origin: 88px 128px;
+  animation: sway 1.5s ease-in-out 3 alternate;
+}
+
+.bib {
+  fill: var(--sec-wood);
+}
+
+.legs {
+  fill: none;
+  stroke: var(--sec-wood);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.collar {
+  fill: none;
+  stroke: var(--sec-accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.nose {
+  fill: var(--sec-accent);
+}
+
+.smile {
+  fill: none;
+  stroke: var(--sec-wood);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.eyes ellipse {
+  fill: var(--sec-wood);
+}
+
+.eyes path {
+  fill: none;
+  stroke: var(--sec-cat);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+@keyframes sway {
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- narrow ---------- */
+
+@media (max-width: 1100px) {
+  .layout {
+    padding: 0 36px;
+  }
+
+  .stage {
+    margin-right: 8px;
+  }
+}
+
+/* The ladder stands on the ground, and the ground holds the keys. */
+@media (max-width: 900px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: 100svh;
+    min-height: 700px;
+    max-height: none;
+    padding: 0;
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 6px 16px;
+    padding: 32px 36px 0;
+  }
+
+  .root h1 {
+    max-width: none;
+    font-size: clamp(38px, 5.6vw, 50px);
+    line-height: 52px;
+  }
+
+  .root .lead {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin: 0;
+  }
+
+  .pager {
+    grid-row: 1;
+    grid-column: 2;
+    margin: 4px 0 0;
+  }
+
+  .stage {
+    flex: 1;
+    margin: 28px 20px 12px;
+  }
+
+  .rail {
+    bottom: -40px;
+  }
+
+  .panel {
+    z-index: 3;
+    align-self: stretch;
+    max-width: none;
+    padding: 18px max(36px, 50% - 320px) 68px;
+    background: var(--sec-key);
+  }
+
+  .root :is(.keys, .tools) button {
+    background: var(--sec-bg);
+  }
+}
+
+@media (max-width: 600px) {
+  .head {
+    gap: 4px 10px;
+    align-items: center;
+    padding: 16px 16px 0;
+  }
+
+  .root h1 {
+    font-size: clamp(25px, 7.4vw, 34px);
+    line-height: 1.02;
+  }
+
+  .root .lead {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .pager {
+    gap: 6px;
+    margin: 0;
+  }
+
+  .pager p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .stage {
+    margin: 22px 10px 8px;
+  }
+
+  .panel {
+    padding: 12px 12px 56px;
+  }
+
+  .root .note {
+    min-height: 2.5em;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .keys {
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .keys > div {
+    gap: 5px;
+  }
+
+  .root .keys button {
+    flex-basis: calc((100% - 45px) / 10);
+    height: 44px;
+    border-radius: 9px;
+    font-size: 20px;
+  }
+
+  .root .keys > div:nth-child(2) button {
+    flex-basis: calc((100% - 40px) / 9);
+    max-width: calc((100% / 0.95 - 45px) / 10);
+  }
+
+  .root .keys > div:nth-child(3) button {
+    flex-basis: calc((100% / 0.85 - 45px) / 10);
+  }
+
+  .tools {
+    margin-top: 10px;
+  }
+
+  .root .tools button {
+    flex: 1;
+    height: 46px;
+  }
+
+  .root .tools button[aria-label] {
+    flex: 0 0 52px;
+  }
+
+  .result pre {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

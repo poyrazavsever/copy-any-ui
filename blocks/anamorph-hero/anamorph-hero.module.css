@@ -1,0 +1,646 @@
+/* Askew, a festival of illusions. One violet table; paper, mirror and light are worked out by rays. */
+
+.root {
+  --side: max(1.25rem, min(3.33vw, 5rem));
+  /* One table unit, and where the mirror stands. The rays read both from here. */
+  --unit: min(8.89vw, 14.22svh);
+  --x: max(66%, var(--side) + 20rem + var(--unit) * 4.4);
+  --y: 52%;
+  position: relative;
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  font: 400 1.0625rem / 1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root h1,
+.root h2,
+.root p,
+.root fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--hero-fg);
+  outline-offset: 3px;
+}
+
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100svh, 43rem);
+  padding: 0 var(--side) 2.5rem;
+}
+
+.table {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.table[data-draw] {
+  cursor: crosshair;
+}
+
+/* Only here a finger draws; beside it the page still scrolls. */
+.sheet {
+  position: absolute;
+  top: calc(var(--y) - var(--unit) * 3.1);
+  left: calc(var(--x) - var(--unit) * 4.6);
+  width: calc(var(--unit) * 9.2);
+  height: calc(var(--unit) * 7);
+  touch-action: none;
+}
+
+.table[data-over="mirror"],
+.table[data-over="table"] {
+  cursor: ew-resize;
+}
+
+.table[data-over="paper"] {
+  cursor: grab;
+}
+
+.table[data-draw][data-over="mirror"],
+.table[data-draw][data-over="paper"] {
+  cursor: crosshair;
+}
+
+.table[data-does="slide"] {
+  cursor: grabbing;
+}
+
+.root .table:focus-visible {
+  outline-offset: -6px;
+}
+
+.table canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.foot {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--unit);
+}
+
+/* The still picture is 16 by 10.5 units, with the foot of the mirror 9.5 in and 5 down. */
+.table img {
+  position: absolute;
+  top: calc(var(--y) - var(--unit) * 5);
+  left: calc(var(--x) - var(--unit) * 9.5);
+  width: calc(var(--unit) * 16);
+  max-width: none;
+  height: calc(var(--unit) * 10.5);
+}
+
+.table canvas {
+  opacity: 0;
+}
+
+.table canvas[data-on] {
+  opacity: 1;
+}
+
+.nib {
+  position: absolute;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: -0.5625rem;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.nib[data-down] {
+  background: var(--ink);
+}
+
+/* Words */
+
+.nav,
+.words,
+.play {
+  position: relative;
+  pointer-events: none;
+}
+
+.nav a,
+.words button,
+.words dialog,
+.play > * {
+  pointer-events: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  width: fit-content;
+  height: 6rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  transform: rotate(-6deg);
+}
+
+.nav p {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.words {
+  margin-top: clamp(0.5rem, 2.5svh, 2rem);
+}
+
+.words h1 {
+  font-size: min(5.5vw, 10.4svh);
+  font-weight: 800;
+  font-family: var(--font-display);
+  width: 7em;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.words h1 span {
+  display: inline-block;
+}
+
+.words > p {
+  width: 17rem;
+  margin: 1.5rem 0;
+  text-wrap: balance;
+  font-size: 1.125rem;
+}
+
+.root .buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 0.375rem;
+  background: var(--hero-accent);
+  color: var(--hero-accent-fg);
+  font-weight: 700;
+  font-family: var(--font-display);
+  transition: background-color 0.2s;
+}
+
+.root .buy:hover {
+  background: var(--hero-fg);
+}
+
+/* Things to do */
+
+.play {
+  width: 17.5rem;
+  margin-top: auto;
+}
+
+.pictures {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pictures label,
+.pens label {
+  position: relative;
+  cursor: pointer;
+}
+
+.root .play input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pictures label > span:first-of-type {
+  display: grid;
+  place-items: center;
+  width: 3.0625rem;
+  height: 3.0625rem;
+  border-radius: 0.5rem;
+  color: var(--hero-accent-fg);
+  transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.pictures svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pictures b {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.pictures label:hover > span:first-of-type {
+  transform: translateY(-3px);
+}
+
+.pictures input:checked + span:first-of-type {
+  box-shadow:
+    0 0 0 3px var(--hero-bg),
+    0 0 0 6px var(--hero-fg);
+}
+
+.root .play input:focus-visible + span {
+  outline: 3px solid var(--hero-accent);
+  outline-offset: 7px;
+}
+
+.pens {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.pens fieldset {
+  display: flex;
+  margin-left: -0.375rem !important;
+}
+
+.pens label {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.pens label > span:first-of-type {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--hero-fg);
+  border-radius: 50%;
+}
+
+.pens input:checked + span {
+  box-shadow:
+    0 0 0 3px var(--hero-bg),
+    0 0 0 5px var(--hero-fg);
+}
+
+.root .pens button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.pens svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.walk {
+  margin-top: 0.75rem;
+}
+
+.walk input {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background:
+    linear-gradient(var(--hero-fg), var(--hero-fg)) center / 3px 1rem no-repeat,
+    linear-gradient(var(--hero-fg), var(--hero-fg)) center / 100% 3px no-repeat;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.walk input::-webkit-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--hero-accent);
+  box-shadow: 0 0 0 4px var(--hero-bg);
+}
+
+.walk input::-moz-range-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hero-accent);
+  box-shadow: 0 0 0 4px var(--hero-bg);
+}
+
+.walk p {
+  min-height: 4.5rem;
+}
+
+.root .walk button {
+  display: block;
+  min-height: 2.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* The ticket */
+
+.card {
+  width: min(25rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--hero-card);
+  color: var(--hero-card-fg);
+}
+
+.card::backdrop {
+  background: rgb(34 8 92 / 0.6);
+}
+
+.card form {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.75rem;
+}
+
+.card h2 {
+  padding-right: 3rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.root .close {
+  position: absolute;
+  top: 1.125rem;
+  right: 1.125rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.card fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.card label {
+  position: relative;
+  cursor: pointer;
+}
+
+.card input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.card label span {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  border: 1.5px solid var(--hero-card-line);
+  border-radius: 0.375rem;
+}
+
+.card input:checked + span {
+  border-color: var(--hero-card-fg);
+  background: var(--hero-card-fg);
+  color: var(--hero-card);
+}
+
+.card input:focus-visible + span,
+.root .card button:focus-visible {
+  outline: 3px solid var(--hero-bg);
+  outline-offset: 2px;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+}
+
+.count span {
+  margin-right: auto;
+}
+
+.count b {
+  min-width: 2rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.root .count button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.root .count button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.root .card .buy:hover {
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+}
+
+@media (min-width: 1800px) {
+  .words > p {
+    width: 24rem;
+    font-size: 1.5rem;
+  }
+
+  .root .words > .buy {
+    min-height: 4rem;
+    padding: 0 2rem;
+    font-size: 1.25rem;
+  }
+
+  .nav p {
+    font-size: 1.125rem;
+  }
+}
+
+/* Upright screens: headline, mirror, smear, and then the hands and the tickets. */
+
+@media (max-width: 1099px) {
+  .root {
+    --unit: min(13.2vw, 7.5rem);
+    --x: 50%;
+    --type: 7.6vw;
+    --y: calc(6rem + var(--type) * 2 + 1.75rem + var(--unit) * 3.1);
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 17.5rem 1fr;
+    align-content: start;
+    column-gap: 3rem;
+    min-height: 0;
+    padding-bottom: 5rem;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+  }
+
+  .words {
+    display: contents;
+  }
+
+  .words h1 {
+    position: relative;
+    grid-column: 1 / -1;
+    width: 9em;
+    margin-bottom: calc(var(--unit) * 7.1 + 4.25rem);
+    font-size: var(--type);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .play {
+    grid-area: 3 / 1 / 5 / 2;
+    margin: 0;
+  }
+
+  .words > p {
+    position: relative;
+    grid-area: 3 / 2;
+    justify-self: end;
+    width: 17rem;
+    margin: 0 0 1.25rem;
+    pointer-events: none;
+  }
+
+  .words > .buy {
+    position: relative;
+    grid-area: 4 / 2;
+    align-self: start;
+    justify-self: end;
+    width: 17rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .root {
+    --unit: min(20vw, 5.6rem);
+    --type: min(11.2vw, 4rem);
+    --y: calc(4.5rem + var(--type) * 2 + 1.5rem + var(--unit) * 3.1);
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav {
+    justify-content: space-between;
+    width: 100%;
+    gap: 1rem;
+    height: 4.5rem;
+  }
+
+  .nav p {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .words h1 {
+    margin-bottom: calc(var(--unit) * 7.1 + 3rem);
+  }
+
+  .play,
+  .words > p,
+  .words > .buy {
+    grid-area: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .play {
+    order: 1;
+    max-width: 22rem;
+  }
+
+  .walk p {
+    min-height: 3rem;
+  }
+
+  .words > p {
+    order: 2;
+    margin: 1.25rem 0;
+  }
+
+  .words > .buy {
+    order: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+  }
+}

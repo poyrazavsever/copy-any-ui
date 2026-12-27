@@ -1,0 +1,22 @@
+{
+  "name": "game-ladder",
+  "title": "One letter at a time: Game",
+  "about": "Turn one word into another by changing a single letter each step. Every rung has to be a real word.",
+  "kind": "games",
+  "component": "GameLadderSection",
+  "reference": "https://en.wikipedia.org/wiki/Word_ladder",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cat.tsx",
+    "game-ladder.module.css",
+    "game.tsx",
+    "index.tsx",
+    "rules.ts",
+    "rung.tsx",
+    "words.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,47 @@
+{
+  "name": "tea-house",
+  "title": "Tea house landing page",
+  "about": "A tea house page that steeps while you read. Every tea has its own water, its own time and its own colour.",
+  "kind": "pages",
+  "component": "TeaHousePage",
+  "reference": "https://en.wikipedia.org/wiki/Tea",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "brew.ts",
+    "food.tsx",
+    "glass.tsx",
+    "hero.tsx",
+    "leaves.ts",
+    "nav.tsx",
+    "index.tsx",
+    "shop.ts",
+    "store.tsx",
+    "tasting.tsx",
+    "tea-house.module.css",
+    "tea-map.tsx",
+    "teas.ts",
+    "timer.tsx",
+    "tins.tsx",
+    "use-brew.ts",
+    "visit.tsx",
+    "water.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "tea-house",
+      "files": [
+        "assam.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "a glass of Assam",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

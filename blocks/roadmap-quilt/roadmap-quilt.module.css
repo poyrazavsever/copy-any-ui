@@ -1,0 +1,724 @@
+/*
+ * A roadmap as a quilt. One patch is --size wide; the blanket has --cols of them in a row. The
+ * corners are moved by cloth.ts, everything on a patch is measured in shares of the patch (cqw).
+ */
+
+.root {
+  display: grid;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1vw, 24px);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root :is(h1, h2, p, ul) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root button:focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.layout {
+  --cols: 5;
+  --size: clamp(120px, min((100vw - 560px) / 5, (100svh - 384px) / 3), 300px);
+
+  display: grid;
+  grid-template-columns: calc(var(--size) * var(--cols)) minmax(300px, 510px);
+  grid-template-rows: auto auto 1fr;
+  gap: 36px clamp(48px, 5vw, 110px);
+  align-content: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 2320px;
+  margin: 0 auto;
+  padding: 44px 72px 40px 64px;
+}
+
+.root h1 {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.2vw, 104px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+/* ---------- areas ---------- */
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-self: end;
+  justify-self: end;
+  margin-right: -14px;
+}
+
+.root .filter button {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: none;
+  color: var(--sec-muted);
+  font-size: 0.94em;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.root .filter button:hover {
+  color: var(--sec-fg);
+}
+
+.root .filter button[aria-pressed="true"] {
+  background: var(--sec-fg);
+  color: var(--sec-deep);
+}
+
+/* ---------- blanket ---------- */
+
+.patches {
+  grid-row: 2 / span 2;
+  grid-column: 1;
+  outline: 0;
+}
+
+.blanket {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--size));
+  grid-auto-rows: var(--size);
+  width: calc(var(--size) * var(--cols));
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.blanket:active {
+  cursor: grabbing;
+}
+
+.backing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.binding {
+  fill: var(--sec-raised);
+  stroke: var(--sec-rose);
+  stroke-width: calc(var(--size) * 0.13);
+  stroke-linejoin: round;
+}
+
+.fall {
+  fill: var(--sec-deep);
+  stroke: var(--sec-deep);
+  stroke-width: calc(var(--size) * 0.13);
+  stroke-linejoin: round;
+  opacity: 0.55;
+  transform: translate(calc(var(--size) * 0.05), calc(var(--size) * 0.08));
+}
+
+.patch {
+  --thread: var(--sec-cream);
+  --dark: 0;
+  --light: 0;
+
+  position: relative;
+  z-index: 1;
+  width: var(--size);
+  height: var(--size);
+  container-type: inline-size;
+  outline: 0;
+  cursor: pointer;
+  scroll-margin: 20px;
+  transform-origin: 0 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.patch[aria-selected="true"] {
+  z-index: 3;
+}
+
+.piece {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition:
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+
+.piece > svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The filling below: high in the middle, low at the seams, and the light of the wave. */
+.puff {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(20 10 70 / var(--dark)), rgb(20 10 70 / var(--dark))),
+    linear-gradient(rgb(255 255 255 / var(--light)), rgb(255 255 255 / var(--light))),
+    repeating-linear-gradient(0deg, rgb(20 10 70 / 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px);
+  box-shadow:
+    inset 0 0 0 0.7cqw rgb(20 10 70 / 0.22),
+    inset 1.5cqw 2cqw 4cqw rgb(255 255 255 / 0.3),
+    inset -2cqw -3cqw 7cqw rgb(20 10 70 / 0.34);
+}
+
+.patch[data-dim="true"] {
+  cursor: inherit;
+}
+
+.patch[data-dim="true"] .piece {
+  opacity: 0.16;
+}
+
+/* Pinned patches are laid on, not sewn. */
+.patch[data-status="pinned"] .piece {
+  inset: 5%;
+  box-shadow: 1cqw 3cqw 5cqw rgb(20 10 70 / 0.5);
+  transform: rotate(-2.4deg);
+}
+
+.patch[data-status="pinned"]:nth-child(odd) .piece {
+  transform: rotate(1.9deg);
+}
+
+/* ---------- table ---------- */
+
+.table {
+  display: flex;
+  gap: calc(var(--size) * 0.16);
+  margin: 34px 0 0 calc(var(--size) * 0.1);
+}
+
+.table .patch {
+  width: calc(var(--size) * 0.74);
+  height: calc(var(--size) * 0.74);
+  transform: rotate(-5deg);
+}
+
+.table .patch:nth-child(2) {
+  transform: translateY(6px) rotate(4deg);
+}
+
+.table .patch:nth-child(3) {
+  transform: translateY(-4px) rotate(-2deg);
+}
+
+.table .patch:nth-child(4) {
+  transform: translateY(8px) rotate(7deg);
+}
+
+.table .piece {
+  box-shadow: 1cqw 3cqw 5cqw rgb(20 10 70 / 0.45);
+}
+
+.root .table .patch:not([data-dim="true"]):hover .piece {
+  transform: translateY(-4%) rotate(1.5deg);
+}
+
+/* ---------- name ---------- */
+
+.tag {
+  position: absolute;
+  bottom: 14%;
+  left: 0;
+  max-width: 86%;
+  padding: 3px 9px 4px 8px;
+  border-radius: 0 3px 3px 0;
+  background: var(--sec-cream);
+  box-shadow: 0 2px 5px rgb(20 10 70 / 0.4);
+  color: var(--sec-deep);
+  font-size: clamp(13px, 8.6cqw, 21px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+@container (max-width: 156px) {
+  .tag {
+    width: min-content;
+    max-width: none;
+  }
+}
+
+/* ---------- threads ---------- */
+
+.sewn,
+.chosen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.sewn > path {
+  fill: var(--thread);
+  opacity: 0.95;
+}
+
+.piece[data-pale="true"] {
+  --thread: var(--sec-indigo);
+}
+
+.low {
+  fill: var(--sec-deep);
+  opacity: 0.55;
+  transform: translate(0.5px, 1px);
+}
+
+.top {
+  fill: var(--sec-cream);
+}
+
+.piece[data-pale="true"] .top {
+  fill: var(--sec-indigo);
+}
+
+.needle {
+  opacity: 0;
+}
+
+.loop {
+  stroke: var(--thread);
+  stroke-width: 1.2;
+}
+
+.needle .loop {
+  stroke-width: 2.2;
+}
+
+.steel {
+  fill: #eef0fb;
+  stroke: #5b5a94;
+  stroke-width: 0.35;
+}
+
+.shadow {
+  fill: var(--sec-deep);
+  opacity: 0.35;
+}
+
+.eye {
+  stroke: #4a4882;
+  stroke-width: 0.8;
+}
+
+.patch:focus-visible .piece::after {
+  position: absolute;
+  inset: -3px;
+  z-index: 3;
+  border: 4px solid var(--sec-accent);
+  border-radius: 4px;
+  content: "";
+}
+
+/* ---------- pins ---------- */
+
+.pin {
+  position: absolute;
+  top: -12%;
+  left: 4%;
+  width: 20%;
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+  stroke-linecap: round;
+  transform: rotate(-18deg);
+  transform-origin: 50% 95%;
+}
+
+.pin + .pin {
+  top: 58%;
+  right: 4%;
+  left: auto;
+  transform: rotate(16deg);
+}
+
+.pin circle {
+  fill: var(--sec-coral);
+}
+
+.pinSteel {
+  stroke: #eef0fb;
+  stroke-width: 3;
+}
+
+.pinShade {
+  stroke: var(--sec-deep);
+  stroke-width: 4;
+  opacity: 0.35;
+}
+
+.pinShine {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  opacity: 0.8;
+}
+
+.root .pin[data-mine="true"] {
+  top: 8%;
+  right: auto;
+  left: 40%;
+  width: 26%;
+  transform: rotate(8deg);
+  animation: drop 0.75s cubic-bezier(0.4, 0, 0.9, 0.6) backwards;
+}
+
+.root .pin[data-mine="true"] circle {
+  fill: var(--sec-mustard);
+  stroke: var(--sec-deep);
+  stroke-width: 1.5;
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-170%) rotate(-14deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  46% {
+    transform: translateY(0) rotate(8deg);
+    animation-timing-function: ease-out;
+  }
+  60% {
+    transform: rotate(20deg);
+    animation-timing-function: ease-in-out;
+  }
+  76% {
+    transform: rotate(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  88% {
+    transform: rotate(11deg);
+  }
+  100% {
+    transform: rotate(8deg);
+  }
+}
+
+/* ---------- side ---------- */
+
+.now {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.sign {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.sign rect {
+  stroke-width: 1.5;
+}
+
+.sign rect[data-loose="true"] {
+  transform: rotate(-9deg);
+  transform-origin: 50% 50%;
+}
+
+.sign circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.when {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.root h2 {
+  margin: 18px 0 16px;
+  font-size: clamp(42px, 3.9vw, 76px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.detail p {
+  font-size: clamp(18px, 1.35vw, 24px);
+}
+
+.root .detail .when {
+  font-size: 1em;
+}
+
+.root .tasks {
+  margin-top: 12px;
+  color: var(--sec-muted);
+}
+
+.root .vote,
+.root .asked {
+  margin-top: 28px;
+}
+
+.root .vote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: start;
+  gap: 28px;
+  height: 60px;
+  padding: 0 24px;
+  border-radius: 10px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 19px;
+  font-weight: 700;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1),
+    background-color 0.2s;
+}
+
+.root .vote:active {
+  transform: scale(0.96);
+}
+
+.root .vote[aria-pressed="true"] {
+  background: var(--sec-fg);
+  color: var(--sec-deep);
+}
+
+.vote b,
+.key b {
+  font-variant-numeric: tabular-nums;
+}
+
+.asked b {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.root .key {
+  display: grid;
+  gap: 10px;
+  grid-column: 2;
+  align-self: end;
+  padding-bottom: 28px;
+  color: var(--sec-muted);
+}
+
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key b {
+  min-width: 1.2em;
+  margin-left: 4px;
+  color: var(--sec-fg);
+  text-align: right;
+}
+
+/* ---------- narrow ---------- */
+
+/* The words come above the quilt and stay there, so that every choice can be read at once. */
+@media (max-width: 1100px) {
+  .layout {
+    --size: min((100vw - 84px) / 5, 190px);
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 24px;
+    justify-content: stretch;
+    padding: 40px 42px 88px;
+  }
+
+  .filter {
+    justify-self: start;
+    margin-left: -14px;
+  }
+
+  .root :is(.now, .key) {
+    grid-column: 1;
+  }
+
+  .now {
+    z-index: 5;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 40px;
+    align-items: center;
+    min-height: 216px;
+    margin: 0 -42px;
+    padding: 16px 42px;
+    background: var(--sec-bg);
+  }
+
+  .patches {
+    grid-row: auto;
+  }
+
+  .root h2 {
+    margin: 8px 0;
+    font-size: 44px;
+  }
+
+  .root .detail p {
+    font-size: 18px;
+  }
+
+  .root .tasks {
+    margin-top: 4px;
+  }
+
+  .root :is(.vote, .asked) {
+    margin-top: 0;
+  }
+
+  .root .key {
+    grid-template-columns: repeat(2, max-content);
+    gap: 10px 48px;
+    padding: 12px 0 0;
+  }
+}
+
+@media (max-width: 1100px) and (min-height: 660px) {
+  .now {
+    position: sticky;
+    top: 0;
+  }
+
+  .patch {
+    scroll-margin-top: 290px;
+  }
+}
+
+@media (max-width: 640px) {
+  .layout {
+    --cols: 3;
+    --size: calc((100vw - 48px) / 3);
+
+    gap: 16px;
+    padding: 28px 24px 84px;
+  }
+
+  .root h1 {
+    font-size: clamp(38px, 11.6vw, 64px);
+    line-height: 0.96;
+    white-space: normal;
+  }
+
+  .filter {
+    flex-wrap: nowrap;
+    gap: 0;
+    margin: 0 -12px 0 -10px;
+  }
+
+  .root .filter button {
+    padding: 0 10px;
+    font-size: 16px;
+  }
+
+  .now {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-content: space-between;
+    min-height: 262px;
+    margin: 0 -24px;
+    padding: 12px 24px 16px;
+  }
+
+  .root h2 {
+    margin: 4px 0 6px;
+    font-size: 32px;
+  }
+
+  .root .detail p {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  /* The count goes on in the same line as the note. */
+  .root .detail p:not(.when) {
+    display: inline;
+    margin-right: 5px;
+  }
+
+  .root .vote {
+    height: 48px;
+    padding: 0 18px;
+    font-size: 17px;
+  }
+
+  .tag {
+    padding: 2px 6px 3px 5px;
+  }
+
+  .table {
+    gap: 5%;
+    margin: 30px 0 0;
+  }
+
+  .table .patch {
+    width: 21.2%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .table .tag {
+    bottom: -12%;
+  }
+
+  .root .key {
+    grid-template-columns: max-content;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

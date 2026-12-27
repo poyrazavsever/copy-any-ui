@@ -264,6 +264,12 @@
     "kind": "pages"
   },
   {
+    "name": "tea-house",
+    "title": "Tea house landing page",
+    "about": "A tea house page that steeps while you read. Every tea has its own water, its own time and its own colour.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -609,6 +615,12 @@
     "name": "zoetrope-hero",
     "title": "Faster, and it runs: Hero section",
     "about": "A drum of still drawings and a row of slots. Spin it fast enough and the animal inside begins to run.",
+    "kind": "heroes"
+  },
+  {
+    "name": "anamorph-hero",
+    "title": "Seen from the side: Hero section",
+    "about": "A smear of colour on a table and a mirror cylinder in the middle. In the mirror the smear is a picture.",
     "kind": "heroes"
   },
   {
@@ -2043,6 +2055,24 @@
     "name": "signup-key",
     "title": "Cut your own key: Sign-up form section",
     "about": "A sign-up form that cuts a key while you type your password. A better password makes a more complicated key.",
+    "kind": "sections"
+  },
+  {
+    "name": "game-ladder",
+    "title": "One letter at a time: Game",
+    "about": "Turn one word into another by changing a single letter each step. Every rung has to be a real word.",
+    "kind": "games"
+  },
+  {
+    "name": "gift-cloth",
+    "title": "Wrapped in one cloth: Gift options section",
+    "about": "Gift wrapping without paper. Choose a cloth, and it folds itself round the box and ties its own knot.",
+    "kind": "sections"
+  },
+  {
+    "name": "roadmap-quilt",
+    "title": "Patch by patch: Roadmap section",
+    "about": "A product roadmap sewn as a quilt. Finished work is stitched in, the next patches are pinned, and ideas are still on the table.",
     "kind": "sections"
   }
 ]
