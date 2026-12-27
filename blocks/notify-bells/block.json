@@ -1,0 +1,22 @@
+{
+  "name": "notify-bells",
+  "title": "Someone rang: Notifications section",
+  "about": "Notifications as a row of bells on springs. Each one swings longer the more it matters.",
+  "kind": "sections",
+  "component": "NotifyBellsPage",
+  "reference": "https://en.wikipedia.org/wiki/Servant_bell",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bells.tsx",
+    "centre.tsx",
+    "house.ts",
+    "notify-bells.module.css",
+    "index.tsx",
+    "sound.ts",
+    "swing.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

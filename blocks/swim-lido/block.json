@@ -1,0 +1,48 @@
+{
+  "name": "swim-lido",
+  "title": "Open-air pool landing page",
+  "about": "A page for an outdoor pool that is mostly water. Swim down it and the lane line keeps you company.",
+  "kind": "pages",
+  "component": "SwimLidoPage",
+  "reference": "https://en.wikipedia.org/wiki/Lido_(swimming_pool)",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "hero.tsx",
+    "lanes.tsx",
+    "lessons.tsx",
+    "lido.ts",
+    "index.tsx",
+    "pool.tsx",
+    "ripples.ts",
+    "rules.tsx",
+    "shaders.ts",
+    "store.tsx",
+    "strokes.ts",
+    "swim-lido.module.css",
+    "swimmer.tsx",
+    "temperature.tsx",
+    "tickets.tsx",
+    "tide.ts",
+    "visit.tsx",
+    "water.ts",
+    "winter.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "swim-lido",
+      "files": [
+        "water.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the pool water",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

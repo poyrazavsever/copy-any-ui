@@ -1,0 +1,21 @@
+{
+  "name": "music-box",
+  "title": "Turn the handle: Music maker section",
+  "about": "A music box you fill yourself. Put pins on the strip, turn the handle and it plays your tune.",
+  "kind": "sections",
+  "component": "MusicBoxPage",
+  "reference": "https://en.wikipedia.org/wiki/Music_box",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "machine.tsx",
+    "maker.tsx",
+    "music-box.module.css",
+    "index.tsx",
+    "sound.ts",
+    "tune.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

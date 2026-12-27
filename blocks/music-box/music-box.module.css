@@ -1,0 +1,504 @@
+/* A music box to fill with pins. Colours and fonts come from the custom properties on .root. */
+
+.root {
+  --side: clamp(1.25rem, 3.6vw, 5rem);
+  /* One unit of the drawing: strip and comb are 742 wide and 836 high, the handle adds 233. */
+  --u: min((100vw - 2 * var(--side) - 27rem) / 975, (100svh - 3.5rem) / 836, 1.5px);
+  box-sizing: border-box;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :is(h1, p, fieldset, legend) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.root :is(button, input) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root button {
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.maker {
+  display: grid;
+  grid-template-areas:
+    "intro machine"
+    "shelf machine"
+    "tools machine";
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(2rem, 4.5vw, 6rem);
+  min-height: 100svh;
+  max-width: 130rem;
+  margin: 0 auto;
+  padding: 1.75rem var(--side);
+}
+
+/* ---------- words ---------- */
+.intro {
+  grid-area: intro;
+  padding-top: clamp(0.5rem, 3svh, 2rem);
+}
+
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.root .intro p {
+  max-width: 24rem;
+  margin-top: 1.25rem;
+  color: var(--sec-muted);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.shelf {
+  grid-area: shelf;
+  align-self: center;
+  padding: 1.5rem 0;
+}
+
+.tunes {
+  display: grid;
+}
+
+.root .tunes button {
+  position: relative;
+  min-height: 3rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--sec-line);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-align: left;
+  transition: padding 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.root .tunes button:first-of-type {
+  border-top: 1px solid var(--sec-line);
+}
+
+/* The tune on the strip is held by a pin. */
+.tunes button::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.4rem);
+  left: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  transform: scale(0);
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.root .tunes button[aria-pressed="true"] {
+  padding-left: 1.5rem;
+}
+
+.root .tunes button:hover:not([aria-pressed="true"]) {
+  padding-left: 0.5rem;
+}
+
+.tunes button[aria-pressed="true"]::before {
+  transform: none;
+}
+
+.share {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  padding: 0.25rem;
+  border-radius: 1.75rem;
+  background: var(--sec-field);
+}
+
+.share label {
+  flex: 1;
+  min-width: 0;
+}
+
+.root .share input {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.5rem 0 1.1rem;
+  border-radius: 1.375rem;
+  color: var(--sec-muted);
+  font-size: 1rem;
+  text-overflow: ellipsis;
+}
+
+.root .share button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 8.25rem;
+  height: 2.75rem;
+  padding: 0 1.1rem 0 0.9rem;
+  border-radius: 1.375rem;
+  background: var(--sec-soft);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.root button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.root :is(.share, .tools) svg {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke-width: 2.1;
+}
+
+.tools {
+  grid-area: tools;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.root .tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 1.1rem 0 0.9rem;
+  border-radius: 1.5rem;
+  background: var(--sec-soft);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.root .tools button:hover:not(:disabled) {
+  background: var(--sec-line);
+}
+
+.root .tools .play {
+  flex: 1 1 100%;
+  justify-content: center;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.root .tools .play:hover {
+  background: var(--sec-muted);
+}
+
+.play svg {
+  fill: currentColor;
+}
+
+.root .pace {
+  flex: 1;
+  color: var(--sec-muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pace b {
+  color: var(--sec-fg);
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+/* ---------- machine ---------- */
+.machine {
+  grid-area: machine;
+  position: relative;
+  align-self: center;
+  display: flex;
+  width: calc(var(--u) * 975);
+}
+
+.scroll {
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+
+.bed {
+  position: relative;
+  width: calc(var(--u) * 742);
+  height: calc(var(--u) * 836);
+}
+
+.box {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dimples {
+  fill: none;
+  stroke: var(--dimple);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.cast {
+  fill: var(--cast);
+  opacity: 0.35;
+}
+
+.stem {
+  fill: #b9763f;
+}
+
+.beat {
+  fill: none;
+  stroke: var(--sec-accent-fg);
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+
+.mark {
+  fill: var(--sec-accent-fg);
+  opacity: 0.4;
+}
+
+.mark[data-typed="true"] {
+  fill: rgb(255 246 216 / 0.35);
+  stroke: var(--sec-accent);
+  stroke-width: 3.5;
+  opacity: 1;
+}
+
+.under {
+  fill: var(--cast);
+  opacity: 0.42;
+}
+
+.tooth {
+  stroke: var(--steel);
+  stroke-width: 1.2;
+}
+
+.letter {
+  fill: var(--steel-light);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+.letter[data-c="true"] {
+  fill: #fff;
+  font-weight: 700;
+}
+
+.cells {
+  position: absolute;
+  top: 32.05%;
+  right: 3.5%;
+  bottom: 2.9%;
+  left: 3.5%;
+  display: grid;
+  grid-template-rows: repeat(16, 1fr);
+  pointer-events: none;
+}
+
+.cells > div {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+}
+
+.root .cells div:focus {
+  outline: none;
+}
+
+.root .crank {
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * 230);
+  height: calc(var(--u) * 330);
+  margin-top: calc(var(--u) * 103);
+  margin-left: calc(var(--u) * -8);
+  border-radius: 1.5rem;
+  cursor: grab;
+  touch-action: none;
+}
+
+.root .crank:active {
+  cursor: grabbing;
+}
+
+.crank svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.arm {
+  fill: none;
+  stroke: #5c7ba6;
+  stroke-width: 19;
+  stroke-linecap: round;
+}
+
+.hub {
+  fill: #a9c3df;
+  stroke: var(--steel);
+  stroke-width: 1.5;
+}
+
+.nut {
+  fill: var(--steel);
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1199px) {
+  .root {
+    --u: min((100vw - 2 * var(--side)) / 975, 1px);
+  }
+
+  .maker {
+    grid-template-areas: "intro" "machine" "tools" "shelf";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 2rem;
+    padding-bottom: 5rem;
+  }
+
+  .root .intro p {
+    max-width: 34rem;
+  }
+
+  .machine {
+    justify-self: center;
+  }
+
+  .root .tools .play {
+    flex: none;
+    min-width: 11.4rem;
+  }
+
+  .shelf {
+    width: 100%;
+    padding: 0;
+  }
+}
+
+/* On a phone the pins stay big enough for a finger: the strip scrolls sideways beside the handle. */
+@media (max-width: 700px) {
+  .root {
+    --u: 0.9px;
+  }
+
+  .maker {
+    row-gap: 1.5rem;
+  }
+
+  .machine {
+    width: calc(100% + 2 * var(--side));
+    margin: 0 calc(-1 * var(--side));
+  }
+
+  .scroll {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bed {
+    margin-left: var(--side);
+  }
+
+  /* The handle is a size smaller here, still on the axle of the cylinder. */
+  .root .crank {
+    --u: 0.66px;
+    width: 8rem;
+    margin-top: 8.25rem;
+    margin-left: 0;
+  }
+
+  .crank svg {
+    width: calc(var(--u) * 230);
+    margin-left: calc(var(--u) * -62);
+  }
+
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .root .tools button {
+    justify-content: center;
+  }
+
+  .root .tools .play {
+    grid-column: 1 / -1;
+  }
+
+  .root .pace {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    transition: none;
+  }
+}

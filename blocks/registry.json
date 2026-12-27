@@ -270,6 +270,12 @@
     "kind": "pages"
   },
   {
+    "name": "swim-lido",
+    "title": "Open-air pool landing page",
+    "about": "A page for an outdoor pool that is mostly water. Swim down it and the lane line keeps you company.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -621,6 +627,12 @@
     "name": "anamorph-hero",
     "title": "Seen from the side: Hero section",
     "about": "A smear of colour on a table and a mirror cylinder in the middle. In the mirror the smear is a picture.",
+    "kind": "heroes"
+  },
+  {
+    "name": "balloon-rise",
+    "title": "Lighter than morning: Hero section",
+    "about": "Hold to give it flame and it goes up, let go and it sinks. The whole landscape opens below you.",
     "kind": "heroes"
   },
   {
@@ -2073,6 +2085,24 @@
     "name": "roadmap-quilt",
     "title": "Patch by patch: Roadmap section",
     "about": "A product roadmap sewn as a quilt. Finished work is stitched in, the next patches are pinned, and ideas are still on the table.",
+    "kind": "sections"
+  },
+  {
+    "name": "dash-garden-wheel",
+    "title": "Turn to April: Dashboard",
+    "about": "A garden planner on a paper wheel. Turn it to the month and it tells you what to sow, plant and pick.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "notify-bells",
+    "title": "Someone rang: Notifications section",
+    "about": "Notifications as a row of bells on springs. Each one swings longer the more it matters.",
+    "kind": "sections"
+  },
+  {
+    "name": "music-box",
+    "title": "Turn the handle: Music maker section",
+    "about": "A music box you fill yourself. Put pins on the strip, turn the handle and it plays your tune.",
     "kind": "sections"
   }
 ]

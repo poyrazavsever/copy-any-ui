@@ -1,0 +1,44 @@
+{
+  "name": "balloon-rise",
+  "title": "Lighter than morning: Hero section",
+  "about": "Hold to give it flame and it goes up, let go and it sinks. The whole landscape opens below you.",
+  "kind": "heroes",
+  "component": "BalloonRisePage",
+  "reference": "https://en.wikipedia.org/wiki/Hot_air_balloon",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "balloon-rise.module.css",
+    "booking.tsx",
+    "cloth.ts",
+    "flight.ts",
+    "hero.tsx",
+    "land.ts",
+    "mornings.ts",
+    "index.tsx",
+    "scene.ts",
+    "shaders.ts",
+    "use-flight.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "balloon-rise",
+      "files": [
+        "balloon.webp",
+        "high.webp",
+        "low.webp",
+        "meadow.webp",
+        "middle.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the valley at three heights, the meadow and the balloon",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

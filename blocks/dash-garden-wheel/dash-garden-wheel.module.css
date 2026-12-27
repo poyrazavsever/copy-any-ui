@@ -1,0 +1,628 @@
+/* A garden planner on three paper discs. Colours and fonts come from the custom properties on .root. */
+
+.root {
+  --side: clamp(1.25rem, 3.4vw, 4.5rem);
+  --r: clamp(25rem, min(35vw, 60svh), 54rem);
+  --pin: calc(var(--r) * 0.24);
+  box-sizing: border-box;
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :is(h1, h2, p, ul, li, dl, dt, dd, fieldset) {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.planner {
+  display: grid;
+  grid-template-areas:
+    "top top"
+    "beds beds"
+    "week card";
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(1rem, 2.6svh, 1.75rem) 1rem;
+  width: calc(100% - var(--r) * 1.052 - var(--pin) - 1.9rem);
+  min-height: 100svh;
+  padding: clamp(1.25rem, 4svh, 2.75rem) 0 clamp(1.25rem, 4svh, 2.75rem) var(--side);
+}
+
+/* ---------- top ---------- */
+.top {
+  grid-area: top;
+}
+
+.top h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.35vw, 4.5rem);
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.dials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: clamp(0.75rem, 2svh, 1.15rem);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  border-radius: 1.5rem;
+  background: var(--sec-soft);
+}
+
+.stepper p {
+  padding: 0 0.15rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.stepper b {
+  display: inline-block;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper:first-child b {
+  min-width: 4.4rem;
+}
+
+.root .stepper button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--sec-line);
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.stepper svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* ---------- wheel ---------- */
+.wheel {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: calc(var(--pin) - var(--r));
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wheel[data-hold],
+.wheel[data-hold] .grip {
+  cursor: grabbing;
+}
+
+.disc {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.disc svg,
+.arm {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.disc text {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.leaf {
+  fill: var(--leaf);
+}
+
+.beet {
+  fill: var(--beet);
+}
+
+.carrot {
+  fill: var(--carrot);
+}
+
+.tick {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  opacity: 0.45;
+}
+
+.date {
+  fill: var(--paper);
+  font-size: 23px;
+  font-weight: 480;
+}
+
+.disc [data-first="true"] > .date {
+  fill: var(--lemon);
+  font-weight: 640;
+}
+
+.fold {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  opacity: 0.4;
+}
+
+.crop {
+  fill: var(--paper);
+  font-size: 21px;
+  font-weight: 560;
+}
+
+.slot {
+  fill: var(--beet-deep);
+}
+
+.disc [data-job] {
+  fill: none;
+}
+
+.disc [data-job="sow"] {
+  stroke: var(--lemon);
+}
+
+.disc [data-job="plant"] {
+  stroke: var(--sprout);
+}
+
+.disc [data-job="pick"] {
+  stroke: var(--carrot);
+}
+
+.job {
+  fill: var(--sec-fg);
+  font-size: 27px;
+  font-weight: 680;
+}
+
+/* Paper casts a shadow on the paper below it. */
+.disc[data-disc="week"] {
+  border-radius: 50%;
+  box-shadow: 0 0.5rem 3rem rgb(60 30 110 / 0.2);
+}
+
+.arm {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.arm path {
+  fill: var(--lemon);
+  filter: drop-shadow(0 5px 7px rgb(30 5 30 / 0.42));
+}
+
+.grip {
+  position: absolute;
+  top: 46.7%;
+  height: 6.6%;
+  border-radius: 0.6rem;
+  cursor: grab;
+  touch-action: none;
+}
+
+.root .grip:focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 0;
+}
+
+/* ---------- beds ---------- */
+.beds {
+  grid-area: beds;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.8svh, 1.25rem) 1rem;
+  min-height: 21rem;
+}
+
+.bed {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.bed h2 {
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  font-weight: 560;
+}
+
+.soil {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  padding: 0.3rem;
+  border-radius: 1.1rem;
+  background: repeating-linear-gradient(
+    var(--soil) 0 0.6rem,
+    color-mix(in srgb, var(--soil-line) 45%, var(--soil)) 0.6rem 0.75rem
+  );
+}
+
+.root .plot {
+  position: relative;
+  min-height: 0;
+  border-radius: 0.8rem;
+  transition:
+    background 0.25s,
+    opacity 0.35s;
+}
+
+.root .plot:hover {
+  background: var(--soil-line);
+}
+
+.root .plot[data-chosen="true"] {
+  background: var(--soil-line);
+  box-shadow: inset 0 0 0 2.5px var(--lemon);
+}
+
+.plot[data-quiet="true"] svg {
+  opacity: 0.32;
+}
+
+.plot svg {
+  position: absolute;
+  inset: 0.2rem;
+  width: calc(100% - 0.4rem);
+  height: calc(100% - 0.4rem);
+  overflow: visible;
+  transition: opacity 0.35s;
+}
+
+.plant {
+  transform: scale(var(--size));
+  transition: transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1) var(--wait);
+}
+
+.fruit {
+  opacity: 0;
+  transition: opacity 0.35s var(--wait);
+}
+
+.fruit[data-ripe="true"] {
+  opacity: 1;
+}
+
+.plot > span {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 50%;
+  padding: 0.1rem 0.55rem;
+  border-radius: 1rem;
+  background: var(--lemon);
+  color: var(--sec-accent-fg);
+  font-size: 0.875rem;
+  font-weight: 560;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 0.25rem);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.plot:is(:hover, :focus-visible) > span {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- this week ---------- */
+.week {
+  grid-area: week;
+}
+
+.week h2,
+.card h2 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.week ul {
+  margin-top: 0.35rem;
+}
+
+.week label {
+  display: grid;
+  grid-template-columns: 1.375rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.5rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.week input {
+  position: absolute;
+  opacity: 0;
+}
+
+.week label > i {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 0.45rem;
+  background: var(--sec-line);
+  color: transparent;
+  transition: color 0.15s;
+}
+
+.week label[data-job="sow"] > i {
+  background: var(--lemon);
+}
+
+.week label[data-job="plant"] > i {
+  background: var(--sprout);
+}
+
+.week label[data-job="pick"] > i {
+  background: var(--carrot);
+}
+
+.week label svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 3.25;
+}
+
+.week input:checked + i {
+  color: var(--sec-fg);
+}
+
+.week input:checked ~ span {
+  color: var(--sec-muted);
+  text-decoration: line-through;
+}
+
+.week input:focus-visible + i {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 2px;
+}
+
+.root .none {
+  margin-top: 0.75rem;
+}
+
+.root .none button {
+  min-height: 2.5rem;
+  font-weight: 620;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- one vegetable ---------- */
+.card p {
+  margin-top: 0.6rem;
+}
+
+.card .after {
+  color: var(--sec-muted);
+}
+
+.year {
+  position: relative;
+  margin-top: 0.55rem;
+}
+
+.year dl > div {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  align-items: center;
+  height: 1.35rem;
+}
+
+.year dt {
+  font-size: 0.875rem;
+}
+
+.year dd {
+  position: relative;
+  height: 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--sec-soft);
+}
+
+.year dd i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 0.3rem;
+  transition:
+    left 0.4s cubic-bezier(0.2, 0.9, 0.3, 1),
+    width 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.year i[data-job="sow"] {
+  background: #f2bf00;
+}
+
+.year i[data-job="plant"] {
+  background: #2f9e52;
+}
+
+.year i[data-job="pick"] {
+  background: var(--carrot);
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin: 0.1rem 0 0 3.25rem;
+  color: var(--sec-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.months [data-now="true"] {
+  color: var(--sec-fg);
+  font-weight: 700;
+}
+
+.now {
+  position: absolute;
+  inset: 0 0 1.3rem 3.25rem;
+  pointer-events: none;
+}
+
+.now i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--sec-fg);
+  transition: left 0.25s;
+}
+
+/* ---------- smaller screens: the wheel hangs in the top right corner ---------- */
+@media (max-width: 1099px) {
+  .root {
+    --r: min(clamp(18.5rem, 53vw, 34rem), (100vw - 0.75rem) * 0.868);
+    --pin: calc(var(--r) * 0.1);
+    --drop: calc(var(--r) * 0.62);
+  }
+
+  .wheel {
+    top: var(--drop);
+  }
+
+  .planner {
+    grid-template-rows: auto auto auto;
+    width: 100%;
+    padding: 0 var(--side) 5rem;
+  }
+
+  .top {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: calc(var(--drop) + var(--r) + 1rem);
+    pointer-events: none;
+  }
+
+  .top > * {
+    pointer-events: auto;
+  }
+
+  .top h1 {
+    position: relative;
+    z-index: 2;
+    max-width: 5.5em;
+    font-size: clamp(2.25rem, 8vw, 4.25rem);
+    white-space: normal;
+  }
+
+  .beds {
+    grid-template-rows: repeat(2, 15rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .planner {
+    grid-template-areas: "top" "week" "beds" "card";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 2rem;
+  }
+
+  .top {
+    height: auto;
+    padding-top: calc(var(--drop) + var(--r) - 3rem);
+  }
+
+  .stepper {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .beds {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, 13rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    transition: none !important;
+  }
+}

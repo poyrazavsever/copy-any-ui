@@ -1,0 +1,1674 @@
+/* Tansy Road Lido. The page is one pool seen from above; everything to read stands on white tiles. */
+
+.root {
+  --lane: clamp(3.25rem, 11vw, 13rem);
+  --edge: calc(var(--lane) + clamp(0.75rem, 1.9vw, 2rem));
+  --side: max(1.25rem, min(3.33vw, 6rem), calc(50vw - 62rem));
+  --deck: 13rem;
+  --shore: max(calc(100svh + 8rem), 50rem);
+  --swim: clamp(2.1rem, 5.2vw, 5.4rem);
+  --radius: 1.5rem;
+  --square: clamp(256px, 31.11vw, 672px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    url("/blocks/swim-lido/water.webp") 0 0 / var(--square) var(--square),
+    linear-gradient(var(--page-bg), var(--page-deep));
+  background-color: var(--page-bg);
+  color: var(--page-fg);
+  font: 400 1.0625rem / 1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root h1,
+.root h2,
+.root h3,
+.root p,
+.root ul,
+.root ol,
+.root dl,
+.root dd,
+.root fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root address {
+  font-style: normal;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--page-fg);
+  outline-offset: 3px;
+}
+
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.root h2 {
+  font: 800 clamp(2rem, 4.1vw, 4.25rem) / 1.02 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.root h3 {
+  font: 700 1.375rem / 1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.root .button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 2rem;
+  background: var(--page-red-deep);
+  color: #fff;
+  font: 700 1rem / 1 var(--font-display);
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.root .button:hover {
+  background: var(--page-fg);
+}
+
+.root .button:active {
+  transform: scale(0.96);
+}
+
+.root .button[data-kind="quiet"] {
+  background: var(--page-fg);
+}
+
+.root .button[data-kind="quiet"]:hover {
+  background: var(--page-red-deep);
+}
+
+.root .button[data-kind="yours"] {
+  background: #ff7ad1;
+  color: var(--page-fg);
+}
+
+.root .button:disabled {
+  background: var(--page-grout);
+  color: var(--page-muted);
+  cursor: default;
+}
+
+/* The water, for the whole page */
+
+.pool {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+}
+
+.pool canvas {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+
+.pool[data-live] canvas {
+  opacity: 1;
+}
+
+.rope {
+  --r: clamp(4.5px, 0.52vw, 8px);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--r) * 2);
+  margin-left: calc(var(--r) * -1);
+  background:
+    linear-gradient(
+      90deg,
+      rgb(8 40 77 / 0.28),
+      rgb(255 255 255 / 0.4) 30%,
+      transparent 55%,
+      rgb(8 40 77 / 0.3)
+    ),
+    repeating-linear-gradient(
+      transparent 0 calc(var(--r) * 1.46),
+      rgb(255 255 255 / 0.95) 0 calc(var(--r) * 1.7)
+    ),
+    repeating-linear-gradient(
+      var(--page-red) 0 calc(var(--r) * 8.5),
+      var(--page-yellow) 0 calc(var(--r) * 17)
+    );
+}
+
+.rope[data-rope="lane"] {
+  top: var(--shore);
+  bottom: var(--wall);
+  left: var(--lane);
+}
+
+.basin {
+  position: absolute;
+  top: var(--deck);
+  right: 0;
+  left: var(--lane);
+  height: calc(var(--shore) - var(--deck));
+}
+
+/* The swimmers */
+
+.swimmer {
+  position: absolute;
+  z-index: 2;
+  width: var(--swim);
+  aspect-ratio: 80 / 150;
+  translate: -50% -41%;
+  transition: opacity 0.6s;
+}
+
+.pool[data-moving] .basin .swimmer {
+  top: 0 !important;
+  left: 0 !important;
+  translate: none;
+  will-change: transform;
+}
+
+.swimmer[data-out] {
+  opacity: 0;
+}
+
+/* Their shadow on the floor */
+.swimmer::before {
+  content: "";
+  position: absolute;
+  inset: 24% -22% 6% 34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(6 44 84 / 0.42), transparent);
+}
+
+.swimmer svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: scaleY(calc(var(--way, 1)));
+  transform-origin: 50% 41%;
+}
+
+.arm {
+  fill: none;
+  stroke-width: 8.5;
+  stroke-linecap: round;
+  animation: arm var(--beat, 1.4s) linear infinite;
+}
+
+.arm[data-late] {
+  animation-delay: calc(var(--beat, 1.4s) / -2);
+}
+
+/* Over the water on the way forward, under it on the way back */
+@keyframes arm {
+  0% {
+    transform: scaleY(1);
+    opacity: 0.75;
+    animation-timing-function: cubic-bezier(0.36, 0, 0.64, 1);
+  }
+  8% {
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(-0.92);
+    opacity: 0.5;
+    animation-timing-function: cubic-bezier(0.36, 0, 0.64, 1);
+  }
+  56%,
+  100% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.legs path {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.foam circle {
+  fill: #fff;
+  opacity: 0.75;
+  animation: foam calc(var(--beat, 1.4s) / 3) ease-in-out infinite alternate;
+}
+
+.foam circle:nth-child(2) {
+  animation-delay: calc(var(--beat, 1.4s) / -3);
+}
+
+@keyframes foam {
+  to {
+    opacity: 0.25;
+    transform: translateY(5px);
+  }
+}
+
+.wake {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.4;
+}
+
+.gleam {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.swimmer[data-glide] .arm {
+  animation: none;
+}
+
+.swimmer[data-glide] .foam {
+  opacity: 0;
+}
+
+.pool[data-rest] :is(.arm, .foam circle) {
+  animation-play-state: paused;
+}
+
+/* The one who swims the page with you */
+.friend {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: var(--lane);
+  transform: translateY(calc(var(--shore) * 0.62));
+}
+
+.friend .swimmer {
+  left: 46%;
+}
+
+.friend[data-night] span {
+  color: var(--page-night-fg);
+}
+
+.friend span {
+  transition: color 0.4s;
+  position: absolute;
+  top: calc(var(--swim) * 1.12);
+  left: 0;
+  width: 92%;
+  font: 700 clamp(0.8125rem, 1.1vw, 1.0625rem) / 1 var(--font-display);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tiles */
+
+.root [data-deck] {
+  background: var(--page-tile);
+  box-shadow:
+    0 0 0 1px rgb(8 40 77 / 0.08),
+    0 1.25rem 2.25rem -0.5rem rgb(6 44 84 / 0.5);
+}
+
+.side {
+  --edge-tile: 1.625rem;
+  position: relative;
+  height: var(--deck);
+  padding: 0 var(--side) var(--edge-tile);
+}
+
+.side::after,
+.wall::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--edge-tile);
+  border-top: 2px solid var(--page-grout);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(var(--edge-tile) - 2px),
+    var(--page-grout) 0 var(--edge-tile)
+  );
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 5rem;
+}
+
+.root .brand {
+  display: grid;
+  align-items: center;
+  min-height: 2.5rem;
+  font: 800 1.375rem / 1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.nav nav {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+}
+
+.nav nav a {
+  display: grid;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+
+.root .nav nav a:hover,
+.root .visit a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--page-red);
+  text-underline-offset: 0.35em;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 0.375rem;
+}
+
+.intro p {
+  max-width: 34rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* Letters on the floor of the pool */
+
+.hero {
+  height: var(--shore);
+}
+
+.root .giant {
+  --wide: calc(100vw - var(--edge) - var(--side));
+  --one: min(calc(var(--wide) / 3.02), calc((100svh - var(--deck)) * 0.6));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--one) * 0.09);
+  width: max-content;
+  height: calc(100svh - var(--deck));
+  min-height: 26rem;
+  margin-left: var(--edge);
+  color: var(--page-letter);
+  font: 800 var(--one) / 0.78 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.giant span + span {
+  font-size: 0.6775em;
+  line-height: 0.78;
+}
+
+.giant span,
+.degrees span,
+.last span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Drawn still: ropes and swimmers lie over the letters. Live: the water draws the letters. */
+.root [data-floor] {
+  position: relative;
+  z-index: -2;
+  opacity: 0.92;
+}
+
+.root:has(.pool[data-live]) [data-floor] {
+  z-index: auto;
+}
+
+.root [data-floor][data-wet] {
+  color: transparent;
+}
+
+/* Lanes */
+
+.root .lanes {
+  margin-left: var(--edge);
+  padding: 2.5rem var(--side) 4rem 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.signs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-right: calc(var(--side) * -1);
+}
+
+.signs li {
+  display: grid;
+  justify-items: start;
+  padding: 0 1rem 0 2rem;
+}
+
+.signs li + li {
+  border-left: 2px solid var(--page-grout);
+}
+
+.signs .left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.75rem;
+  font-weight: 500;
+}
+
+.signs .left b {
+  font: 800 clamp(3.5rem, 7vw, 7rem) / 0.9 var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.signs .note,
+.signs .speed {
+  color: var(--page-muted);
+}
+
+.signs .button {
+  margin-top: 1.5rem;
+}
+
+.when {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0.5rem 4rem;
+  align-items: center;
+  margin-top: 3.5rem;
+  padding-left: 2rem;
+}
+
+.when h2 {
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.when h2 span {
+  white-space: nowrap;
+}
+
+.status {
+  grid-column: 2;
+  min-height: 3em;
+  padding: 0 3.75rem;
+  color: var(--page-muted);
+}
+
+.dial {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dial button,
+.stepper button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.dial button svg,
+.stepper button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 2.75;
+}
+
+.dial button:hover:not(:disabled),
+.stepper button:hover:not(:disabled) {
+  background: var(--page-grout);
+}
+
+.dial button:disabled,
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* A slider made of lane floats */
+.root .float {
+  --float: 1.125rem;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 3rem;
+  margin: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 0.6875rem, var(--page-tile) 0 0.8125rem) 0 50% /
+    100% var(--float) no-repeat,
+    linear-gradient(
+      90deg,
+      var(--page-red) calc(var(--at) * (100% - 2.5rem) + 1.25rem),
+      var(--page-yellow) 0
+    )
+    0 50% / 100% var(--float) no-repeat;
+  appearance: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.root .float::-webkit-slider-thumb {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0.375rem solid var(--page-tile);
+  border-radius: 50%;
+  background: var(--page-fg);
+  box-shadow: 0 2px 8px rgb(8 40 77 / 0.35);
+  appearance: none;
+}
+
+.root .float::-moz-range-thumb {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0.375rem solid var(--page-tile);
+  border-radius: 50%;
+  background: var(--page-fg);
+  box-shadow: 0 2px 8px rgb(8 40 77 / 0.35);
+}
+
+/* Temperature, read in the water */
+
+.water {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 0 3rem;
+  align-items: center;
+  padding: clamp(5rem, 9vw, 9rem) var(--side) clamp(5rem, 9vw, 9rem) calc(var(--edge) + 1rem);
+}
+
+.degrees {
+  justify-self: end;
+  width: max-content;
+  color: var(--page-letter);
+  font: 800 clamp(7rem, 18.5vw, 20rem) / 0.95 var(--font-display) !important;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart {
+  --knob: 2.75rem;
+  position: relative;
+  grid-column: 1 / -1;
+  height: clamp(15rem, 25vw, 24rem);
+  margin: 2rem 0 5rem;
+}
+
+.chart svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chart path {
+  fill: none;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart .body {
+  fill: rgb(12 67 132 / 0.2);
+}
+
+.chart .waterLine {
+  stroke: var(--page-fg);
+}
+
+.chart .airLine {
+  stroke: var(--page-red-deep);
+}
+
+.mark {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--at) * 100%);
+  width: 0;
+  border-left: 3px solid var(--page-tile);
+  margin-left: -1.5px;
+}
+
+.mark i {
+  position: absolute;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: -0.6875rem 0 0 -0.75rem;
+  border: 4px solid var(--page-tile);
+  border-radius: 50%;
+  background: var(--page-fg);
+}
+
+.mark i[data-air] {
+  background: var(--page-red-deep);
+}
+
+.root .chart input {
+  position: absolute;
+  inset: 0 calc(var(--knob) / -2);
+  width: calc(100% + var(--knob));
+  height: 100%;
+  margin: 0;
+  border-radius: 0.75rem;
+  background: none;
+  appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.root .chart input::-webkit-slider-thumb {
+  width: var(--knob);
+  height: clamp(15rem, 25vw, 24rem);
+  appearance: none;
+}
+
+.root .chart input::-moz-range-thumb {
+  width: var(--knob);
+  height: clamp(15rem, 25vw, 24rem);
+  border: 0;
+  background: none;
+}
+
+.months {
+  position: absolute;
+  inset: calc(100% + 0.75rem) 0 auto;
+}
+
+.months li {
+  position: absolute;
+  font-weight: 500;
+}
+
+.reading {
+  display: flex;
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  align-self: start;
+}
+
+.reading dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.reading dt i {
+  width: 1.125rem;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--page-fg);
+}
+
+.reading dt i[data-air] {
+  background: var(--page-red-deep);
+}
+
+.reading dd {
+  font: 700 clamp(1.375rem, 2.2vw, 2.125rem) / 1.3 var(--font-display);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sum {
+  min-height: 4.5em;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+/* White islands in the pool */
+
+.deck {
+  margin: 0 0 clamp(5rem, 9vw, 9rem) var(--edge);
+  padding: clamp(3rem, 6vw, 6rem) var(--side) clamp(3rem, 6vw, 6rem) clamp(1.25rem, 4.5vw, 5rem);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.deck h2 {
+  max-width: 18ch;
+}
+
+.prices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 5vw, 6rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.till {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.till ul {
+  width: 100%;
+  margin: 0.75rem 0 2rem;
+}
+
+.till li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.125rem 0;
+  border-bottom: 2px solid var(--page-grout);
+}
+
+.till li div:first-child {
+  display: grid;
+}
+
+.till li b {
+  font-weight: 600;
+}
+
+.till li span,
+.till > p {
+  color: var(--page-muted);
+}
+
+.till > p {
+  margin-top: 1rem;
+}
+
+.till strong,
+.cardHead strong {
+  font: 700 1.5rem / 1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.stepper output {
+  width: 1.5rem;
+  font: 700 1.125rem / 1 var(--font-display);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.cardHead,
+.till h3 {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.cardHead,
+.till h3 {
+  min-height: clamp(2.5rem, 4vw, 4rem);
+}
+
+.root .card .cardHead strong {
+  line-height: 0.8;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 800;
+}
+
+.pick {
+  display: flex;
+  gap: 0.25rem;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.25rem !important;
+  border-radius: 2rem;
+  background: var(--page-grout);
+}
+
+.pick label,
+.reach label,
+.starts label {
+  position: relative;
+  cursor: pointer;
+}
+
+.pick input,
+.reach input,
+.starts input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pick span {
+  display: grid;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1.125rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.pick input:checked + span {
+  background: var(--page-fg);
+  color: var(--page-tile);
+}
+
+.root .pick input:focus-visible + span,
+.reach label:has(:focus-visible),
+.starts input:focus-visible + span {
+  outline: 3px solid var(--page-fg);
+  outline-offset: 3px;
+}
+
+.often {
+  display: grid;
+  font-size: 1.1875rem;
+}
+
+.beads {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+}
+
+/* One rope for each swim of the week, one float for each week */
+.beads div {
+  display: flex;
+  gap: 2px;
+  height: 1.3125rem;
+  background: linear-gradient(var(--page-fg), var(--page-fg)) 0 50% / 100% 2px no-repeat;
+}
+
+.beads div[data-bare] {
+  opacity: 0.22;
+}
+
+.beads i {
+  flex: 1;
+  border-radius: 0.25rem;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.35), transparent 45%, rgb(8 40 77 / 0.16)), var(--page-red);
+  transition: background-color 0.3s;
+}
+
+.beads i[data-free] {
+  background-color: var(--page-yellow);
+}
+
+.verdict {
+  min-height: 4.5em;
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+.verdict b {
+  font-weight: 700;
+}
+
+/* Lessons */
+
+.reach {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem) !important;
+}
+
+.reach label {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  border-radius: 0.75rem;
+}
+
+.course {
+  display: grid;
+}
+
+.course b {
+  font: 700 1.25rem / 1.2 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.course span {
+  color: var(--page-muted);
+}
+
+.strip {
+  --cap: 2.25rem;
+  position: relative;
+  height: 4.5rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background:
+    url("/blocks/swim-lido/water.webp") 0 0 / 336px 336px,
+    var(--page-bg);
+}
+
+.swum {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(var(--to) * (100% - 8rem) + 1.5rem);
+  height: 0.75rem;
+  margin-top: -0.375rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 0.6875rem, #fff 0 0.8125rem),
+    repeating-linear-gradient(90deg, var(--page-red) 0 4.0625rem, var(--page-yellow) 0 8.125rem);
+  transform: scaleX(0.999);
+  transform-origin: 0 50%;
+}
+
+.cap {
+  position: absolute;
+  top: calc(50% - var(--cap) / 2);
+  left: calc(var(--to) * (100% - 8rem) + 0.75rem);
+  width: calc(var(--cap) * 1.15);
+  height: var(--cap);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #fff 0 9%, transparent 11%), var(--page-letter);
+  box-shadow: 0.25rem 0.5rem 0.75rem rgb(6 44 84 / 0.4);
+  transition: background-color 0.25s;
+}
+
+.strip em {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--to) * (100% - 8rem) + 3.875rem);
+  font: 800 1.125rem / 1 var(--font-display);
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.reach label:has(:checked) .strip {
+  box-shadow:
+    0 0 0 4px var(--page-tile),
+    0 0 0 7px var(--page-fg);
+}
+
+.reach label:has(:checked) .cap {
+  background-color: var(--page-red);
+}
+
+.enrol {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2rem 3rem;
+  align-items: end;
+  margin-top: 2.5rem;
+}
+
+.starts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.starts legend,
+.nameRow label span {
+  margin-bottom: 0.625rem;
+  font-weight: 600;
+}
+
+.starts label > span {
+  display: grid;
+  align-content: center;
+  min-height: 4.25rem;
+  padding: 0.5rem 1.125rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--page-grout) 45%, transparent);
+  transition: background-color 0.2s;
+}
+
+.starts b {
+  font-weight: 600;
+}
+
+.starts label > span > span {
+  color: var(--page-muted);
+}
+
+.starts input:checked + span,
+.starts input:checked + span > span {
+  background: var(--page-fg);
+  color: var(--page-tile);
+}
+
+.starts input:disabled + span b {
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+.nameRow {
+  display: flex;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.nameRow label {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.nameRow input {
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 1.125rem;
+  border: 2px solid var(--page-muted);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.nameRow input::placeholder {
+  color: var(--page-muted);
+}
+
+.done {
+  align-self: center;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+/* Rules */
+
+.root .deck[data-sun] {
+  background: var(--page-yellow);
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2rem, 3.5vw, 3.5rem) clamp(1rem, 2vw, 2rem);
+  margin-top: clamp(2.5rem, 4.5vw, 4rem) !important;
+}
+
+.rules svg {
+  width: 100%;
+  max-width: 15rem;
+  padding: 14%;
+  border-radius: 1.25rem;
+  background: var(--page-tile);
+  fill: none;
+  stroke: var(--page-fg);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rules svg circle {
+  fill: var(--page-fg);
+  stroke: none;
+}
+
+.rules svg [data-thin] {
+  stroke-width: 5.5;
+}
+
+.rules svg [data-red] {
+  stroke: var(--page-red);
+}
+
+.rules h3 {
+  margin: 1.125rem 0 0.375rem;
+}
+
+.rules p {
+  max-width: 24ch;
+}
+
+/* Winter */
+
+.root .deck[data-winter] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: 2rem 3rem;
+  align-items: end;
+  overflow: hidden;
+  background: var(--page-night);
+  color: var(--page-night-fg);
+}
+
+.winterText {
+  align-self: center;
+}
+
+.winterText p {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+  color: var(--page-night-muted);
+  font-size: 1.1875rem;
+}
+
+.barrel {
+  width: 100%;
+  max-width: 38rem;
+  justify-self: end;
+}
+
+.steam path {
+  fill: none;
+  stroke: var(--page-night-fg);
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: 0.22;
+}
+
+.rounds {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 1.25rem;
+}
+
+.rounds .pick {
+  background: #1a3353;
+}
+
+.rounds .pick input:checked + span {
+  background: var(--page-night-fg);
+  color: var(--page-night);
+}
+
+.root .rounds .pick input:focus-visible + span {
+  outline-color: var(--page-night-fg);
+}
+
+.minutes {
+  display: flex;
+  gap: 0.5rem;
+  height: 3.5rem;
+}
+
+.minutes div {
+  display: flex;
+  flex: 20;
+  gap: 3px;
+  transition: opacity 0.3s;
+}
+
+.minutes div[data-off] {
+  opacity: 0.16;
+}
+
+.minutes i {
+  display: grid;
+  flex: var(--n);
+  place-items: center;
+  border-radius: 0.375rem;
+  color: var(--page-night);
+  font: 700 1rem / 1 var(--font-display);
+}
+
+.minutes span {
+  flex: var(--n);
+  border-radius: 0.375rem;
+  box-shadow: inset 0 0 0 2px #1a3353;
+}
+
+.root [data-part="hot"] {
+  --part: var(--page-ember);
+}
+
+.root [data-part="cold"] {
+  --part: var(--page-bg);
+}
+
+.root [data-part="rest"] {
+  --part: #b9c7d8;
+}
+
+.minutes i {
+  background: var(--part);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.key li::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  background: var(--part);
+}
+
+.rounds > p {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+/* The far wall */
+
+.root {
+  --wall: 6.5rem;
+}
+
+.visit {
+  position: relative;
+  padding: clamp(1rem, 3vw, 3rem) 0 0 calc(var(--edge) + 1rem);
+}
+
+.visit h2 {
+  max-width: 12ch;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 2rem 4rem;
+  margin-top: 2.5rem;
+  padding-right: var(--side);
+  font-size: 1.1875rem;
+  font-weight: 500;
+}
+
+.facts dl div {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 2px solid rgb(8 40 77 / 0.28);
+}
+
+.facts dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.facts address {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding-top: 0.75rem;
+}
+
+.facts address a {
+  display: grid;
+  align-items: center;
+  width: max-content;
+  min-height: 2.5rem;
+}
+
+.root .last {
+  width: max-content;
+  margin: 3.5rem 0 4rem -0.04em;
+  color: var(--page-letter);
+  font: 800 calc((100vw - var(--edge) - var(--side) - 1rem) / 3.02) / 0.8 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.wall {
+  --edge-tile: 1.625rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--wall);
+  margin-left: calc((var(--edge) + 1rem) * -1);
+  padding: var(--edge-tile) 25rem 0 var(--side);
+}
+
+.wall::before {
+  inset: 0 0 auto;
+  border-top: 0;
+  border-bottom: 2px solid var(--page-grout);
+}
+
+.wall a {
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .nav nav {
+    gap: 1.125rem;
+  }
+
+  .signs li {
+    padding-left: 1.25rem;
+  }
+
+  .signs .left {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .when {
+    grid-template-columns: 1fr;
+    padding-left: 1.25rem;
+  }
+
+  .status {
+    grid-column: 1;
+  }
+
+  .prices {
+    grid-template-columns: 1fr;
+  }
+
+  .rules {
+    gap: 2rem 1rem;
+  }
+
+  .rules h3 {
+    font-size: 1.125rem;
+  }
+
+  .rules p {
+    font-size: 1rem;
+  }
+
+  .reach label {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+
+  .enrol,
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .wall {
+    padding-right: var(--side);
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .root {
+    --deck: 19.5rem;
+    --shore: max(calc(100svh + 11rem), 52rem);
+    --wall: 11rem;
+    --radius: 1.125rem;
+  }
+
+  .nav {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    height: 7rem;
+    padding-top: 0.75rem;
+  }
+
+  .nav nav {
+    gap: 0;
+    justify-content: space-between;
+    font-size: clamp(0.875rem, 3.9vw, 1rem);
+  }
+
+  .nav nav a {
+    min-width: 2.5rem;
+  }
+
+  .nav nav a:last-child {
+    justify-items: end;
+  }
+
+  .intro {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .intro p {
+    font-size: 1.125rem;
+  }
+
+  .signs li {
+    padding: 0 0.5rem 0 0.75rem;
+  }
+
+  .signs li > p:not(.left) {
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .signs .note {
+    display: none;
+  }
+
+  .signs h3 {
+    font-size: 1.125rem;
+  }
+
+  .signs .left {
+    font-size: 0.875rem;
+  }
+
+  .signs .button {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
+  .lanes {
+    padding-bottom: 2.5rem;
+  }
+
+  .when {
+    margin-top: 2.5rem;
+  }
+
+  .when,
+  .status {
+    padding-left: 0.75rem;
+  }
+
+  .status {
+    padding: 0;
+  }
+
+  .dial {
+    gap: 0.25rem;
+    margin-left: -0.75rem;
+  }
+
+  .water,
+  .root .deck[data-winter] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .water {
+    padding-left: calc(var(--edge) + 0.5rem);
+  }
+
+  .degrees {
+    order: 0;
+    justify-self: start;
+    margin-top: 1.5rem;
+    font-size: 27vw !important;
+  }
+
+  .chart {
+    margin-top: 1rem;
+  }
+
+  .months li {
+    font-size: 0.8125rem;
+  }
+
+  .months li:last-child {
+    translate: -60%;
+  }
+
+  .reading {
+    gap: 1.25rem;
+  }
+
+  .sum {
+    margin-top: 1.5rem;
+  }
+
+  .till li {
+    gap: 0.5rem;
+  }
+
+  .pick {
+    width: 100%;
+  }
+
+  .pick label {
+    flex: 1;
+  }
+
+  .pick span {
+    height: 100%;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+
+  .beads div {
+    height: 1.125rem;
+  }
+
+  .reach label {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .strip {
+    --cap: 1.75rem;
+    height: 3.25rem;
+  }
+
+  .starts {
+    grid-template-columns: 1fr;
+  }
+
+  .nameRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rules h3 {
+    font-size: 1.125rem;
+  }
+
+  .minutes {
+    gap: 0.25rem;
+    height: 2.75rem;
+  }
+
+  .minutes i {
+    font-size: 0.8125rem;
+  }
+
+  .minutes div {
+    gap: 2px;
+  }
+
+  .minutes [data-part="cold"] {
+    color: transparent;
+  }
+
+  .key {
+    display: grid;
+  }
+
+  .facts dl div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .wall {
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    gap: 0.25rem;
+    padding-top: calc(var(--edge-tile) + 1rem);
+  }
+
+  .wall a {
+    display: grid;
+    align-items: center;
+    min-height: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

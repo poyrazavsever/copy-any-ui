@@ -1,8 +1,8 @@
-# All 346 designs
+# All 351 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (45) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (39) · [Games](#games) (31) · [Heroes](#heroes) (59) · [Sections](#sections) (159)
+[Landing pages](#landing-pages) (46) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -99,6 +99,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/tea-house"><img alt="Tea house landing page" src="assets/blocks/tea-house.webp"></a><br><b>Tea house landing page</b><br><code>npx copy-any-ui add tea-house</code></td>
+    <td width="50%"><a href="blocks/swim-lido"><img alt="Open-air pool landing page" src="assets/blocks/swim-lido.webp"></a><br><b>Open-air pool landing page</b><br><code>npx copy-any-ui add swim-lido</code></td>
   </tr>
 </table>
 
@@ -215,6 +216,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/dash-cues"><img alt="Lights, go: Dashboard" src="assets/blocks/dash-cues.webp"></a><br><b>Lights, go: Dashboard</b><br><code>npx copy-any-ui add dash-cues</code></td>
+    <td width="50%"><a href="blocks/dash-garden-wheel"><img alt="Turn to April: Dashboard" src="assets/blocks/dash-garden-wheel.webp"></a><br><b>Turn to April: Dashboard</b><br><code>npx copy-any-ui add dash-garden-wheel</code></td>
   </tr>
 </table>
 
@@ -407,6 +409,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/anamorph-hero"><img alt="Seen from the side: Hero section" src="assets/blocks/anamorph-hero.webp"></a><br><b>Seen from the side: Hero section</b><br><code>npx copy-any-ui add anamorph-hero</code></td>
+    <td width="50%"><a href="blocks/balloon-rise"><img alt="Lighter than morning: Hero section" src="assets/blocks/balloon-rise.webp"></a><br><b>Lighter than morning: Hero section</b><br><code>npx copy-any-ui add balloon-rise</code></td>
   </tr>
 </table>
 
@@ -731,6 +734,10 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/roadmap-quilt"><img alt="Patch by patch: Roadmap section" src="assets/blocks/roadmap-quilt.webp"></a><br><b>Patch by patch: Roadmap section</b><br><code>npx copy-any-ui add roadmap-quilt</code></td>
+    <td width="50%"><a href="blocks/notify-bells"><img alt="Someone rang: Notifications section" src="assets/blocks/notify-bells.webp"></a><br><b>Someone rang: Notifications section</b><br><code>npx copy-any-ui add notify-bells</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/music-box"><img alt="Turn the handle: Music maker section" src="assets/blocks/music-box.webp"></a><br><b>Turn the handle: Music maker section</b><br><code>npx copy-any-ui add music-box</code></td>
   </tr>
 </table>
 

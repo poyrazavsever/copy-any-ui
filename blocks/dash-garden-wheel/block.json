@@ -1,0 +1,23 @@
+{
+  "name": "dash-garden-wheel",
+  "title": "Turn to April: Dashboard",
+  "about": "A garden planner on a paper wheel. Turn it to the month and it tells you what to sow, plant and pick.",
+  "kind": "dashboards",
+  "component": "DashGardenWheelPage",
+  "reference": "https://en.wikipedia.org/wiki/Volvelle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "beds.tsx",
+    "dash-garden-wheel.module.css",
+    "data.ts",
+    "index.tsx",
+    "planner.tsx",
+    "plants.tsx",
+    "turn.ts",
+    "wheel.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
