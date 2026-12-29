@@ -1,0 +1,23 @@
+{
+  "name": "fish-market",
+  "title": "Fishmonger landing page",
+  "about": "A fishmonger page that changes with the boat. Today's catch on ice, cleaned the way you ask.",
+  "kind": "pages",
+  "component": "FishMarketPage",
+  "reference": "https://en.wikipedia.org/wiki/Fishmonger",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "counter.tsx",
+    "fish-market.module.css",
+    "index.tsx",
+    "parcel.tsx",
+    "pickup.tsx",
+    "season.tsx",
+    "shop.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

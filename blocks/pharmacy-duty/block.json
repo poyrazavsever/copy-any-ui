@@ -1,0 +1,24 @@
+{
+  "name": "pharmacy-duty",
+  "title": "Pharmacy landing page",
+  "about": "A pharmacy page that answers at night. Is it open, who is on duty and can I leave my prescription now?",
+  "kind": "pages",
+  "component": "PharmacyDutyPage",
+  "reference": "https://en.wikipedia.org/wiki/Pharmacy",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cupboard.tsx",
+    "duty.ts",
+    "hatch.tsx",
+    "index.tsx",
+    "pharmacy-duty.module.css",
+    "prescription.tsx",
+    "repeats.tsx",
+    "time.tsx",
+    "tonight.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

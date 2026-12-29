@@ -354,9 +354,33 @@
     "kind": "pages"
   },
   {
+    "name": "electrician-home",
+    "title": "Electrician landing page",
+    "about": "An electrician page with a fuse box in it. Flip a switch, see which room goes dark and what a visit costs.",
+    "kind": "pages"
+  },
+  {
     "name": "saas-shifts",
     "title": "Shift planning software landing page",
     "about": "Landing page for a rota tool for cafes and shops. Drag a shift to somebody else and every hour adds up again.",
+    "kind": "pages"
+  },
+  {
+    "name": "fish-market",
+    "title": "Fishmonger landing page",
+    "about": "A fishmonger page that changes with the boat. Today's catch on ice, cleaned the way you ask.",
+    "kind": "pages"
+  },
+  {
+    "name": "pharmacy-duty",
+    "title": "Pharmacy landing page",
+    "about": "A pharmacy page that answers at night. Is it open, who is on duty and can I leave my prescription now?",
+    "kind": "pages"
+  },
+  {
+    "name": "patisserie-cake",
+    "title": "Cake shop landing page",
+    "about": "Order a celebration cake in five taps. Tiers, filling, colour and the words on top, with the price as you go.",
     "kind": "pages"
   },
   {

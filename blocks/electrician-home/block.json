@@ -1,0 +1,23 @@
+{
+  "name": "electrician-home",
+  "title": "Electrician landing page",
+  "about": "An electrician page with a fuse box in it. Flip a switch, see which room goes dark and what a visit costs.",
+  "kind": "pages",
+  "component": "ElectricianHomePage",
+  "reference": "https://en.wikipedia.org/wiki/Electrician",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "circuits.ts",
+    "electrician-home.module.css",
+    "fuse-box.tsx",
+    "house.tsx",
+    "index.tsx",
+    "prices.ts",
+    "quote.tsx",
+    "wrong.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

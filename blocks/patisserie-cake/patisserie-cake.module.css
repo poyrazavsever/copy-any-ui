@@ -1,0 +1,1409 @@
+/* Thackaberry Cakes. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --edge: clamp(1.25rem, 4.4vw, 4rem);
+  --wide: 90rem;
+  --side: max(var(--edge), calc((100vw - var(--wide)) / 2 + var(--edge)));
+  position: relative;
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root :where(h1, h2, p, ul, ol, dl, dd, fieldset, address) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  list-style: none;
+  font-style: normal;
+}
+
+.root :where(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.root h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.lettering {
+  font-family: var(--font-display);
+}
+
+.button {
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    filter 0.2s,
+    transform 0.15s;
+}
+
+.button:hover {
+  filter: brightness(1.14);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  height: 4.5rem;
+  padding: 0 var(--side);
+}
+
+.brand {
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 2.75rem;
+}
+
+.header nav {
+  display: flex;
+  gap: 1.75rem;
+  margin-right: 2.5rem;
+}
+
+.header nav a,
+.phone {
+  line-height: 2.75rem;
+  text-underline-offset: 0.35em;
+}
+
+.header a:hover,
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.phone {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- maker ---------- */
+.maker {
+  --stage: clamp(30rem, calc(100svh - 4.5rem - 7.75rem), 50rem);
+  /* The stand's foot sits on the counter: 95 of the drawing's 640 units. */
+  --ledge: calc(var(--stage) * 0.148);
+  position: relative;
+  display: grid;
+  grid-template:
+    "title stage options" auto
+    "count stage options" 1fr
+    "till facts facts" 7.75rem / minmax(17rem, 22rem) minmax(0, 1fr) minmax(19rem, 21.5rem);
+  padding: 0 var(--side);
+}
+
+.maker::before,
+.maker::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 7.75rem;
+  background: var(--sec-deep);
+}
+
+.maker::before {
+  bottom: 7.75rem;
+  height: var(--ledge);
+  background: var(--sec-ledge);
+}
+
+.maker > * {
+  position: relative;
+  z-index: 1;
+}
+
+.maker h1 {
+  grid-area: title;
+  padding-top: clamp(0.5rem, 3.5svh, 2.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, min(5.7vw, 9svh), 5.4rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.stage {
+  grid-area: stage;
+  height: var(--stage);
+  pointer-events: none;
+}
+
+.stage svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  transform: translateX(-48%);
+  overflow: visible;
+}
+
+.count {
+  grid-area: count;
+  padding-top: clamp(0rem, calc(8svh - 3.25rem), 2rem);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 20rem;
+}
+
+.stepper output {
+  color: var(--sec-accent);
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 14svh, 8rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 2px solid var(--sec-fg);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.stepper button:hover {
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.count input {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: 2.75rem;
+  margin: 0.75rem 0 0.25rem;
+  appearance: none;
+  background:
+    linear-gradient(var(--sec-accent) 0 0) 0 50% / calc(0.875rem + (100% - 1.75rem) * var(--at)) 6px
+    no-repeat,
+    linear-gradient(var(--sec-line) 0 0) 0 50% / 100% 6px no-repeat;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.count input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-accent);
+}
+
+.count input::-moz-range-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-accent);
+}
+
+.count p {
+  max-width: 20rem;
+}
+
+.options {
+  grid-area: options;
+  display: grid;
+  align-content: start;
+  gap: clamp(0.7rem, 2svh, 1.4rem);
+  padding-top: clamp(0rem, calc(2.4svh - 0.6rem), 2.25rem);
+}
+
+.options legend,
+.words > span {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 0 0.4rem;
+  font-weight: 700;
+}
+
+.options legend span,
+.words small {
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.options small {
+  color: var(--sec-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.options input[type="radio"],
+.road input,
+.tasting input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fillings label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: clamp(2.5rem, 4.9svh, 2.9rem);
+  border-top: 1px solid var(--sec-line);
+}
+
+.fillings label:last-child {
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.fillings label small {
+  margin-left: auto;
+}
+
+.fillings label:has(:checked) {
+  font-weight: 700;
+}
+
+.swatch {
+  width: 2.1rem;
+  height: 1.5rem;
+  background: linear-gradient(
+    var(--sponge) 0 24%,
+    var(--cream) 0 31%,
+    var(--jam) 0 38%,
+    var(--sponge) 0 62%,
+    var(--cream) 0 69%,
+    var(--jam) 0 76%,
+    var(--sponge) 0
+  );
+}
+
+.fillings label:has(:checked) .swatch {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 2px;
+}
+
+.options fieldset label:has(:focus-visible),
+.road label:has(:focus-visible),
+.tasting fieldset label:has(:focus-visible) {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.icings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.icings label {
+  position: relative;
+  flex: 1;
+  height: 2.75rem;
+  border-radius: 6px;
+  background: var(--dab);
+}
+
+.icings label:has(:checked) {
+  box-shadow:
+    0 0 0 3px var(--sec-bg),
+    0 0 0 5px var(--sec-fg);
+}
+
+.edges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.edges legend {
+  grid-column: 1 / -1;
+}
+
+.edges label {
+  position: relative;
+  display: grid;
+  align-content: center;
+  height: 3.25rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--sec-line);
+  border-radius: 6px;
+  line-height: 1.25;
+}
+
+.edges label:has(:checked) {
+  border-color: var(--sec-fg);
+  background: var(--sec-fg);
+  color: var(--sec-accent-fg);
+}
+
+.edges label:has(:checked) small {
+  color: var(--sec-on-deep);
+}
+
+.words {
+  display: block;
+}
+
+.words input {
+  width: 100%;
+  height: 3rem;
+  padding: 0 0.9rem;
+  border: 2px solid var(--sec-fg);
+  border-radius: 6px;
+  background: var(--sec-pale);
+}
+
+.words input::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+
+.till {
+  grid-area: till;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  width: max-content;
+  color: var(--sec-accent-fg);
+}
+
+.price {
+  min-width: 8.5rem;
+}
+
+.price b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.price span {
+  color: var(--sec-on-deep);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.facts {
+  grid-area: facts;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2.5rem;
+  color: var(--sec-accent-fg);
+}
+
+.facts dt {
+  color: var(--sec-on-deep);
+  font-size: 0.9375rem;
+}
+
+.facts dd {
+  font-weight: 700;
+}
+
+.facts div:last-child {
+  width: 26rem;
+}
+
+/* ---------- six made before, in the glass counter below the stand ---------- */
+.made {
+  padding: clamp(3.5rem, 7vw, 6rem) var(--side) clamp(4rem, 7vw, 6.5rem);
+  border-top: 1px solid var(--sec-ledge);
+  background: var(--sec-deep);
+  color: var(--sec-accent-fg);
+}
+
+.made header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+}
+
+.made header p {
+  max-width: 25rem;
+  color: var(--sec-on-deep);
+}
+
+.made ul {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: end;
+  margin-top: 2rem;
+}
+
+.made button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.made svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.made button:hover svg {
+  transform: translateY(-0.5rem);
+}
+
+/* The shelf: one glass edge under all six. */
+.made b {
+  display: block;
+  padding: 1.1rem 0.75rem 0 0;
+  border-top: 6px solid var(--sec-bg);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.made button span {
+  display: block;
+  padding-right: 0.75rem;
+  color: var(--sec-on-deep);
+  font-size: 0.9375rem;
+}
+
+.made .figures {
+  margin-top: 0.4rem;
+  color: var(--sec-bg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- tasting box ---------- */
+.tasting {
+  padding: clamp(4rem, 8vw, 7.5rem) var(--side);
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.tasting :focus-visible,
+.made :focus-visible,
+.till :focus-visible {
+  outline-color: var(--sec-bg);
+}
+
+.tasting header {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: end;
+  gap: 1.5rem 4rem;
+}
+
+.tasting h2 {
+  font-size: clamp(2.75rem, 7.4vw, 7rem);
+}
+
+.tray {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: clamp(2rem, 4vw, 3.5rem) 0 clamp(2rem, 3.5vw, 3rem);
+}
+
+.tray li {
+  display: flex;
+  flex-direction: column;
+}
+
+.tray svg {
+  display: block;
+  width: 82%;
+  margin: 0 auto -0.5rem 5%;
+  overflow: visible;
+}
+
+.tray b {
+  flex: 1;
+  padding: 1.1rem 5% 1.2rem;
+  background: var(--sec-accent-fg);
+  color: var(--sec-fg);
+  line-height: 1.3;
+}
+
+.tray li:first-child b {
+  border-radius: 6px 0 0 6px;
+}
+
+.tray li:last-child b {
+  border-radius: 0 6px 6px 0;
+}
+
+.tasting form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1.25rem 1.5rem;
+}
+
+.tasting fieldset {
+  display: flex;
+}
+
+.tasting legend,
+.field {
+  padding: 0;
+  font-weight: 700;
+}
+
+.tasting legend {
+  margin-bottom: 0.4rem;
+}
+
+.tasting fieldset label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 3.25rem;
+  padding: 0 1.1rem;
+  border: 2px solid var(--sec-accent-fg);
+  white-space: nowrap;
+}
+
+.tasting fieldset label + label {
+  border-left: 0;
+}
+
+.tasting fieldset label:has(:checked) {
+  background: var(--sec-accent-fg);
+  color: var(--sec-accent);
+  font-weight: 700;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field :is(input, select) {
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 0.9rem;
+  border: 2px solid var(--sec-fg);
+  border-radius: 6px;
+  background: var(--sec-pale);
+  color: var(--sec-fg);
+  font-weight: 400;
+}
+
+.tasting .field :is(input, select) {
+  border-color: var(--sec-accent-fg);
+  background: var(--sec-accent-fg);
+}
+
+.tasting .field:nth-of-type(2) {
+  flex: 1 1 12rem;
+}
+
+.tasting .button {
+  background: var(--sec-deep);
+}
+
+.sent {
+  max-width: 44rem;
+  min-height: 5rem;
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+/* ---------- delivery ---------- */
+.delivery {
+  padding: clamp(4rem, 8vw, 7.5rem) var(--side);
+  background: var(--sec-pale);
+}
+
+.road {
+  position: relative;
+  height: 8rem;
+  margin: clamp(2rem, 4vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.road::before,
+.road::after {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  left: 0;
+  width: 100%;
+  height: 0.5rem;
+  background: var(--sec-line);
+}
+
+.road::after {
+  background: var(--sec-accent);
+  transform: scaleX(var(--gone));
+  transform-origin: 0 50%;
+  transition: transform 0.6s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.road label {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(var(--mile) * 100%);
+  padding: 3.25rem 0.5rem 0.25rem 0;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.road label::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  left: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 5px solid var(--sec-fg);
+  border-radius: 50%;
+  background: var(--sec-pale);
+}
+
+.road label:has(:checked)::before {
+  border-color: var(--sec-accent);
+  background: var(--sec-accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--sec-accent) 25%, transparent);
+}
+
+.road label:last-child {
+  text-align: right;
+  transform: translateX(-100%);
+  left: calc(var(--mile) * 100% + 1.5rem);
+  padding-right: 0;
+}
+
+.road label:last-child::before {
+  left: auto;
+  right: 0;
+}
+
+.road b,
+.road span {
+  display: block;
+}
+
+.road span {
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+}
+
+.road label:has(:checked) b {
+  color: var(--sec-accent);
+}
+
+.fees {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2.5rem clamp(2.5rem, 7vw, 7rem);
+  align-items: end;
+}
+
+.fees table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.fees :is(th, td) {
+  height: 3.5rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--sec-line);
+  text-align: right;
+  font-weight: 400;
+}
+
+.fees tr > :first-child {
+  text-align: left;
+}
+
+.fees thead th {
+  height: 2.75rem;
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+}
+
+.fees tr[data-on] > * {
+  background: var(--sec-bg);
+  font-weight: 700;
+}
+
+.sum p {
+  min-height: 4.8rem;
+}
+
+.sum dl {
+  margin-top: 1rem;
+}
+
+.sum dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sum dl div:last-child {
+  align-items: baseline;
+  margin-top: 0.5rem;
+  padding: 0.75rem 0 0;
+  border-top: 2px solid var(--sec-fg);
+  font-weight: 700;
+}
+
+.sum div:last-child dd {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ---------- dates ---------- */
+.dates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 3rem clamp(3rem, 6vw, 6rem);
+  padding: clamp(4rem, 8vw, 7.5rem) var(--side);
+}
+
+.plan > p {
+  max-width: 32rem;
+  margin-top: 1.25rem;
+}
+
+.plan ol {
+  margin: 1.75rem 0 2rem;
+}
+
+.plan li {
+  --mark: var(--sec-fg);
+  position: relative;
+  padding: 0 0 1.05rem 2.25rem;
+  line-height: 1.4;
+}
+
+.plan li::before {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  background: var(--mark);
+}
+
+.plan li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.2rem;
+  bottom: -0.2rem;
+  left: calc(0.5rem - 1px);
+  width: 2px;
+  background: var(--sec-fg);
+}
+
+.plan li[data-step="yours"] {
+  --mark: var(--sec-accent);
+}
+
+.plan li b,
+.plan li span {
+  display: block;
+}
+
+.months {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.months p {
+  margin-right: auto;
+  font-weight: 700;
+}
+
+.months button,
+.orderHead button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--sec-fg);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.months button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.week,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.week span {
+  padding: 0.35rem 0.6rem;
+  color: var(--sec-muted);
+  font-size: 0.875rem;
+}
+
+.grid {
+  border: solid var(--sec-line);
+  border-width: 1px 0 0 1px;
+}
+
+.grid > * {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: clamp(4rem, 6.6vw, 6rem);
+  padding: 0.45rem 0.6rem;
+  border: solid var(--sec-line);
+  border-width: 0 1px 1px 0;
+  border-radius: 0;
+  background: var(--sec-pale);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.grid button:hover:enabled {
+  box-shadow: inset 0 0 0 2px var(--sec-fg);
+}
+
+.grid button:focus-visible {
+  z-index: 1;
+}
+
+.grid button:disabled {
+  background: transparent;
+  color: var(--sec-muted);
+  cursor: default;
+}
+
+.grid i {
+  font-size: 0.875rem;
+  font-style: normal;
+}
+
+.grid b {
+  font-size: 0.9375rem;
+}
+
+.grid button[data-step] {
+  background: var(--sec-fg);
+  color: var(--sec-accent-fg);
+}
+
+.grid button[data-step="yours"] {
+  background: var(--sec-accent);
+}
+
+.note {
+  margin-top: 0.75rem;
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- storing ---------- */
+.storing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 2.5rem clamp(3rem, 6vw, 6rem);
+  padding: clamp(4rem, 8vw, 7.5rem) var(--side);
+  background: var(--sec-pale);
+}
+
+.storing h2 + p {
+  max-width: 24rem;
+  margin-top: 1.25rem;
+}
+
+.storing .keeps {
+  margin-top: 0.4rem;
+  color: var(--sec-accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.questions details {
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.questions details:first-child {
+  border-top: 1px solid var(--sec-line);
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  padding: 0.75rem 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary svg {
+  flex: none;
+  transition: transform 0.25s;
+}
+
+.questions details[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.questions details p {
+  max-width: 38rem;
+  padding: 0 2.5rem 1.4rem 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(3.5rem, 6vw, 5.5rem) var(--side) 6rem;
+  background: var(--sec-deep);
+  color: var(--sec-accent-fg);
+}
+
+.footer .sign {
+  grid-column: 1 / -1;
+  margin-bottom: 1rem;
+  color: var(--sec-bg);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7.2vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.footer p,
+.footer address {
+  line-height: 1.8;
+}
+
+/* ---------- order ---------- */
+.order {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.75rem;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 10px;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+}
+
+.order::backdrop {
+  background: color-mix(in srgb, var(--sec-deeper) 70%, transparent);
+}
+
+.orderHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.order h2 {
+  font-size: 2.25rem;
+}
+
+.order form {
+  display: grid;
+  gap: 1rem;
+}
+
+.orderFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.orderFoot b {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.orderFoot span {
+  display: block;
+  font-size: 0.9375rem;
+}
+
+/* ---------- narrower ---------- */
+@media (max-width: 1180px) {
+  .header nav {
+    display: none;
+  }
+
+  .maker {
+    --stage: clamp(28rem, 62vw, 40rem);
+    grid-template:
+      "title count" auto
+      "stage options" 1fr
+      "till facts" auto / minmax(0, 1fr) minmax(18rem, 20rem);
+    column-gap: 2rem;
+  }
+
+  .maker h1 {
+    padding-bottom: 1rem;
+  }
+
+  .maker::before {
+    display: none;
+  }
+
+  .maker::after {
+    height: 9rem;
+  }
+
+  .stage {
+    align-self: end;
+  }
+
+  /* The counter runs behind the stand only as far as the options column. */
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: auto -2rem 0 calc(var(--side) * -1);
+    height: var(--ledge);
+    background: var(--sec-ledge);
+  }
+
+  .options {
+    padding-bottom: 2rem;
+  }
+
+  .till {
+    height: 9rem;
+    gap: 1rem;
+  }
+
+  .facts {
+    display: grid;
+    align-content: center;
+    gap: 0.35rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .facts div:last-child {
+    width: auto;
+  }
+
+  .made ul {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 3rem;
+  }
+
+  .tray {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 2rem;
+  }
+
+  .tray li:nth-child(odd) b {
+    border-radius: 6px 0 0 6px;
+  }
+
+  .tray li:nth-child(even) b {
+    border-radius: 0 6px 6px 0;
+  }
+
+  .fees,
+  .dates,
+  .storing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .road label {
+    font-size: 1rem;
+  }
+
+  .grid > * {
+    height: clamp(3.75rem, 9vw, 5.5rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .header {
+    height: 3.75rem;
+  }
+
+  .maker {
+    --stage: clamp(15rem, 41svh, 24rem);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .maker::after {
+    display: none;
+  }
+
+  .maker h1 {
+    padding: 0.25rem var(--edge) 0.5rem;
+    font-size: clamp(2.6rem, 12.6vw, 4rem);
+  }
+
+  /* The cake stays in view while the thumb works below it. */
+  .stage {
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    align-self: stretch;
+    background: var(--sec-bg);
+  }
+
+  .stage::before {
+    inset: auto 0 0;
+  }
+
+  .stage svg {
+    padding-top: 0.5rem;
+  }
+
+  .count,
+  .options {
+    padding: 1.25rem var(--edge) 0;
+  }
+
+  .count input,
+  .stepper,
+  .count p {
+    max-width: none;
+  }
+
+  .stepper output {
+    font-size: 5rem;
+  }
+
+  .options {
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .fillings label {
+    height: 3rem;
+  }
+
+  .till {
+    position: sticky;
+    z-index: 3;
+    bottom: 0;
+    justify-content: space-between;
+    width: 100%;
+    height: auto;
+    padding: 0.75rem var(--edge);
+    background: var(--sec-deep);
+  }
+
+  .price b {
+    font-size: 2.1rem;
+  }
+
+  .facts {
+    padding: 0.75rem var(--edge) 2rem;
+    background: var(--sec-deep);
+    font-size: 1rem;
+  }
+
+  .made ul {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 2.5rem;
+  }
+
+  .tasting header {
+    grid-template-columns: 1fr;
+  }
+
+  .tray b {
+    padding: 0.9rem 0.75rem;
+    font-size: 1rem;
+  }
+
+  .tasting form,
+  .tasting fieldset {
+    width: 100%;
+  }
+
+  .tasting form > * {
+    flex: 1 1 100%;
+  }
+
+  .tasting fieldset label {
+    flex: 1;
+    padding: 0;
+    font-size: 1rem;
+  }
+
+  /* The road turns and runs down the page. */
+  .road {
+    height: 25rem;
+  }
+
+  .road::before,
+  .road::after {
+    top: 0;
+    left: 0.5rem;
+    width: 0.5rem;
+    height: 100%;
+  }
+
+  .road::after {
+    transform: scaleY(var(--gone));
+    transform-origin: 50% 0;
+  }
+
+  .road label,
+  .road label:last-child {
+    top: calc(var(--mile) * 100%);
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 0 0 2.5rem;
+    transform: translateY(-0.6rem);
+  }
+
+  .road label::before,
+  .road label:last-child::before {
+    top: 0.6rem;
+    right: auto;
+    left: 0;
+  }
+
+  .fees :is(th, td) {
+    padding: 0 0.5rem;
+    line-height: 1.25;
+  }
+
+  .fees thead th {
+    height: 3.5rem;
+  }
+
+  .grid > * {
+    height: 3.9rem;
+    padding: 0.35rem 0.3rem;
+  }
+
+  .grid b,
+  .grid i {
+    font-size: 0.8125rem;
+  }
+
+  .week span {
+    padding: 0.35rem 0.3rem;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root .button,
+  .root .made svg,
+  .root .road::after,
+  .root .questions summary svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "patisserie-cake",
+  "title": "Cake shop landing page",
+  "about": "Order a celebration cake in five taps. Tiers, filling, colour and the words on top, with the price as you go.",
+  "kind": "pages",
+  "component": "PatisserieCakePage",
+  "reference": "https://en.wikipedia.org/wiki/Cake_decorating",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cake-drawing.tsx",
+    "cakes.ts",
+    "dates.tsx",
+    "delivery.tsx",
+    "made-before.tsx",
+    "maker.tsx",
+    "order.tsx",
+    "index.tsx",
+    "patisserie-cake.module.css",
+    "shop.tsx",
+    "storing.tsx",
+    "tasting.tsx",
+    "use-frame.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
