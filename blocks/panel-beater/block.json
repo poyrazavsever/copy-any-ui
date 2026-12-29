@@ -1,0 +1,27 @@
+{
+  "name": "panel-beater",
+  "title": "Car body repair landing page",
+  "about": "A car body shop that prices the damage with you. Mark it on the car and see repair, days and whether the insurer is worth it.",
+  "kind": "pages",
+  "component": "PanelBeaterPage",
+  "reference": "https://en.wikipedia.org/wiki/Auto_body",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "car.tsx",
+    "hero.tsx",
+    "line-band.tsx",
+    "index.tsx",
+    "panel-beater.module.css",
+    "papers.tsx",
+    "photos.tsx",
+    "prices.ts",
+    "shop-context.tsx",
+    "spring.ts",
+    "swatches.tsx",
+    "views.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,28 @@
+{
+  "name": "pide-oven",
+  "title": "Pide bakery landing page",
+  "about": "A wood oven pide shop. Choose what goes in the boat and watch it go into the fire and come out.",
+  "kind": "pages",
+  "component": "PideOvenPage",
+  "reference": "https://en.wikipedia.org/wiki/Pide",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "basket.tsx",
+    "branches.tsx",
+    "half.tsx",
+    "menu.tsx",
+    "oven.tsx",
+    "index.tsx",
+    "pickup.tsx",
+    "pide-oven.module.css",
+    "shop.ts",
+    "sides.tsx",
+    "tray.tsx",
+    "turkish.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

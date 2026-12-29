@@ -408,6 +408,30 @@
     "kind": "pages"
   },
   {
+    "name": "pide-oven",
+    "title": "Pide bakery landing page",
+    "about": "A wood oven pide shop. Choose what goes in the boat and watch it go into the fire and come out.",
+    "kind": "pages"
+  },
+  {
+    "name": "panel-beater",
+    "title": "Car body repair landing page",
+    "about": "A car body shop that prices the damage with you. Mark it on the car and see repair, days and whether the insurer is worth it.",
+    "kind": "pages"
+  },
+  {
+    "name": "saas-helpdesk",
+    "title": "Help desk software landing page",
+    "about": "Landing page for a shared inbox. See two colleagues avoid the same customer, live in the hero.",
+    "kind": "pages"
+  },
+  {
+    "name": "laundrette",
+    "title": "Laundrette landing page",
+    "about": "A laundrette page that shows which machines are free. Reserve one, and it tells you when to come back.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

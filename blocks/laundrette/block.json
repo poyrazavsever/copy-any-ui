@@ -1,0 +1,25 @@
+{
+  "name": "laundrette",
+  "title": "Laundrette landing page",
+  "about": "A laundrette page that shows which machines are free. Reserve one, and it tells you when to come back.",
+  "kind": "pages",
+  "component": "LaundrettePage",
+  "reference": "https://en.wikipedia.org/wiki/Self-service_laundry",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "drum.tsx",
+    "fits.tsx",
+    "laundrette.module.css",
+    "machines.ts",
+    "index.tsx",
+    "quiet.tsx",
+    "service.tsx",
+    "socks.tsx",
+    "tumble.ts",
+    "wall.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

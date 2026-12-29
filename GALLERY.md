@@ -1,8 +1,8 @@
-# All 373 designs
+# All 377 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (68) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (72) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -144,6 +144,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/barber-price-board"><img alt="Barbershop landing page" src="assets/blocks/barber-price-board.webp"></a><br><b>Barbershop landing page</b><br><code>npx copy-any-ui add barber-price-board</code></td>
     <td width="50%"><a href="blocks/salon-colour"><img alt="Hair salon landing page" src="assets/blocks/salon-colour.webp"></a><br><b>Hair salon landing page</b><br><code>npx copy-any-ui add salon-colour</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/pide-oven"><img alt="Pide bakery landing page" src="assets/blocks/pide-oven.webp"></a><br><b>Pide bakery landing page</b><br><code>npx copy-any-ui add pide-oven</code></td>
+    <td width="50%"><a href="blocks/panel-beater"><img alt="Car body repair landing page" src="assets/blocks/panel-beater.webp"></a><br><b>Car body repair landing page</b><br><code>npx copy-any-ui add panel-beater</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/saas-helpdesk"><img alt="Help desk software landing page" src="assets/blocks/saas-helpdesk.webp"></a><br><b>Help desk software landing page</b><br><code>npx copy-any-ui add saas-helpdesk</code></td>
+    <td width="50%"><a href="blocks/laundrette"><img alt="Laundrette landing page" src="assets/blocks/laundrette.webp"></a><br><b>Laundrette landing page</b><br><code>npx copy-any-ui add laundrette</code></td>
   </tr>
 </table>
 

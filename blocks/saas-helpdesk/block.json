@@ -1,0 +1,25 @@
+{
+  "name": "saas-helpdesk",
+  "title": "Help desk software landing page",
+  "about": "Landing page for a shared inbox. See two colleagues avoid the same customer, live in the hero.",
+  "kind": "pages",
+  "component": "SaasHelpdeskPage",
+  "reference": "https://en.wikipedia.org/wiki/Help_desk_software",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "fold.ts",
+    "hero.tsx",
+    "move.tsx",
+    "index.tsx",
+    "price.tsx",
+    "report.tsx",
+    "saas-helpdesk.module.css",
+    "saved.tsx",
+    "start.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
