@@ -1,0 +1,27 @@
+{
+  "name": "taxi-local",
+  "title": "Taxi landing page",
+  "about": "A small town taxi with fixed prices. From here to there, one price, and a driver with a name.",
+  "kind": "pages",
+  "component": "TaxiLocalPage",
+  "reference": "https://en.wikipedia.org/wiki/Taxi",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "chair.tsx",
+    "fleet.ts",
+    "hero.tsx",
+    "lost.tsx",
+    "index.tsx",
+    "ride-context.tsx",
+    "runs.tsx",
+    "school.tsx",
+    "tariff.tsx",
+    "taxi-local.module.css",
+    "town-map.tsx",
+    "town.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

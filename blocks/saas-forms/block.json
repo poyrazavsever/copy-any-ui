@@ -1,0 +1,27 @@
+{
+  "name": "saas-forms",
+  "title": "Form builder landing page",
+  "about": "Landing page for a form builder. Change a question in the hero and the finished form next to it changes too.",
+  "kind": "pages",
+  "component": "SaasFormsPage",
+  "reference": "https://en.wikipedia.org/wiki/Form_(HTML)",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "answers.tsx",
+    "data.ts",
+    "editor.tsx",
+    "examples.tsx",
+    "hero.tsx",
+    "live-form.tsx",
+    "logic.tsx",
+    "index.tsx",
+    "reorder.ts",
+    "saas-forms.module.css",
+    "store.tsx",
+    "take.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

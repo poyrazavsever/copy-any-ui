@@ -1,0 +1,1407 @@
+/* Loud Pulp. The four --mix colours come from the glass and flow through the whole page. */
+
+@property --mix-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --mix-fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3a120a;
+}
+
+@property --mix-pale {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --mix-deep {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3a120a;
+}
+
+.root {
+  --edge: clamp(1.25rem, 3.6vw, 4.5rem);
+  --line: color-mix(in srgb, currentColor 26%, transparent);
+  position: relative;
+  overflow-x: clip;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  transition:
+    --mix-bg 0.9s cubic-bezier(0.3, 0.1, 0.2, 1),
+    --mix-fg 0.5s 0.15s,
+    --mix-pale 0.9s,
+    --mix-deep 0.9s;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root :where(p) {
+  text-wrap: pretty;
+}
+
+.root :where(h1, h2, h3, p, ul, ol, li, dl, dd, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :where(button, input, select) {
+  color: inherit;
+  font: inherit;
+}
+
+.root button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.root :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.root :is(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.root h2 {
+  font-size: clamp(2.25rem, 5.4vw, 5.25rem);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.5rem;
+  padding: 0 var(--edge);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+.header nav {
+  display: flex;
+  gap: clamp(0.25rem, 2vw, 1.75rem);
+}
+
+.header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.375rem;
+}
+
+.header nav a:hover,
+.footer a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- the mixer ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template: "title stand panel" minmax(26rem, 1fr) "counter counter counter" auto / minmax(
+      0,
+      1fr
+    ) auto minmax(0, 20.5rem);
+  column-gap: clamp(1.5rem, 3vw, 4rem);
+  min-height: calc(min(100svh, 62rem) - 4.5rem);
+  overflow: clip;
+}
+
+.title {
+  grid-area: title;
+  align-self: center;
+  padding-left: var(--edge);
+}
+
+.title h1 {
+  font-size: clamp(3rem, 5.5vw, 6.75rem);
+  line-height: 0.98;
+}
+
+.title h1 span {
+  display: block;
+}
+
+.title p {
+  max-width: 25rem;
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.stand {
+  grid-area: stand;
+  display: flex;
+  align-items: flex-end;
+  /* The counter rises behind the glass, so juice in the page colour still shows. */
+  padding: 2.75rem 9.25rem 1.5rem 2.25rem;
+  background: var(--page-pale);
+  color: var(--page-deep);
+}
+
+.glassBox {
+  position: relative;
+  /* What is left of the first screen once header and counter are in. */
+  height: clamp(22rem, 100svh - 21.5rem, min(36rem, 35vw));
+  aspect-ratio: 320 / 440;
+}
+
+.glass {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: scale(var(--size));
+  transform-origin: 50% 100%;
+  transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.pane {
+  fill: #fff;
+  fill-opacity: 0.7;
+}
+
+.wall {
+  fill: none;
+  stroke: var(--page-deep);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.surface {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.5;
+  stroke-width: 9;
+}
+
+.shine {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.42;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.straw {
+  fill: none;
+  stroke: var(--page-deep);
+  stroke-width: 15;
+  stroke-linecap: round;
+  opacity: 0;
+  transform: translate(18px, -170px);
+  transition:
+    transform 0.3s ease-in,
+    opacity 0.2s 0.1s;
+}
+
+[data-blended="true"] .straw {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.55s 1.45s cubic-bezier(0.3, 1.45, 0.5, 1),
+    opacity 0.1s 1.45s;
+}
+
+.labels li {
+  --reach: calc((1 - var(--size)) * 50%);
+  position: absolute;
+  bottom: calc((10% + 76.4% * var(--at)) * var(--size));
+  left: calc(100% - 8% - (1 - var(--size)) * 50%);
+  translate: 0 50%;
+  transition:
+    bottom 0.55s cubic-bezier(0.3, 1.3, 0.5, 1),
+    left 0.55s cubic-bezier(0.3, 1.3, 0.5, 1);
+  animation: arrive 0.4s var(--wait) cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+  }
+}
+
+.labels button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.5rem 0 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.labels button::before {
+  content: "";
+  width: 1.75rem;
+  height: 3px;
+  background: currentColor;
+}
+
+.labels button svg {
+  opacity: 0.75;
+  transition: transform 0.2s;
+}
+
+.labels button:hover svg {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flyer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1;
+  will-change: transform, opacity;
+}
+
+/* ---------- size, price, button ---------- */
+.panel {
+  grid-area: panel;
+  align-self: center;
+  display: grid;
+  gap: 1.25rem;
+  padding-right: var(--edge);
+  width: calc(20.5rem);
+  max-width: 100%;
+}
+
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 3px solid currentColor;
+}
+
+.sizes label {
+  position: relative;
+  cursor: pointer;
+}
+
+.sizes label + label {
+  border-left: 3px solid currentColor;
+}
+
+.sizes input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sizes span {
+  display: grid;
+  padding: 0.5rem 0.25rem 0.5rem 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.sizes input:checked + span {
+  background: var(--page-fg);
+  color: var(--page-bg);
+}
+
+.sizes input:focus-visible + span {
+  outline: 3px solid var(--page-fg);
+  outline-offset: 5px;
+}
+
+.pay {
+  display: grid;
+  gap: 1rem;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 5vw, 4.75rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.main {
+  min-height: 3.5rem;
+  padding: 0 1.25rem;
+  border: 0;
+  background: var(--page-fg);
+  color: var(--page-bg);
+  font-size: 1.125rem;
+  font-weight: 600;
+  transition: transform 0.15s;
+}
+
+.main:active {
+  transform: scale(0.97);
+}
+
+.main:is(:disabled, [aria-disabled="true"]) {
+  background: transparent;
+  color: var(--page-fg);
+  box-shadow: inset 0 0 0 3px currentColor;
+  cursor: default;
+}
+
+.switch {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.875rem;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch i {
+  position: relative;
+  width: 3.25rem;
+  height: 1.875rem;
+  border: 3px solid currentColor;
+  border-radius: 1rem;
+}
+
+.switch i::after {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.switch input:checked + i {
+  background: var(--page-fg);
+}
+
+.switch input:checked + i::after {
+  background: var(--page-bg);
+  transform: translateX(1.375rem);
+}
+
+.switch input:focus-visible + i {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.facts {
+  min-height: 4.5em;
+  font-size: 1rem;
+}
+
+/* ---------- the counter ---------- */
+.counter {
+  grid-area: counter;
+  padding: 1rem calc(var(--edge) - 0.5rem) 1rem;
+  background: var(--page-pale);
+  color: var(--page-deep);
+}
+
+.counter ul {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  max-width: 100rem;
+  margin: 0 auto;
+}
+
+.counter button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  width: 100%;
+  padding: 0.375rem 0;
+  border: 0;
+  background: none;
+}
+
+.counter button svg {
+  width: min(82%, 6.25rem);
+  aspect-ratio: 1;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.counter button:hover svg {
+  transform: translateY(-0.5rem) rotate(-5deg);
+}
+
+.counter button:active svg {
+  transform: scale(0.9);
+}
+
+.fruitName {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.count {
+  position: absolute;
+  top: 0;
+  right: 8%;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--page-deep);
+  color: var(--page-pale);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  transform: scale(0);
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.count[data-on="true"] {
+  transform: none;
+}
+
+.tip {
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* ---------- nine stripes ---------- */
+.mixes {
+  background: var(--page-sheet);
+  color: var(--page-deep);
+}
+
+.mixesHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+  gap: 1.5rem 3rem;
+  align-items: end;
+  padding: clamp(4rem, 8vw, 7.5rem) var(--edge) clamp(2rem, 3.5vw, 3.25rem);
+}
+
+.stripes {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  height: 37rem;
+}
+
+.stripes li {
+  display: grid;
+}
+
+.stripe {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.stripe:focus-visible,
+.free:focus-visible {
+  z-index: 1;
+  outline: 4px solid var(--page-deep);
+  outline-offset: -4px;
+}
+
+.stripeHead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: none;
+  height: 12rem;
+  padding: 1.125rem 1rem 1rem;
+  background: var(--mix);
+  color: var(--mix-ink);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stripeHead b,
+.free b {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.stripeParts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.stripeParts > span {
+  flex-basis: 0;
+  background: var(--c);
+  color: var(--i);
+  font-size: 0.9375rem;
+  transition:
+    background 0.45s,
+    color 0.45s;
+}
+
+.stripeParts em {
+  display: block;
+  padding: 0.75rem 1rem;
+  font-style: normal;
+}
+
+.stripe:hover .stripeParts > span {
+  background: var(--mix);
+  color: var(--mix-ink);
+}
+
+.free {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.125rem 1rem 1rem;
+  background: var(--page-sheet);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.free:hover {
+  background: var(--page-pale);
+}
+
+/* ---------- before ten ---------- */
+.morning {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: 1.5rem 3rem;
+  align-items: end;
+  padding: clamp(4.5rem, 8vw, 8rem) var(--edge);
+}
+
+.morning > p {
+  font-size: 1.125rem;
+}
+
+.day {
+  grid-column: 1 / -1;
+  display: grid;
+  /* 7:00 to 10:00 to 18:30, to scale */
+  grid-template-columns: 3fr 8.5fr;
+  margin-top: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.day > div {
+  position: relative;
+  height: clamp(6.5rem, 12vw, 11rem);
+  margin-bottom: 2.25rem;
+  padding: 0 clamp(0.625rem, 1.6vw, 1.75rem);
+  border: 4px solid currentColor;
+}
+
+.day b {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 4.6vw, 4.75rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.day span {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: -4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.day span:nth-of-type(2) {
+  right: -4px;
+  left: auto;
+}
+
+.deal {
+  background: var(--page-fg);
+}
+
+.deal b {
+  color: var(--page-bg);
+}
+
+.rest {
+  border-left: 0;
+}
+
+/* ---------- kiosks ---------- */
+.kiosks {
+  padding: clamp(4rem, 8vw, 7.5rem) var(--edge);
+  background: var(--page-pale);
+  color: var(--page-deep);
+}
+
+.kiosks table {
+  width: 100%;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.kiosks :is(th, td) {
+  padding: 1.125rem 1.5rem 1.125rem 0;
+  text-align: left;
+}
+
+.kiosks thead :is(th, td) {
+  width: 38%;
+  padding-top: 0;
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.kiosks thead td {
+  width: 24%;
+}
+
+.kiosks thead span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.kiosks tbody th {
+  font-weight: 400;
+}
+
+.kiosks tbody tr {
+  border-top: 2px solid var(--page-deep);
+}
+
+.kiosks tbody td {
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+}
+
+/* ---------- market ---------- */
+.market {
+  padding: clamp(4rem, 8vw, 7.5rem) var(--edge);
+  background: var(--page-sheet);
+  color: var(--page-deep);
+}
+
+.marketHead {
+  max-width: 42rem;
+}
+
+.marketHead p {
+  max-width: 32rem;
+  margin-top: 1.25rem;
+}
+
+.van {
+  display: grid;
+  grid-template-columns: 4fr 3fr 3fr;
+  gap: 3rem clamp(1.5rem, 3vw, 3.5rem);
+  margin-top: clamp(2.5rem, 4vw, 4rem);
+}
+
+.van h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 4px solid currentColor;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.van h3 span {
+  font-weight: 400;
+}
+
+.van li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.125rem;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.van li svg {
+  width: 100%;
+}
+
+.van li p {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.van li b {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* ---------- sugar ---------- */
+.sugar {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem clamp(3rem, 7vw, 8rem);
+  align-items: end;
+  padding: clamp(4rem, 8vw, 7.5rem) var(--edge);
+  background: var(--page-pale);
+  color: var(--page-deep);
+}
+
+.sugarText p {
+  max-width: 30rem;
+  margin-top: 1.25rem;
+}
+
+.bars > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+}
+
+.bars dd {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3px 3.5rem 3px 0;
+}
+
+.bars i {
+  flex: none;
+  height: 2.5rem;
+}
+
+.bars dd span {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- bottles ---------- */
+.bottles {
+  padding: clamp(4rem, 8vw, 7.5rem) var(--edge) clamp(4rem, 7vw, 6.5rem);
+}
+
+.bottlesHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  gap: 1.5rem 3rem;
+  align-items: end;
+}
+
+.shelf {
+  --bottle-line: var(--page-deep);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.25rem, 1.2vw, 1.25rem);
+  height: clamp(11rem, 23vw, 20rem);
+  margin: clamp(2rem, 4vw, 3.5rem) calc(var(--edge) * -1) 0;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem) var(--edge) 0;
+  border-bottom: 5px solid var(--page-deep);
+  background: var(--page-pale);
+}
+
+.shelf svg {
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 100%;
+  max-width: calc((100% - 11 * clamp(0.25rem, 1.2vw, 1.25rem)) / 12);
+  aspect-ratio: 60 / 172;
+  object-position: bottom;
+  animation: stand 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes stand {
+  from {
+    transform: translateY(-1.5rem);
+    opacity: 0;
+  }
+}
+
+.order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  gap: 2.5rem 3rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.steppers {
+  max-width: 30rem;
+}
+
+.steppers li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr 2.75rem 2.5rem 2.75rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.steppers li > b {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+
+.steppers button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 3px solid currentColor;
+  background: none;
+}
+
+.steppers button:hover:not(:disabled) {
+  background: var(--page-fg);
+  color: var(--page-bg);
+}
+
+.steppers button:disabled {
+  border-color: var(--line);
+  cursor: default;
+}
+
+.steppers button:disabled svg {
+  opacity: 0.4;
+}
+
+.steppers output {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.sum b {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.375rem;
+  font-weight: 600;
+}
+
+.form :is(input, select) {
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 0.875rem;
+  border: 3px solid var(--page-fg);
+  border-radius: 0;
+  background: var(--page-sheet);
+  color: var(--page-deep);
+  font-weight: 400;
+}
+
+.form button {
+  margin-top: 0.5rem;
+}
+
+.sent {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  font-size: 1.25rem;
+}
+
+.quiet {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2.5rem;
+  padding: 1.75rem var(--edge) 5.5rem;
+  background: var(--page-sheet);
+  color: var(--page-deep);
+  font-size: 1rem;
+}
+
+.footer a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  margin: -0.5rem 1.5rem -0.5rem 0;
+}
+
+/* ---------- narrower ---------- */
+@media (min-width: 1001px) and (max-width: 1380px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto calc(14.5rem + var(--edge));
+    column-gap: 1rem;
+  }
+
+  .price {
+    font-size: 3.5rem;
+  }
+
+  .sizes span {
+    padding-left: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .title h1 {
+    font-size: clamp(2.75rem, 4.1vw, 3.5rem);
+  }
+
+  .stand {
+    padding-right: 8.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .main {
+    padding: 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  .glassBox {
+    height: 25rem;
+  }
+
+  .stripeParts em,
+  .stripeHead,
+  .free {
+    padding-inline: 0.5rem;
+  }
+
+  .stripeParts em {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template:
+      "title title" auto
+      "stand panel" auto
+      "counter counter" auto / minmax(0, 1fr) minmax(0, 19rem);
+    min-height: 0;
+  }
+
+  .title {
+    padding: 1.5rem var(--edge) 0;
+  }
+
+  .title h1 {
+    font-size: clamp(2.125rem, 8.6vw, 5.25rem);
+  }
+
+  .title p {
+    max-width: 34rem;
+    margin-top: 1rem;
+  }
+
+  .stand {
+    margin-top: 2.5rem;
+    padding: 2.75rem 0 1.75rem var(--edge);
+  }
+
+  .glassBox {
+    height: 27rem;
+  }
+
+  .counter ul {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    row-gap: 0.5rem;
+  }
+
+  .counter button svg {
+    width: min(80%, 6rem);
+  }
+
+  .count {
+    right: 12%;
+  }
+
+  /* The stripes turn on their side. */
+  .stripes {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .stripe {
+    flex-direction: row;
+    height: 6.5rem;
+  }
+
+  .stripeHead {
+    width: 34%;
+    height: auto;
+    padding: 0.75rem 1rem 0.75rem var(--edge);
+  }
+
+  .stripeHead b,
+  .free b {
+    font-size: 2.5rem;
+  }
+
+  .stripeParts {
+    flex-direction: row;
+  }
+
+  .stripeParts em {
+    padding: 0.75rem;
+  }
+
+  .order {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .free {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    height: 6.5rem;
+    padding: 0 var(--edge);
+    font-size: 1rem;
+  }
+
+  .van {
+    grid-template-columns: 1fr;
+  }
+
+  .van ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+
+  .sugar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    height: 3.5rem;
+  }
+
+  .header nav a {
+    padding: 0 0.25rem;
+    font-size: 1rem;
+  }
+
+  .brand {
+    font-size: 1.125rem;
+  }
+
+  .hero {
+    grid-template:
+      "title" auto
+      "stand" auto
+      "counter" auto
+      "panel" auto / minmax(0, 1fr);
+  }
+
+  .title {
+    padding-top: 0.5rem;
+  }
+
+  .title p {
+    display: none;
+  }
+
+  .stand {
+    justify-content: center;
+    margin-top: 1rem;
+    padding: 1.25rem 6.5rem 0.75rem 0;
+  }
+
+  .glassBox {
+    height: 19rem;
+    min-height: 0;
+  }
+
+  .labels button::before {
+    width: 1.125rem;
+  }
+
+  .counter {
+    padding: 0.5rem 0.5rem 0.625rem;
+  }
+
+  .counter ul {
+    row-gap: 0;
+  }
+
+  .counter button {
+    gap: 0.125rem;
+  }
+
+  .counter button svg {
+    width: 3.375rem;
+  }
+
+  .fruitName {
+    font-size: 0.8125rem;
+    letter-spacing: -0.02em;
+  }
+
+  .count {
+    right: 4%;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .tip {
+    padding: 0 0.75rem;
+    line-height: 1.35;
+  }
+
+  .panel {
+    width: auto;
+    gap: 1rem;
+    padding: 1.25rem var(--edge) 2.5rem;
+  }
+
+  .pay {
+    order: -1;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .price {
+    font-size: 2.25rem;
+  }
+
+  .main {
+    padding: 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  .mixesHead,
+  .morning,
+  .bottlesHead,
+  .order {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stripe,
+  .free {
+    height: 5.75rem;
+  }
+
+  .stripe {
+    flex-direction: column;
+    height: 6.25rem;
+  }
+
+  .stripeHead {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.875rem;
+    width: 100%;
+    height: 3.5rem;
+    padding: 0 var(--edge);
+    font-size: 1.0625rem;
+  }
+
+  .stripeHead b,
+  .free b {
+    min-width: 1.5rem;
+    font-size: 1.875rem;
+  }
+
+  .stripeParts {
+    align-items: stretch;
+  }
+
+  .stripeParts > span {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .stripeParts > span:first-child em {
+    padding-left: var(--edge);
+  }
+
+  .stripeParts em {
+    padding: 0 0.375rem;
+    font-size: 0.8125rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .kiosks :is(th, td) {
+    padding: 0.875rem 0.625rem 0.875rem 0;
+    vertical-align: top;
+  }
+
+  .kiosks thead :is(th, td) {
+    width: 36%;
+    font-size: 1.0625rem;
+  }
+
+  .kiosks thead td {
+    width: 28%;
+  }
+
+  .kiosks thead span {
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .kiosks tbody :is(th, td) {
+    font-size: 1rem;
+  }
+
+  .shelf {
+    flex-wrap: wrap;
+    gap: 1rem 0.5rem;
+    height: auto;
+  }
+
+  .shelf svg {
+    width: calc((100% - 2.5rem) / 6);
+    max-width: none;
+    height: auto;
+  }
+
+  .van ul {
+    grid-template-columns: 1fr;
+  }
+
+  .van li {
+    padding: 0.75rem 0;
+  }
+
+  .bars > div {
+    grid-template-columns: 6.5rem 1fr;
+  }
+
+  .bars i {
+    height: 2rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .brand {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .title h1 {
+    font-size: 1.75rem;
+  }
+
+  .stand {
+    padding-right: 7rem;
+  }
+
+  .glassBox {
+    height: 16.5rem;
+  }
+
+  .fruitName {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+}

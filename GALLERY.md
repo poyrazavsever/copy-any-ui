@@ -1,8 +1,8 @@
-# All 405 designs
+# All 409 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (100) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (104) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -208,6 +208,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/scooter-rental"><img alt="Bike and scooter rental landing page" src="assets/blocks/scooter-rental.webp"></a><br><b>Bike and scooter rental landing page</b><br><code>npx copy-any-ui add scooter-rental</code></td>
     <td width="50%"><a href="blocks/upholsterer"><img alt="Upholstery landing page" src="assets/blocks/upholsterer.webp"></a><br><b>Upholstery landing page</b><br><code>npx copy-any-ui add upholsterer</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/saas-forms"><img alt="Form builder landing page" src="assets/blocks/saas-forms.webp"></a><br><b>Form builder landing page</b><br><code>npx copy-any-ui add saas-forms</code></td>
+    <td width="50%"><a href="blocks/fruit-juice"><img alt="Juice bar landing page" src="assets/blocks/fruit-juice.webp"></a><br><b>Juice bar landing page</b><br><code>npx copy-any-ui add fruit-juice</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/mattress-shop"><img alt="Bed shop landing page" src="assets/blocks/mattress-shop.webp"></a><br><b>Bed shop landing page</b><br><code>npx copy-any-ui add mattress-shop</code></td>
+    <td width="50%"><a href="blocks/taxi-local"><img alt="Taxi landing page" src="assets/blocks/taxi-local.webp"></a><br><b>Taxi landing page</b><br><code>npx copy-any-ui add taxi-local</code></td>
   </tr>
 </table>
 

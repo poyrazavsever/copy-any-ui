@@ -1,0 +1,24 @@
+{
+  "name": "fruit-juice",
+  "title": "Juice bar landing page",
+  "about": "A juice bar where the glass fills in layers. Choose what goes in, see the colour that comes out.",
+  "kind": "pages",
+  "component": "FruitJuicePage",
+  "reference": "https://en.wikipedia.org/wiki/Juice",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bar.tsx",
+    "catering.tsx",
+    "fruit-juice.module.css",
+    "fruits.tsx",
+    "juice.ts",
+    "liquid.ts",
+    "mixer.tsx",
+    "index.tsx",
+    "wall.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

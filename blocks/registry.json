@@ -600,6 +600,30 @@
     "kind": "pages"
   },
   {
+    "name": "saas-forms",
+    "title": "Form builder landing page",
+    "about": "Landing page for a form builder. Change a question in the hero and the finished form next to it changes too.",
+    "kind": "pages"
+  },
+  {
+    "name": "fruit-juice",
+    "title": "Juice bar landing page",
+    "about": "A juice bar where the glass fills in layers. Choose what goes in, see the colour that comes out.",
+    "kind": "pages"
+  },
+  {
+    "name": "mattress-shop",
+    "title": "Bed shop landing page",
+    "about": "A bed shop that asks how you sleep. Side or back, warm or cold, alone or two, then three beds, not forty.",
+    "kind": "pages"
+  },
+  {
+    "name": "taxi-local",
+    "title": "Taxi landing page",
+    "about": "A small town taxi with fixed prices. From here to there, one price, and a driver with a name.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

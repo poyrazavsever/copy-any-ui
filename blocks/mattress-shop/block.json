@@ -1,0 +1,22 @@
+{
+  "name": "mattress-shop",
+  "title": "Bed shop landing page",
+  "about": "A bed shop that asks how you sleep. Side or back, warm or cold, alone or two, then three beds, not forty.",
+  "kind": "pages",
+  "component": "MattressShopPage",
+  "reference": "https://en.wikipedia.org/wiki/Mattress",
+  "dependencies": [],
+  "files": [
+    "beds.tsx",
+    "data.ts",
+    "geometry.ts",
+    "hero.tsx",
+    "mattress-shop.module.css",
+    "index.tsx",
+    "shop.tsx",
+    "trial.tsx",
+    "visit.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
