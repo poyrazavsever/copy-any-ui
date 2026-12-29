@@ -1,0 +1,26 @@
+{
+  "name": "tutor-maths",
+  "title": "Private tuition landing page",
+  "about": "A maths tutor who shows how a lesson goes. Solve one line at a time and get the hint, not the answer.",
+  "kind": "pages",
+  "component": "TutorMathsPage",
+  "reference": "https://en.wikipedia.org/wiki/Tutor",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "hero.tsx",
+    "maths.ts",
+    "index.tsx",
+    "prices.tsx",
+    "pupil-context.tsx",
+    "seesaw.tsx",
+    "slots.tsx",
+    "strokes.ts",
+    "tutor-maths.module.css",
+    "written.tsx",
+    "years.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

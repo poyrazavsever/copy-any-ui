@@ -1,0 +1,27 @@
+{
+  "name": "locksmith",
+  "title": "Locksmith landing page",
+  "about": "A locksmith page for somebody standing in front of a closed door. Three questions, a fixed price and a number to call.",
+  "kind": "pages",
+  "component": "LocksmithPage",
+  "reference": "https://en.wikipedia.org/wiki/Locksmithing",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "districts.tsx",
+    "dock.tsx",
+    "hours.tsx",
+    "levels.tsx",
+    "lock.tsx",
+    "lockout.tsx",
+    "locksmith.module.css",
+    "index.tsx",
+    "path.tsx",
+    "price-list.tsx",
+    "rules.ts",
+    "van.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,8 +1,8 @@
-# All 359 designs
+# All 362 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (54) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (57) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -115,7 +115,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/dry-cleaner"><img alt="Dry cleaning landing page" src="assets/blocks/dry-cleaner.webp"></a><br><b>Dry cleaning landing page</b><br><code>npx copy-any-ui add dry-cleaner</code></td>
+    <td width="50%"><a href="blocks/locksmith"><img alt="Locksmith landing page" src="assets/blocks/locksmith.webp"></a><br><b>Locksmith landing page</b><br><code>npx copy-any-ui add locksmith</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/bakery-preorder"><img alt="Bakery landing page" src="assets/blocks/bakery-preorder.webp"></a><br><b>Bakery landing page</b><br><code>npx copy-any-ui add bakery-preorder</code></td>
+    <td width="50%"><a href="blocks/tutor-maths"><img alt="Private tuition landing page" src="assets/blocks/tutor-maths.webp"></a><br><b>Private tuition landing page</b><br><code>npx copy-any-ui add tutor-maths</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/nail-bar"><img alt="Nail studio landing page" src="assets/blocks/nail-bar.webp"></a><br><b>Nail studio landing page</b><br><code>npx copy-any-ui add nail-bar</code></td>
   </tr>
 </table>
 

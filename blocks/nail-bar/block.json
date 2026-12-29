@@ -1,0 +1,27 @@
+{
+  "name": "nail-bar",
+  "title": "Nail studio landing page",
+  "about": "A nail studio where you try the colour first. Choose a shape, a length and a polish and the hand wears it.",
+  "kind": "pages",
+  "component": "NailBarPage",
+  "reference": "https://en.wikipedia.org/wiki/Manicure",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "aftercare.tsx",
+    "booking.tsx",
+    "hand.tsx",
+    "hero.tsx",
+    "look-context.tsx",
+    "nail-bar.module.css",
+    "nail.ts",
+    "index.tsx",
+    "painter.ts",
+    "prices.tsx",
+    "studio.ts",
+    "wall.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

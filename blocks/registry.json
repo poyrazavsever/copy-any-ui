@@ -318,9 +318,27 @@
     "kind": "pages"
   },
   {
+    "name": "locksmith",
+    "title": "Locksmith landing page",
+    "about": "A locksmith page for somebody standing in front of a closed door. Three questions, a fixed price and a number to call.",
+    "kind": "pages"
+  },
+  {
     "name": "bakery-preorder",
     "title": "Bakery landing page",
     "about": "A bakery page about one question: what do you want kept for tomorrow? Pick before eight in the evening, collect from seven.",
+    "kind": "pages"
+  },
+  {
+    "name": "tutor-maths",
+    "title": "Private tuition landing page",
+    "about": "A maths tutor who shows how a lesson goes. Solve one line at a time and get the hint, not the answer.",
+    "kind": "pages"
+  },
+  {
+    "name": "nail-bar",
+    "title": "Nail studio landing page",
+    "about": "A nail studio where you try the colour first. Choose a shape, a length and a polish and the hand wears it.",
     "kind": "pages"
   },
   {
