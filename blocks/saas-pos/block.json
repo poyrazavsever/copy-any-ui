@@ -1,0 +1,26 @@
+{
+  "name": "saas-pos",
+  "title": "Till software landing page",
+  "about": "Landing page for a till app for cafes. Ring up a table in the hero and split the bill.",
+  "kind": "pages",
+  "component": "SaasPosPage",
+  "reference": "https://en.wikipedia.org/wiki/Point_of_sale",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.tsx",
+    "closing.tsx",
+    "data.ts",
+    "hardware.tsx",
+    "kitchen.tsx",
+    "index.tsx",
+    "price.tsx",
+    "printer.tsx",
+    "saas-pos.module.css",
+    "store.tsx",
+    "till.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

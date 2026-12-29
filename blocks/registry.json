@@ -480,6 +480,30 @@
     "kind": "pages"
   },
   {
+    "name": "saas-pos",
+    "title": "Till software landing page",
+    "about": "Landing page for a till app for cafes. Ring up a table in the hero and split the bill.",
+    "kind": "pages"
+  },
+  {
+    "name": "burger-van",
+    "title": "Food truck landing page",
+    "about": "A burger van page that tells you where it is right now. Six things on the menu, and a place in the line.",
+    "kind": "pages"
+  },
+  {
+    "name": "optician-frames",
+    "title": "Optician landing page",
+    "about": "An optician page with a frame wall and an eye test you know. Try six frames on a face shape like yours.",
+    "kind": "pages"
+  },
+  {
+    "name": "cafe-breakfast",
+    "title": "Breakfast cafe landing page",
+    "about": "A breakfast place with a table for however many you are. Put the plates on the table and see it fill.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

@@ -1,0 +1,26 @@
+{
+  "name": "burger-van",
+  "title": "Food truck landing page",
+  "about": "A burger van page that tells you where it is right now. Six things on the menu, and a place in the line.",
+  "kind": "pages",
+  "component": "BurgerVanPage",
+  "reference": "https://en.wikipedia.org/wiki/Food_truck",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "basket.tsx",
+    "burger-van.module.css",
+    "data.ts",
+    "menu.tsx",
+    "order.tsx",
+    "index.tsx",
+    "party.tsx",
+    "sources.tsx",
+    "streets.ts",
+    "town-drawing.tsx",
+    "town.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

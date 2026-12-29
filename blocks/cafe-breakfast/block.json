@@ -1,0 +1,25 @@
+{
+  "name": "cafe-breakfast",
+  "title": "Breakfast cafe landing page",
+  "about": "A breakfast place with a table for however many you are. Put the plates on the table and see it fill.",
+  "kind": "pages",
+  "component": "CafeBreakfastPage",
+  "reference": "https://en.wikipedia.org/wiki/Breakfast",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cafe-breakfast.module.css",
+    "crockery.tsx",
+    "groups.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "request.tsx",
+    "sets.tsx",
+    "table-context.tsx",
+    "table.ts",
+    "waiting.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

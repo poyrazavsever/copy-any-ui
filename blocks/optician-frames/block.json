@@ -1,0 +1,25 @@
+{
+  "name": "optician-frames",
+  "title": "Optician landing page",
+  "about": "An optician page with a frame wall and an eye test you know. Try six frames on a face shape like yours.",
+  "kind": "pages",
+  "component": "OpticianFramesPage",
+  "reference": "https://en.wikipedia.org/wiki/Glasses",
+  "dependencies": [],
+  "files": [
+    "booking.tsx",
+    "face-stage.tsx",
+    "faces.ts",
+    "frames.ts",
+    "glasses.tsx",
+    "hero.tsx",
+    "lenses.tsx",
+    "one-or-two.tsx",
+    "optician-frames.module.css",
+    "index.tsx",
+    "slip.tsx",
+    "state.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

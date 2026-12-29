@@ -1,0 +1,1210 @@
+/* Pinder, opticians. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --side: clamp(1.25rem, 3.4vw, 5rem);
+  --gap: clamp(5rem, 9vw, 9rem);
+  position: relative;
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1.55;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root h1,
+.root h2,
+.root h3,
+.root p,
+.root ul,
+.root dl,
+.root dd,
+.root figure,
+.root fieldset,
+.root legend {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root a {
+  color: inherit;
+}
+
+.root button,
+.root input {
+  font: inherit;
+}
+
+.root svg {
+  display: block;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.root h1,
+.root h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.root h2 {
+  font-size: clamp(2.25rem, 4.6vw, 5rem);
+}
+
+.root section[id] {
+  scroll-margin-top: 1rem;
+}
+
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.root .small {
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+}
+
+.root .button,
+.root .buttonLight {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+
+.root .buttonLight {
+  background: var(--sec-pink);
+  color: var(--sec-fg);
+}
+
+.root .button:hover {
+  background: var(--sec-fg);
+}
+
+.root .buttonLight:hover {
+  background: var(--sec-bg);
+}
+
+.root .button:active,
+.root .buttonLight:active {
+  transform: scale(0.97);
+}
+
+.root .textButton {
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sec-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* The radio covers its label: the whole label is the target and shows the focus ring. */
+.root label:has(input[type="radio"]) {
+  position: relative;
+  cursor: pointer;
+}
+
+.root input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.root label:has(input[type="radio"]:focus-visible) {
+  z-index: 1;
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- header ---------- */
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 5rem;
+  padding: 0 var(--side);
+}
+
+.root .brand {
+  color: var(--sec-accent);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 2.75rem;
+  text-decoration: none;
+}
+
+.header nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.header nav a {
+  font-weight: 500;
+  line-height: 2.75rem;
+  text-decoration: none;
+}
+
+.header nav a:hover {
+  color: var(--sec-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.header .button {
+  margin-left: auto;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 42rem;
+  max-height: 84rem;
+}
+
+.try {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  flex: 1;
+  grid-template: 1fr auto / 1fr 1fr;
+  min-height: 0;
+  padding: 7rem var(--side) 2rem;
+  background: var(--sec-pink);
+}
+
+.stage {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: min(100%, 49vw);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.headLine {
+  fill: var(--sec-bg);
+  stroke: var(--sec-accent);
+  stroke-width: 1;
+}
+
+.headLine .neck {
+  fill: var(--sec-pink-deep);
+}
+
+.shade {
+  color: var(--sec-pink);
+}
+
+.pair path {
+  transition:
+    fill 0.25s,
+    stroke 0.25s;
+}
+
+.try > :not(.stage) {
+  position: relative;
+}
+
+.root h1 {
+  grid-column: 1;
+  max-width: 5.4em;
+  color: var(--sec-accent);
+  font-size: clamp(2.5rem, min(4.3vw, 8.4svh), 6.5rem);
+  text-wrap: wrap;
+}
+
+.faces {
+  grid-row: 2;
+  align-self: end;
+  max-width: 21rem;
+}
+
+.root .faces legend,
+.root .colours legend {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.colours legend span {
+  font-weight: 500;
+}
+
+.faces div {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-left: -0.6rem;
+}
+
+.faces label {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  padding: 0.5rem 0 0.4rem;
+  border-radius: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.faces svg {
+  height: 3.5rem;
+  fill: transparent;
+  stroke: var(--sec-accent);
+  stroke-width: 7;
+  transition: fill 0.2s;
+}
+
+.faces label:hover svg {
+  fill: var(--sec-bg);
+}
+
+.faces label:has(:checked) svg {
+  fill: var(--sec-accent);
+}
+
+.faces label:has(:checked) {
+  font-weight: 700;
+}
+
+.about {
+  display: grid;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  gap: 1.25rem;
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 19rem);
+}
+
+.root .frameName {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.frameName span {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.root .fit {
+  min-height: 3.1em;
+  margin-top: 0.5rem;
+}
+
+.colours div {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.colours label {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0.3rem solid transparent;
+  border-radius: 50%;
+  background: currentColor;
+  background-clip: padding-box;
+  transition: box-shadow 0.2s;
+}
+
+.colours label:has(:checked) {
+  box-shadow: 0 0 0 2px var(--sec-fg);
+}
+
+.root .wall {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 0 calc(var(--side) - 1rem);
+}
+
+.wall label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  padding: 1.1rem 1rem 1rem;
+}
+
+.wall label::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.375rem;
+  background: var(--sec-accent);
+  content: "";
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.wall label:hover::before {
+  opacity: 0.3;
+}
+
+.wall label:has(:checked)::before {
+  opacity: 1;
+}
+
+.wall svg {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-height: 6rem;
+  margin-bottom: 0.5rem;
+}
+
+.wallName {
+  font-weight: 700;
+}
+
+.wallSize {
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- one or two ---------- */
+.sharp {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(3.5rem, 6vw, 6rem) var(--side);
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.root .sharp :focus-visible,
+.root .sharp label:has(input[type="radio"]:focus-visible) {
+  outline-color: var(--sec-accent-fg);
+}
+
+.root .sharpWord {
+  color: var(--sec-pink);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 15vw, 30rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  filter: blur(calc(var(--blur) * 0.018em));
+  transition: filter 0.45s cubic-bezier(0.3, 0, 0.2, 1);
+  user-select: none;
+}
+
+.sharpAsk,
+.sharpEnd {
+  display: flex;
+  gap: 1.5rem 3rem;
+  align-items: center;
+  min-height: 8rem;
+}
+
+.sharpEnd p {
+  max-width: 34rem;
+  font-size: 1.25rem;
+}
+
+.flip {
+  display: flex;
+  flex: none;
+  gap: 1.25rem;
+}
+
+.flip label {
+  display: grid;
+  width: 7rem;
+  height: 7rem;
+  border: 3px solid var(--sec-accent-fg);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  place-items: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+/* The bridge between the two round lenses. */
+.flip label + label::before {
+  position: absolute;
+  top: calc(50% - 1.5px);
+  right: calc(100% + 2px);
+  width: calc(1.25rem + 2px);
+  height: 3px;
+  background: var(--sec-accent-fg);
+  content: "";
+}
+
+.flip label:has(:checked) {
+  background: var(--sec-accent-fg);
+  color: var(--sec-accent);
+}
+
+.answers {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.answers > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.root .sharpNote {
+  font-size: 0.9375rem;
+}
+
+/* ---------- lenses ---------- */
+.lenses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem clamp(2rem, 6vw, 7rem);
+  align-items: center;
+  max-width: 110rem;
+  margin: 0 auto;
+  padding: var(--gap) var(--side);
+}
+
+.lenses h2 {
+  grid-column: 1 / -1;
+  color: var(--sec-accent);
+}
+
+.zones {
+  width: 100%;
+  max-height: 40rem;
+  text-anchor: middle;
+}
+
+.zones text {
+  fill: var(--sec-fg);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.zones .zoneBig {
+  font-size: 44px;
+}
+
+.zoneBase {
+  fill: var(--sec-pink);
+}
+
+.zoneSoft {
+  fill: color-mix(in srgb, var(--sec-line) 45%, var(--sec-bg));
+}
+
+.zoneMid {
+  fill: var(--sec-pink-deep);
+}
+
+.zoneNear {
+  fill: var(--sec-accent);
+}
+
+.zones .onNear {
+  fill: var(--sec-accent-fg);
+}
+
+.lensPick {
+  display: grid;
+  gap: 2rem;
+}
+
+.lensPick label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding: 1.25rem 0 1.25rem 2.5rem;
+  border-top: 1px solid var(--sec-line);
+}
+
+.lensPick label:last-child {
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.lensPick label::before,
+.lensPick label::after {
+  position: absolute;
+  top: 1.75rem;
+  left: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2px solid var(--sec-accent);
+  border-radius: 50%;
+  content: "";
+}
+
+.lensPick label::after {
+  background: var(--sec-accent);
+  transform: scale(0);
+  transition: transform 0.2s;
+}
+
+.lensPick label:has(:checked)::after {
+  transform: scale(0.55);
+}
+
+.lensName,
+.lensPrice {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lensText {
+  max-width: 26rem;
+  color: var(--sec-muted);
+}
+
+.total {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.total > p:first-child {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.total b {
+  color: var(--sec-accent);
+  font-size: 3.5rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* ---------- prescription ---------- */
+.slip {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 2rem clamp(2rem, 6vw, 7rem);
+  padding: var(--gap) max(var(--side), calc(50vw - 55rem + var(--side)));
+  background: var(--sec-pink);
+}
+
+.slipHead {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.slipHead p {
+  max-width: 26rem;
+}
+
+.dial {
+  grid-column: 1;
+  align-self: end;
+  width: 100%;
+  max-width: 30rem;
+}
+
+.dialLens {
+  fill: var(--sec-accent);
+}
+
+.dialTick {
+  stroke: var(--sec-accent);
+  stroke-width: 2;
+}
+
+.dialAxis {
+  stroke: var(--sec-pink);
+}
+
+.slipRows {
+  display: grid;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  gap: 2rem;
+  align-content: space-between;
+}
+
+.slipRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+
+.slipRow label {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.slipRow label span {
+  margin-left: 0.4rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.slipRow output {
+  color: var(--sec-accent);
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.root .slipRow p {
+  grid-column: 1 / -1;
+  min-height: 3.1em;
+}
+
+.slipRow input {
+  --track: calc(var(--share) * (100% - 1.75rem) + 0.875rem);
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background:
+    linear-gradient(90deg, var(--sec-accent) var(--track), var(--sec-bg) var(--track)) center / 100%
+    0.375rem no-repeat;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.slipRow input:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.slipRow input::-webkit-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0.3rem solid var(--sec-accent);
+  border-radius: 50%;
+  appearance: none;
+  background: var(--sec-bg);
+}
+
+.slipRow input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0.3rem solid var(--sec-accent);
+  border-radius: 50%;
+  background: var(--sec-bg);
+}
+
+/* ---------- booking ---------- */
+.book {
+  max-width: 110rem;
+  margin: 0 auto;
+  padding: var(--gap) var(--side);
+}
+
+.bookHead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem clamp(2rem, 6vw, 7rem);
+  align-items: end;
+  margin-bottom: 3rem;
+}
+
+.bookHead h2 {
+  color: var(--sec-accent);
+}
+
+.bookHead p {
+  max-width: 34rem;
+}
+
+.bookForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 2.5rem clamp(2rem, 4vw, 5rem);
+  align-items: end;
+}
+
+.root .weekName {
+  margin-bottom: 0.75rem;
+  color: var(--sec-muted);
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.root .week legend {
+  width: 100%;
+  padding-bottom: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.week label {
+  display: grid;
+  height: 3.5rem;
+  border-top: 1px solid var(--sec-line);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  place-items: center;
+  transition: background 0.15s;
+}
+
+.week label:hover {
+  background: var(--sec-pink);
+}
+
+.week label:has(:disabled) {
+  background: none;
+  color: var(--sec-muted);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.week label:has(:checked) {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 700;
+}
+
+.root .week input:disabled {
+  cursor: default;
+}
+
+.who {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.who label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.who input {
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 0.9rem;
+  border: 1.5px solid var(--sec-fg);
+  border-radius: 0.375rem;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+}
+
+.booked {
+  padding: 1.75rem;
+  background: var(--sec-pink);
+}
+
+.root .bookedTime {
+  margin-bottom: 0.75rem;
+  color: var(--sec-accent);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.root .urgent {
+  max-width: 46rem;
+  margin-top: 2.5rem;
+}
+
+.urgent a {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- repairs ---------- */
+.repairs {
+  padding: var(--gap) max(var(--side), calc(50vw - 55rem + var(--side)));
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.root .repairs h2 {
+  margin-bottom: 3rem;
+}
+
+.repairs li {
+  display: grid;
+  grid-template-columns: 5fr 6fr 4rem;
+  gap: 0 2rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--sec-accent-fg) 35%, transparent);
+}
+
+.root .minutes {
+  color: var(--sec-pink);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 8.5vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.minutes span {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.repairs h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.root .repairPrice {
+  text-align: right;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- children ---------- */
+.kids {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem clamp(2rem, 5vw, 6rem);
+  max-width: 110rem;
+  margin: 0 auto;
+  padding: var(--gap) var(--side);
+}
+
+.root .kids h2 {
+  grid-column: 1 / -1;
+  max-width: 17em;
+  color: var(--sec-accent);
+  font-size: clamp(2.1rem, 4vw, 4.5rem);
+}
+
+.kids svg {
+  width: 100%;
+}
+
+.kids figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--sec-line);
+  font-size: 1.25rem;
+}
+
+.kids figcaption b {
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kids > p {
+  max-width: 36rem;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 2rem clamp(2rem, 5vw, 6rem);
+  align-items: end;
+  max-width: 110rem;
+  margin: 0 auto;
+  padding: 3rem var(--side) 6rem;
+}
+
+.footer address {
+  color: var(--sec-accent);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 3rem);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.footer dl div {
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.footer dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.footer p {
+  display: grid;
+}
+
+.footer p a {
+  line-height: 2.5rem;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 80rem), (max-width: 88rem) and (min-height: 52rem) {
+  .header nav {
+    display: none;
+  }
+}
+
+@media (max-width: 78rem) {
+  .header {
+    position: sticky;
+    top: 0;
+    height: 4rem;
+    background: var(--sec-pink);
+  }
+
+  .root section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  .hero {
+    --stage: clamp(18rem, 50vw, 30rem);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  /* The pink field and the wall share one grid, so the frames come straight after the face. */
+  .try {
+    display: contents;
+  }
+
+  .hero::before {
+    grid-row: 1 / 3;
+    grid-column: 1 / -1;
+    background: var(--sec-pink);
+    content: "";
+  }
+
+  .root h1 {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    max-width: none;
+    padding: 1rem var(--side) 0;
+    font-size: clamp(1.75rem, 6.6vw, 3.5rem);
+    text-wrap: balance;
+  }
+
+  .stage {
+    position: relative;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: var(--stage);
+    /* Room for the crown, which is drawn above the box; the neck stops at the wall. */
+    margin-top: calc(var(--stage) * 0.3);
+    clip-path: inset(-12rem -4rem 0);
+  }
+
+  .root .wall {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0 calc(var(--side) - 0.75rem);
+  }
+
+  .wall label {
+    padding: 0.9rem 0.75rem 0.75rem;
+  }
+
+  .root .faces {
+    grid-row: 4;
+    grid-column: 1;
+    align-self: start;
+    margin: 2rem var(--side);
+  }
+
+  .about {
+    grid-row: 4;
+    grid-column: 2;
+    align-self: start;
+    justify-self: stretch;
+    width: auto;
+    padding: 2rem var(--side);
+  }
+
+  .bookForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .who,
+  .booked {
+    max-width: 30rem;
+  }
+
+  .footer {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (max-width: 44rem) {
+  .lenses,
+  .slip,
+  .bookHead,
+  .kids,
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .root .faces,
+  .about {
+    grid-column: 1 / -1;
+  }
+
+  .root .faces {
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .about {
+    grid-row: 5;
+  }
+
+  .wall label {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 0.75rem 0.4rem 0.6rem;
+  }
+
+  .wall svg {
+    margin-bottom: 0.25rem;
+  }
+
+  .wallName,
+  .wallSize {
+    line-height: 1.35;
+  }
+
+  .about .button,
+  .total .button,
+  .who .button {
+    width: 100%;
+  }
+
+  .sharpAsk,
+  .sharpEnd {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .flip label {
+    width: 5.5rem;
+    height: 5.5rem;
+    font-size: 2.25rem;
+  }
+
+  .answers .buttonLight {
+    padding: 0 1.15rem;
+  }
+
+  .dial {
+    max-width: 17rem;
+    margin: 0 auto;
+  }
+
+  .slipRows {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .repairs li {
+    grid-template-columns: 5.5rem 1fr 3.25rem;
+    gap: 0 1rem;
+  }
+
+  .root .minutes {
+    font-size: 2.6rem;
+  }
+
+  .root .repairPrice {
+    font-size: 1.25rem;
+  }
+
+  .minutes span {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition: none;
+  }
+}

@@ -1,8 +1,8 @@
-# All 385 designs
+# All 389 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (80) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (84) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -168,6 +168,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/cheese-shop"><img alt="Cheese shop landing page" src="assets/blocks/cheese-shop.webp"></a><br><b>Cheese shop landing page</b><br><code>npx copy-any-ui add cheese-shop</code></td>
     <td width="50%"><a href="blocks/motorcycle-garage"><img alt="Motorcycle workshop landing page" src="assets/blocks/motorcycle-garage.webp"></a><br><b>Motorcycle workshop landing page</b><br><code>npx copy-any-ui add motorcycle-garage</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/saas-pos"><img alt="Till software landing page" src="assets/blocks/saas-pos.webp"></a><br><b>Till software landing page</b><br><code>npx copy-any-ui add saas-pos</code></td>
+    <td width="50%"><a href="blocks/burger-van"><img alt="Food truck landing page" src="assets/blocks/burger-van.webp"></a><br><b>Food truck landing page</b><br><code>npx copy-any-ui add burger-van</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/optician-frames"><img alt="Optician landing page" src="assets/blocks/optician-frames.webp"></a><br><b>Optician landing page</b><br><code>npx copy-any-ui add optician-frames</code></td>
+    <td width="50%"><a href="blocks/cafe-breakfast"><img alt="Breakfast cafe landing page" src="assets/blocks/cafe-breakfast.webp"></a><br><b>Breakfast cafe landing page</b><br><code>npx copy-any-ui add cafe-breakfast</code></td>
   </tr>
 </table>
 
