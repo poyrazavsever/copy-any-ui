@@ -1,0 +1,21 @@
+{
+  "name": "carpenter-kitchen",
+  "title": "Joinery landing page",
+  "about": "A joiner that builds kitchens to the centimetre. Set your wall, place the cupboards and see drawing and price.",
+  "kind": "pages",
+  "component": "CarpenterKitchenPage",
+  "reference": "https://en.wikipedia.org/wiki/Cabinetry",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "carpenter-kitchen.module.css",
+    "elevation.tsx",
+    "kitchen.ts",
+    "index.tsx",
+    "planner.tsx",
+    "sections.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

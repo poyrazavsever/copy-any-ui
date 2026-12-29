@@ -1,0 +1,1053 @@
+.root {
+  --pad: clamp(20px, 4.45vw, 88px);
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font: 400 17px / 1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+.root :is(h1, h2, h3, p, dl, dd, ol, figure, fieldset, address) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  font-style: normal;
+}
+.root :is(h1, h2) {
+  font: 400 clamp(38px, 5vw, 76px) / 1.02 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.root section {
+  scroll-margin-top: 20px;
+}
+.root b {
+  font-weight: 600;
+}
+.root a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.root :is(button, input) {
+  font: inherit;
+  color: inherit;
+}
+.root button {
+  cursor: pointer;
+}
+.root :is(a, button, input):focus-visible,
+.root label:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.root label input:is([type="radio"], [type="checkbox"]):focus-visible {
+  outline: none;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  padding-inline: var(--pad);
+}
+.brand {
+  font: 400 24px / 44px var(--font-display);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.header nav a {
+  line-height: 44px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header nav a:hover {
+  text-decoration: underline;
+}
+.header .book {
+  padding-inline: 18px;
+  background: var(--sec-fg);
+  color: var(--sec-paper);
+}
+
+/* Hero: the plan */
+.hero {
+  display: grid;
+  grid-template:
+    "title title title fit" auto
+    "plan plan plan plan" auto
+    "guests tables extras total" auto / 1fr 1.05fr 1.2fr 1.15fr;
+  column-gap: clamp(28px, 3.6vw, 64px);
+  padding: 6px var(--pad) 48px;
+}
+.hero h1 {
+  grid-area: title;
+  align-self: end;
+  font-size: clamp(42px, 6.4vw, 116px);
+  line-height: 0.95;
+}
+.fit {
+  grid-area: fit;
+  align-self: end;
+  min-height: 5.6em;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.plan {
+  grid-area: plan;
+  width: 100%;
+  aspect-ratio: 1262 / 496;
+  max-height: max(290px, calc(100svh - 424px));
+  margin-block: 18px 22px;
+}
+.plan svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hall {
+  fill: var(--sec-paper);
+  stroke: var(--sec-fg);
+  stroke-width: 14;
+}
+.lean {
+  fill: var(--sec-leaf);
+  stroke: var(--sec-fg);
+  stroke-width: 6;
+}
+.gap {
+  fill: var(--sec-paper);
+}
+.door,
+.bar,
+.chairs {
+  fill: var(--sec-fg);
+}
+.chairs {
+  stroke: var(--sec-paper);
+  stroke-width: 0.8;
+}
+.floor .patch {
+  fill: var(--sec-bg);
+}
+.tables {
+  fill: var(--sec-accent);
+  stroke: var(--sec-fg);
+  stroke-width: 1.5;
+}
+.label {
+  fill: var(--sec-fg);
+  font: 400 17px / 1 var(--font-body);
+  text-anchor: middle;
+  dominant-baseline: central;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.floor {
+  fill: var(--sec-bg);
+  transition:
+    transform 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.35s;
+}
+.floor .boards {
+  fill: url(#wv-boards);
+}
+.plan pattern path {
+  stroke: var(--sec-leaf);
+  fill: none;
+}
+.stage {
+  fill: var(--sec-fg);
+  transition:
+    transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.35s;
+}
+.stage .label {
+  fill: var(--sec-paper);
+}
+.plan[data-fit="floor"] .floor {
+  transform: translateX(112px);
+}
+.plan:not([data-fit="both"]) .stage {
+  opacity: 0;
+  transform: translateX(60px);
+}
+.plan[data-fit="none"] .floor {
+  opacity: 0;
+  transform: translateX(160px);
+}
+
+/* Hero: the controls */
+.guests {
+  grid-area: guests;
+}
+.seating {
+  grid-area: tables;
+}
+.extras {
+  grid-area: extras;
+}
+.total {
+  grid-area: total;
+}
+.guests > label,
+.root .hero legend {
+  display: block;
+  padding: 0;
+  font-weight: 600;
+  line-height: 24px;
+}
+.count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.count output {
+  flex: 1;
+  font: 400 60px / 64px var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+}
+.count button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--sec-fg);
+  background: none;
+}
+.count button:hover:not(:disabled) {
+  background: var(--sec-paper);
+}
+.count button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.guests input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 6px 0 0;
+  background:
+    linear-gradient(var(--sec-fg) 0 0) left / calc(14px + (100% - 28px) * var(--at)) 6px no-repeat,
+    linear-gradient(var(--sec-paper) 0 0) left / 100% 6px no-repeat;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.guests input:active {
+  cursor: grabbing;
+}
+.guests input::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--sec-fg);
+  border-radius: 50%;
+  background: var(--sec-accent);
+}
+.guests input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--sec-fg);
+  border-radius: 50%;
+  background: var(--sec-accent);
+}
+.seating > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 10px;
+  border: 1.5px solid var(--sec-fg);
+}
+.seating label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  height: 98px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.seating label + label {
+  border-left: 1.5px solid var(--sec-fg);
+}
+.seating label:hover {
+  background: var(--sec-paper);
+}
+.seating label:has(:checked) {
+  background: var(--sec-accent);
+}
+.seating svg {
+  fill: var(--sec-fg);
+}
+.seating input,
+.season input,
+.visitForm input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.extras label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--sec-line);
+  cursor: pointer;
+}
+.root .extras legend {
+  margin-bottom: 2px;
+}
+.extras input {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--sec-fg);
+  background: center / 12px 12px no-repeat;
+  cursor: inherit;
+}
+.extras input:checked {
+  background-color: var(--sec-accent);
+  box-shadow: inset 0 0 0 3px var(--sec-bg);
+}
+.extras .price {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.total > p {
+  font-weight: 600;
+  line-height: 24px;
+}
+.sum {
+  display: block;
+  font: 400 60px / 64px var(--font-display);
+  letter-spacing: -0.03em;
+}
+.total dl {
+  font-size: 15px;
+  line-height: 22px;
+}
+.total dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.total dd {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Saturdays */
+.saturdays {
+  padding: clamp(64px, 8vw, 128px) var(--pad);
+  background: var(--sec-paper);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 48px;
+}
+.head p {
+  max-width: 24em;
+}
+.season {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: clamp(36px, 4vw, 64px);
+  border-top: 2px solid var(--sec-fg);
+}
+.season fieldset {
+  position: relative;
+  padding-top: 52px;
+}
+.season fieldset + fieldset {
+  border-left: 1px solid var(--sec-line);
+}
+.season legend {
+  position: absolute;
+  top: 14px;
+  padding: 0;
+  font-weight: 600;
+}
+.season legend,
+.season fieldset > p {
+  padding-left: 16px;
+}
+.season fieldset > p {
+  margin-top: -14px;
+  color: var(--sec-muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.season fieldset > div {
+  display: grid;
+  margin-top: 12px;
+}
+.season label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding-left: 16px;
+  font: 400 44px / 1 var(--font-display);
+  font-variant-numeric: lining-nums;
+  cursor: pointer;
+}
+.season label:hover:not([data-taken]) {
+  background: var(--sec-bg);
+}
+.season label:has(:checked) {
+  background: var(--sec-accent);
+}
+.root [data-taken] {
+  color: color-mix(in srgb, var(--sec-muted) 78%, var(--sec-paper));
+  cursor: default;
+}
+.season [data-taken] span {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.hold {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 20px 24px;
+  padding-top: 32px;
+  border-top: 2px solid var(--sec-fg);
+}
+.hold > p {
+  flex: 1 1 340px;
+  max-width: 34em;
+  margin-right: auto;
+  font-size: 19px;
+}
+.root :is(.hold, .fields) label {
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+}
+.root :is(.hold, .fields) input {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0 14px;
+  border: 1.5px solid var(--sec-fg);
+  border-radius: 0;
+  background: none;
+  font-size: 17px;
+}
+.hold label {
+  flex: 0 1 280px;
+}
+.root :is(.hold, .fields, .sent, .allRooms) button {
+  height: 52px;
+  padding: 0 24px;
+  border: 1.5px solid var(--sec-fg);
+  background: var(--sec-fg);
+  color: var(--sec-paper);
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+.root :is(.hold, .fields, .allRooms) button:hover {
+  background: var(--sec-late);
+}
+.root button.quiet,
+.root .allRooms button[aria-pressed="true"] {
+  background: none;
+  color: var(--sec-fg);
+}
+
+/* The day, one flat colour an hour or so */
+.day {
+  --hour: 62px;
+  background: var(--sec-paper);
+}
+.day h2 {
+  padding: 0 var(--pad) clamp(32px, 4vw, 56px);
+}
+.day ol {
+  list-style: none;
+}
+.day li {
+  display: grid;
+  grid-template-columns: 2fr 4fr 5fr;
+  align-items: baseline;
+  column-gap: clamp(20px, 3vw, 48px);
+  min-height: max(62px, calc(var(--hours) * var(--hour)));
+  padding: 14px var(--pad) 12px;
+}
+.day :is(time, h3) {
+  font: 400 clamp(24px, 2.5vw, 38px) / 1.1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.day li:nth-child(1) {
+  background: color-mix(in srgb, var(--sec-accent) 14%, var(--sec-paper));
+}
+.day li:nth-child(2) {
+  background: color-mix(in srgb, var(--sec-accent) 34%, var(--sec-paper));
+}
+.day li:nth-child(3) {
+  background: color-mix(in srgb, var(--sec-accent) 62%, var(--sec-paper));
+}
+.day li:nth-child(4) {
+  background: var(--sec-accent);
+}
+.day li:nth-child(n + 5) {
+  color: var(--sec-paper);
+}
+.day li:nth-child(5) {
+  background: var(--sec-dusk);
+}
+.day li:nth-child(6) {
+  background: var(--sec-late);
+}
+.day li:nth-child(7) {
+  background: var(--sec-fg);
+}
+.day li:nth-child(8) {
+  background: var(--sec-night);
+  padding-bottom: 28px;
+}
+
+/* Rain */
+.rain {
+  padding-bottom: clamp(64px, 8vw, 120px);
+  background: var(--sec-paper);
+}
+.sky {
+  position: relative;
+  background: var(--sec-bg);
+  transition: background-color 0.5s;
+}
+.rain[data-wet="true"] .sky {
+  background: var(--sec-wet);
+}
+.sky h2 {
+  padding: clamp(48px, 6vw, 88px) var(--pad) 0;
+}
+.sky svg {
+  display: block;
+  width: 100%;
+  height: clamp(250px, 32vw, 620px);
+}
+.trees,
+.ground {
+  fill: var(--sec-leaf);
+}
+.wall {
+  fill: var(--sec-paper);
+}
+.roof {
+  fill: var(--sec-fg);
+}
+.light {
+  fill: var(--sec-accent);
+}
+.leaf {
+  fill: var(--sec-dusk);
+}
+.sky pattern path {
+  stroke: var(--sec-paper);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.drops {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.rain[data-wet="true"] .drops {
+  opacity: 0.75;
+}
+.rain table {
+  width: calc(100% - 2 * var(--pad));
+  margin-inline: var(--pad);
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: left;
+}
+.rain caption {
+  padding-top: 32px;
+  text-align: left;
+  font-size: 19px;
+}
+.rain :is(td, th) {
+  padding: 16px 20px 16px 0;
+  border-bottom: 1px solid var(--sec-line);
+  font-weight: 400;
+  vertical-align: baseline;
+}
+.rain tbody th {
+  font-weight: 600;
+}
+.rain thead button {
+  min-width: 96px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--sec-fg);
+  background: none;
+}
+.rain thead button[aria-pressed="true"] {
+  background: var(--sec-accent);
+}
+.rain td[data-on="false"] {
+  color: var(--sec-muted);
+}
+.rain td[data-on="true"] {
+  font-weight: 600;
+}
+
+/* Rooms */
+.sleep {
+  padding: clamp(64px, 8vw, 120px) var(--pad);
+  background: var(--sec-fg);
+  color: var(--sec-paper);
+}
+.rooms {
+  display: grid;
+  grid-template-columns: 392fr 216fr 112fr;
+  gap: clamp(20px, 2.6vw, 48px);
+  margin-top: clamp(36px, 4vw, 64px);
+}
+.rooms svg {
+  display: block;
+  width: 100%;
+}
+.room {
+  fill: var(--sec-late);
+  stroke: var(--sec-paper);
+  stroke-width: 3;
+}
+.sill {
+  stroke: var(--sec-late);
+  stroke-width: 4;
+}
+.sheet {
+  fill: var(--sec-paper);
+}
+.blanket {
+  fill: var(--sec-accent);
+}
+.pillow {
+  fill: var(--sec-bg);
+}
+.rooms h3 {
+  margin: 18px 0 4px;
+  font: 400 26px / 1.2 var(--font-display);
+}
+.allRooms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.allRooms p {
+  max-width: 36em;
+}
+.root .allRooms button {
+  border-color: var(--sec-accent);
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+.root .allRooms button:hover {
+  background: var(--sec-paper);
+}
+.root .allRooms button[aria-pressed="true"] {
+  background: none;
+  color: var(--sec-paper);
+}
+
+/* Bring */
+.bring {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 40px clamp(24px, 4vw, 72px);
+  padding: clamp(64px, 8vw, 128px) var(--pad);
+  background: var(--sec-paper);
+}
+.bring dl {
+  border-top: 2px solid var(--sec-fg);
+}
+.bring dl div {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 15px 0 16px;
+  border-bottom: 1px solid var(--sec-line);
+}
+.bring dt {
+  font: 400 26px / 1.2 var(--font-display);
+}
+
+/* Visit */
+.visit {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px clamp(32px, 6vw, 112px);
+  padding: clamp(64px, 8vw, 128px) var(--pad);
+}
+.visit h2 + p {
+  max-width: 24em;
+  margin: 20px 0 32px;
+  font-size: 19px;
+}
+.visit address {
+  line-height: 1.75;
+}
+.visit address a {
+  display: inline-block;
+  line-height: 42px;
+}
+.visitForm legend {
+  padding: 0 0 12px;
+  font-weight: 600;
+}
+.visitForm fieldset > div {
+  display: grid;
+  grid-template-columns: 1.7fr repeat(3, 1fr);
+  align-items: center;
+  border-top: 1px solid var(--sec-line);
+}
+.visitForm fieldset > div > span {
+  font: 400 26px / 1.1 var(--font-display);
+  font-variant-numeric: lining-nums;
+}
+.visitForm fieldset label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 60px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.visitForm fieldset label:hover:not([data-taken]) {
+  background: var(--sec-paper);
+}
+.visitForm fieldset label:has(:checked) {
+  background: var(--sec-accent);
+  font-weight: 600;
+}
+.root .visitForm [data-taken] {
+  color: var(--sec-muted);
+  text-decoration: line-through;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 16px;
+  padding-top: 28px;
+  border-top: 1px solid var(--sec-line);
+}
+.root .fields input {
+  background: var(--sec-paper);
+}
+.sent {
+  align-self: center;
+}
+.sent p:first-child {
+  font: 400 clamp(30px, 3.4vw, 50px) / 1.1 var(--font-display);
+}
+.sent p + p {
+  margin: 16px 0 28px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 32px;
+  margin-inline: var(--pad);
+  padding: 20px 0 72px;
+  border-top: 1px solid var(--sec-line);
+  font-size: 15px;
+  line-height: 40px;
+}
+.footer p {
+  line-height: 24px;
+  padding-block: 8px;
+}
+
+@media (max-width: 1100px) {
+  .hold > p {
+    flex-basis: 100%;
+  }
+  .hero {
+    grid-template:
+      "title title" auto
+      "fit fit" auto
+      "plan plan" auto
+      "guests tables" auto
+      "total extras" auto / 1fr 1fr;
+    row-gap: 14px;
+  }
+  .fit {
+    min-height: 3em;
+  }
+  .plan {
+    margin-block: 4px 12px;
+  }
+  .label {
+    font-size: 25px;
+  }
+  .total,
+  .extras {
+    margin-top: 20px;
+  }
+  .extras label {
+    min-height: 44px;
+  }
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .visit {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .store {
+    display: none;
+  }
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 60px;
+    background: var(--sec-bg);
+  }
+  .header nav a:not(.book) {
+    display: none;
+  }
+  .root section {
+    scroll-margin-top: 60px;
+  }
+
+  /* The barn stands on end, the controls fit beside it. */
+  .hero {
+    grid-template:
+      "title title" auto
+      "plan guests" auto
+      "plan tables" auto
+      "plan fit" 1fr
+      "total total" auto
+      "extras extras" auto / 47% 1fr;
+    gap: 14px 18px;
+    padding-top: 4px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 11.6vw, 72px);
+    line-height: 1;
+  }
+  .plan {
+    position: relative;
+    align-self: start;
+    aspect-ratio: 496 / 1262;
+    max-height: none;
+    margin: 4px 0 0;
+    container-type: size;
+  }
+  .plan svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100cqh;
+    height: 100cqw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .label {
+    font-size: 37px;
+    transform: rotate(-90deg);
+  }
+  .fit {
+    align-self: start;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .count {
+    gap: 6px;
+  }
+  .count output {
+    font-size: 48px;
+    line-height: 56px;
+  }
+  .guests input {
+    margin-top: 0;
+  }
+  .seating > div {
+    grid-template-columns: 1fr;
+    margin-top: 6px;
+  }
+  .seating label {
+    grid-template-columns: 32px 1fr;
+    justify-items: start;
+    gap: 12px;
+    height: 46px;
+    padding-inline: 12px;
+  }
+  .seating label + label {
+    border-top: 1.5px solid var(--sec-fg);
+    border-left: 0;
+  }
+  .total,
+  .extras {
+    margin-top: 6px;
+  }
+
+  .season {
+    display: block;
+  }
+  .season fieldset {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    align-items: center;
+    padding: 0;
+    border-bottom: 1px solid var(--sec-line);
+  }
+  .root .season fieldset + fieldset {
+    border-left: 0;
+  }
+  .season legend {
+    top: 10px;
+    padding: 0;
+  }
+  .season fieldset > p {
+    margin: 24px 0 0;
+    padding: 0;
+  }
+  .season fieldset > div {
+    grid-template-columns: repeat(5, 1fr);
+    margin: 0;
+  }
+  .season label {
+    justify-content: center;
+    height: 68px;
+    padding: 0;
+    font-size: 27px;
+  }
+  .hold {
+    border-top: 0;
+  }
+  .hold > p {
+    flex-basis: 100%;
+  }
+  .root .hold :is(label, button) {
+    flex: 1 1 100%;
+  }
+
+  .day {
+    --hour: 58px;
+  }
+  .day li {
+    grid-template-columns: 84px 1fr;
+    align-content: start;
+    row-gap: 4px;
+    padding-block: 14px 18px;
+  }
+  .day li p {
+    grid-column: 2;
+  }
+
+  .rain table,
+  .rain tbody {
+    display: block;
+  }
+  .rain thead tr {
+    display: flex;
+    gap: 12px;
+    padding-block: 20px 8px;
+  }
+  .rain thead td {
+    display: none;
+  }
+  .rain thead th {
+    flex: 1;
+    padding: 0;
+    border: 0;
+  }
+  .rain thead button {
+    width: 100%;
+  }
+  .rain table {
+    padding: 0;
+  }
+  .rain caption {
+    display: block;
+    padding-top: 28px;
+  }
+  .rain tbody tr {
+    display: block;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--sec-line);
+  }
+  .rain tbody :is(td, th) {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .rain tbody td[data-on="false"] {
+    display: none;
+  }
+  .rain tbody td[data-on="true"] {
+    font-weight: 400;
+  }
+
+  .rooms {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .rooms figure:nth-child(2) svg {
+    width: 58%;
+  }
+  .rooms figure:nth-child(3) svg {
+    width: 30%;
+  }
+  .bring {
+    grid-template-columns: 1fr;
+  }
+  .bring dl div {
+    grid-template-columns: 1fr;
+  }
+  .root .allRooms button {
+    width: 100%;
+  }
+  .visitForm fieldset > div > span {
+    font-size: 20px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition: none !important;
+  }
+}

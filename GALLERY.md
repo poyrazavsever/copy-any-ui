@@ -1,8 +1,8 @@
-# All 393 designs
+# All 397 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (88) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (92) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -184,6 +184,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/phone-repair"><img alt="Phone repair landing page" src="assets/blocks/phone-repair.webp"></a><br><b>Phone repair landing page</b><br><code>npx copy-any-ui add phone-repair</code></td>
     <td width="50%"><a href="blocks/shoe-repair"><img alt="Shoe repair landing page" src="assets/blocks/shoe-repair.webp"></a><br><b>Shoe repair landing page</b><br><code>npx copy-any-ui add shoe-repair</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/night-pizza"><img alt="Pizza by the slice landing page" src="assets/blocks/night-pizza.webp"></a><br><b>Pizza by the slice landing page</b><br><code>npx copy-any-ui add night-pizza</code></td>
+    <td width="50%"><a href="blocks/carpenter-kitchen"><img alt="Joinery landing page" src="assets/blocks/carpenter-kitchen.webp"></a><br><b>Joinery landing page</b><br><code>npx copy-any-ui add carpenter-kitchen</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/saas-stock"><img alt="Stock software landing page" src="assets/blocks/saas-stock.webp"></a><br><b>Stock software landing page</b><br><code>npx copy-any-ui add saas-stock</code></td>
+    <td width="50%"><a href="blocks/wedding-venue"><img alt="Wedding barn landing page" src="assets/blocks/wedding-venue.webp"></a><br><b>Wedding barn landing page</b><br><code>npx copy-any-ui add wedding-venue</code></td>
   </tr>
 </table>
 

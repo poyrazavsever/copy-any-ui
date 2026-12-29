@@ -1,0 +1,26 @@
+{
+  "name": "wedding-venue",
+  "title": "Wedding barn landing page",
+  "about": "A wedding barn that seats your guests. Say how many and how you want to sit, and see the hall and the costs.",
+  "kind": "pages",
+  "component": "WeddingVenuePage",
+  "reference": "https://en.wikipedia.org/wiki/Wedding_reception",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "day.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "plan.tsx",
+    "rain.tsx",
+    "saturdays.tsx",
+    "seating.ts",
+    "sleep.tsx",
+    "visit.tsx",
+    "wedding-venue.module.css",
+    "wedding.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

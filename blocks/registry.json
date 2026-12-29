@@ -528,6 +528,30 @@
     "kind": "pages"
   },
   {
+    "name": "night-pizza",
+    "title": "Pizza by the slice landing page",
+    "about": "A slice shop where you make a round pie out of different slices. Eight pieces, eight choices, one price.",
+    "kind": "pages"
+  },
+  {
+    "name": "carpenter-kitchen",
+    "title": "Joinery landing page",
+    "about": "A joiner that builds kitchens to the centimetre. Set your wall, place the cupboards and see drawing and price.",
+    "kind": "pages"
+  },
+  {
+    "name": "saas-stock",
+    "title": "Stock software landing page",
+    "about": "Landing page for a stock app for small shops. Scan, sell, reorder, and never write it on a hand again.",
+    "kind": "pages"
+  },
+  {
+    "name": "wedding-venue",
+    "title": "Wedding barn landing page",
+    "about": "A wedding barn that seats your guests. Say how many and how you want to sit, and see the hall and the costs.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

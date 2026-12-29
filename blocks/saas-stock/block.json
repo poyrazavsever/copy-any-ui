@@ -1,0 +1,26 @@
+{
+  "name": "saas-stock",
+  "title": "Stock software landing page",
+  "about": "Landing page for a stock app for small shops. Scan, sell, reorder, and never write it on a hand again.",
+  "kind": "pages",
+  "component": "SaasStockPage",
+  "reference": "https://en.wikipedia.org/wiki/Inventory_management_software",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bring.tsx",
+    "count.tsx",
+    "data.ts",
+    "goods.tsx",
+    "hero.tsx",
+    "orders.tsx",
+    "index.tsx",
+    "price.tsx",
+    "saas-stock.module.css",
+    "sold.tsx",
+    "start.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

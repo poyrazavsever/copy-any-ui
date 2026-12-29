@@ -1,0 +1,25 @@
+{
+  "name": "night-pizza",
+  "title": "Pizza by the slice landing page",
+  "about": "A slice shop where you make a round pie out of different slices. Eight pieces, eight choices, one price.",
+  "kind": "pages",
+  "component": "NightPizzaPage",
+  "reference": "https://en.wikipedia.org/wiki/Pizza_by_the_slice",
+  "dependencies": [],
+  "files": [
+    "art.tsx",
+    "cheese.ts",
+    "counter.tsx",
+    "dough.tsx",
+    "hours.tsx",
+    "map.tsx",
+    "menu.ts",
+    "night-pizza.module.css",
+    "index.tsx",
+    "pie.tsx",
+    "trays.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
