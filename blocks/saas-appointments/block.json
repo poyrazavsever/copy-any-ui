@@ -1,0 +1,24 @@
+{
+  "name": "saas-appointments",
+  "title": "Booking software landing page",
+  "about": "Landing page for a booking tool for salons and clinics. Cancel an appointment in the hero and watch the gap get filled.",
+  "kind": "pages",
+  "component": "SaasAppointmentsPage",
+  "reference": "https://en.wikipedia.org/wiki/Appointment_scheduling_software",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "book.tsx",
+    "data.ts",
+    "hero.tsx",
+    "index.tsx",
+    "price.tsx",
+    "reminders.tsx",
+    "rules.tsx",
+    "saas-appointments.module.css",
+    "start.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

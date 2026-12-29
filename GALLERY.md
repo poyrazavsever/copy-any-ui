@@ -1,8 +1,8 @@
-# All 428 designs
+# All 432 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (123) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (127) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -255,6 +255,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/sweet-shop-baklava"><img alt="Baklava shop landing page" src="assets/blocks/sweet-shop-baklava.webp"></a><br><b>Baklava shop landing page</b><br><code>npx copy-any-ui add sweet-shop-baklava</code></td>
+    <td width="50%"><a href="blocks/roofer"><img alt="Roofer landing page" src="assets/blocks/roofer.webp"></a><br><b>Roofer landing page</b><br><code>npx copy-any-ui add roofer</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/record-store"><img alt="Record shop landing page" src="assets/blocks/record-store.webp"></a><br><b>Record shop landing page</b><br><code>npx copy-any-ui add record-store</code></td>
+    <td width="50%"><a href="blocks/funeral-home"><img alt="Funeral director landing page" src="assets/blocks/funeral-home.webp"></a><br><b>Funeral director landing page</b><br><code>npx copy-any-ui add funeral-home</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/saas-appointments"><img alt="Booking software landing page" src="assets/blocks/saas-appointments.webp"></a><br><b>Booking software landing page</b><br><code>npx copy-any-ui add saas-appointments</code></td>
   </tr>
 </table>
 

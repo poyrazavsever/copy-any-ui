@@ -1,0 +1,30 @@
+{
+  "name": "roofer",
+  "title": "Roofer landing page",
+  "about": "A roofer page for the week after a storm. Point at the roof, know what is urgent and what can wait.",
+  "kind": "pages",
+  "component": "RooferPage",
+  "reference": "https://en.wikipedia.org/wiki/Roofer",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.tsx",
+    "data.ts",
+    "emergency.tsx",
+    "five-days.tsx",
+    "geometry.ts",
+    "hero.tsx",
+    "house-view.tsx",
+    "house.tsx",
+    "insurer.tsx",
+    "materials.tsx",
+    "index.tsx",
+    "roof-context.tsx",
+    "roofer.module.css",
+    "scaffolding.tsx",
+    "use-rain.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

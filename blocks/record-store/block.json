@@ -1,0 +1,26 @@
+{
+  "name": "record-store",
+  "title": "Record shop landing page",
+  "about": "A record shop with crates to flip through. Second-hand sleeves, honest grades, and a listening corner.",
+  "kind": "pages",
+  "component": "RecordStorePage",
+  "reference": "https://en.wikipedia.org/wiki/Record_shop",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "covers.tsx",
+    "crate.tsx",
+    "deck.tsx",
+    "fridays.tsx",
+    "gigs.tsx",
+    "hero.tsx",
+    "listening.tsx",
+    "index.tsx",
+    "record-store.module.css",
+    "sell.tsx",
+    "shop.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

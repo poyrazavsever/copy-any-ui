@@ -1,0 +1,24 @@
+{
+  "name": "funeral-home",
+  "title": "Funeral director landing page",
+  "about": "A funeral director page that is quiet and clear. What to do in the first hours, and what it will cost.",
+  "kind": "pages",
+  "component": "FuneralHomePage",
+  "reference": "https://en.wikipedia.org/wiki/Funeral_director",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "call.tsx",
+    "costs.tsx",
+    "data.ts",
+    "first-steps.tsx",
+    "funeral-home.module.css",
+    "index.tsx",
+    "papers.tsx",
+    "planner.tsx",
+    "scene.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

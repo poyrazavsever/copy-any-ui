@@ -738,6 +738,30 @@
     "kind": "pages"
   },
   {
+    "name": "roofer",
+    "title": "Roofer landing page",
+    "about": "A roofer page for the week after a storm. Point at the roof, know what is urgent and what can wait.",
+    "kind": "pages"
+  },
+  {
+    "name": "record-store",
+    "title": "Record shop landing page",
+    "about": "A record shop with crates to flip through. Second-hand sleeves, honest grades, and a listening corner.",
+    "kind": "pages"
+  },
+  {
+    "name": "funeral-home",
+    "title": "Funeral director landing page",
+    "about": "A funeral director page that is quiet and clear. What to do in the first hours, and what it will cost.",
+    "kind": "pages"
+  },
+  {
+    "name": "saas-appointments",
+    "title": "Booking software landing page",
+    "about": "Landing page for a booking tool for salons and clinics. Cancel an appointment in the hero and watch the gap get filled.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
