@@ -714,6 +714,30 @@
     "kind": "pages"
   },
   {
+    "name": "curtain-maker",
+    "title": "Curtains and blinds landing page",
+    "about": "A curtain maker page with a window you can open. Choose fabric and heading, and see the room get darker.",
+    "kind": "pages"
+  },
+  {
+    "name": "saas-expenses",
+    "title": "Expense software landing page",
+    "about": "Landing page for a tool that turns receipts into a finished report. Drop three in and approve them as the boss.",
+    "kind": "pages"
+  },
+  {
+    "name": "swim-school",
+    "title": "Swimming school landing page",
+    "about": "A swimming school with levels you can see. Find the right group by what your child can do, not by age.",
+    "kind": "pages"
+  },
+  {
+    "name": "sweet-shop-baklava",
+    "title": "Baklava shop landing page",
+    "about": "A baklava shop where you fill the box. Lay the pieces, see grams and price, send it anywhere.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

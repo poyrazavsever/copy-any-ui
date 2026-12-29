@@ -1,0 +1,25 @@
+{
+  "name": "saas-expenses",
+  "title": "Expense software landing page",
+  "about": "Landing page for a tool that turns receipts into a finished report. Drop three in and approve them as the boss.",
+  "kind": "pages",
+  "component": "SaasExpensesPage",
+  "reference": "https://en.wikipedia.org/wiki/Expense_management",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "desk.tsx",
+    "ledger.tsx",
+    "limits.tsx",
+    "matching.tsx",
+    "mileage.tsx",
+    "index.tsx",
+    "price.tsx",
+    "receipt.tsx",
+    "saas-expenses.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

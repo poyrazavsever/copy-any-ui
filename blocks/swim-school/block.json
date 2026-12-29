@@ -1,0 +1,25 @@
+{
+  "name": "swim-school",
+  "title": "Swimming school landing page",
+  "about": "A swimming school with levels you can see. Find the right group by what your child can do, not by age.",
+  "kind": "pages",
+  "component": "SwimSchoolPage",
+  "reference": "https://en.wikipedia.org/wiki/Swimming_lessons",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "parts.tsx",
+    "school.ts",
+    "state.tsx",
+    "swim-school.module.css",
+    "swimmers.tsx",
+    "timetable.tsx",
+    "water.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

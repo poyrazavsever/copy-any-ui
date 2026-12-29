@@ -1,0 +1,24 @@
+{
+  "name": "sweet-shop-baklava",
+  "title": "Baklava shop landing page",
+  "about": "A baklava shop where you fill the box. Lay the pieces, see grams and price, send it anywhere.",
+  "kind": "pages",
+  "component": "SweetShopBaklavaPage",
+  "reference": "https://en.wikipedia.org/wiki/Baklava",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "box-state.tsx",
+    "builder.tsx",
+    "data.ts",
+    "layers.tsx",
+    "index.tsx",
+    "pieces.tsx",
+    "send.tsx",
+    "sweet-shop-baklava.module.css",
+    "trays.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

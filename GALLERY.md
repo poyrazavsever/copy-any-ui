@@ -1,8 +1,8 @@
-# All 424 designs
+# All 428 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (119) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (123) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -247,6 +247,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/print-shop"><img alt="Print shop landing page" src="assets/blocks/print-shop.webp"></a><br><b>Print shop landing page</b><br><code>npx copy-any-ui add print-shop</code></td>
+    <td width="50%"><a href="blocks/curtain-maker"><img alt="Curtains and blinds landing page" src="assets/blocks/curtain-maker.webp"></a><br><b>Curtains and blinds landing page</b><br><code>npx copy-any-ui add curtain-maker</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/saas-expenses"><img alt="Expense software landing page" src="assets/blocks/saas-expenses.webp"></a><br><b>Expense software landing page</b><br><code>npx copy-any-ui add saas-expenses</code></td>
+    <td width="50%"><a href="blocks/swim-school"><img alt="Swimming school landing page" src="assets/blocks/swim-school.webp"></a><br><b>Swimming school landing page</b><br><code>npx copy-any-ui add swim-school</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/sweet-shop-baklava"><img alt="Baklava shop landing page" src="assets/blocks/sweet-shop-baklava.webp"></a><br><b>Baklava shop landing page</b><br><code>npx copy-any-ui add sweet-shop-baklava</code></td>
   </tr>
 </table>
 

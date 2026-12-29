@@ -1,0 +1,24 @@
+{
+  "name": "curtain-maker",
+  "title": "Curtains and blinds landing page",
+  "about": "A curtain maker page with a window you can open. Choose fabric and heading, and see the room get darker.",
+  "kind": "pages",
+  "component": "CurtainMakerPage",
+  "reference": "https://en.wikipedia.org/wiki/Curtain",
+  "dependencies": [],
+  "files": [
+    "blinds.tsx",
+    "curtain-maker.module.css",
+    "hero.tsx",
+    "measure.tsx",
+    "order.tsx",
+    "index.tsx",
+    "range.tsx",
+    "room.tsx",
+    "samples.tsx",
+    "shop.ts",
+    "visit.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
