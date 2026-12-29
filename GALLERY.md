@@ -1,8 +1,8 @@
-# All 356 designs
+# All 359 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (51) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (54) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -111,6 +111,11 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/saas-invoices"><img alt="Invoicing software landing page" src="assets/blocks/saas-invoices.webp"></a><br><b>Invoicing software landing page</b><br><code>npx copy-any-ui add saas-invoices</code></td>
+    <td width="50%"><a href="blocks/kebab-grill"><img alt="Charcoal grill landing page" src="assets/blocks/kebab-grill.webp"></a><br><b>Charcoal grill landing page</b><br><code>npx copy-any-ui add kebab-grill</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dry-cleaner"><img alt="Dry cleaning landing page" src="assets/blocks/dry-cleaner.webp"></a><br><b>Dry cleaning landing page</b><br><code>npx copy-any-ui add dry-cleaner</code></td>
+    <td width="50%"><a href="blocks/bakery-preorder"><img alt="Bakery landing page" src="assets/blocks/bakery-preorder.webp"></a><br><b>Bakery landing page</b><br><code>npx copy-any-ui add bakery-preorder</code></td>
   </tr>
 </table>
 

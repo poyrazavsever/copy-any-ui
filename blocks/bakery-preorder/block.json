@@ -1,0 +1,25 @@
+{
+  "name": "bakery-preorder",
+  "title": "Bakery landing page",
+  "about": "A bakery page about one question: what do you want kept for tomorrow? Pick before eight in the evening, collect from seven.",
+  "kind": "pages",
+  "component": "BakeryPreorderPage",
+  "reference": "https://en.wikipedia.org/wiki/Bakery",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bag.tsx",
+    "bakery-preorder.module.css",
+    "bread.ts",
+    "collect.tsx",
+    "drawings.tsx",
+    "hop.ts",
+    "order-context.tsx",
+    "oven.tsx",
+    "index.tsx",
+    "shelf.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

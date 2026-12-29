@@ -306,6 +306,24 @@
     "kind": "pages"
   },
   {
+    "name": "kebab-grill",
+    "title": "Charcoal grill landing page",
+    "about": "A charcoal grill restaurant with the whole menu on one page. Build a plate for two and see the bill before you sit down.",
+    "kind": "pages"
+  },
+  {
+    "name": "dry-cleaner",
+    "title": "Dry cleaning landing page",
+    "about": "A dry cleaner with a rail you can push. Hang up what you bring and it tells you the price and the day it is ready.",
+    "kind": "pages"
+  },
+  {
+    "name": "bakery-preorder",
+    "title": "Bakery landing page",
+    "about": "A bakery page about one question: what do you want kept for tomorrow? Pick before eight in the evening, collect from seven.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

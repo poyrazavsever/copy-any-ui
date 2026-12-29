@@ -1,0 +1,26 @@
+{
+  "name": "dry-cleaner",
+  "title": "Dry cleaning landing page",
+  "about": "A dry cleaner with a rail you can push. Hang up what you bring and it tells you the price and the day it is ready.",
+  "kind": "pages",
+  "component": "DryCleanerPage",
+  "reference": "https://en.wikipedia.org/wiki/Dry_cleaning",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dry-cleaner.module.css",
+    "garments.tsx",
+    "goods.ts",
+    "lookup.tsx",
+    "index.tsx",
+    "pin.tsx",
+    "rail.tsx",
+    "round.tsx",
+    "stains.tsx",
+    "ticket-context.tsx",
+    "ticket.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

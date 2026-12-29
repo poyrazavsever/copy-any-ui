@@ -1,0 +1,48 @@
+{
+  "name": "kebab-grill",
+  "title": "Charcoal grill landing page",
+  "about": "A charcoal grill restaurant with the whole menu on one page. Build a plate for two and see the bill before you sit down.",
+  "kind": "pages",
+  "component": "KebabGrillPage",
+  "reference": "https://en.wikipedia.org/wiki/Kebab",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "food.ts",
+    "kebab-grill.module.css",
+    "mangal.tsx",
+    "index.tsx",
+    "plate.tsx",
+    "visit.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "kebab-grill",
+      "files": [
+        "adana-mask.webp",
+        "adana-shade.webp",
+        "adana.webp",
+        "aubergine-mask.webp",
+        "aubergine-shade.webp",
+        "aubergine.webp",
+        "bread.webp",
+        "chicken-mask.webp",
+        "chicken-shade.webp",
+        "chicken.webp",
+        "coals-hot.webp",
+        "coals.webp",
+        "lamb-mask.webp",
+        "lamb-shade.webp",
+        "lamb.webp",
+        "pepper-mask.webp",
+        "pepper-shade.webp",
+        "pepper.webp",
+        "urfa-mask.webp",
+        "urfa-shade.webp",
+        "urfa.webp"
+      ]
+    }
+  ],
+  "credits": []
+}
