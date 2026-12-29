@@ -1,8 +1,8 @@
-# All 354 designs
+# All 356 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (49) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (51) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -107,6 +107,10 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/car-wash"><img alt="Car wash landing page" src="assets/blocks/car-wash.webp"></a><br><b>Car wash landing page</b><br><code>npx copy-any-ui add car-wash</code></td>
+    <td width="50%"><a href="blocks/clinic-physio"><img alt="Physiotherapy landing page" src="assets/blocks/clinic-physio.webp"></a><br><b>Physiotherapy landing page</b><br><code>npx copy-any-ui add clinic-physio</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/saas-invoices"><img alt="Invoicing software landing page" src="assets/blocks/saas-invoices.webp"></a><br><b>Invoicing software landing page</b><br><code>npx copy-any-ui add saas-invoices</code></td>
   </tr>
 </table>
 

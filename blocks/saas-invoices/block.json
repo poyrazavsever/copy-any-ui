@@ -1,0 +1,21 @@
+{
+  "name": "saas-invoices",
+  "title": "Invoicing software landing page",
+  "about": "Landing page for an invoicing tool made for one-person businesses. Write the invoice right in the hero.",
+  "kind": "pages",
+  "component": "SaasInvoicesPage",
+  "reference": "https://en.wikipedia.org/wiki/Invoice",
+  "dependencies": [],
+  "files": [
+    "data.ts",
+    "fold.ts",
+    "hero.tsx",
+    "late.tsx",
+    "matching.tsx",
+    "index.tsx",
+    "plans.tsx",
+    "saas-invoices.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

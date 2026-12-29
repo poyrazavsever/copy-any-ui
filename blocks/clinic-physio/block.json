@@ -1,0 +1,25 @@
+{
+  "name": "clinic-physio",
+  "title": "Physiotherapy landing page",
+  "about": "A physiotherapy practice that starts with your complaint. Point at the place and read what a first visit looks like.",
+  "kind": "pages",
+  "component": "ClinicPhysioPage",
+  "reference": "https://en.wikipedia.org/wiki/Physical_therapy",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "body.tsx",
+    "booking.tsx",
+    "clinic-physio.module.css",
+    "exercise.tsx",
+    "fees.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "physio.ts",
+    "place-context.tsx",
+    "rig.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
