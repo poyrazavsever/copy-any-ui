@@ -1,0 +1,24 @@
+{
+  "name": "butcher-halal",
+  "title": "Butcher landing page",
+  "about": "A halal butcher that thinks in dishes. Say what you cook and get the right cut, chopped the right way.",
+  "kind": "pages",
+  "component": "ButcherHalalPage",
+  "reference": "https://en.wikipedia.org/wiki/Halal",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "butcher-halal.module.css",
+    "chooser.tsx",
+    "cut-view.tsx",
+    "cuts.ts",
+    "data.ts",
+    "index.tsx",
+    "pans.tsx",
+    "sections.tsx",
+    "shop.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

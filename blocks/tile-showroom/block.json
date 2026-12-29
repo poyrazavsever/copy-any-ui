@@ -1,0 +1,26 @@
+{
+  "name": "tile-showroom",
+  "title": "Tile shop landing page",
+  "about": "A tile shop that lays the floor on screen. Pick a tile and a pattern, get the boxes and the price.",
+  "kind": "pages",
+  "component": "TileShowroomPage",
+  "reference": "https://en.wikipedia.org/wiki/Tile",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "clearance.tsx",
+    "delivery.tsx",
+    "feel.tsx",
+    "floor-context.tsx",
+    "floor.ts",
+    "hero.tsx",
+    "index.tsx",
+    "samples.tsx",
+    "stage.tsx",
+    "tile-showroom.module.css",
+    "tiles.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

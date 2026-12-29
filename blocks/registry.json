@@ -618,9 +618,33 @@
     "kind": "pages"
   },
   {
+    "name": "tailor-alterations",
+    "title": "Alterations landing page",
+    "about": "An alterations counter that shows the change first. Pin the hem, take in the waist, and see price and day.",
+    "kind": "pages"
+  },
+  {
     "name": "taxi-local",
     "title": "Taxi landing page",
     "about": "A small town taxi with fixed prices. From here to there, one price, and a driver with a name.",
+    "kind": "pages"
+  },
+  {
+    "name": "butcher-halal",
+    "title": "Butcher landing page",
+    "about": "A halal butcher that thinks in dishes. Say what you cook and get the right cut, chopped the right way.",
+    "kind": "pages"
+  },
+  {
+    "name": "tile-showroom",
+    "title": "Tile shop landing page",
+    "about": "A tile shop that lays the floor on screen. Pick a tile and a pattern, get the boxes and the price.",
+    "kind": "pages"
+  },
+  {
+    "name": "garden-care",
+    "title": "Gardener landing page",
+    "about": "A gardener that comes back every month. Draw your garden roughly and see the year of work and the cost.",
     "kind": "pages"
   },
   {

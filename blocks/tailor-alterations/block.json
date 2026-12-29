@@ -1,0 +1,27 @@
+{
+  "name": "tailor-alterations",
+  "title": "Alterations landing page",
+  "about": "An alterations counter that shows the change first. Pin the hem, take in the waist, and see price and day.",
+  "kind": "pages",
+  "component": "TailorAlterationsPage",
+  "reference": "https://en.wikipedia.org/wiki/Alteration_(clothing)",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cut.ts",
+    "data.ts",
+    "express.tsx",
+    "garment.tsx",
+    "hero.tsx",
+    "measure.tsx",
+    "mending.tsx",
+    "index.tsx",
+    "slip.tsx",
+    "tailor-alterations.module.css",
+    "wedding.tsx",
+    "zip.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

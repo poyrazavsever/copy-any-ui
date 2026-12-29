@@ -1,8 +1,8 @@
-# All 409 designs
+# All 413 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (104) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (108) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -215,7 +215,15 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/mattress-shop"><img alt="Bed shop landing page" src="assets/blocks/mattress-shop.webp"></a><br><b>Bed shop landing page</b><br><code>npx copy-any-ui add mattress-shop</code></td>
+    <td width="50%"><a href="blocks/tailor-alterations"><img alt="Alterations landing page" src="assets/blocks/tailor-alterations.webp"></a><br><b>Alterations landing page</b><br><code>npx copy-any-ui add tailor-alterations</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/taxi-local"><img alt="Taxi landing page" src="assets/blocks/taxi-local.webp"></a><br><b>Taxi landing page</b><br><code>npx copy-any-ui add taxi-local</code></td>
+    <td width="50%"><a href="blocks/butcher-halal"><img alt="Butcher landing page" src="assets/blocks/butcher-halal.webp"></a><br><b>Butcher landing page</b><br><code>npx copy-any-ui add butcher-halal</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/tile-showroom"><img alt="Tile shop landing page" src="assets/blocks/tile-showroom.webp"></a><br><b>Tile shop landing page</b><br><code>npx copy-any-ui add tile-showroom</code></td>
+    <td width="50%"><a href="blocks/garden-care"><img alt="Gardener landing page" src="assets/blocks/garden-care.webp"></a><br><b>Gardener landing page</b><br><code>npx copy-any-ui add garden-care</code></td>
   </tr>
 </table>
 

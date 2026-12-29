@@ -1,0 +1,23 @@
+{
+  "name": "garden-care",
+  "title": "Gardener landing page",
+  "about": "A gardener that comes back every month. Draw your garden roughly and see the year of work and the cost.",
+  "kind": "pages",
+  "component": "GardenCarePage",
+  "reference": "https://en.wikipedia.org/wiki/Gardening",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "garden-care.module.css",
+    "garden.ts",
+    "hero.tsx",
+    "index.tsx",
+    "plan.tsx",
+    "sections.tsx",
+    "store.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
