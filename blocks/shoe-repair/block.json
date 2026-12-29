@@ -1,0 +1,24 @@
+{
+  "name": "shoe-repair",
+  "title": "Shoe repair landing page",
+  "about": "A cobbler page that shows a shoe from below. Pick the worn part, choose the sole, collect tomorrow.",
+  "kind": "pages",
+  "component": "ShoeRepairPage",
+  "reference": "https://en.wikipedia.org/wiki/Shoemaking",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "before-after.tsx",
+    "boot.tsx",
+    "builder.tsx",
+    "drawings.tsx",
+    "drop-box.tsx",
+    "jobs.ts",
+    "index.tsx",
+    "shoe-repair.module.css",
+    "ticket-context.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

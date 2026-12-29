@@ -1,8 +1,8 @@
-# All 389 designs
+# All 393 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (84) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (88) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -176,6 +176,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/optician-frames"><img alt="Optician landing page" src="assets/blocks/optician-frames.webp"></a><br><b>Optician landing page</b><br><code>npx copy-any-ui add optician-frames</code></td>
     <td width="50%"><a href="blocks/cafe-breakfast"><img alt="Breakfast cafe landing page" src="assets/blocks/cafe-breakfast.webp"></a><br><b>Breakfast cafe landing page</b><br><code>npx copy-any-ui add cafe-breakfast</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/plumber-tonight"><img alt="Plumber landing page" src="assets/blocks/plumber-tonight.webp"></a><br><b>Plumber landing page</b><br><code>npx copy-any-ui add plumber-tonight</code></td>
+    <td width="50%"><a href="blocks/driving-school"><img alt="Driving school landing page" src="assets/blocks/driving-school.webp"></a><br><b>Driving school landing page</b><br><code>npx copy-any-ui add driving-school</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/phone-repair"><img alt="Phone repair landing page" src="assets/blocks/phone-repair.webp"></a><br><b>Phone repair landing page</b><br><code>npx copy-any-ui add phone-repair</code></td>
+    <td width="50%"><a href="blocks/shoe-repair"><img alt="Shoe repair landing page" src="assets/blocks/shoe-repair.webp"></a><br><b>Shoe repair landing page</b><br><code>npx copy-any-ui add shoe-repair</code></td>
   </tr>
 </table>
 

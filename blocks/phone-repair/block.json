@@ -1,0 +1,26 @@
+{
+  "name": "phone-repair",
+  "title": "Phone repair landing page",
+  "about": "A phone repair counter with fixed prices. Touch what is broken and see the price, the time and the honest advice.",
+  "kind": "pages",
+  "component": "PhoneRepairPage",
+  "reference": "https://en.wikipedia.org/wiki/Mobile_phone",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.tsx",
+    "bring.tsx",
+    "data.ts",
+    "day.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "phone-repair.module.css",
+    "phone.tsx",
+    "spares.tsx",
+    "state.tsx",
+    "stock.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

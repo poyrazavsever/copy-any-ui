@@ -1,0 +1,25 @@
+{
+  "name": "driving-school",
+  "title": "Driving school landing page",
+  "about": "A driving school that shows the way to the licence. Lessons, theory, test, with dates and a total.",
+  "kind": "pages",
+  "component": "DrivingSchoolPage",
+  "reference": "https://en.wikipedia.org/wiki/Driving_school",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "car.tsx",
+    "context.tsx",
+    "crew.tsx",
+    "driving-school.module.css",
+    "index.tsx",
+    "plan.tsx",
+    "quiz.tsx",
+    "road.tsx",
+    "school.ts",
+    "sign-up.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

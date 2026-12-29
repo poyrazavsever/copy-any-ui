@@ -504,6 +504,30 @@
     "kind": "pages"
   },
   {
+    "name": "plumber-tonight",
+    "title": "Plumber landing page",
+    "about": "A plumber page that helps before the van arrives. Find the valve, stop the water, then see the price.",
+    "kind": "pages"
+  },
+  {
+    "name": "driving-school",
+    "title": "Driving school landing page",
+    "about": "A driving school that shows the way to the licence. Lessons, theory, test, with dates and a total.",
+    "kind": "pages"
+  },
+  {
+    "name": "phone-repair",
+    "title": "Phone repair landing page",
+    "about": "A phone repair counter with fixed prices. Touch what is broken and see the price, the time and the honest advice.",
+    "kind": "pages"
+  },
+  {
+    "name": "shoe-repair",
+    "title": "Shoe repair landing page",
+    "about": "A cobbler page that shows a shoe from below. Pick the worn part, choose the sole, collect tomorrow.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

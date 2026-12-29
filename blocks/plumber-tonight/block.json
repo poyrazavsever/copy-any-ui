@@ -1,0 +1,25 @@
+{
+  "name": "plumber-tonight",
+  "title": "Plumber landing page",
+  "about": "A plumber page that helps before the van arrives. Find the valve, stop the water, then see the price.",
+  "kind": "pages",
+  "component": "PlumberTonightPage",
+  "reference": "https://en.wikipedia.org/wiki/Plumbing",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "contact.tsx",
+    "data.ts",
+    "opening.tsx",
+    "index.tsx",
+    "pipe.tsx",
+    "planned.tsx",
+    "plumber-tonight.module.css",
+    "tonight.tsx",
+    "valve.tsx",
+    "when.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
