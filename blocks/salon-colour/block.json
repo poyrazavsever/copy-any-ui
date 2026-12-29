@@ -1,0 +1,26 @@
+{
+  "name": "salon-colour",
+  "title": "Hair salon landing page",
+  "about": "A hair salon that explains colour honestly. Where you start, where you want to go, how many visits that takes.",
+  "kind": "pages",
+  "component": "SalonColourPage",
+  "reference": "https://en.wikipedia.org/wiki/Hair_coloring",
+  "dependencies": [],
+  "files": [
+    "book.tsx",
+    "drawings.tsx",
+    "hair.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "plan.ts",
+    "prices.tsx",
+    "salon-colour.module.css",
+    "state.tsx",
+    "strands.ts",
+    "swatches.tsx",
+    "team.tsx",
+    "upkeep.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

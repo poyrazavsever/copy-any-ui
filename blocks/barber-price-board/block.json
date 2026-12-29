@@ -1,0 +1,23 @@
+{
+  "name": "barber-price-board",
+  "title": "Barbershop landing page",
+  "about": "A barbershop page that is one big price board. Everything else a customer needs fits underneath.",
+  "kind": "pages",
+  "component": "BarberPriceBoardPage",
+  "reference": "https://en.wikipedia.org/wiki/Hairstyle",
+  "dependencies": [],
+  "files": [
+    "barber-price-board.module.css",
+    "board.tsx",
+    "book.tsx",
+    "diary.ts",
+    "flap.tsx",
+    "hours.tsx",
+    "index.tsx",
+    "pole.tsx",
+    "prices.ts",
+    "shop-context.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

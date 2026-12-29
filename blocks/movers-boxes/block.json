@@ -1,0 +1,28 @@
+{
+  "name": "movers-boxes",
+  "title": "Moving company landing page",
+  "about": "A moving company that packs your flat in front of you. Add furniture and the van fills up.",
+  "kind": "pages",
+  "component": "MoversBoxesPage",
+  "reference": "https://en.wikipedia.org/wiki/Moving_company",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "checklist.tsx",
+    "day.tsx",
+    "hero.tsx",
+    "load.ts",
+    "movers-boxes.module.css",
+    "index.tsx",
+    "request.tsx",
+    "shop.tsx",
+    "storage.tsx",
+    "store.tsx",
+    "sums.tsx",
+    "van.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

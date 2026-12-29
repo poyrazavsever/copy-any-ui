@@ -1,8 +1,8 @@
-# All 369 designs
+# All 373 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (64) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (68) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -135,7 +135,15 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/pharmacy-duty"><img alt="Pharmacy landing page" src="assets/blocks/pharmacy-duty.webp"></a><br><b>Pharmacy landing page</b><br><code>npx copy-any-ui add pharmacy-duty</code></td>
+    <td width="50%"><a href="blocks/movers-boxes"><img alt="Moving company landing page" src="assets/blocks/movers-boxes.webp"></a><br><b>Moving company landing page</b><br><code>npx copy-any-ui add movers-boxes</code></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="blocks/patisserie-cake"><img alt="Cake shop landing page" src="assets/blocks/patisserie-cake.webp"></a><br><b>Cake shop landing page</b><br><code>npx copy-any-ui add patisserie-cake</code></td>
+    <td width="50%"><a href="blocks/dog-groomer"><img alt="Dog grooming landing page" src="assets/blocks/dog-groomer.webp"></a><br><b>Dog grooming landing page</b><br><code>npx copy-any-ui add dog-groomer</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/barber-price-board"><img alt="Barbershop landing page" src="assets/blocks/barber-price-board.webp"></a><br><b>Barbershop landing page</b><br><code>npx copy-any-ui add barber-price-board</code></td>
+    <td width="50%"><a href="blocks/salon-colour"><img alt="Hair salon landing page" src="assets/blocks/salon-colour.webp"></a><br><b>Hair salon landing page</b><br><code>npx copy-any-ui add salon-colour</code></td>
   </tr>
 </table>
 

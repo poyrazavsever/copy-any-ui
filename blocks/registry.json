@@ -378,9 +378,33 @@
     "kind": "pages"
   },
   {
+    "name": "movers-boxes",
+    "title": "Moving company landing page",
+    "about": "A moving company that packs your flat in front of you. Add furniture and the van fills up.",
+    "kind": "pages"
+  },
+  {
     "name": "patisserie-cake",
     "title": "Cake shop landing page",
     "about": "Order a celebration cake in five taps. Tiers, filling, colour and the words on top, with the price as you go.",
+    "kind": "pages"
+  },
+  {
+    "name": "dog-groomer",
+    "title": "Dog grooming landing page",
+    "about": "A dog groomer page with one very fluffy dog. Trim it yourself, then book the real thing.",
+    "kind": "pages"
+  },
+  {
+    "name": "barber-price-board",
+    "title": "Barbershop landing page",
+    "about": "A barbershop page that is one big price board. Everything else a customer needs fits underneath.",
+    "kind": "pages"
+  },
+  {
+    "name": "salon-colour",
+    "title": "Hair salon landing page",
+    "about": "A hair salon that explains colour honestly. Where you start, where you want to go, how many visits that takes.",
     "kind": "pages"
   },
   {

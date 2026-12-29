@@ -1,0 +1,23 @@
+{
+  "name": "dog-groomer",
+  "title": "Dog grooming landing page",
+  "about": "A dog groomer page with one very fluffy dog. Trim it yourself, then book the real thing.",
+  "kind": "pages",
+  "component": "DogGroomerPage",
+  "reference": "https://en.wikipedia.org/wiki/Dog_grooming",
+  "dependencies": [],
+  "files": [
+    "booking.tsx",
+    "comb-dog.tsx",
+    "dog-groomer.module.css",
+    "fur.ts",
+    "groom.tsx",
+    "index.tsx",
+    "prices.tsx",
+    "puppy.tsx",
+    "salon.ts",
+    "state.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
