@@ -1,0 +1,909 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: parts are written in the order they stand on the screen */
+
+.root {
+  box-sizing: border-box;
+  min-height: 100svh;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.root :is(h1, h2, p, ul, ol, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root button:focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.root h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.screen {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-areas:
+    "top top"
+    "floor side"
+    "stages side"
+    "covers side";
+  grid-template-rows: auto minmax(420px, 1fr) auto auto;
+  column-gap: 32px;
+  max-width: 1920px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 24px 32px 28px;
+}
+
+/* Top line */
+
+.top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding-bottom: 22px;
+}
+
+.top h1 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 52px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.top em {
+  font-style: normal;
+  color: var(--sec-accent);
+}
+
+.house {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 340px;
+  color: var(--sec-muted);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.house b {
+  color: var(--sec-fg);
+  font-size: 46px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+/* The floor. --ux and --uy spread the tables over the room, --u sizes them. */
+
+.floor {
+  grid-area: floor;
+  container-type: size;
+  min-height: 420px;
+}
+
+.room {
+  --ux: calc(100cqw / 1000);
+  --uy: calc(100cqh / 530);
+  --u: min(100cqw / 960, 100cqh / 530);
+  position: relative;
+  height: 100%;
+  background: var(--sec-floor);
+  border: 2px solid var(--sec-line);
+}
+
+.table,
+.chair {
+  --px: var(--wx);
+  --py: var(--wy);
+  position: absolute;
+  left: -2px;
+  top: -2px;
+}
+
+.root .table {
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  margin: calc(var(--h) * var(--u) / -2) 0 0 calc(var(--w) * var(--u) / -2);
+  translate: calc(var(--px) * var(--ux) + var(--ox) * var(--u)) calc(var(--py) * var(--uy));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(9 * var(--u));
+  background: var(--sec-table);
+  color: var(--sec-table-fg);
+  box-shadow: inset 0 0 0 2px var(--sec-table);
+  font-size: max(13px, 13.5 * var(--u));
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.table b {
+  font-size: max(19px, 25 * var(--u));
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.root .table[data-round] {
+  border-radius: 50%;
+}
+
+.root .table[data-stage="free"] {
+  background: var(--sec-floor);
+  color: var(--sec-fg);
+  box-shadow: inset 0 0 0 2px var(--sec-booked);
+}
+
+.root .table[data-late] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  box-shadow: inset 0 0 0 2px var(--sec-accent);
+}
+
+.root .table[data-side="left"] {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.root .table[data-side="right"] {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* One ring around both tables, open at the seam */
+.table[data-side="left"] {
+  clip-path: inset(-10px 0 -10px -10px);
+}
+
+.table[data-side="right"] {
+  clip-path: inset(-10px -10px -10px 0);
+}
+
+/* The seam where two tables meet */
+.table[data-side="right"]::before {
+  content: "";
+  position: absolute;
+  inset: 12% auto 12% -1px;
+  width: 2px;
+  background: currentColor;
+  opacity: 0.22;
+}
+
+.root .table[aria-pressed="true"] {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+.root .table[data-aim] {
+  box-shadow: inset 0 0 0 4px var(--sec-fg);
+}
+
+.table[data-dim],
+.chair[data-dim] {
+  opacity: 0.32;
+}
+
+@media (hover: hover) {
+  .root .table[data-stage="free"]:hover {
+    box-shadow: inset 0 0 0 3px var(--sec-fg);
+  }
+}
+
+.chair {
+  width: calc(32 * var(--u));
+  height: calc(17 * var(--u));
+  margin: calc(-8.5 * var(--u)) 0 0 calc(-16 * var(--u));
+  translate: calc(var(--px) * var(--ux) + var(--ox) * var(--u))
+    calc(var(--py) * var(--uy) + var(--oy) * var(--u));
+  rotate: var(--turn);
+  pointer-events: none;
+}
+
+/* An empty chair is pushed in, a taken one stands a little back. */
+.chair i {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(9 * var(--u)) calc(9 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u));
+  border: 2px solid var(--sec-booked);
+  background: var(--sec-floor);
+  translate: 0 22%;
+}
+
+.chair[data-taken] i {
+  background: var(--sec-chair);
+  border-color: var(--sec-chair);
+  translate: 0 -12%;
+}
+
+/* Signature: the chairs in the gap step out, the tables meet, the guests sit down one by one. */
+
+.room[data-moving] .table {
+  transition:
+    translate 720ms cubic-bezier(0.5, 0, 0.12, 1) 180ms,
+    border-radius 240ms ease 560ms,
+    background-color 320ms ease 620ms,
+    color 320ms ease 620ms,
+    box-shadow 320ms ease 620ms,
+    opacity 260ms ease;
+}
+
+/* A suggested table is outlined at once. */
+.room[data-moving] .table[data-aim] {
+  transition-delay: 180ms, 560ms, 620ms, 620ms, 0ms, 0ms;
+}
+
+.room[data-moving] .chair {
+  transition:
+    translate 720ms cubic-bezier(0.5, 0, 0.12, 1) 180ms,
+    rotate 520ms cubic-bezier(0.4, 0, 0.1, 1),
+    opacity 260ms ease;
+}
+
+.room[data-moving] .chair[data-between] {
+  transition-delay: 380ms, 420ms, 0ms;
+}
+
+.room[data-moving] .chair[data-between][data-joined] {
+  transition-duration: 560ms, 420ms, 260ms;
+  transition-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  transition-delay: 0ms, 60ms, 0ms;
+}
+
+.room[data-moving] .chair i {
+  transition:
+    translate 420ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.room[data-moving] .chair[data-taken] i {
+  transition-delay: calc(760ms + var(--order) * 70ms);
+}
+
+/* Walls */
+
+.windows,
+.pass,
+.door {
+  position: absolute;
+  color: var(--sec-muted);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.windows {
+  inset: -4px 4% auto;
+  display: flex;
+  gap: 6%;
+}
+
+.windows i {
+  flex: 1;
+  height: 6px;
+  background: var(--sec-muted);
+}
+
+.pass {
+  right: -2px;
+  top: 34%;
+  height: 32%;
+  padding-right: 10px;
+  border-right: 6px solid var(--sec-muted);
+  writing-mode: vertical-rl;
+  text-align: center;
+}
+
+.door {
+  left: 65.5%;
+  bottom: -2px;
+  width: 64px;
+  height: 64px;
+}
+
+.door i {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--sec-line);
+  border-left-color: var(--sec-muted);
+  border-bottom-color: var(--sec-bg);
+  border-top-right-radius: 100%;
+}
+
+.door span {
+  position: absolute;
+  left: 10px;
+  bottom: 12px;
+}
+
+/* States, also a filter */
+
+.stages {
+  grid-area: stages;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  min-width: 0;
+}
+
+.root .stages button {
+  min-height: 48px;
+  color: var(--sec-muted);
+  border-bottom: 2px solid transparent;
+}
+
+.stages b {
+  color: var(--sec-fg);
+  font-weight: 700;
+}
+
+.root .stages button:hover,
+.root .stages button[aria-pressed="true"] {
+  color: var(--sec-fg);
+}
+
+.root .stages button[aria-pressed="true"] {
+  border-bottom-color: var(--sec-fg);
+}
+
+/* What is selected */
+
+.panel {
+  position: relative;
+  grid-area: side;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  height: 268px;
+  padding: 20px;
+  background: var(--sec-table);
+  color: var(--sec-table-fg);
+}
+
+.root .panel h2 {
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+
+.panel p {
+  color: var(--sec-table-muted);
+  font-size: 15px;
+}
+
+.panel p.facts {
+  color: var(--sec-table-fg);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.root .panel button:focus-visible {
+  outline-color: var(--sec-table-fg);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.root .actions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: left;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 2px var(--sec-table-line);
+}
+
+.root .actions .main {
+  grid-column: 1 / -1;
+  padding: 0 16px;
+  font-size: 16px;
+  background: var(--sec-table-fg);
+  color: var(--sec-table);
+  box-shadow: none;
+}
+
+.root .actions .other:only-child,
+.root .actions .main + .other:last-child {
+  grid-column: 1 / -1;
+  padding: 0 16px;
+}
+
+.actions span {
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.root .actions .other:hover {
+  box-shadow: inset 0 0 0 2px var(--sec-table-fg);
+}
+
+.foot {
+  margin: 4px 0 -12px;
+}
+
+.root .undo {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+}
+
+.root :is(.foot button, .undo) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sec-table-muted);
+}
+
+.root :is(.foot button, .undo):hover {
+  color: var(--sec-table-fg);
+}
+
+.undo svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Guests to come */
+
+.list {
+  grid-area: side;
+  padding-top: 290px;
+}
+
+.walk {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0 8px;
+}
+
+.walk > span {
+  margin-right: auto;
+}
+
+.root .walk button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+
+.walk svg {
+  width: 18px;
+  height: 18px;
+}
+
+.root .walk button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.walk output {
+  min-width: 1.2ch;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.root .walk .find {
+  width: auto;
+  margin-left: 8px;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 2px var(--sec-booked);
+}
+
+.root .walk .find:hover {
+  box-shadow: inset 0 0 0 2px var(--sec-fg);
+}
+
+.list li {
+  border-top: 1px solid var(--sec-line);
+}
+
+.root .list li button {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto 28px;
+  align-items: center;
+  width: 100%;
+  min-height: 41px;
+  text-align: left;
+  color: var(--sec-muted);
+}
+
+.list li span,
+.list li strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.list li b {
+  font-weight: 500;
+}
+
+.list li i {
+  font-style: normal;
+  font-size: 14px;
+}
+
+.list li strong {
+  grid-column: 4;
+  font-weight: 700;
+  text-align: right;
+}
+
+.root .list li button[data-here],
+.root .list li button:hover {
+  color: var(--sec-fg);
+}
+
+.list li button[data-here] b {
+  font-weight: 700;
+}
+
+.root .list li button[aria-pressed="true"] {
+  margin: 0 -12px;
+  padding: 0 12px;
+  width: calc(100% + 24px);
+  background: var(--sec-table);
+  color: var(--sec-table-fg);
+}
+
+.root .list li button:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Covers */
+
+.covers {
+  grid-area: covers;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--sec-line);
+}
+
+.coversText p {
+  margin-top: 6px;
+  color: var(--sec-muted);
+  text-wrap: pretty;
+}
+
+.coversText .key {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  background: var(--sec-booked);
+}
+
+.key span[data-seated]::before {
+  background: var(--sec-table);
+}
+
+.chart {
+  --cover: 5.6px;
+  --foot: 26px;
+  position: relative;
+}
+
+.chart ol {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  padding-right: 64px;
+}
+
+.bar {
+  display: flex;
+  flex-direction: column-reverse;
+  height: calc(22 * var(--cover) + 24px);
+}
+
+.bar b {
+  position: relative;
+  z-index: 2;
+  order: 1;
+  align-self: flex-start;
+  margin-bottom: 3px;
+  padding-right: 5px;
+  background: var(--sec-bg);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.bar i {
+  height: calc(var(--n) * var(--cover));
+  border-top: 1px solid var(--sec-bg);
+  background: var(--sec-booked);
+  transition:
+    height 420ms cubic-bezier(0.3, 0, 0.1, 1),
+    background-color 300ms ease;
+}
+
+.bar i[data-seated] {
+  background: var(--sec-table);
+}
+
+.bar i[data-chosen] {
+  box-shadow: inset 0 0 0 2px var(--sec-fg);
+}
+
+.bar i[data-chosen][data-seated] {
+  box-shadow:
+    inset 0 0 0 2px var(--sec-table),
+    inset 0 0 0 4px var(--sec-table-fg);
+}
+
+.slot {
+  display: block;
+  height: var(--foot);
+  padding-top: 6px;
+  color: var(--sec-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.chart li[data-now] .slot {
+  color: var(--sec-fg);
+  font-weight: 700;
+}
+
+.root .limit {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 calc(var(--foot) + var(--limit) * var(--cover));
+  border-top: 2px dashed var(--sec-muted);
+  color: var(--sec-fg);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.limit span {
+  position: absolute;
+  right: 0;
+  top: 8px;
+}
+
+/* Tablet: the floor on top, the desk below it */
+
+@media (max-width: 1099px) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      "top top"
+      "floor floor"
+      "stages stages"
+      "side list"
+      "covers list";
+    padding: 24px;
+  }
+
+  .house {
+    width: auto;
+  }
+
+  .floor {
+    height: clamp(400px, 53vw, 560px);
+    min-height: 0;
+  }
+
+  .panel {
+    margin-top: 8px;
+  }
+
+  .list {
+    grid-area: list;
+    padding-top: 8px;
+  }
+
+  .covers {
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .chart ol {
+    gap: 6px;
+    padding-right: 0;
+  }
+
+  .limit span {
+    top: -20px;
+  }
+}
+
+/* Phone: the room turns upright, the selected table stays at the thumb */
+
+@media (max-width: 639px) {
+  .screen {
+    display: block;
+    padding: 20px 16px 72px;
+  }
+
+  .top {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding-bottom: 18px;
+  }
+
+  .house {
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .house b {
+    font-size: 36px;
+  }
+
+  .floor {
+    container-type: inline-size;
+    height: auto;
+    scroll-margin-top: 8px;
+  }
+
+  .room {
+    --ux: calc(100cqw / 390);
+    --uy: var(--ux);
+    --u: var(--ux);
+    height: calc(790 * var(--ux));
+  }
+
+  .table,
+  .chair {
+    --px: var(--tx);
+    --py: var(--ty);
+  }
+
+  .pass,
+  .door span {
+    display: none;
+  }
+
+  .door {
+    left: calc(195 * var(--ux) - 16px);
+    width: 32px;
+    height: 32px;
+  }
+
+  .stages {
+    justify-content: space-between;
+    gap: 0 10px;
+  }
+
+  .root .stages button {
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+
+  .panel {
+    position: sticky;
+    z-index: 2;
+    bottom: 0;
+    height: auto;
+    margin: 4px -16px 28px;
+    padding: 16px 16px 14px;
+    box-shadow: 0 -6px 0 var(--sec-bg);
+  }
+
+  .foot {
+    margin: 2px 0 -10px;
+  }
+
+  .list {
+    padding-top: 0;
+  }
+
+  .root .list li button {
+    min-height: 46px;
+  }
+
+  .chart {
+    --cover: 7px;
+  }
+
+  .slot {
+    font-size: 13px;
+    letter-spacing: -0.03em;
+  }
+}
+
+@media (max-width: 359px) {
+  .stages {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .root .stages button {
+    font-size: 13px;
+  }
+
+  .walk > span {
+    font-size: 14px;
+  }
+
+  .root .actions button {
+    padding: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room[data-moving] .table,
+  .room[data-moving] .chair,
+  .room[data-moving] .chair i,
+  .bar i {
+    transition: none;
+  }
+}

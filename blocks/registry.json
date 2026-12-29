@@ -2626,5 +2626,23 @@
     "title": "Free until you grow: Pricing page",
     "about": "A pricing page that starts from your own month. Say how many invoices you send and read what it costs.",
     "kind": "pricing"
+  },
+  {
+    "name": "dash-salon-day",
+    "title": "Who is in the chair: Dashboard",
+    "about": "A day screen for a hair salon. Four stylists, today's visits, and the gaps you can still sell.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-restaurant-floor",
+    "title": "Table nine has waited: Dashboard",
+    "about": "A floor plan for the evening shift. Seat guests, move tables together, and see who has waited too long.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "order-restaurant-qr",
+    "title": "Order from the table: Table ordering section",
+    "about": "The menu a guest sees after scanning the code on the table. Order, split and pay without waving.",
+    "kind": "sections"
   }
 ]

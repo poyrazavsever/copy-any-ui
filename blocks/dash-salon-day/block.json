@@ -1,0 +1,23 @@
+{
+  "name": "dash-salon-day",
+  "title": "Who is in the chair: Dashboard",
+  "about": "A day screen for a hair salon. Four stylists, today's visits, and the gaps you can still sell.",
+  "kind": "dashboards",
+  "component": "DashSalonDayPage",
+  "reference": "https://en.wikipedia.org/wiki/Beauty_salon",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-salon-day.module.css",
+    "data.ts",
+    "day.tsx",
+    "index.tsx",
+    "plan.ts",
+    "salon.tsx",
+    "visit-panel.tsx",
+    "walk-in.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

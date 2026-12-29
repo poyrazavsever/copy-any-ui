@@ -1,0 +1,22 @@
+{
+  "name": "order-restaurant-qr",
+  "title": "Order from the table: Table ordering section",
+  "about": "The menu a guest sees after scanning the code on the table. Order, split and pay without waving.",
+  "kind": "sections",
+  "component": "OrderRestaurantQrSection",
+  "reference": "https://en.wikipedia.org/wiki/QR_code",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dish-row.tsx",
+    "order-restaurant-qr.module.css",
+    "order.ts",
+    "index.tsx",
+    "pay.tsx",
+    "table.tsx",
+    "ticket.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

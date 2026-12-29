@@ -1,0 +1,21 @@
+{
+  "name": "dash-restaurant-floor",
+  "title": "Table nine has waited: Dashboard",
+  "about": "A floor plan for the evening shift. Seat guests, move tables together, and see who has waited too long.",
+  "kind": "dashboards",
+  "component": "DashRestaurantFloorSection",
+  "reference": "https://en.wikipedia.org/wiki/Table_reservation",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "covers.tsx",
+    "dash-restaurant-floor.module.css",
+    "host.tsx",
+    "index.tsx",
+    "plan.tsx",
+    "shift.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

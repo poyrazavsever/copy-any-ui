@@ -1,8 +1,8 @@
-# All 438 designs
+# All 441 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (42) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (162)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -392,6 +392,10 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/dash-cues"><img alt="Lights, go: Dashboard" src="assets/blocks/dash-cues.webp"></a><br><b>Lights, go: Dashboard</b><br><code>npx copy-any-ui add dash-cues</code></td>
     <td width="50%"><a href="blocks/dash-garden-wheel"><img alt="Turn to April: Dashboard" src="assets/blocks/dash-garden-wheel.webp"></a><br><b>Turn to April: Dashboard</b><br><code>npx copy-any-ui add dash-garden-wheel</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-salon-day"><img alt="Who is in the chair: Dashboard" src="assets/blocks/dash-salon-day.webp"></a><br><b>Who is in the chair: Dashboard</b><br><code>npx copy-any-ui add dash-salon-day</code></td>
+    <td width="50%"><a href="blocks/dash-restaurant-floor"><img alt="Table nine has waited: Dashboard" src="assets/blocks/dash-restaurant-floor.webp"></a><br><b>Table nine has waited: Dashboard</b><br><code>npx copy-any-ui add dash-restaurant-floor</code></td>
   </tr>
 </table>
 
@@ -913,6 +917,7 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/music-box"><img alt="Turn the handle: Music maker section" src="assets/blocks/music-box.webp"></a><br><b>Turn the handle: Music maker section</b><br><code>npx copy-any-ui add music-box</code></td>
+    <td width="50%"><a href="blocks/order-restaurant-qr"><img alt="Order from the table: Table ordering section" src="assets/blocks/order-restaurant-qr.webp"></a><br><b>Order from the table: Table ordering section</b><br><code>npx copy-any-ui add order-restaurant-qr</code></td>
   </tr>
 </table>
 
