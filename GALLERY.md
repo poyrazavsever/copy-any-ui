@@ -1,8 +1,8 @@
-# All 413 designs
+# All 417 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (108) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (112) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -224,6 +224,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/tile-showroom"><img alt="Tile shop landing page" src="assets/blocks/tile-showroom.webp"></a><br><b>Tile shop landing page</b><br><code>npx copy-any-ui add tile-showroom</code></td>
     <td width="50%"><a href="blocks/garden-care"><img alt="Gardener landing page" src="assets/blocks/garden-care.webp"></a><br><b>Gardener landing page</b><br><code>npx copy-any-ui add garden-care</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/ice-cream-parlour"><img alt="Ice cream parlour landing page" src="assets/blocks/ice-cream-parlour.webp"></a><br><b>Ice cream parlour landing page</b><br><code>npx copy-any-ui add ice-cream-parlour</code></td>
+    <td width="50%"><a href="blocks/insurance-agent"><img alt="Insurance broker landing page" src="assets/blocks/insurance-agent.webp"></a><br><b>Insurance broker landing page</b><br><code>npx copy-any-ui add insurance-agent</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/saas-crm-small"><img alt="Customer list software landing page" src="assets/blocks/saas-crm-small.webp"></a><br><b>Customer list software landing page</b><br><code>npx copy-any-ui add saas-crm-small</code></td>
+    <td width="50%"><a href="blocks/car-dealer-used"><img alt="Used car dealer landing page" src="assets/blocks/car-dealer-used.webp"></a><br><b>Used car dealer landing page</b><br><code>npx copy-any-ui add car-dealer-used</code></td>
   </tr>
 </table>
 

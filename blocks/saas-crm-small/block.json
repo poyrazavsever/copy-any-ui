@@ -1,0 +1,25 @@
+{
+  "name": "saas-crm-small",
+  "title": "Customer list software landing page",
+  "about": "Landing page for a customer list made for trades. Who to call today, what you promised, what it is worth.",
+  "kind": "pages",
+  "component": "SaasCrmSmallPage",
+  "reference": "https://en.wikipedia.org/wiki/Customer_relationship_management",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "card.tsx",
+    "contacts.tsx",
+    "data.ts",
+    "hero.tsx",
+    "once.tsx",
+    "index.tsx",
+    "price.tsx",
+    "saas-crm-small.module.css",
+    "store.tsx",
+    "van.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

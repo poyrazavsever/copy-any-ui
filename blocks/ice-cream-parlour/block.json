@@ -1,0 +1,23 @@
+{
+  "name": "ice-cream-parlour",
+  "title": "Ice cream parlour landing page",
+  "about": "An ice cream parlour with today's sixteen tubs. Stack your cone and it tells you if you should hurry.",
+  "kind": "pages",
+  "component": "IceCreamParlourPage",
+  "reference": "https://en.wikipedia.org/wiki/Ice_cream_parlor",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "boxes.tsx",
+    "data.ts",
+    "ice-cream-parlour.module.css",
+    "index.tsx",
+    "parlour.tsx",
+    "party.tsx",
+    "vote.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -648,6 +648,30 @@
     "kind": "pages"
   },
   {
+    "name": "ice-cream-parlour",
+    "title": "Ice cream parlour landing page",
+    "about": "An ice cream parlour with today's sixteen tubs. Stack your cone and it tells you if you should hurry.",
+    "kind": "pages"
+  },
+  {
+    "name": "insurance-agent",
+    "title": "Insurance broker landing page",
+    "about": "An insurance broker page that begins with a flat. Touch the things in it and read what is usually covered.",
+    "kind": "pages"
+  },
+  {
+    "name": "saas-crm-small",
+    "title": "Customer list software landing page",
+    "about": "Landing page for a customer list made for trades. Who to call today, what you promised, what it is worth.",
+    "kind": "pages"
+  },
+  {
+    "name": "car-dealer-used",
+    "title": "Used car dealer landing page",
+    "about": "A used car yard that lists the faults first. Twelve cars, what each one really costs a month to run.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

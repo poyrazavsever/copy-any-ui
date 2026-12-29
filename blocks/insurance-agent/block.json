@@ -1,0 +1,24 @@
+{
+  "name": "insurance-agent",
+  "title": "Insurance broker landing page",
+  "about": "An insurance broker page that begins with a flat. Touch the things in it and read what is usually covered.",
+  "kind": "pages",
+  "component": "InsuranceAgentPage",
+  "reference": "https://en.wikipedia.org/wiki/Insurance_broker",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "call-back.tsx",
+    "claims.tsx",
+    "data.ts",
+    "flat.tsx",
+    "hero.tsx",
+    "insurance-agent.module.css",
+    "moments.tsx",
+    "index.tsx",
+    "topic.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

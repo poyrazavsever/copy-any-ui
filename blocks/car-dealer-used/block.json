@@ -1,0 +1,26 @@
+{
+  "name": "car-dealer-used",
+  "title": "Used car dealer landing page",
+  "about": "A used car yard that lists the faults first. Twelve cars, what each one really costs a month to run.",
+  "kind": "pages",
+  "component": "CarDealerUsedPage",
+  "reference": "https://en.wikipedia.org/wiki/Used_car",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.tsx",
+    "car-dealer-used.module.css",
+    "car-view.tsx",
+    "cars.ts",
+    "compare.tsx",
+    "costs.tsx",
+    "list.tsx",
+    "index.tsx",
+    "part-exchange.tsx",
+    "yard-context.tsx",
+    "yard.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
