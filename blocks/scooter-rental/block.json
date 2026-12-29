@@ -1,0 +1,25 @@
+{
+  "name": "scooter-rental",
+  "title": "Bike and scooter rental landing page",
+  "about": "A rental shop by the sea. Pick wheels, pick hours, and see how far round the bay you will get.",
+  "kind": "pages",
+  "component": "ScooterRentalPage",
+  "reference": "https://en.wikipedia.org/wiki/Bicycle-sharing_system",
+  "dependencies": [],
+  "files": [
+    "booking.tsx",
+    "coast.tsx",
+    "day.tsx",
+    "families.tsx",
+    "help.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "road.ts",
+    "scooter-rental.module.css",
+    "shop.ts",
+    "trip.tsx",
+    "vehicles.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

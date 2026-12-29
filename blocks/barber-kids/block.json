@@ -1,0 +1,24 @@
+{
+  "name": "barber-kids",
+  "title": "Children's barber landing page",
+  "about": "A barber just for children. Choose the chair, choose the cut, and get a diploma for sitting still.",
+  "kind": "pages",
+  "component": "BarberKidsPage",
+  "reference": "https://en.wikipedia.org/wiki/Hairstyle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "barber-kids.module.css",
+    "booking.tsx",
+    "diploma.tsx",
+    "drawings.tsx",
+    "hero.tsx",
+    "menu.ts",
+    "index.tsx",
+    "quiet-link.tsx",
+    "shop.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

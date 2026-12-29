@@ -576,6 +576,30 @@
     "kind": "pages"
   },
   {
+    "name": "barber-kids",
+    "title": "Children's barber landing page",
+    "about": "A barber just for children. Choose the chair, choose the cut, and get a diploma for sitting still.",
+    "kind": "pages"
+  },
+  {
+    "name": "lunch-canteen",
+    "title": "Lunch restaurant landing page",
+    "about": "A lunch place with one menu a week. Five days, three plates a day, and it reaches your office by noon.",
+    "kind": "pages"
+  },
+  {
+    "name": "scooter-rental",
+    "title": "Bike and scooter rental landing page",
+    "about": "A rental shop by the sea. Pick wheels, pick hours, and see how far round the bay you will get.",
+    "kind": "pages"
+  },
+  {
+    "name": "upholsterer",
+    "title": "Upholstery landing page",
+    "about": "An upholsterer that gives your chair another thirty years. Pick a fabric and see it on the seat.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

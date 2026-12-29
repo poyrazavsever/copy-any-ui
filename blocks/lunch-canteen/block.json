@@ -1,0 +1,22 @@
+{
+  "name": "lunch-canteen",
+  "title": "Lunch restaurant landing page",
+  "about": "A lunch place with one menu a week. Five days, three plates a day, and it reaches your office by noon.",
+  "kind": "pages",
+  "component": "LunchCanteenPage",
+  "reference": "https://en.wikipedia.org/wiki/Cafeteria",
+  "dependencies": [],
+  "files": [
+    "bike.tsx",
+    "canteen.tsx",
+    "lunch-canteen.module.css",
+    "menu.ts",
+    "office.tsx",
+    "index.tsx",
+    "plates.tsx",
+    "ten.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

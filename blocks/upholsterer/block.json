@@ -1,0 +1,28 @@
+{
+  "name": "upholsterer",
+  "title": "Upholstery landing page",
+  "about": "An upholsterer that gives your chair another thirty years. Pick a fabric and see it on the seat.",
+  "kind": "pages",
+  "component": "UpholstererPage",
+  "reference": "https://en.wikipedia.org/wiki/Upholstery",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "before.tsx",
+    "chair.tsx",
+    "data.ts",
+    "envelope.tsx",
+    "fabrics.tsx",
+    "filling.tsx",
+    "hero.tsx",
+    "layers.tsx",
+    "index.tsx",
+    "quote.tsx",
+    "shop.tsx",
+    "upholsterer.module.css",
+    "van.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

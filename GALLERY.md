@@ -1,8 +1,8 @@
-# All 401 designs
+# All 405 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (96) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (100) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -200,6 +200,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/hardware-store"><img alt="Hardware store landing page" src="assets/blocks/hardware-store.webp"></a><br><b>Hardware store landing page</b><br><code>npx copy-any-ui add hardware-store</code></td>
     <td width="50%"><a href="blocks/physio-pilates"><img alt="Pilates studio landing page" src="assets/blocks/physio-pilates.webp"></a><br><b>Pilates studio landing page</b><br><code>npx copy-any-ui add physio-pilates</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/barber-kids"><img alt="Children's barber landing page" src="assets/blocks/barber-kids.webp"></a><br><b>Children's barber landing page</b><br><code>npx copy-any-ui add barber-kids</code></td>
+    <td width="50%"><a href="blocks/lunch-canteen"><img alt="Lunch restaurant landing page" src="assets/blocks/lunch-canteen.webp"></a><br><b>Lunch restaurant landing page</b><br><code>npx copy-any-ui add lunch-canteen</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/scooter-rental"><img alt="Bike and scooter rental landing page" src="assets/blocks/scooter-rental.webp"></a><br><b>Bike and scooter rental landing page</b><br><code>npx copy-any-ui add scooter-rental</code></td>
+    <td width="50%"><a href="blocks/upholsterer"><img alt="Upholstery landing page" src="assets/blocks/upholsterer.webp"></a><br><b>Upholstery landing page</b><br><code>npx copy-any-ui add upholsterer</code></td>
   </tr>
 </table>
 
