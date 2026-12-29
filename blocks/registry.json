@@ -432,6 +432,30 @@
     "kind": "pages"
   },
   {
+    "name": "kids-shoes",
+    "title": "Children's shoe shop landing page",
+    "about": "A children's shoe shop that measures at home. Put the foot on the screen ruler, get the size with room to grow.",
+    "kind": "pages"
+  },
+  {
+    "name": "aircon-install",
+    "title": "Air conditioning landing page",
+    "about": "An air conditioning installer that sizes the unit with you. Room, sun, people, and an honest number at the end.",
+    "kind": "pages"
+  },
+  {
+    "name": "florist-weekly",
+    "title": "Flower subscription landing page",
+    "about": "A florist that brings flowers every Friday. Pick a size and a rhythm, skip a week whenever you like.",
+    "kind": "pages"
+  },
+  {
+    "name": "accountant-local",
+    "title": "Accountant landing page",
+    "about": "An accountant for shops and freelancers. Tell them what you are, see your deadlines and one monthly price.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

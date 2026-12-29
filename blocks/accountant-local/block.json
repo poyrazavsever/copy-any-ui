@@ -1,0 +1,24 @@
+{
+  "name": "accountant-local",
+  "title": "Accountant landing page",
+  "about": "An accountant for shops and freelancers. Tell them what you are, see your deadlines and one monthly price.",
+  "kind": "pages",
+  "component": "AccountantLocalPage",
+  "reference": "https://en.wikipedia.org/wiki/Accountant",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "accountant-local.module.css",
+    "answers.tsx",
+    "books.ts",
+    "hero.tsx",
+    "index.tsx",
+    "shoebox.tsx",
+    "sorter.tsx",
+    "talk.tsx",
+    "year.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

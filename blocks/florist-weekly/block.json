@@ -1,0 +1,27 @@
+{
+  "name": "florist-weekly",
+  "title": "Flower subscription landing page",
+  "about": "A florist that brings flowers every Friday. Pick a size and a rhythm, skip a week whenever you like.",
+  "kind": "pages",
+  "component": "FloristWeeklyPage",
+  "reference": "https://en.wikipedia.org/wiki/Floristry",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bunch.ts",
+    "calendar.tsx",
+    "florist-weekly.module.css",
+    "flowers.tsx",
+    "fridays.ts",
+    "hero.tsx",
+    "order.tsx",
+    "index.tsx",
+    "round.tsx",
+    "season.tsx",
+    "singles.tsx",
+    "work.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

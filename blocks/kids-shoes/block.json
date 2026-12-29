@@ -1,0 +1,29 @@
+{
+  "name": "kids-shoes",
+  "title": "Children's shoe shop landing page",
+  "about": "A children's shoe shop that measures at home. Put the foot on the screen ruler, get the size with room to grow.",
+  "kind": "pages",
+  "component": "KidsShoesPage",
+  "reference": "https://en.wikipedia.org/wiki/Shoe_size",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "first-shoes.tsx",
+    "fit.tsx",
+    "kids-shoes.module.css",
+    "measure.tsx",
+    "on-hold.tsx",
+    "index.tsx",
+    "second-life.tsx",
+    "shelf.tsx",
+    "shoe-art.tsx",
+    "shoes.ts",
+    "size-table.tsx",
+    "sizes.ts",
+    "state.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

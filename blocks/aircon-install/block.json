@@ -1,0 +1,27 @@
+{
+  "name": "aircon-install",
+  "title": "Air conditioning landing page",
+  "about": "An air conditioning installer that sizes the unit with you. Room, sun, people, and an honest number at the end.",
+  "kind": "pages",
+  "component": "AirconInstallPage",
+  "reference": "https://en.wikipedia.org/wiki/Air_conditioning",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "air.ts",
+    "aircon-install.module.css",
+    "day.tsx",
+    "evening.tsx",
+    "hero.tsx",
+    "house.tsx",
+    "index.tsx",
+    "quote.tsx",
+    "renting.tsx",
+    "room-context.tsx",
+    "service.tsx",
+    "sum.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

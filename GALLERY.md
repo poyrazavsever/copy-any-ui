@@ -1,8 +1,8 @@
-# All 377 designs
+# All 381 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (72) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (76) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -152,6 +152,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/saas-helpdesk"><img alt="Help desk software landing page" src="assets/blocks/saas-helpdesk.webp"></a><br><b>Help desk software landing page</b><br><code>npx copy-any-ui add saas-helpdesk</code></td>
     <td width="50%"><a href="blocks/laundrette"><img alt="Laundrette landing page" src="assets/blocks/laundrette.webp"></a><br><b>Laundrette landing page</b><br><code>npx copy-any-ui add laundrette</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/kids-shoes"><img alt="Children's shoe shop landing page" src="assets/blocks/kids-shoes.webp"></a><br><b>Children's shoe shop landing page</b><br><code>npx copy-any-ui add kids-shoes</code></td>
+    <td width="50%"><a href="blocks/aircon-install"><img alt="Air conditioning landing page" src="assets/blocks/aircon-install.webp"></a><br><b>Air conditioning landing page</b><br><code>npx copy-any-ui add aircon-install</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/florist-weekly"><img alt="Flower subscription landing page" src="assets/blocks/florist-weekly.webp"></a><br><b>Flower subscription landing page</b><br><code>npx copy-any-ui add florist-weekly</code></td>
+    <td width="50%"><a href="blocks/accountant-local"><img alt="Accountant landing page" src="assets/blocks/accountant-local.webp"></a><br><b>Accountant landing page</b><br><code>npx copy-any-ui add accountant-local</code></td>
   </tr>
 </table>
 
