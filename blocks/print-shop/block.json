@@ -1,0 +1,25 @@
+{
+  "name": "print-shop",
+  "title": "Print shop landing page",
+  "about": "A print shop that prices while you choose. Card, flyer, poster, booklet, with the sheet laid out in front of you.",
+  "kind": "pages",
+  "component": "PrintShopPage",
+  "reference": "https://en.wikipedia.org/wiki/Printing",
+  "dependencies": [],
+  "files": [
+    "art.tsx",
+    "checkout.tsx",
+    "copies.tsx",
+    "data.ts",
+    "file-check.tsx",
+    "hero.tsx",
+    "order.tsx",
+    "index.tsx",
+    "papers.tsx",
+    "press-sheet.tsx",
+    "prices.tsx",
+    "print-shop.module.css"
+  ],
+  "pictures": [],
+  "credits": []
+}

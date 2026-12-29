@@ -1,0 +1,22 @@
+{
+  "name": "nursery-day",
+  "title": "Nursery landing page",
+  "about": "A nursery page at child height. Walk through one day from the coat pegs to the pick-up.",
+  "kind": "pages",
+  "component": "NurseryDayPage",
+  "reference": "https://en.wikipedia.org/wiki/Day_care",
+  "dependencies": [],
+  "files": [
+    "coat.tsx",
+    "data.ts",
+    "day.tsx",
+    "fees.tsx",
+    "nursery-day.module.css",
+    "index.tsx",
+    "scenes.tsx",
+    "shell.tsx",
+    "visit.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

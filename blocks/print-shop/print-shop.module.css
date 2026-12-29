@@ -1,0 +1,1174 @@
+/* Tindle Print. Colours and fonts are custom properties on .root; mixed colours only come from multiply. */
+
+.root {
+  --pad: max(clamp(1.25rem, 4.5vw, 4rem), calc((100vw - 92rem) / 2));
+  --seam: clamp(2.5rem, 5vw, 4.5rem);
+  --gap: clamp(5rem, 9vw, 8.5rem);
+  position: relative;
+  box-sizing: border-box;
+  overflow-x: clip;
+  isolation: isolate;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root :where(h1, h2, h3, p, ul, dl, dd, fieldset, legend, address, figure) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-style: normal;
+  list-style: none;
+}
+
+.root :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.root h2 {
+  font-size: clamp(3rem, 6vw, 5.75rem);
+  line-height: 0.78;
+  text-wrap: balance;
+  padding-bottom: 0.12em;
+}
+
+.root b {
+  font-weight: 600;
+}
+
+.root small {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--sec-muted);
+}
+
+.root a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.root p a:not(.brand, .button) {
+  text-decoration: underline;
+}
+
+.root :is(button, input) {
+  font: inherit;
+  color: inherit;
+}
+
+.root button {
+  cursor: pointer;
+}
+
+.root :focus-visible,
+.root label:has(:focus-visible) {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.root [id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.root label {
+  position: relative;
+}
+
+.root .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border: 0;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.button:hover {
+  opacity: 0.86;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.small {
+  font-size: 0.9375rem;
+}
+
+/* The inks. Everything printed is one of these four on top of another. */
+.root [data-ink] {
+  mix-blend-mode: multiply;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.root :is([data-ink="c"], .c) {
+  color: var(--ink-c);
+  fill: var(--ink-c);
+}
+
+.root :is([data-ink="m"], .m) {
+  color: var(--ink-m);
+  fill: var(--ink-m);
+}
+
+.root :is([data-ink="y"], .y) {
+  color: var(--ink-y);
+  fill: var(--ink-y);
+}
+
+.root :is([data-ink="k"], .k) {
+  color: var(--ink-k);
+  fill: var(--ink-k);
+}
+
+/* ---------- header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: 4rem;
+  padding: 0 var(--pad);
+  background: var(--sec-bg);
+}
+
+.root .brand {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  padding-bottom: 0.3rem;
+  white-space: nowrap;
+}
+
+.header nav {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: auto;
+}
+
+.header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.header nav a:hover {
+  text-decoration: underline;
+}
+
+.ring {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.root .headPrice {
+  display: none;
+  gap: 0.35em;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- hero ---------- */
+.title {
+  container-type: inline-size;
+  display: flex;
+  align-items: baseline;
+  height: calc(clamp(5rem, min(11vw, 17vh), 12rem) + 0.875rem);
+  margin: 0 var(--pad);
+  padding-top: 0.5rem;
+  white-space: nowrap;
+}
+
+.title span {
+  font-size: min(calc(100cqw / (var(--line) * 0.445)), clamp(5rem, min(11vw, 17vh), 12rem));
+  line-height: 0.9;
+}
+
+.title span + span {
+  margin-left: 0.24em;
+}
+
+.field {
+  position: relative;
+  padding: 2rem var(--pad) calc(var(--seam) + 2.5rem);
+}
+
+/* Coloured fields are printed too: where two of them meet they overprint. */
+.field::before,
+.check::before,
+.copies::before,
+.order::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink-y);
+  mix-blend-mode: multiply;
+}
+
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 1.25rem clamp(2rem, 4vw, 4rem);
+}
+
+.press {
+  grid-area: 1 / 1 / 3 / 2;
+}
+
+.tabs {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.root .tabs button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.tabs button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.18em;
+}
+
+.tabs button[aria-pressed="false"]:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.pile {
+  position: relative;
+  aspect-ratio: 450 / 320;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--tone);
+  box-shadow: 0 1px 2px rgb(30 32 54 / 0.35);
+}
+
+.sheet:first-child {
+  box-shadow:
+    3px 3px 0 #fff,
+    4px 4px 0 rgb(30 32 54 / 0.3),
+    7px 7px 0 #fff,
+    8px 8px 0 rgb(30 32 54 / 0.3);
+}
+
+.sheet svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cuts {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.9;
+}
+
+.press figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-top: 1rem;
+}
+
+.press button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ticket {
+  display: grid;
+  align-content: start;
+  gap: 0.625rem;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+}
+
+.choice legend {
+  float: left;
+  display: contents;
+}
+
+.choice > div {
+  display: flex;
+  grid-column: 2;
+  border: 1.5px solid var(--sec-fg);
+}
+
+.choice label {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  min-height: 2.625rem;
+  padding: 0 0.375rem;
+  font-size: 1rem;
+  text-align: center;
+  line-height: 1.15;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.choice label + label {
+  border-left: 1.5px solid var(--sec-fg);
+}
+
+.choice label:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+
+.root .choice label:has(:checked) {
+  background: var(--sec-fg);
+  color: var(--sec-accent-fg);
+}
+
+.sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-top: 0.75rem;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.price strong {
+  font-variant-numeric: normal;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 7.4vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.68;
+  padding-bottom: 0.14em;
+}
+
+/* ---------- file check ---------- */
+.check,
+.copies,
+.order {
+  position: relative;
+}
+
+.check {
+  margin-top: calc(var(--seam) * -1);
+  padding: calc(var(--seam) + clamp(3rem, 6vw, 5.5rem)) var(--pad) clamp(4rem, 7vw, 6.5rem);
+}
+
+.check::before {
+  background: var(--ink-c);
+}
+
+.checkGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: center;
+}
+
+.sample {
+  display: block;
+  width: 100%;
+  max-width: 33rem;
+  justify-self: center;
+}
+
+.white {
+  fill: #fff;
+}
+
+.inks {
+  isolation: isolate;
+}
+
+.trimLine,
+.safeLine {
+  fill: none;
+  stroke: var(--ink-k);
+  stroke-width: 0.35;
+}
+
+.safeLine {
+  stroke: #fff;
+  stroke-width: 0.5;
+  stroke-dasharray: 1.6 1.2;
+}
+
+.checkText ul {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem 0;
+}
+
+.checkText label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkText i {
+  position: relative;
+  width: 3rem;
+  height: 1.625rem;
+  border: 2px solid var(--sec-fg);
+}
+
+.checkText i::after {
+  content: "";
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: 1.125rem;
+  background: var(--sec-fg);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.checkText :checked + i {
+  background: var(--sec-bg);
+}
+
+.checkText :checked + i::after {
+  transform: translateX(1.375rem);
+}
+
+.checkText li p {
+  max-width: 30rem;
+}
+
+.checkText .small {
+  max-width: 30rem;
+  padding-top: 1.5rem;
+}
+
+/* ---------- prices ---------- */
+.prices {
+  padding: var(--gap) var(--pad) 0;
+}
+
+.pricesHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.prices table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  table-layout: fixed;
+}
+
+.prices caption {
+  padding-bottom: 1.25rem;
+  text-align: left;
+}
+
+.prices :is(th, td) {
+  padding: 0;
+  border-top: 1.5px solid var(--sec-fg);
+  text-align: right;
+  font-weight: 400;
+}
+
+.prices thead th {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border: 0;
+  vertical-align: bottom;
+}
+
+.prices :is(th, td):first-child {
+  text-align: left;
+}
+
+.prices tbody th,
+.prices td:last-child,
+.prices td button {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.prices td:last-child {
+  padding-right: 1rem;
+}
+
+.prices td button {
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0 1rem 0 0;
+  border: 0;
+  background: none;
+  text-align: right;
+}
+
+.prices td button:hover {
+  background: color-mix(in srgb, var(--ink-y) 35%, transparent);
+}
+
+.root .prices td button[aria-pressed="true"] {
+  background: var(--ink-y);
+  font-weight: 600;
+}
+
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  padding-top: 1.25rem;
+  border-top: 1.5px solid var(--sec-fg);
+}
+
+/* ---------- papers ---------- */
+.papers {
+  padding: var(--gap) var(--pad) 0;
+}
+
+.papers h2 {
+  max-width: 9em;
+}
+
+.lead {
+  max-width: 34rem;
+  padding-top: 1rem;
+}
+
+.papers ul {
+  margin: 2.5rem calc(var(--pad) * -1) 0 0;
+}
+
+.papers li label {
+  display: grid;
+  grid-template-columns: 1.5rem 23rem 5rem minmax(0, 1fr);
+  gap: 0 1.25rem;
+  align-items: center;
+  min-height: 5.25rem;
+  cursor: pointer;
+}
+
+.root :is(.papers, .delivery) input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 2px solid var(--sec-fg);
+  background: var(--sec-bg);
+  cursor: pointer;
+}
+
+.root :is(.papers, .delivery) input:checked {
+  background: var(--sec-fg);
+  box-shadow: inset 0 0 0 4px var(--sec-bg);
+}
+
+.root .papers input:disabled {
+  opacity: 0.35;
+}
+
+.root .delivery input {
+  border-radius: 50%;
+}
+
+.edge {
+  order: 2;
+  height: calc(var(--mm) * 48px);
+  background: var(--tone);
+  border-top: 1.5px solid var(--sec-fg);
+  border-left: 1.5px solid var(--sec-fg);
+  border-bottom: 1.5px solid var(--sec-fg);
+}
+
+.mm {
+  font-variant-numeric: tabular-nums;
+}
+
+.papersEnd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding-top: 1.75rem;
+}
+
+/* ---------- layout help ---------- */
+.help {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 2.5rem clamp(2rem, 6vw, 7rem);
+  padding: var(--gap) var(--pad) 0;
+}
+
+.help > div p {
+  max-width: 27rem;
+  padding-top: 1.25rem;
+}
+
+.help label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3rem 4.5rem;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5.5rem;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.help label > :nth-last-child(-n + 2) {
+  text-align: right;
+}
+
+.root .help strong {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  padding-bottom: 0.15em;
+}
+
+.help label:hover {
+  background: color-mix(in srgb, var(--ink-c) 18%, transparent);
+}
+
+.root .help label:has(:checked) {
+  background: var(--ink-c);
+}
+
+.root .help label:has(:checked) small {
+  color: inherit;
+}
+
+/* ---------- big formats ---------- */
+.big {
+  padding: var(--gap) var(--pad);
+}
+
+.wall {
+  margin-top: 2.5rem;
+  overflow-x: auto;
+}
+
+.wall svg {
+  display: block;
+  width: 100%;
+  min-width: 43rem;
+  isolation: isolate;
+}
+
+.wall svg g:not(.sizes) {
+  mix-blend-mode: multiply;
+}
+
+.sizes {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  fill: var(--ink-k);
+}
+
+.sizes [data-light] {
+  fill: #fff;
+}
+
+.big ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem 0 2rem;
+}
+
+.big li {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.root :is(.big li, .slip .total dd) strong,
+.root .big li strong {
+  padding-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+}
+
+/* ---------- copies ---------- */
+.copies {
+  padding: clamp(4rem, 7vw, 6.5rem) var(--pad) calc(var(--seam) + clamp(4rem, 7vw, 6.5rem));
+}
+
+.copies::before {
+  background: var(--ink-m);
+}
+
+.copiesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(2rem, 6vw, 7rem);
+  align-items: end;
+}
+
+.copiesText > p {
+  max-width: 28rem;
+  padding-top: 1rem;
+}
+
+/* Books on a shelf, spines towards you. Three pixels are one millimetre, two on phones. */
+.book {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 14rem;
+  margin-top: 2rem;
+  border-bottom: 3px solid var(--sec-fg);
+}
+
+.book span {
+  width: calc(var(--spine) * var(--mm-px, 3px) + 6px);
+  height: 12.5rem;
+  background: var(--ink-c);
+  mix-blend-mode: multiply;
+  transition: width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book [data-bind="Comb"] {
+  background: repeating-linear-gradient(var(--ink-k) 0 7px, var(--sec-bg) 7px 12px);
+  mix-blend-mode: normal;
+}
+
+.book [data-bind="Hard cover"] {
+  height: 13.25rem;
+  background: var(--ink-k);
+  mix-blend-mode: normal;
+}
+
+.copiesForm {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.copiesForm .price {
+  padding-top: 1.25rem;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.slider output {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider input {
+  appearance: none;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background:
+    linear-gradient(
+      90deg,
+      var(--sec-fg) calc(var(--part) * 100%),
+      var(--sec-bg) calc(var(--part) * 100%)
+    )
+    center / 100% 4px no-repeat;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.125rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--sec-fg);
+}
+
+.slider input::-moz-range-thumb {
+  width: 1.125rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--sec-fg);
+}
+
+/* ---------- order ---------- */
+.order {
+  margin-top: calc(var(--seam) * -1);
+  padding: calc(var(--seam) + clamp(3rem, 6vw, 5.5rem)) var(--pad) clamp(4rem, 7vw, 6.5rem);
+}
+
+.orderGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3rem clamp(2rem, 6vw, 7rem);
+  align-items: start;
+}
+
+.slip dl {
+  padding: 1.5rem 0 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.slip dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 0;
+}
+
+.slip .total {
+  align-items: baseline;
+  margin-top: 0.625rem;
+  border-top: 1.5px solid var(--sec-fg);
+  font-weight: 600;
+}
+
+.total dd {
+  font-variant-numeric: normal;
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+}
+
+.root .delivery legend,
+.root .thanks h3 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  padding-bottom: 0.75rem;
+}
+
+.delivery label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.25rem;
+  cursor: pointer;
+}
+
+.delivery strong {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.root .order small {
+  color: inherit;
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1.25rem 0 1.5rem;
+}
+
+.inputs label {
+  font-weight: 600;
+}
+
+.inputs input {
+  display: block;
+  width: 100%;
+  height: 3.25rem;
+  margin-top: 0.375rem;
+  padding: 0 1rem;
+  border: 1.5px solid var(--sec-fg);
+  border-radius: 0;
+  background: var(--sec-bg);
+  font-weight: 400;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.order form .small {
+  display: inline-block;
+  margin-left: 1.25rem;
+}
+
+.thanks {
+  outline: none;
+}
+
+.thanks p {
+  max-width: 34rem;
+  padding-bottom: 1.5rem;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.2fr auto;
+  gap: 2rem;
+  padding: 3rem var(--pad) 5rem;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1080px) {
+  .header nav {
+    display: none;
+  }
+
+  .ring {
+    margin-left: auto;
+  }
+
+  .bench {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .press {
+    grid-area: auto;
+  }
+
+  .papers li label {
+    grid-template-columns: 1.5rem 18rem 5rem minmax(0, 1fr);
+  }
+
+  .help,
+  .checkGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sample {
+    order: 1;
+    justify-self: start;
+    max-width: 28rem;
+  }
+}
+
+@media (max-width: 1080px) and (min-width: 721px) {
+  .checkGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  .sample {
+    order: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .root .ring {
+    display: none;
+  }
+
+  .root .headPrice {
+    display: inline-flex;
+  }
+
+  .title {
+    display: block;
+    height: auto;
+    padding: 0.5rem 0 1rem;
+  }
+
+  .title span {
+    display: block;
+    font-size: min(calc(100cqw / (var(--longest) * 0.5)), 6.5rem);
+    line-height: 0.76;
+  }
+
+  .title span + span {
+    margin-left: 0;
+  }
+
+  .field {
+    padding-top: 1rem;
+  }
+
+  .tabs {
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .root .tabs button {
+    font-size: clamp(1.375rem, 7.2vw, 2.25rem);
+  }
+
+  .choice {
+    display: block;
+  }
+
+  .choice legend {
+    display: block;
+    float: none;
+    padding-bottom: 0.25rem;
+  }
+
+  .choice label {
+    min-height: 3rem;
+  }
+
+  .sum .button {
+    width: 100%;
+  }
+
+  .pricesHead .tabs {
+    width: 100%;
+  }
+
+  .prices thead th {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+
+  .prices :is(td button, td:last-child, thead th) {
+    padding-right: 0.5rem;
+  }
+
+  .papers li label {
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    row-gap: 0.75rem;
+    padding: 1rem var(--pad) 1rem 0;
+  }
+
+  .edge {
+    grid-column: 1 / -1;
+    margin-right: calc(var(--pad) * -1);
+  }
+
+  .help label {
+    grid-template-columns: minmax(0, 1fr) 2.25rem 4.75rem;
+    gap: 0.5rem;
+    margin: 0 calc(var(--pad) * -1);
+    padding: 0.75rem var(--pad);
+  }
+
+  .wall {
+    margin-right: calc(var(--pad) * -1);
+  }
+
+  .big ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .big li {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+
+  .root .big li strong {
+    grid-area: 1 / 2 / 3 / 3;
+    padding: 0;
+  }
+
+  .copiesGrid,
+  .orderGrid,
+  .inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book {
+    --mm-px: 2px;
+  }
+
+  .copiesForm .price {
+    flex-wrap: wrap;
+  }
+
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root * {
+    transition: none;
+  }
+
+  .press button {
+    display: none;
+  }
+}

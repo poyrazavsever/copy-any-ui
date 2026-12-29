@@ -696,6 +696,24 @@
     "kind": "pages"
   },
   {
+    "name": "nursery-day",
+    "title": "Nursery landing page",
+    "about": "A nursery page at child height. Walk through one day from the coat pegs to the pick-up.",
+    "kind": "pages"
+  },
+  {
+    "name": "tattoo-studio",
+    "title": "Tattoo studio landing page",
+    "about": "A tattoo studio that wants you to wait a week. Place the drawing on an arm, resize it, sleep on it.",
+    "kind": "pages"
+  },
+  {
+    "name": "print-shop",
+    "title": "Print shop landing page",
+    "about": "A print shop that prices while you choose. Card, flyer, poster, booklet, with the sheet laid out in front of you.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

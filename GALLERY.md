@@ -1,8 +1,8 @@
-# All 421 designs
+# All 424 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (116) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (119) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -240,6 +240,13 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/repair-appliance"><img alt="Appliance repair landing page" src="assets/blocks/repair-appliance.webp"></a><br><b>Appliance repair landing page</b><br><code>npx copy-any-ui add repair-appliance</code></td>
     <td width="50%"><a href="blocks/baker-simit"><img alt="Simit bakery landing page" src="assets/blocks/baker-simit.webp"></a><br><b>Simit bakery landing page</b><br><code>npx copy-any-ui add baker-simit</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/nursery-day"><img alt="Nursery landing page" src="assets/blocks/nursery-day.webp"></a><br><b>Nursery landing page</b><br><code>npx copy-any-ui add nursery-day</code></td>
+    <td width="50%"><a href="blocks/tattoo-studio"><img alt="Tattoo studio landing page" src="assets/blocks/tattoo-studio.webp"></a><br><b>Tattoo studio landing page</b><br><code>npx copy-any-ui add tattoo-studio</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/print-shop"><img alt="Print shop landing page" src="assets/blocks/print-shop.webp"></a><br><b>Print shop landing page</b><br><code>npx copy-any-ui add print-shop</code></td>
   </tr>
 </table>
 
