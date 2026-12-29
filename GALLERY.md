@@ -1,8 +1,8 @@
-# All 362 designs
+# All 365 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (57) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (60) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -123,6 +123,11 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/nail-bar"><img alt="Nail studio landing page" src="assets/blocks/nail-bar.webp"></a><br><b>Nail studio landing page</b><br><code>npx copy-any-ui add nail-bar</code></td>
+    <td width="50%"><a href="blocks/tyre-shop"><img alt="Tyre service landing page" src="assets/blocks/tyre-shop.webp"></a><br><b>Tyre service landing page</b><br><code>npx copy-any-ui add tyre-shop</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/grocer-corner"><img alt="Corner shop landing page" src="assets/blocks/grocer-corner.webp"></a><br><b>Corner shop landing page</b><br><code>npx copy-any-ui add grocer-corner</code></td>
+    <td width="50%"><a href="blocks/saas-shifts"><img alt="Shift planning software landing page" src="assets/blocks/saas-shifts.webp"></a><br><b>Shift planning software landing page</b><br><code>npx copy-any-ui add saas-shifts</code></td>
   </tr>
 </table>
 

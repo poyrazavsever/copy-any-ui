@@ -1,0 +1,25 @@
+{
+  "name": "grocer-corner",
+  "title": "Corner shop landing page",
+  "about": "A corner shop that delivers to the block. Shelves you can walk along, a basket, and somebody at the door in twenty minutes.",
+  "kind": "pages",
+  "component": "GrocerCornerPage",
+  "reference": "https://en.wikipedia.org/wiki/Convenience_store",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "ask.tsx",
+    "basket.tsx",
+    "grocer-corner.module.css",
+    "hours.tsx",
+    "packs.tsx",
+    "index.tsx",
+    "products.ts",
+    "shelves.tsx",
+    "shop-state.tsx",
+    "streets.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

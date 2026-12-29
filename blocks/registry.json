@@ -342,6 +342,24 @@
     "kind": "pages"
   },
   {
+    "name": "tyre-shop",
+    "title": "Tyre service landing page",
+    "about": "A tyre shop that reads your tyre with you. Type the numbers from the side wall, get what fits and what it costs.",
+    "kind": "pages"
+  },
+  {
+    "name": "grocer-corner",
+    "title": "Corner shop landing page",
+    "about": "A corner shop that delivers to the block. Shelves you can walk along, a basket, and somebody at the door in twenty minutes.",
+    "kind": "pages"
+  },
+  {
+    "name": "saas-shifts",
+    "title": "Shift planning software landing page",
+    "about": "Landing page for a rota tool for cafes and shops. Drag a shift to somebody else and every hour adds up again.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

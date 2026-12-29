@@ -1,0 +1,23 @@
+{
+  "name": "saas-shifts",
+  "title": "Shift planning software landing page",
+  "about": "Landing page for a rota tool for cafes and shops. Drag a shift to somebody else and every hour adds up again.",
+  "kind": "pages",
+  "component": "SaasShiftsPage",
+  "reference": "https://en.wikipedia.org/wiki/Shift_work",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "clock.tsx",
+    "index.tsx",
+    "price.tsx",
+    "rota.ts",
+    "saas-shifts.module.css",
+    "start.tsx",
+    "swap.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

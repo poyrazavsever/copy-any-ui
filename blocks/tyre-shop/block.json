@@ -1,0 +1,24 @@
+{
+  "name": "tyre-shop",
+  "title": "Tyre service landing page",
+  "about": "A tyre shop that reads your tyre with you. Type the numbers from the side wall, get what fits and what it costs.",
+  "kind": "pages",
+  "component": "TyreShopPage",
+  "reference": "https://en.wikipedia.org/wiki/Tire",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "shop-context.tsx",
+    "sizes.ts",
+    "tread.tsx",
+    "tyre-shop.module.css",
+    "tyres.tsx",
+    "wheel.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
