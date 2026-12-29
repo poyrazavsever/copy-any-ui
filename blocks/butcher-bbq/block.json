@@ -1,0 +1,27 @@
+{
+  "name": "butcher-bbq",
+  "title": "Butcher landing page",
+  "about": "A butcher that plans your barbecue. How many people, how hungry, and the order writes itself.",
+  "kind": "pages",
+  "component": "ButcherBbqPage",
+  "reference": "https://en.wikipedia.org/wiki/Barbecue",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "butcher-bbq.module.css",
+    "evening.tsx",
+    "food.ts",
+    "grill.tsx",
+    "order.tsx",
+    "pack.ts",
+    "index.tsx",
+    "planner.tsx",
+    "sear.ts",
+    "shelf.tsx",
+    "stepper.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,1412 @@
+.root {
+  --side: clamp(1.25rem, 4.4vw, 6rem);
+  --bar: 4.5rem;
+  position: relative;
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+.root :is(h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend, address) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-style: normal;
+}
+
+.root fieldset {
+  min-width: 0;
+}
+
+.root :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.root h2 {
+  font-size: clamp(2.375rem, 5vw, 5.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.root b {
+  font-weight: 600;
+}
+
+.root a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.root :is(button, input, select) {
+  color: inherit;
+  font: inherit;
+}
+
+.root button {
+  cursor: pointer;
+}
+
+.root button:disabled {
+  cursor: default;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.root .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--sec-navy);
+  color: var(--sec-navy-fg);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.root .button:active {
+  transform: scale(0.97);
+}
+
+.root .button:disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--sec-line);
+  color: var(--sec-muted);
+}
+
+/* Radios and their labels share one box */
+
+.root input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.root label:has(input[type="radio"]) {
+  position: relative;
+  display: block;
+}
+
+.root input[type="radio"]:focus-visible + span {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+/* Header */
+
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: var(--bar);
+  padding: 0 var(--side);
+  background: var(--sec-bg);
+}
+
+.root .brand {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  line-height: 2.75rem;
+  text-decoration: none;
+}
+
+.header nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.header nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  text-decoration: none;
+}
+
+.header nav a:hover {
+  text-decoration: underline;
+}
+
+.root .boardLink {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 0.375rem;
+  background: var(--sec-navy);
+  color: var(--sec-navy-fg);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.boardLink b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero */
+
+.hero {
+  --tall: clamp(35rem, calc(100svh - var(--bar)), 66rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(1rem, 2vw, 3rem);
+  height: var(--tall);
+  padding: 0 var(--side) 2rem;
+}
+
+.wheelBox {
+  grid-row: 1 / 4;
+  grid-column: 1;
+  min-width: 0;
+  min-height: 0;
+  margin-left: calc(var(--side) * -0.55);
+}
+
+.wheel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.scales text {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+
+.knife {
+  cursor: grab;
+  touch-action: none;
+}
+
+.root .knife:focus-visible {
+  outline: none;
+}
+
+.knife:active {
+  cursor: grabbing;
+}
+
+.handle {
+  fill: var(--sec-navy);
+}
+
+.knife:focus-visible .handle {
+  stroke: var(--sec-accent);
+  stroke-width: 7;
+}
+
+.words {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.hero h1 {
+  font-size: min(10.4vw, 16svh, 15rem);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.words p {
+  max-width: 25rem;
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.controls {
+  display: flex;
+  grid-column: 2;
+  grid-row: 2;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.quick {
+  flex: 1 1 15rem;
+}
+
+.quick label > span {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  padding: 0.4375rem 0;
+  border-bottom: 1px solid var(--sec-line);
+  white-space: nowrap;
+}
+
+.quick b {
+  font-weight: 400;
+}
+
+.quick small {
+  overflow: hidden;
+  color: var(--sec-muted);
+  font-size: 0.875rem;
+  opacity: 0;
+  text-overflow: ellipsis;
+}
+
+.quick :checked + span {
+  border-color: var(--sec-fg);
+}
+
+.quick :checked + span b {
+  font-weight: 600;
+}
+
+.quick :checked + span small {
+  opacity: 1;
+}
+
+.plank {
+  position: relative;
+  display: flex;
+  grid-column: 2;
+  grid-row: 3;
+  flex-direction: column;
+  align-self: end;
+  max-height: calc(100% - 1.5rem);
+  margin-right: calc(var(--side) * -1);
+  padding: 0.75rem var(--side) 1rem 1.25rem;
+  border-radius: 0.875rem 0 0 0.875rem;
+  background: var(--sec-navy);
+  color: var(--sec-navy-fg);
+}
+
+.plank svg {
+  display: block;
+  flex: 0 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+
+.plank b {
+  font-variant-numeric: tabular-nums;
+}
+
+.laid {
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.landed {
+  animation: land 0.34s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes land {
+  from {
+    transform: scale(1.07, 0.94);
+  }
+}
+
+.sky {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* The counter: a map with two axes */
+
+.counter {
+  padding: clamp(4rem, 8vw, 8rem) var(--side);
+  background: var(--sec-navy);
+  color: var(--sec-navy-fg);
+}
+
+.counter h2 {
+  max-width: 13em;
+}
+
+.mapRow {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(17rem, 1fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.map {
+  display: grid;
+  grid-template-columns: 4.5rem repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(10.5rem, 1fr)) auto;
+}
+
+.milk,
+.strength,
+.cheese {
+  grid-row: var(--milk);
+  grid-column: calc(var(--strength) + 1);
+}
+
+.milk {
+  align-self: stretch;
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  border-bottom: 1px solid var(--sec-navy-line);
+  font-size: 1.25rem;
+}
+
+.strength {
+  grid-row: 4;
+  padding-top: 0.875rem;
+  color: var(--sec-navy-muted);
+  text-align: center;
+}
+
+.root .cheese {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 0;
+  margin: 0.375rem;
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  line-height: 1.2;
+}
+
+.cheese svg {
+  height: 5.75rem;
+  max-width: 100%;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.cheese:hover svg {
+  transform: translateY(-0.25rem);
+}
+
+.root .cheese[aria-pressed="true"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.cheese[aria-pressed="true"] span {
+  font-weight: 600;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  scroll-margin: 6rem 0 1.5rem;
+}
+
+.card h3 {
+  font-size: clamp(2.5rem, 3.6vw, 4rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.card > p {
+  min-height: 4.5em;
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+}
+
+.card dl {
+  margin: 1rem 0 1.75rem;
+}
+
+.card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--sec-navy-line);
+}
+
+.card dt {
+  color: var(--sec-navy-muted);
+}
+
+.card dd {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.root .card .button {
+  margin-top: auto;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+/* A board for six */
+
+.guests {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(4rem, 8vw, 8rem) var(--side);
+  background: var(--sec-sheet);
+}
+
+.guests h2 {
+  min-height: 2em;
+}
+
+.guests .ask .count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 22rem;
+  margin: 1.5rem 0;
+}
+
+.count output {
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 11.5vw, 13rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.root .count button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 2px solid var(--sec-fg);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.root .count button:disabled {
+  opacity: 0.3;
+}
+
+.when {
+  display: grid;
+  max-width: 22rem;
+}
+
+.when label > span {
+  display: flex;
+  align-items: center;
+  min-height: 2.875rem;
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.when label > span::before {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.75rem;
+  border: 2px solid var(--sec-fg);
+  border-radius: 50%;
+  content: "";
+}
+
+.when :checked + span {
+  font-weight: 600;
+}
+
+.when :checked + span::before {
+  border: 0.25rem solid var(--sec-fg);
+  background: var(--sec-accent);
+}
+
+.checks {
+  display: grid;
+  margin-top: 1rem;
+}
+
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+}
+
+.checks input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--sec-navy);
+}
+
+.built {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.order {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.order li {
+  display: flex;
+  flex-direction: column;
+  animation: arrive 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(-1.25rem);
+  }
+}
+
+.stand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(9rem, 19vw, 20rem);
+  padding: 1rem clamp(0.5rem, 1.2vw, 1.5rem);
+  background: var(--sec-navy);
+}
+
+.order li:first-child .stand {
+  border-radius: 0.875rem 0 0 0.875rem;
+}
+
+/* The plank runs off the page */
+.order li:last-child .stand {
+  position: relative;
+}
+
+.order li:last-child .stand::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: var(--side);
+  margin-left: -1px;
+  background: var(--sec-navy);
+  content: "";
+}
+
+.stand svg {
+  width: 100%;
+  max-height: 100%;
+}
+
+.which,
+.much {
+  display: block;
+  padding: 1rem 0.75rem 0 0;
+}
+
+.which b {
+  font-size: 1.1875rem;
+  line-height: 1.25;
+}
+
+.which span,
+.much span {
+  display: block;
+  color: var(--sec-muted);
+}
+
+.much {
+  padding-top: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.take {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sec-line);
+}
+
+.take p:first-child {
+  max-width: 24rem;
+}
+
+.total {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.total span {
+  display: block;
+  margin-top: 0.375rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+/* What to pour */
+
+.pour {
+  padding: clamp(4rem, 8vw, 8rem) var(--side);
+}
+
+.pour table {
+  width: 100%;
+  margin-top: clamp(2rem, 4vw, 4rem);
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.pour thead th {
+  padding: 0 1.5rem 0.75rem 0;
+  font-weight: 400;
+}
+
+.pour tbody :is(th, td) {
+  padding: 1.375rem 1.5rem 1.375rem 0;
+  border-top: 1px solid var(--sec-line);
+  vertical-align: baseline;
+}
+
+.pour tbody th {
+  width: 23%;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.pour tbody th span {
+  display: block;
+  color: var(--sec-muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.pour td {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.pour td:last-child {
+  width: 22%;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+/* Keeping it at home */
+
+.keep {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 8vw, 10rem);
+  padding: clamp(4rem, 8vw, 8rem) var(--side);
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.root .keep :focus-visible {
+  outline-color: var(--sec-navy);
+}
+
+.keep h2 {
+  grid-column: 1 / -1;
+  max-width: 11em;
+}
+
+.advice {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  font-size: 1.3125rem;
+  line-height: 1.45;
+}
+
+.days h3 {
+  font-size: 1.5rem;
+}
+
+.days dl {
+  margin: 1rem 0 1.75rem;
+}
+
+.days dl div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  align-items: center;
+  min-height: 3.25rem;
+}
+
+.days dd {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.days dd::before {
+  width: calc((100% - 5.5rem) * var(--days));
+  height: 2.25rem;
+  background: var(--sec-navy);
+  content: "";
+}
+
+.days > p {
+  max-width: 36rem;
+}
+
+/* Thursday nights */
+
+.evenings {
+  padding: clamp(4rem, 8vw, 8rem) var(--side);
+  background: var(--sec-sheet);
+}
+
+.evenings .lead {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+}
+
+.root .evenings .nights {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.night {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1.2fr) minmax(0, 1.4fr) 7.5rem;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--sec-line);
+}
+
+.night b {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.night span:last-child {
+  text-align: right;
+}
+
+.nights :checked + .night {
+  margin: 0 calc(var(--side) * -1);
+  padding: 1rem var(--side);
+  border-color: transparent;
+  background: var(--sec-bg);
+}
+
+.room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  max-width: 62rem;
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+}
+
+.evenings .room .side {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 1.5rem;
+}
+
+.root .seat {
+  width: 3.75rem;
+  height: 3.75rem;
+  padding: 0;
+  border: 2px solid var(--sec-fg);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.2s;
+}
+
+.root .seat[aria-pressed="true"],
+.root .seat[data-ours="true"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 600;
+}
+
+.root .seat:disabled:not([data-ours="true"]) {
+  background: var(--sec-line);
+  border-color: transparent;
+}
+
+.table {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 12rem;
+  padding: 1rem 4rem;
+  border-radius: 0.875rem;
+  background: var(--sec-navy);
+}
+
+.table svg {
+  flex: 0 1 11rem;
+  height: 100%;
+  min-width: 0;
+}
+
+.book {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  min-height: 5.5rem;
+  padding-top: 1rem;
+}
+
+.book p {
+  align-self: center;
+  font-size: 1.1875rem;
+}
+
+.book label {
+  flex: 0 1 20rem;
+  margin-left: auto;
+}
+
+.root :is(.book, .fields) :is(input, select) {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  margin-top: 0.25rem;
+  padding: 0 0.875rem;
+  border: 2px solid var(--sec-fg);
+  border-radius: 0.375rem;
+  background: var(--sec-sheet);
+}
+
+/* Collect */
+
+.collect {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(3rem, 8vw, 10rem);
+  padding: clamp(4rem, 8vw, 8rem) var(--side);
+}
+
+.slip ul {
+  margin-top: 2.5rem;
+}
+
+.slip li {
+  display: grid;
+  grid-template-columns: 1fr 5rem 5rem 2.75rem;
+  align-items: center;
+  min-height: 3.5rem;
+  border-top: 1px solid var(--sec-line);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.slip li b {
+  text-align: left;
+}
+
+.root .slip li button {
+  display: grid;
+  justify-self: end;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.slip li svg {
+  width: 1.125rem;
+}
+
+.root .slip .none {
+  margin-top: 2.5rem;
+  font-size: 1.1875rem;
+}
+
+.root .slip .sum {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--sec-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.root .sum b {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.root .pick legend {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+}
+
+.pick label > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0 0.875rem;
+  border-radius: 0.375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pick fieldset b {
+  font-weight: 400;
+}
+
+.pick :checked + span {
+  background: var(--sec-navy);
+  color: var(--sec-navy-fg);
+}
+
+.pick :checked + span b {
+  font-weight: 600;
+}
+
+.root .pick input:disabled {
+  cursor: default;
+}
+
+.pick input:disabled + span {
+  color: var(--sec-muted);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.fields label:nth-of-type(3) {
+  grid-column: 1 / -1;
+}
+
+.fields .button {
+  grid-column: 1 / -1;
+}
+
+.root .pick .sent {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 2.5rem;
+  margin: 0 var(--side);
+  padding: 1.75rem 0 5rem;
+  border-top: 1px solid var(--sec-line);
+}
+
+.footer address a {
+  display: inline-block;
+  margin-right: 0.75rem;
+  padding: 0.5rem 0;
+  white-space: nowrap;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .mapRow,
+  .guests,
+  .collect {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card > p {
+    min-height: 0;
+  }
+
+  .guests h2 {
+    min-height: 0;
+  }
+
+  .ask {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0 3rem;
+  }
+
+  .ask h2,
+  .count {
+    grid-column: 1;
+  }
+
+  .when {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .checks {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  .night {
+    grid-template-columns: 8rem 1fr 7rem;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .night span:nth-child(3) {
+    grid-row: 2;
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero h1 {
+    font-size: min(17.4vw, 9rem);
+  }
+
+  .hero h1 span {
+    display: inline;
+  }
+
+  .words p {
+    margin-top: 0.5rem;
+  }
+
+  .wheelBox {
+    width: 100%;
+    margin: 1rem 0 0;
+  }
+
+  .wheel {
+    height: auto;
+  }
+
+  .plank {
+    align-self: stretch;
+    max-height: none;
+    margin-top: 1.5rem;
+  }
+}
+
+/* Phone */
+
+@media (max-width: 700px) {
+  .root {
+    --bar: 3.75rem;
+  }
+
+  .header nav {
+    display: none;
+  }
+
+  .header {
+    justify-content: space-between;
+  }
+
+  .words p {
+    font-size: 1.0625rem;
+  }
+
+  .wheelBox {
+    width: calc(100% + 1.75rem);
+    margin: 0.25rem 0 0 -1rem;
+  }
+
+  .controls {
+    margin-top: 0.75rem;
+  }
+
+  .quick {
+    display: flex;
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .quick small {
+    display: none;
+  }
+
+  .quick label > span {
+    min-height: 2.75rem;
+    align-items: center;
+    border-bottom-width: 2px;
+  }
+
+  .quick label > span:not(:checked + span) {
+    border-color: transparent;
+  }
+
+  .controls .button {
+    width: 100%;
+  }
+
+  .plank {
+    margin-top: 1rem;
+  }
+
+  /* The map turns: milk across, strength down */
+  .map {
+    grid-template-columns: 3.75rem repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto repeat(5, 8.25rem);
+  }
+
+  .milk,
+  .strength,
+  .cheese {
+    grid-row: calc(var(--strength) + 1);
+    grid-column: calc(var(--milk) + 1);
+  }
+
+  .milk {
+    justify-content: center;
+    padding-bottom: 0.75rem;
+    border: 0;
+    font-size: 1.125rem;
+  }
+
+  .strength {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    padding: 0;
+    border-top: 1px solid var(--sec-navy-line);
+    font-size: 1rem;
+  }
+
+  .root .cheese {
+    margin: 0.25rem 0.125rem;
+  }
+
+  .cheese svg {
+    height: 4.5rem;
+  }
+
+  .ask {
+    display: block;
+  }
+
+  .guests .ask .count,
+  .when {
+    max-width: none;
+  }
+
+  /* The plank stands up: one row for each cheese */
+  .order {
+    grid-auto-flow: row;
+  }
+
+  .order li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr auto;
+    align-items: center;
+    column-gap: 1rem;
+  }
+
+  .stand {
+    height: 7.5rem;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .order li:first-child .stand {
+    border-radius: 0.875rem 0.875rem 0 0;
+  }
+
+  .order li:last-child .stand {
+    border-radius: 0 0 0.875rem 0.875rem;
+  }
+
+  .order li:last-child .stand::after {
+    display: none;
+  }
+
+  .which,
+  .much {
+    padding: 0;
+  }
+
+  .much {
+    text-align: right;
+  }
+
+  .take {
+    grid-template-columns: 1fr;
+  }
+
+  .pour thead {
+    display: none;
+  }
+
+  .pour tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--sec-line);
+  }
+
+  .pour tbody :is(th, td) {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .pour tbody th,
+  .pour td:last-child {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .pour td[data-head]::before {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    content: attr(data-head);
+  }
+
+  .keep {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .advice {
+    font-size: 1.1875rem;
+  }
+
+  .days dl div {
+    grid-template-columns: 8.25rem 1fr;
+  }
+
+  .night {
+    grid-template-columns: 1fr auto;
+    gap: 0.125rem 1rem;
+  }
+
+  .night b {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .night span:nth-child(3) {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+
+  .evenings .room .side {
+    justify-content: space-between;
+    padding: 0;
+  }
+
+  .root .seat {
+    width: min(3.125rem, 14.5%);
+    min-width: 2.5rem;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .room {
+    gap: 0.75rem;
+  }
+
+  .table {
+    height: 7rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .book label,
+  .book .button {
+    flex: 1 1 100%;
+  }
+
+  .slip li {
+    grid-template-columns: 1fr 4rem 4.25rem 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

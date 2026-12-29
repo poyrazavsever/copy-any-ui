@@ -1,0 +1,25 @@
+{
+  "name": "cheese-shop",
+  "title": "Cheese shop landing page",
+  "about": "A cheese shop where you move the knife. The wedge grows, so does the price, and a board for six builds itself.",
+  "kind": "pages",
+  "component": "CheeseShopPage",
+  "reference": "https://en.wikipedia.org/wiki/Cheese",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cheese-shop.module.css",
+    "cheeses.ts",
+    "collect.tsx",
+    "counter.tsx",
+    "evenings.tsx",
+    "guests.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "shop.tsx",
+    "solid.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

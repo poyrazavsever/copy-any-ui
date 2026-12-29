@@ -1,0 +1,1602 @@
+.root {
+  --gut: clamp(20px, 3.4vw, 64px);
+  --paper: var(--page-bg);
+  --ink: var(--page-fg);
+  --w: 2.4px;
+  --out: cubic-bezier(0.22, 1, 0.3, 1);
+  position: relative;
+  overflow-x: clip;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.root,
+.root * {
+  box-sizing: border-box;
+}
+.root :where(h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend, table) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.root :is(ul, ol) {
+  list-style: none;
+}
+.root :is(button, input) {
+  font: inherit;
+  color: inherit;
+}
+.root button {
+  cursor: pointer;
+}
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+.root address {
+  font-style: normal;
+}
+.root :is(a, button, input):focus-visible,
+.root label:has(input:focus-visible) {
+  outline: 3px solid var(--ring, var(--page-accent));
+  outline-offset: 3px;
+}
+.root section[id],
+.root footer[id] {
+  scroll-margin-top: 0;
+}
+.root :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-wrap: balance;
+}
+.root h2 {
+  font-size: clamp(34px, 4.6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.lede {
+  max-width: 54ch;
+  font-size: clamp(17px, 1.35vw, 20px);
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 76px;
+  padding: 0 var(--gut);
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 44px;
+}
+.brand::first-letter {
+  color: var(--page-accent);
+}
+.header nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.header nav a,
+.call {
+  padding: 0 12px;
+  line-height: 44px;
+  font-weight: 500;
+}
+.header a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.header .call {
+  padding-right: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero: drawing and labels share one box, so a label is placed in drawing units */
+.hero {
+  --stage: min(100%, calc((100svh - 236px) * 2));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 48px;
+  padding: 0 var(--gut) 40px;
+}
+.intro {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: var(--gut);
+  width: min(400px, 27vw);
+}
+.root h1 {
+  font-size: clamp(48px, 5.6vw, 92px);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+.intro p {
+  max-width: 20em;
+  margin-top: 18px;
+  font-size: 18px;
+  color: var(--page-muted);
+}
+.stage,
+.labels {
+  grid-area: 1 / 1 / 2 / 3;
+  justify-self: center;
+  width: var(--stage);
+  aspect-ratio: 2;
+}
+.labels {
+  position: relative;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.labels li {
+  --u: calc(100cqw / 1630);
+  position: absolute;
+  left: calc((var(--lx) + 230) * var(--u));
+  top: calc((var(--ly) + 80) * var(--u));
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+.labels li[data-due] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.35s 0.25s;
+}
+.labels button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px auto;
+  align-items: center;
+  column-gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: auto;
+  transform: translateY(-50%);
+  transition: transform 0.6s var(--out);
+}
+.labels button[aria-pressed="true"] {
+  transform: translate(calc(var(--slide) * -1 * var(--u)), -50%);
+}
+/* The part itself is a target too */
+.labels button::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: calc(var(--pw) * var(--u));
+  height: max(48px, calc(var(--ph) * var(--u)));
+  transform: translateY(-50%);
+  content: "";
+}
+.labels button[aria-pressed="true"]::before {
+  display: none;
+}
+.box {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--page-accent);
+  color: transparent;
+}
+.labels button:hover .box {
+  background: color-mix(in srgb, var(--page-accent) 30%, transparent);
+}
+.labels button[aria-pressed="true"] .box {
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+}
+.jobName {
+  font-weight: 600;
+}
+.jobPrice {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--page-muted);
+}
+
+/* The drawing */
+.bike {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: var(--w);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.detail,
+.open,
+.valve {
+  fill: none;
+}
+.valve {
+  fill: var(--paper);
+}
+.tube,
+.tubeIn,
+.pipe,
+.pipeIn,
+.chain,
+.chainIn,
+.links {
+  fill: none;
+  stroke-linecap: butt;
+}
+.tube {
+  stroke-width: calc(9px + var(--w) * 2);
+}
+.tubeIn {
+  stroke: var(--paper);
+  stroke-width: 9px;
+}
+.pipe {
+  stroke-width: calc(16px + var(--w) * 2);
+}
+.pipeIn {
+  stroke: var(--paper);
+  stroke-width: 16px;
+}
+.chain {
+  stroke-width: calc(8px + var(--w) * 2);
+}
+.chainIn {
+  stroke: var(--paper);
+  stroke-width: 8px;
+}
+.links {
+  stroke-width: 3px;
+  stroke-dasharray: 7 5;
+}
+
+/* Parts: out on a thin line when due, back home when ticked */
+.part {
+  transition:
+    transform 0.9s var(--out),
+    fill 0.3s,
+    stroke 0.3s;
+}
+.lead {
+  transform: scale(0);
+  transition: transform 0.9s var(--out);
+}
+.lead path {
+  stroke: var(--page-accent);
+  stroke-width: calc(var(--w) * 0.6);
+}
+.leadNarrow {
+  display: none;
+}
+.bike [data-state="out"] .part {
+  transform: translate(var(--x), var(--y));
+  fill: var(--page-accent);
+  stroke: var(--page-accent-fg);
+}
+.bike [data-state="out"] .lead {
+  transform: scale(1);
+}
+.bike [data-state="out"] .chain {
+  stroke: var(--page-accent);
+}
+.bike [data-state="out"] .chainIn {
+  stroke: var(--page-accent);
+}
+.bike [data-state="out"] .valve {
+  fill: var(--page-accent);
+  stroke: var(--page-accent);
+}
+.bike [data-state="ticked"] .part {
+  stroke: var(--page-accent);
+}
+.bike [data-state="out"][data-part="battery"] :is(.part, .lead) {
+  transition-delay: 0.05s;
+}
+/* Opening move: the whole bike first, then the parts leave */
+.hero:not([data-touched]) [data-state="out"] .part {
+  animation: leave 1.2s var(--out) 0.5s backwards;
+}
+.hero:not([data-touched]) [data-state="out"] .lead {
+  animation: draw 1.2s var(--out) 0.5s backwards;
+}
+@keyframes leave {
+  from {
+    transform: none;
+  }
+}
+@keyframes draw {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* Mileage */
+.controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 44px;
+}
+.reading {
+  display: block;
+}
+.reading span {
+  display: block;
+  color: var(--page-muted);
+}
+.reading input {
+  display: block;
+  width: 4.1em;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--page-line);
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.reading input:hover {
+  border-color: var(--page-fg);
+}
+.root .reading:has(input:focus-visible) {
+  outline: 0;
+}
+.reading input:focus-visible {
+  outline: 0;
+  border-color: var(--page-accent);
+}
+.dial {
+  position: relative;
+  height: 72px;
+  margin: 0 22px 0 14px;
+}
+.dial svg {
+  display: block;
+  width: 100%;
+  height: 44px;
+  overflow: visible;
+}
+.dial line {
+  stroke: var(--page-line);
+  stroke-width: 2;
+}
+.dial line[data-passed] {
+  stroke: var(--page-fg);
+}
+.dial i {
+  position: absolute;
+  top: -8px;
+  left: calc(var(--at) * 100%);
+  width: 6px;
+  height: 54px;
+  margin-left: -3px;
+  background: var(--page-accent);
+  pointer-events: none;
+}
+.dialNumbers span {
+  position: absolute;
+  top: 50px;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--page-muted);
+}
+.dial input {
+  position: absolute;
+  top: -10px;
+  left: -14px;
+  width: calc(100% + 28px);
+  height: 82px;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.dial input::-webkit-slider-thumb {
+  width: 28px;
+  height: 82px;
+  appearance: none;
+}
+.dial input::-moz-range-thumb {
+  width: 28px;
+  height: 82px;
+  border: 0;
+}
+.dial:has(input:focus-visible) i {
+  outline: 3px solid var(--page-fg);
+  outline-offset: 3px;
+}
+.total {
+  display: flex;
+  align-items: end;
+  gap: 28px;
+}
+.total p {
+  min-width: 158px;
+}
+.total b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.total span {
+  color: var(--page-muted);
+}
+.total div {
+  display: flex;
+  gap: 10px;
+}
+.total button,
+.total a,
+.fare button,
+.keep button,
+.who button,
+.booked button,
+.sale button,
+.dock a {
+  display: inline-grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: none;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.total button {
+  border-color: var(--page-line);
+}
+.total button:hover:not(:disabled) {
+  border-color: var(--page-fg);
+}
+.total button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.total a,
+.fare button,
+.keep button,
+.dock a {
+  border-color: var(--page-accent);
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+}
+.total a:hover,
+.fare button:hover,
+.keep button:hover:not(:disabled) {
+  border-color: var(--page-fg);
+  background: var(--page-fg);
+}
+
+/* Booking */
+.book {
+  --ring: var(--page-ink);
+  padding: clamp(64px, 8vw, 120px) var(--gut);
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+}
+.book form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+  gap: 40px clamp(40px, 6vw, 110px);
+  margin-top: 44px;
+}
+.slots legend {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+.day {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  border-top: 2px solid var(--page-ink);
+}
+.day:last-child {
+  border-bottom: 2px solid var(--page-ink);
+}
+.day b {
+  font-weight: 600;
+}
+.day label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.day input,
+.jobPick input,
+.road input,
+.months input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.day label span {
+  display: grid;
+  place-items: center;
+  height: 60px;
+  padding-top: 5px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.day label:hover input:not(:disabled) + span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.day input:checked + span {
+  background: var(--page-ink);
+  color: var(--page-accent);
+}
+.day label:has(input:disabled) {
+  cursor: default;
+}
+.day input:disabled + span {
+  padding-top: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+}
+.root .day label:has(input:focus-visible) {
+  z-index: 1;
+}
+.sheet li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: 18px;
+}
+.sheet li > span:last-child {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.sheet li button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -8px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  vertical-align: middle;
+}
+.sheet .sheetTotal {
+  align-items: baseline;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 2px solid var(--page-ink);
+  font-weight: 600;
+}
+.sheet .sheetTotal > span:last-child {
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.sheet > p {
+  margin-top: 14px;
+}
+.who {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 24px;
+}
+.who label > span {
+  display: block;
+  font-weight: 500;
+}
+.who input {
+  width: 100%;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--page-ink);
+  border-radius: 0;
+  background: none;
+  font-size: 20px;
+}
+.who input::placeholder {
+  color: var(--page-ink-muted);
+  opacity: 1;
+}
+.root .who label:has(input:focus-visible) {
+  outline-offset: 6px;
+}
+.root .who input:focus-visible {
+  outline: 0;
+}
+.who button {
+  min-width: 190px;
+  border-color: var(--page-ink);
+  background: var(--page-ink);
+  color: var(--page-accent);
+}
+.who button:hover,
+.booked button:hover {
+  background: transparent;
+  color: var(--page-ink);
+}
+.bookNote {
+  grid-column: 1 / -1;
+  margin-top: -16px;
+}
+.root .booked {
+  max-width: 900px;
+  margin-top: 36px;
+  outline: 0;
+}
+.booked p:first-child {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+.booked p + p {
+  margin: 18px 0 28px;
+  font-size: 19px;
+}
+.booked button {
+  background: var(--page-ink);
+  border-color: var(--page-ink);
+  color: var(--page-accent);
+}
+
+/* Tyres: a tyre that is also a clock */
+.tyres {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 130px);
+  padding: clamp(72px, 9vw, 150px) var(--gut);
+}
+.tyres > svg {
+  width: 100%;
+  max-width: 640px;
+  justify-self: center;
+  overflow: visible;
+  fill: none;
+  stroke: var(--page-fg);
+  stroke-width: 2.4;
+}
+.tyres path {
+  stroke: var(--page-line);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+.tyres path[data-on] {
+  stroke: var(--page-accent);
+}
+.tyres text {
+  fill: var(--page-fg);
+  stroke: none;
+  font-family: var(--font-display);
+  text-anchor: middle;
+  font-size: 150px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.tyres text + text {
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.tyres .lede {
+  margin: 22px 0 34px;
+  color: var(--page-muted);
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: baseline;
+  padding: 5px 0;
+}
+.steps b {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--page-accent);
+}
+.sizes {
+  width: 100%;
+  margin-top: 36px;
+  border-collapse: collapse;
+}
+.sizes caption {
+  padding-bottom: 10px;
+  text-align: left;
+  color: var(--page-muted);
+}
+.root .sizes :is(th, td) {
+  padding: 11px 0;
+  border-top: 1px solid var(--page-line);
+  text-align: left;
+  vertical-align: baseline;
+  font-weight: 400;
+}
+.root .sizes td:last-child {
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bench */
+.bench {
+  --ring: var(--page-ink);
+  display: grid;
+  grid-template-columns: minmax(240px, 0.55fr) minmax(0, 1.45fr);
+  gap: 0 clamp(40px, 7vw, 120px);
+  padding: clamp(72px, 8vw, 130px) var(--gut);
+  background: var(--page-cream);
+  color: var(--page-ink);
+}
+.bench h2,
+.bench .lede {
+  grid-column: 1 / -1;
+}
+.bench .lede {
+  margin: 20px 0 52px;
+}
+.jobPick legend {
+  margin-bottom: 8px;
+  color: var(--page-ink-muted);
+}
+.jobPick label {
+  position: relative;
+  display: block;
+  padding: 11px 0;
+  font-size: 20px;
+  line-height: 24px;
+  cursor: pointer;
+}
+.jobPick span {
+  padding-bottom: 3px;
+  border-bottom: 3px solid transparent;
+}
+.jobPick label:hover span {
+  border-color: var(--page-ink-line);
+}
+.jobPick input:checked + span {
+  border-color: var(--page-ink);
+  font-weight: 600;
+}
+.bars {
+  display: grid;
+  align-content: start;
+  gap: 40px;
+}
+.bar p:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 20px;
+}
+.bar b {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5vw, 76px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.bar div {
+  display: flex;
+  height: 64px;
+  margin: 12px 0 10px;
+}
+.bar i {
+  width: calc(var(--parts) * 100%);
+  background: var(--page-ink);
+  transition: width 0.5s var(--out);
+}
+.bar i + i {
+  width: calc(var(--time) * 100%);
+  background: var(--page-accent);
+  box-shadow: inset 0 0 0 2px var(--page-ink);
+}
+.bar p:last-child {
+  max-width: 36em;
+}
+
+/* Van: a road drawn to scale */
+.van {
+  padding: clamp(72px, 9vw, 150px) var(--gut) clamp(56px, 6vw, 96px);
+}
+.road {
+  position: relative;
+  height: 236px;
+  margin-top: 16px;
+  margin-right: 110px;
+}
+.road legend {
+  float: left;
+  color: var(--page-muted);
+}
+.road::before {
+  position: absolute;
+  top: 150px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--page-line);
+  content: "";
+}
+.road::after {
+  position: absolute;
+  top: 149px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--page-accent);
+  transform: scaleX(var(--d));
+  transform-origin: 0 0;
+  transition: transform 0.8s var(--out);
+  content: "";
+}
+.vanArt {
+  position: absolute;
+  top: 78px;
+  left: 0;
+  width: 132px;
+  overflow: visible;
+  fill: var(--page-bg);
+  stroke: var(--page-fg);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.road {
+  container-type: inline-size;
+}
+.vanArt {
+  transform: translateX(calc(var(--d) * 100cqw - 66px));
+  transition: transform 0.8s var(--out);
+}
+.base,
+.road label {
+  position: absolute;
+  top: 142px;
+  left: calc(var(--p, 0) * 100%);
+  padding-top: 32px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.road label {
+  min-height: 80px;
+  cursor: pointer;
+}
+.base::before,
+.road label::before {
+  position: absolute;
+  z-index: 1;
+  top: 1px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--page-fg);
+  background: var(--page-bg);
+  content: "";
+}
+.base::before,
+.road label:has(:checked)::before {
+  border-color: var(--page-accent);
+  background: var(--page-accent);
+}
+.road label:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.road b {
+  display: block;
+  font-weight: 600;
+}
+.road :is(.base, label) > span {
+  color: var(--page-muted);
+}
+.fare {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px 40px;
+  margin-top: 28px;
+}
+.fare p:first-child {
+  min-width: 260px;
+}
+.fare b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.fare p:last-child {
+  max-width: 24em;
+  color: var(--page-muted);
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+.switch i {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border: 2px solid var(--page-fg);
+}
+.switch i::before {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: 16px;
+  background: var(--page-fg);
+  transition: transform 0.25s var(--out);
+  content: "";
+}
+.switch input:checked + i {
+  border-color: var(--page-accent);
+}
+.switch input:checked + i::before {
+  background: var(--page-accent);
+  transform: translateX(24px);
+}
+
+/* Storage */
+.storage {
+  padding: clamp(56px, 6vw, 96px) var(--gut) clamp(80px, 9vw, 150px);
+}
+.storage .lede {
+  margin: 20px 0 44px;
+  color: var(--page-muted);
+}
+.months {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3fr 1fr 3fr;
+}
+.months::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 210px;
+  background:
+    linear-gradient(var(--page-line), var(--page-line)) 0 100% / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--page-line) 0 1px, transparent 1px calc(100% / 7));
+  content: "";
+}
+.stay {
+  position: absolute;
+  top: 0;
+  right: calc((7 - var(--to)) / 7 * 100%);
+  left: calc(var(--from) / 7 * 100%);
+  height: 210px;
+  background: var(--page-accent);
+  transition:
+    left 0.5s var(--out),
+    right 0.5s var(--out);
+}
+.stayPrice {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 210px;
+  width: max-content;
+  padding: 24px;
+  color: var(--page-accent-fg);
+  transform: translateX(calc(var(--from) / 7 * (100vw - 2 * var(--gut))));
+  transition: transform 0.5s var(--out);
+}
+.stayPrice b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 8vw, 118px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.stayPrice span {
+  display: block;
+  margin-top: 8px;
+  font-size: 19px;
+  font-weight: 500;
+}
+.months fieldset {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.months legend {
+  position: absolute;
+  top: 58px;
+  left: 12px;
+  color: var(--page-muted);
+}
+.months label {
+  position: relative;
+  cursor: pointer;
+}
+.months label > span,
+.january {
+  display: block;
+  padding: 14px 12px;
+  font-size: 19px;
+  line-height: 24px;
+}
+.january {
+  color: var(--page-muted);
+}
+.months label:hover > span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.months input:checked + span {
+  font-weight: 600;
+  color: var(--page-accent);
+}
+.root .months label:has(input:focus-visible) {
+  outline-offset: -3px;
+}
+.keep {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 72px;
+}
+.keep button:disabled {
+  border-color: var(--page-accent);
+  background: transparent;
+  color: var(--page-accent);
+  cursor: default;
+}
+
+/* Second hand */
+.used {
+  --paper: var(--page-cream);
+  --ink: var(--page-ink);
+  --ring: var(--page-ink);
+  --w: 4px;
+  padding: clamp(72px, 8vw, 130px) var(--gut);
+  background: var(--page-cream);
+  color: var(--page-ink);
+}
+.used article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 110px);
+  padding: clamp(36px, 4vw, 64px) 0;
+  border-top: 2px solid var(--page-ink);
+}
+.used h2 {
+  margin-bottom: clamp(36px, 4vw, 64px);
+}
+.used article:last-child {
+  padding-bottom: 0;
+}
+.used .bike {
+  max-width: 600px;
+}
+.dot circle {
+  fill: var(--page-accent);
+  stroke: var(--page-ink);
+}
+.dot text {
+  fill: var(--page-ink);
+  stroke: none;
+  font-family: var(--font-display);
+  font-size: 29px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.used h3 {
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.used h3 + p {
+  margin-top: 6px;
+  color: var(--page-ink-muted);
+}
+.used ol {
+  margin: 24px 0 28px;
+  counter-reset: fault;
+}
+.used li {
+  position: relative;
+  padding: 6px 0 6px 40px;
+  font-size: 18px;
+  counter-increment: fault;
+}
+.used li::before {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--page-ink);
+  border-radius: 50%;
+  background: var(--page-accent);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 23px;
+  text-align: center;
+  content: counter(fault);
+}
+.sale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+.sale b {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.sale button:hover,
+.sale button[aria-pressed="true"] {
+  border-color: var(--page-ink);
+  background: var(--page-ink);
+  color: var(--page-cream);
+}
+
+/* Foot */
+.footer {
+  display: grid;
+  grid-template-columns: 1.2fr 1.1fr 1.1fr auto;
+  gap: 40px clamp(32px, 5vw, 90px);
+  padding: clamp(64px, 6vw, 100px) var(--gut) 110px;
+}
+.root .footer h2 {
+  font-size: clamp(32px, 2.8vw, 44px);
+}
+.footer dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.footer dd {
+  font-variant-numeric: tabular-nums;
+}
+.footer p a {
+  display: block;
+  line-height: 40px;
+  text-decoration: underline;
+  text-decoration-color: var(--page-line);
+  text-underline-offset: 5px;
+}
+.footer p {
+  margin-top: -8px;
+}
+.footer p a:hover {
+  text-decoration-color: var(--page-accent);
+}
+.dock {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .labels li[data-job="tyres"] {
+    /* Centred in the tyre that has rolled away */
+    width: calc(160 * var(--u));
+    display: grid;
+    justify-items: center;
+  }
+}
+
+@media (max-width: 1320px) {
+  .dialNumbers span:nth-child(even) {
+    display: none;
+  }
+}
+
+/* Under 1100 the labels become a list below the dial */
+@media (max-width: 1099px) {
+  .root {
+    --w: 3.4px;
+  }
+  .header nav {
+    display: none;
+  }
+  .call {
+    margin-left: auto;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .intro {
+    position: static;
+    width: auto;
+  }
+  .stage,
+  .labels {
+    grid-area: auto;
+    width: 100%;
+  }
+  .labels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+    aspect-ratio: auto;
+    margin-top: 28px;
+  }
+  .labels li {
+    display: none;
+    position: static;
+  }
+  .labels li[data-due] {
+    display: block;
+    border-top: 1px solid var(--page-line);
+  }
+  .labels button,
+  .labels button[aria-pressed="true"] {
+    width: 100%;
+    min-height: 56px;
+    grid-template-columns: 24px 1fr auto;
+    column-gap: 14px;
+    transform: none;
+  }
+  .labels button::before {
+    display: none;
+  }
+  .box {
+    grid-row: 1;
+  }
+  .jobName {
+    font-size: 18px;
+  }
+  .jobPrice {
+    font-size: 19px;
+    color: var(--page-fg);
+  }
+  .controls {
+    order: 1;
+  }
+  .labels {
+    order: 2;
+  }
+  .total {
+    order: 3;
+    justify-content: space-between;
+    margin-top: 24px;
+  }
+  .book form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .who {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fare {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+  }
+  .fare p:last-child {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+  .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .root {
+    --w: 5px;
+  }
+  .header {
+    height: 60px;
+  }
+  .hero {
+    padding-bottom: 48px;
+  }
+  .intro p {
+    max-width: none;
+    margin-top: 12px;
+    font-size: 17px;
+  }
+  /* The tyres roll out less far, so the bike itself can be bigger */
+  .stage {
+    width: calc((100% + 2 * var(--gut)) * 1.31);
+    margin-left: calc(var(--gut) * -1 - (100% + 2 * var(--gut)) * 0.157);
+    justify-self: start;
+  }
+  .bike [data-state="out"] .part {
+    transform: translate(var(--nx), var(--y));
+  }
+  .leadWide {
+    display: none;
+  }
+  .leadNarrow {
+    display: inline;
+  }
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 6px;
+  }
+  .reading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .reading input {
+    height: 52px;
+    width: 3.6em;
+    font-size: 40px;
+    text-align: right;
+  }
+  .dial {
+    margin: 0 14px;
+  }
+  .dial line:nth-child(even) {
+    display: none;
+  }
+  .dialNumbers span:nth-child(even) {
+    display: none;
+  }
+  .labels {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 16px;
+  }
+  .total {
+    display: grid;
+    gap: 18px;
+    padding-top: 18px;
+    margin-top: 0;
+    border-top: 1px solid var(--page-line);
+  }
+  .total p {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .total b {
+    font-size: 44px;
+  }
+  .total div {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+  }
+  .total button,
+  .total a {
+    padding: 0 12px;
+  }
+  .book form {
+    margin-top: 28px;
+  }
+  .day {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: 12px;
+  }
+  .day p {
+    grid-column: 1 / -1;
+  }
+  .day label span {
+    height: 52px;
+  }
+  .who {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tyres,
+  .bench,
+  .used article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tyres > svg {
+    max-width: 320px;
+  }
+  .bench .lede {
+    margin-bottom: 32px;
+  }
+  .jobPick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    margin-bottom: 40px;
+  }
+  .jobPick label {
+    font-size: 17px;
+  }
+  .bar div {
+    height: 48px;
+  }
+
+  /* The road turns upright */
+  .road {
+    height: auto;
+    margin: 22px 0 0;
+    padding-left: 128px;
+    container-type: normal;
+  }
+  .road legend {
+    margin-left: -128px;
+    padding-bottom: 14px;
+  }
+  .base,
+  .road label {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    clear: both;
+    height: 56px;
+    min-height: 0;
+    padding: 0 0 0 22px;
+  }
+  .base::before,
+  .road label::before {
+    top: 20px;
+    left: -8px;
+  }
+  .road::before {
+    top: auto;
+    right: auto;
+    bottom: 28px;
+    left: 127px;
+    width: 2px;
+    height: 280px;
+  }
+  .road::after {
+    top: auto;
+    bottom: 28px;
+    left: 126px;
+    width: 4px;
+    height: 280px;
+    transform: scaleY(calc((var(--i) + 1) / 5));
+  }
+  .vanArt {
+    top: auto;
+    bottom: 280px;
+    width: 104px;
+    transform: translateY(calc((var(--i) + 1) * 56px));
+  }
+  .fare {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
+  }
+  .fare button,
+  .keep button {
+    width: 100%;
+  }
+  .months::before,
+  .stay,
+  .stayPrice {
+    height: 150px;
+  }
+  .stayPrice {
+    padding: 18px 14px;
+    transform: translateX(min(calc(var(--from) / 7 * (100vw - 2 * var(--gut))), 60px));
+  }
+  .stayPrice span {
+    font-size: 16px;
+  }
+  .rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .months label > span,
+  .january {
+    padding: 12px 0;
+    font-size: 17px;
+    text-align: center;
+  }
+  .months legend {
+    left: 6px;
+    top: 50px;
+  }
+  .keep {
+    display: grid;
+    margin-top: 64px;
+  }
+  .used {
+    --w: 5px;
+  }
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 130px;
+  }
+  .footer p {
+    margin-top: 0;
+  }
+  .dock {
+    position: fixed;
+    z-index: 5;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px 8px 20px;
+    border-top: 1px solid var(--page-line);
+    background: var(--page-bg);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition:
+      transform 0.35s var(--out),
+      visibility 0.35s;
+  }
+  .dock[data-away] {
+    visibility: hidden;
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

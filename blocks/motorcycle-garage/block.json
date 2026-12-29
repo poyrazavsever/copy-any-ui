@@ -1,0 +1,23 @@
+{
+  "name": "motorcycle-garage",
+  "title": "Motorcycle workshop landing page",
+  "about": "A motorcycle workshop with a real service plan. Enter the mileage, see what is due and what it costs.",
+  "kind": "pages",
+  "component": "MotorcycleGaragePage",
+  "reference": "https://en.wikipedia.org/wiki/Motorcycle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bike.tsx",
+    "booking.tsx",
+    "garage-context.tsx",
+    "garage.ts",
+    "hero.tsx",
+    "motorcycle-garage.module.css",
+    "index.tsx",
+    "services.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

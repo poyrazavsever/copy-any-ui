@@ -1,0 +1,27 @@
+{
+  "name": "greengrocer-season",
+  "title": "Greengrocer landing page",
+  "about": "A greengrocer page ruled by the season. Move through the year and the crates change with it.",
+  "kind": "pages",
+  "component": "GreengrocerSeasonPage",
+  "reference": "https://en.wikipedia.org/wiki/Greengrocer",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "bag.tsx",
+    "box.tsx",
+    "cook.tsx",
+    "greengrocer-season.module.css",
+    "order.tsx",
+    "index.tsx",
+    "ripe.tsx",
+    "shop.ts",
+    "stall.tsx",
+    "tipping.ts",
+    "year.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -456,6 +456,30 @@
     "kind": "pages"
   },
   {
+    "name": "butcher-bbq",
+    "title": "Butcher landing page",
+    "about": "A butcher that plans your barbecue. How many people, how hungry, and the order writes itself.",
+    "kind": "pages"
+  },
+  {
+    "name": "greengrocer-season",
+    "title": "Greengrocer landing page",
+    "about": "A greengrocer page ruled by the season. Move through the year and the crates change with it.",
+    "kind": "pages"
+  },
+  {
+    "name": "cheese-shop",
+    "title": "Cheese shop landing page",
+    "about": "A cheese shop where you move the knife. The wedge grows, so does the price, and a board for six builds itself.",
+    "kind": "pages"
+  },
+  {
+    "name": "motorcycle-garage",
+    "title": "Motorcycle workshop landing page",
+    "about": "A motorcycle workshop with a real service plan. Enter the mileage, see what is due and what it costs.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
