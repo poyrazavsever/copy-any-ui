@@ -1,0 +1,29 @@
+{
+  "name": "saas-signature",
+  "title": "E-signature software landing page",
+  "about": "Landing page for signing offers and contracts. Sign the sample yourself with a finger, a mouse or the keyboard.",
+  "kind": "pages",
+  "component": "SaasSignaturePage",
+  "reference": "https://en.wikipedia.org/wiki/Electronic_signature",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "hero.tsx",
+    "ink.ts",
+    "order.tsx",
+    "pad.tsx",
+    "index.tsx",
+    "price.tsx",
+    "record.tsx",
+    "reminders.tsx",
+    "saas-signature.module.css",
+    "sample.tsx",
+    "signed-copy.tsx",
+    "start.tsx",
+    "templates.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

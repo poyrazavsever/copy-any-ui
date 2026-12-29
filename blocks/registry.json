@@ -762,6 +762,30 @@
     "kind": "pages"
   },
   {
+    "name": "saas-website-shop",
+    "title": "Website builder landing page",
+    "about": "Landing page for a website builder for small shops. Type your shop's name and trade and the sample site changes.",
+    "kind": "pages"
+  },
+  {
+    "name": "saas-loyalty",
+    "title": "Loyalty card software landing page",
+    "about": "Landing page for a digital stamp card. Stamp it in the hero and see what the tenth coffee really costs you.",
+    "kind": "pages"
+  },
+  {
+    "name": "saas-delivery-route",
+    "title": "Delivery planning software landing page",
+    "about": "Landing page for a route planner for bakers and florists. Reorder the stops and see minutes and kilometres change.",
+    "kind": "pages"
+  },
+  {
+    "name": "saas-signature",
+    "title": "E-signature software landing page",
+    "about": "Landing page for signing offers and contracts. Sign the sample yourself with a finger, a mouse or the keyboard.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

@@ -1,0 +1,26 @@
+{
+  "name": "saas-delivery-route",
+  "title": "Delivery planning software landing page",
+  "about": "Landing page for a route planner for bakers and florists. Reorder the stops and see minutes and kilometres change.",
+  "kind": "pages",
+  "component": "SaasDeliveryRoutePage",
+  "reference": "https://en.wikipedia.org/wiki/Vehicle_routing_problem",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "cost.tsx",
+    "driver.tsx",
+    "hero.tsx",
+    "message.tsx",
+    "index.tsx",
+    "price.tsx",
+    "saas-delivery-route.module.css",
+    "start.tsx",
+    "town.ts",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

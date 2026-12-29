@@ -1,8 +1,8 @@
-# All 432 designs
+# All 436 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (127) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -263,6 +263,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/saas-appointments"><img alt="Booking software landing page" src="assets/blocks/saas-appointments.webp"></a><br><b>Booking software landing page</b><br><code>npx copy-any-ui add saas-appointments</code></td>
+    <td width="50%"><a href="blocks/saas-website-shop"><img alt="Website builder landing page" src="assets/blocks/saas-website-shop.webp"></a><br><b>Website builder landing page</b><br><code>npx copy-any-ui add saas-website-shop</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/saas-loyalty"><img alt="Loyalty card software landing page" src="assets/blocks/saas-loyalty.webp"></a><br><b>Loyalty card software landing page</b><br><code>npx copy-any-ui add saas-loyalty</code></td>
+    <td width="50%"><a href="blocks/saas-delivery-route"><img alt="Delivery planning software landing page" src="assets/blocks/saas-delivery-route.webp"></a><br><b>Delivery planning software landing page</b><br><code>npx copy-any-ui add saas-delivery-route</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/saas-signature"><img alt="E-signature software landing page" src="assets/blocks/saas-signature.webp"></a><br><b>E-signature software landing page</b><br><code>npx copy-any-ui add saas-signature</code></td>
   </tr>
 </table>
 

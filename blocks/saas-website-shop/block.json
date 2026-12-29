@@ -1,0 +1,29 @@
+{
+  "name": "saas-website-shop",
+  "title": "Website builder landing page",
+  "about": "Landing page for a website builder for small shops. Type your shop's name and trade and the sample site changes.",
+  "kind": "pages",
+  "component": "SaasWebsiteShopPage",
+  "reference": "https://en.wikipedia.org/wiki/Website_builder",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "address.tsx",
+    "art.tsx",
+    "data.ts",
+    "edit.tsx",
+    "hero.tsx",
+    "leaving.tsx",
+    "message.tsx",
+    "morning.tsx",
+    "index.tsx",
+    "person.tsx",
+    "prices.tsx",
+    "saas-website-shop.module.css",
+    "sample.tsx",
+    "store.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,25 @@
+{
+  "name": "saas-loyalty",
+  "title": "Loyalty card software landing page",
+  "about": "Landing page for a digital stamp card. Stamp it in the hero and see what the tenth coffee really costs you.",
+  "kind": "pages",
+  "component": "SaasLoyaltyPage",
+  "reference": "https://en.wikipedia.org/wiki/Loyalty_program",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cost.tsx",
+    "hero.tsx",
+    "ink.tsx",
+    "messages.tsx",
+    "index.tsx",
+    "saas-loyalty.module.css",
+    "setup.tsx",
+    "start.tsx",
+    "sums.ts",
+    "till.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
