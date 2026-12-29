@@ -1,0 +1,21 @@
+{
+  "name": "opening-hours",
+  "title": "Open for another 40 minutes: Opening hours section",
+  "about": "Opening hours that answer the question. Open now or not, until when, and what about the holiday.",
+  "kind": "sections",
+  "component": "OpeningHoursSection",
+  "reference": "https://en.wikipedia.org/wiki/Business_hours",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "hours.tsx",
+    "opening-hours.module.css",
+    "index.tsx",
+    "sentence.tsx",
+    "shop.ts",
+    "time.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

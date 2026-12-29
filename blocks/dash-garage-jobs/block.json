@@ -1,0 +1,23 @@
+{
+  "name": "dash-garage-jobs",
+  "title": "Lift two, brakes: Dashboard",
+  "about": "A job board for a car workshop. Three lifts, eight cars, and what is holding each one up.",
+  "kind": "dashboards",
+  "component": "DashGarageJobsSection",
+  "reference": "https://en.wikipedia.org/wiki/Automobile_repair_shop",
+  "dependencies": [],
+  "files": [
+    "bays.tsx",
+    "car.tsx",
+    "dash-garage-jobs.module.css",
+    "drive.ts",
+    "job-card.tsx",
+    "jobs.ts",
+    "mechanic-day.tsx",
+    "message.tsx",
+    "index.tsx",
+    "workshop.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -2640,9 +2640,27 @@
     "kind": "dashboards"
   },
   {
+    "name": "dash-garage-jobs",
+    "title": "Lift two, brakes: Dashboard",
+    "about": "A job board for a car workshop. Three lifts, eight cars, and what is holding each one up.",
+    "kind": "dashboards"
+  },
+  {
     "name": "order-restaurant-qr",
     "title": "Order from the table: Table ordering section",
     "about": "The menu a guest sees after scanning the code on the table. Order, split and pay without waving.",
+    "kind": "sections"
+  },
+  {
+    "name": "book-barber-widget",
+    "title": "Friday, quarter past four: Booking section",
+    "about": "A booking widget for a barber. Service, barber, time, done in four taps, and it remembers nothing about you.",
+    "kind": "sections"
+  },
+  {
+    "name": "opening-hours",
+    "title": "Open for another 40 minutes: Opening hours section",
+    "about": "Opening hours that answer the question. Open now or not, until when, and what about the holiday.",
     "kind": "sections"
   }
 ]

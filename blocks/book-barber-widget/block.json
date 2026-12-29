@@ -1,0 +1,21 @@
+{
+  "name": "book-barber-widget",
+  "title": "Friday, quarter past four: Booking section",
+  "about": "A booking widget for a barber. Service, barber, time, done in four taps, and it remembers nothing about you.",
+  "kind": "sections",
+  "component": "BookBarberWidgetSection",
+  "reference": "https://en.wikipedia.org/wiki/Barber",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "book-barber-widget.module.css",
+    "index.tsx",
+    "shop.ts",
+    "steps.tsx",
+    "use-fold.ts",
+    "widget.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
