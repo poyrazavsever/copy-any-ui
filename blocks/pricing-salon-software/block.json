@@ -1,0 +1,28 @@
+{
+  "name": "pricing-salon-software",
+  "title": "Pay per chair: Pricing page",
+  "about": "A pricing page for salon software that counts chairs, not features. Add a chair and every plan updates.",
+  "kind": "pricing",
+  "component": "PricingSalonSoftwarePage",
+  "reference": "https://en.wikipedia.org/wiki/Pricing",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "after-trial.tsx",
+    "chair-art.tsx",
+    "chair-row.tsx",
+    "chair.ts",
+    "compare.tsx",
+    "count.tsx",
+    "modules.tsx",
+    "index.tsx",
+    "plan-table.tsx",
+    "pricing-salon-software.module.css",
+    "salon.tsx",
+    "start-form.tsx",
+    "sums.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,8 +1,8 @@
-# All 436 designs
+# All 438 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -303,6 +303,10 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   </tr>
   <tr>
     <td width="50%"><a href="blocks/pricing-scoops"><img alt="By the scoop: Pricing page" src="assets/blocks/pricing-scoops.webp"></a><br><b>By the scoop: Pricing page</b><br><code>npx copy-any-ui add pricing-scoops</code></td>
+    <td width="50%"><a href="blocks/pricing-salon-software"><img alt="Pay per chair: Pricing page" src="assets/blocks/pricing-salon-software.webp"></a><br><b>Pay per chair: Pricing page</b><br><code>npx copy-any-ui add pricing-salon-software</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/pricing-invoices"><img alt="Free until you grow: Pricing page" src="assets/blocks/pricing-invoices.webp"></a><br><b>Free until you grow: Pricing page</b><br><code>npx copy-any-ui add pricing-invoices</code></td>
   </tr>
 </table>
 

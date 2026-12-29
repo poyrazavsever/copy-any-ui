@@ -1,0 +1,1135 @@
+/* Halfsheet. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --side: clamp(1.25rem, 3.4vw, 5rem);
+  --gutter: 9.5rem;
+  position: relative;
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root :is(h1, h2, h3, p, ol, dl, dd, figure, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root fieldset {
+  min-width: 0;
+}
+
+.root :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.root h2 {
+  font-size: clamp(2rem, 3.6vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+.root h3 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :is(button, input) {
+  font: inherit;
+  color: inherit;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.lead {
+  max-width: 34rem;
+  color: var(--sec-muted);
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+.root .button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.root .button:hover {
+  background: var(--sec-accent-deep);
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 5rem;
+  padding: 0 var(--side);
+}
+
+.root .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.brand svg {
+  width: 1.125rem;
+  color: var(--sec-accent);
+}
+
+.header nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-right: -0.75rem;
+}
+
+.header nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+}
+
+.header nav a:hover,
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* The sentence stands in the corner that the steps leave empty */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr 10rem auto;
+  min-height: min(calc(100svh - 5rem), 72rem);
+  padding: 0 var(--side) 1.25rem;
+}
+
+.say {
+  z-index: 1;
+  grid-area: 1 / 1;
+  justify-self: start;
+  padding-top: clamp(0.5rem, 2.5svh, 2.5rem);
+}
+
+.root h1,
+.sentence {
+  font-size: clamp(2.125rem, min(3.75vw, 6svh), 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.root h1 {
+  color: var(--sec-accent);
+}
+
+.sentence > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.root .field {
+  height: 1.12em;
+  padding: 0;
+  border: 0;
+  border-bottom: 0.07em solid var(--sec-step);
+  border-radius: 0.1em 0.1em 0 0;
+  background: var(--sec-mint);
+  color: var(--sec-accent-deep);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  text-align: center;
+  vertical-align: baseline;
+  transition: background 0.2s;
+}
+
+.root .field:focus-visible {
+  outline-offset: 0;
+}
+
+.root .field:hover {
+  background: var(--sec-mint-line);
+}
+
+.answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.25rem 2.5rem;
+  margin-top: clamp(1rem, 3svh, 2.25rem);
+}
+
+/* A fixed place, so the button stays put while the words change */
+.answer > div {
+  width: min(35rem, 100%);
+  min-height: 5.75rem;
+}
+
+.answer p {
+  color: var(--sec-muted);
+}
+
+.root .answer .verdict {
+  margin-bottom: 0.25rem;
+  color: var(--sec-fg);
+  font-size: clamp(1.5rem, 1.9vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+/* Steps, to scale: the height is the price */
+
+.stage {
+  position: relative;
+  grid-area: 1 / 1 / 3 / 2;
+  margin-left: var(--gutter);
+  pointer-events: none;
+}
+
+.steps {
+  position: absolute;
+  inset: 3.25rem 0 0;
+}
+
+.steps svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.steps path {
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.steps .ahead {
+  fill: var(--sec-mint);
+}
+
+.steps .behind {
+  fill: var(--sec-step);
+}
+
+.steps .aheadLine {
+  fill: none;
+  stroke: var(--sec-mint-line);
+}
+
+.steps .behindLine {
+  fill: none;
+  stroke: var(--sec-fg);
+}
+
+.passed,
+.dot {
+  position: absolute;
+  inset: 0;
+}
+
+.dot {
+  will-change: transform;
+}
+
+.dot i {
+  position: absolute;
+  bottom: -0.875rem;
+  left: -0.875rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0.25rem solid var(--sec-bg);
+  border-radius: 50%;
+  background: var(--sec-fg);
+}
+
+.dot span {
+  position: absolute;
+  bottom: 1.125rem;
+  left: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* Rulers: three sliders that share the columns of the steps */
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-left: var(--gutter);
+  padding: 0.875rem 0 0.5rem;
+  color: var(--sec-muted);
+  text-align: right;
+}
+
+.names span {
+  padding-right: 0.5rem;
+}
+
+.names b {
+  margin-left: 0.25rem;
+  font-weight: 400;
+}
+
+.names [data-yours="true"] {
+  color: var(--sec-fg);
+}
+
+.names [data-yours="true"],
+.names [data-yours="true"] b {
+  font-weight: 700;
+}
+
+.ruler {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  align-items: end;
+}
+
+.rulerName {
+  padding-bottom: 0.4375rem;
+  font-size: 0.9375rem;
+}
+
+.track {
+  position: relative;
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: 3.125rem;
+  color: var(--sec-muted);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-align: right;
+}
+
+.limits span {
+  height: 2.125rem;
+  padding: 0.375rem 0.5rem 0 0;
+  border-right: 1px solid var(--sec-line);
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.root input[type="range"] {
+  display: block;
+  height: 2.5rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.root input[type="range"]:active {
+  cursor: grabbing;
+}
+
+.root .track input {
+  position: absolute;
+  top: 0.8125rem;
+  left: -0.625rem;
+  width: calc(100% + 1.25rem);
+}
+
+.root input[type="range"]::-webkit-slider-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  appearance: none;
+  border: 0.1875rem solid var(--sec-fg);
+  border-radius: 50%;
+  background: var(--sec-bg);
+}
+
+.root input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0.1875rem solid var(--sec-fg);
+  border-radius: 50%;
+  background: var(--sec-bg);
+}
+
+.root .track input[data-decides="true"]::-webkit-slider-thumb {
+  background: var(--sec-fg);
+}
+
+.root .track input[data-decides="true"]::-moz-range-thumb {
+  background: var(--sec-fg);
+}
+
+/* Compare */
+
+.compare {
+  padding: clamp(5rem, 9vw, 9rem) var(--side) clamp(4.5rem, 8vw, 8rem);
+}
+
+.table {
+  width: 100%;
+  margin-top: clamp(2rem, 4vw, 4rem);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table :is(th, td) {
+  height: 3.5rem;
+  padding: 0.5rem 1.5rem 0.5rem 0;
+  border-bottom: 1px solid var(--sec-line);
+  font-weight: 400;
+  text-align: right;
+}
+
+.table tr > :first-child {
+  width: 32%;
+  text-align: left;
+}
+
+.root .table thead :is(th, td) {
+  border-bottom: 2px solid var(--sec-fg);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.table [data-yours="true"] {
+  background: var(--sec-mint);
+}
+
+.root .table .prices > * {
+  height: 5rem;
+}
+
+.root .table .prices td {
+  font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.table svg {
+  display: block;
+  width: 1.375rem;
+  margin-left: auto;
+  color: var(--sec-accent);
+  stroke-width: 2.5;
+}
+
+.table [data-no="true"] svg {
+  color: var(--sec-muted);
+  stroke-width: 1.5;
+}
+
+.root .vat {
+  margin-top: 1.25rem;
+  color: var(--sec-muted);
+}
+
+/* Plan picker */
+
+.picker {
+  display: flex;
+}
+
+.root .onPhone {
+  display: none;
+}
+
+.picker label {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.root .picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.picker span {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-bottom: 3px solid color-mix(in srgb, currentcolor 28%, transparent);
+}
+
+.picker input:checked + span {
+  border-color: var(--sec-step);
+  font-weight: 700;
+}
+
+.picker input:focus-visible + span {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+/* A year */
+
+.yearly {
+  padding: clamp(4rem, 7vw, 7.5rem) var(--side);
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.yearlyHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.root .months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+
+.months li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: clamp(8rem, 13vw, 15rem);
+  padding: 0.875rem 1rem;
+  background: var(--sec-accent);
+}
+
+.months b {
+  font-size: clamp(1.25rem, 1.9vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.months [data-free="true"] {
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+}
+
+.root .sums {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 1.5rem 3rem;
+  margin-top: 2.5rem;
+}
+
+.sums dt {
+  color: var(--sec-on-navy);
+}
+
+.sums dd {
+  font-size: clamp(1.75rem, 2.6vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+/* Starts under the two white months */
+.kept {
+  min-width: calc((100vw - 2 * var(--side)) / 6);
+}
+
+.root .kept dd {
+  font-size: clamp(4rem, 8vw, 9.5rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+/* Limits */
+
+.limitsPart {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 4rem clamp(3rem, 7vw, 9rem);
+  padding: clamp(5rem, 9vw, 9rem) var(--side);
+}
+
+.limitsPart .lead {
+  margin-top: 1.5rem;
+}
+
+.root .rules {
+  margin-top: 3rem;
+}
+
+.rules div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 1.125rem 0;
+  border-top: 1px solid var(--sec-line);
+}
+
+.rules dt {
+  font-weight: 600;
+}
+
+.rules dd {
+  max-width: 34rem;
+  color: var(--sec-muted);
+}
+
+.year {
+  align-self: end;
+}
+
+.bars {
+  --unit: clamp(1.25rem, 1.75vw, 2.25rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.375rem;
+}
+
+.bars div {
+  display: grid;
+  text-align: center;
+}
+
+.bars b {
+  font-weight: 600;
+}
+
+.bars i {
+  height: calc(var(--sent) * var(--unit));
+  background: var(--sec-step);
+}
+
+/* What stands above the limit is ink */
+.bars i[data-over="true"] {
+  background: linear-gradient(
+    to top,
+    var(--sec-step) calc(10 * var(--unit)),
+    var(--sec-fg) calc(10 * var(--unit))
+  );
+}
+
+.bars span {
+  height: 2.25rem;
+  color: var(--sec-muted);
+  line-height: 2.25rem;
+}
+
+.bars p {
+  position: absolute;
+  bottom: calc(2.25rem + 12 * var(--unit));
+  left: 0;
+  font-weight: 600;
+}
+
+.year figcaption {
+  max-width: 30rem;
+  margin-top: 1rem;
+  color: var(--sec-muted);
+}
+
+/* In and out */
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.15fr);
+  grid-template-rows: auto 1fr;
+  gap: 3rem clamp(2rem, 4vw, 5rem);
+  padding: clamp(4rem, 7vw, 7rem) var(--side);
+  background: var(--sec-mint);
+}
+
+.doors h2 {
+  grid-column: 1 / 3;
+}
+
+.door {
+  counter-reset: step;
+}
+
+.door li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  padding-top: 1.25rem;
+  counter-increment: step;
+}
+
+.door li::before {
+  content: counter(step);
+  color: var(--sec-accent-deep);
+  font-weight: 700;
+}
+
+.refund {
+  grid-area: 1 / 3 / 3 / 4;
+  align-self: start;
+  padding: clamp(1.5rem, 2.4vw, 2.75rem);
+  background: var(--sec-bg);
+}
+
+.refund > p {
+  margin: 0.75rem 0 1.25rem;
+  color: var(--sec-muted);
+}
+
+.used {
+  display: block;
+  margin-top: 1.75rem;
+}
+
+.root .used input {
+  width: 100%;
+  background: linear-gradient(var(--sec-fg), var(--sec-fg)) center / 100% 2px no-repeat;
+}
+
+.root .used input::-webkit-slider-thumb {
+  background: var(--sec-fg);
+}
+
+.root .used input::-moz-range-thumb {
+  background: var(--sec-fg);
+}
+
+.root .refund .back {
+  display: grid;
+  margin: 1rem 0 0;
+}
+
+.back b {
+  color: var(--sec-accent);
+  font-size: clamp(2.25rem, 3.4vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+/* Questions */
+
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem clamp(2rem, 5vw, 6rem);
+  padding: clamp(5rem, 9vw, 9rem) var(--side);
+}
+
+.questions details {
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+  padding: 0.75rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary svg {
+  flex: none;
+  color: var(--sec-accent);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.questions [open] summary svg {
+  transform: rotate(45deg);
+}
+
+.questions details p {
+  max-width: 38rem;
+  padding: 0 3rem 1.5rem 0;
+  color: var(--sec-muted);
+}
+
+/* The first bill */
+
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem clamp(2rem, 5vw, 6rem);
+  padding: 0 var(--side) clamp(4rem, 7vw, 7rem);
+}
+
+.start .lead {
+  max-width: 24rem;
+  margin-top: 1.25rem;
+}
+
+.sheet {
+  padding: clamp(1.5rem, 3.4vw, 3.5rem);
+  border: 2px solid var(--sec-fg);
+}
+
+.sheetHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sheetHead b {
+  font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.email {
+  display: block;
+  margin-top: 1.75rem;
+  color: var(--sec-muted);
+}
+
+.root .email input {
+  display: block;
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-bottom: 3px solid var(--sec-step);
+  border-radius: 0;
+  background: var(--sec-mint);
+  color: var(--sec-fg);
+  font-size: 1.1875rem;
+}
+
+.email input::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+
+.root .done {
+  margin-top: 1.75rem;
+  padding: 1.25rem 0.875rem;
+  background: var(--sec-mint);
+  overflow-wrap: anywhere;
+}
+
+.sheet dl {
+  margin: 1.75rem 0 0;
+}
+
+.sheet dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--sec-line);
+}
+
+.root .sheet .due {
+  border-top: 2px solid var(--sec-fg);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.sheet .button {
+  margin-top: 1rem;
+}
+
+/* Footer */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2rem;
+  padding: 1.25rem var(--side) 5rem;
+  border-top: 1px solid var(--sec-line);
+  color: var(--sec-muted);
+}
+
+.footer a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* Room for the button beside the answer */
+
+@media (min-width: 1240px) {
+  .answer {
+    flex-wrap: nowrap;
+    width: max-content;
+  }
+
+  .answer > div {
+    width: 35rem;
+  }
+}
+
+/* A low laptop screen still shows all three sliders */
+
+@media (min-width: 901px) and (max-height: 840px) {
+  .header {
+    height: 4rem;
+  }
+
+  .hero {
+    grid-template-rows: 1fr 9rem auto;
+    min-height: calc(100svh - 4rem);
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* Tablet: the sentence first, the steps below it */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-rows: auto clamp(17rem, 44vw, 25rem) auto;
+    min-height: 0;
+  }
+
+  .stage {
+    grid-area: 2 / 1;
+  }
+
+  .root h1,
+  .sentence {
+    font-size: clamp(1.25rem, 6.6vw, 3.5rem);
+  }
+
+  .limitsPart,
+  .questions,
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .year {
+    align-self: start;
+  }
+
+  .doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+
+  .refund {
+    grid-area: auto / 1 / auto / 3;
+  }
+
+  .root .months {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .root {
+    --gutter: 0rem;
+  }
+
+  .header {
+    height: 4rem;
+  }
+
+  .header nav {
+    gap: 0;
+    margin-right: -0.5rem;
+  }
+
+  .header nav a {
+    padding: 0 0.5rem;
+  }
+
+  .bars p {
+    max-width: calc(100% / 3 - 0.75rem);
+    line-height: 1.2;
+  }
+
+  .header nav a:nth-child(n + 3) {
+    display: none;
+  }
+
+  .root h1,
+  .sentence {
+    font-size: clamp(1.75rem, 9vw, 3rem);
+    line-height: 1.32;
+  }
+
+  .sentence > span {
+    display: inline;
+    white-space: normal;
+  }
+
+  .root .field {
+    min-width: 2.5rem;
+    height: max(1.12em, 2.5rem);
+  }
+
+  .answer {
+    display: grid;
+  }
+
+  .answer > div {
+    width: auto;
+    min-height: 8.5rem;
+  }
+
+  .ruler {
+    display: block;
+    padding-top: 0.75rem;
+  }
+
+  .rulerName {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .names {
+    font-size: 0.9375rem;
+  }
+
+  .names b {
+    display: block;
+    margin: 0;
+  }
+
+  .root .onPhone {
+    display: flex;
+    margin-top: 1.75rem;
+  }
+
+  .picker span {
+    padding: 0 0.5rem;
+  }
+
+  .yearlyHead .picker {
+    width: 100%;
+  }
+
+  .table {
+    margin-top: 0.75rem;
+    table-layout: auto;
+  }
+
+  .table[data-show="0"] [data-i]:not([data-i="0"]),
+  .table[data-show="1"] [data-i]:not([data-i="1"]),
+  .table[data-show="2"] [data-i]:not([data-i="2"]),
+  .table[data-show="3"] [data-i]:not([data-i="3"]),
+  .table[data-show="4"] [data-i]:not([data-i="4"]) {
+    display: none;
+  }
+
+  .table tr > :first-child {
+    width: 72%;
+  }
+
+  .table :is(th, td) {
+    padding-right: 0.75rem;
+  }
+
+  .months li {
+    height: 5.5rem;
+    padding: 0.5rem 0.625rem;
+  }
+
+  .root .sums {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .kept {
+    grid-column: 1 / 3;
+  }
+
+  .rules div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doors h2,
+  .refund {
+    grid-area: auto / 1;
+  }
+
+  .sheet .button {
+    width: 100%;
+  }
+
+  .footer {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root * {
+    transition: none !important;
+  }
+}

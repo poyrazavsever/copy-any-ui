@@ -1,0 +1,24 @@
+{
+  "name": "pricing-invoices",
+  "title": "Free until you grow: Pricing page",
+  "about": "A pricing page that starts from your own month. Say how many invoices you send and read what it costs.",
+  "kind": "pricing",
+  "component": "PricingInvoicesPage",
+  "reference": "https://en.wikipedia.org/wiki/Freemium",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "compare.tsx",
+    "ladder.tsx",
+    "leaving.tsx",
+    "month.tsx",
+    "index.tsx",
+    "plans.ts",
+    "pricing-invoices.module.css",
+    "start.tsx",
+    "yearly.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -2614,5 +2614,17 @@
     "title": "Turn the handle: Music maker section",
     "about": "A music box you fill yourself. Put pins on the strip, turn the handle and it plays your tune.",
     "kind": "sections"
+  },
+  {
+    "name": "pricing-salon-software",
+    "title": "Pay per chair: Pricing page",
+    "about": "A pricing page for salon software that counts chairs, not features. Add a chair and every plan updates.",
+    "kind": "pricing"
+  },
+  {
+    "name": "pricing-invoices",
+    "title": "Free until you grow: Pricing page",
+    "about": "A pricing page that starts from your own month. Say how many invoices you send and read what it costs.",
+    "kind": "pricing"
   }
 ]
