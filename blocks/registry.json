@@ -276,6 +276,24 @@
     "kind": "pages"
   },
   {
+    "name": "barber-queue",
+    "title": "Barbershop landing page",
+    "about": "A walk-in barber where you join the queue from home. Three chairs, who is in them, and when it is your turn.",
+    "kind": "pages"
+  },
+  {
+    "name": "butcher-counter",
+    "title": "Butcher landing page",
+    "about": "A butcher page that works like the counter. Pick a cut, say how thick and how many, and pay by weight.",
+    "kind": "pages"
+  },
+  {
+    "name": "car-wash",
+    "title": "Car wash landing page",
+    "about": "A hand car wash with four programmes. Drag along the wash lane and see what each one does to the car.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

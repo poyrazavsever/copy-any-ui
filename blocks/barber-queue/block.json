@@ -1,0 +1,23 @@
+{
+  "name": "barber-queue",
+  "title": "Barbershop landing page",
+  "about": "A walk-in barber where you join the queue from home. Three chairs, who is in them, and when it is your turn.",
+  "kind": "pages",
+  "component": "BarberQueuePage",
+  "reference": "https://en.wikipedia.org/wiki/Barber",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "barber-queue.module.css",
+    "figures.tsx",
+    "join-dialog.tsx",
+    "live-queue.tsx",
+    "index.tsx",
+    "queue-context.tsx",
+    "sections.tsx",
+    "shop.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

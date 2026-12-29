@@ -1,0 +1,23 @@
+{
+  "name": "butcher-counter",
+  "title": "Butcher landing page",
+  "about": "A butcher page that works like the counter. Pick a cut, say how thick and how many, and pay by weight.",
+  "kind": "pages",
+  "component": "ButcherCounterPage",
+  "reference": "https://en.wikipedia.org/wiki/Butcher",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "butcher-counter.module.css",
+    "collect.tsx",
+    "counter.tsx",
+    "order.tsx",
+    "index.tsx",
+    "shop.ts",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

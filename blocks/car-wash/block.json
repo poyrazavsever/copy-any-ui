@@ -1,0 +1,28 @@
+{
+  "name": "car-wash",
+  "title": "Car wash landing page",
+  "about": "A hand car wash with four programmes. Drag along the wash lane and see what each one does to the car.",
+  "kind": "pages",
+  "component": "CarWashPage",
+  "reference": "https://en.wikipedia.org/wiki/Car_wash",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "busy.tsx",
+    "car-wash.module.css",
+    "cars.tsx",
+    "dock.tsx",
+    "extras.tsx",
+    "lane-art.tsx",
+    "lane.tsx",
+    "index.tsx",
+    "pass.tsx",
+    "prices.tsx",
+    "street-map.tsx",
+    "wash-context.tsx",
+    "wash.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

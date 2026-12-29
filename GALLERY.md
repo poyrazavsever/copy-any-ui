@@ -1,8 +1,8 @@
-# All 351 designs
+# All 354 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (46) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (49) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -100,6 +100,13 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/tea-house"><img alt="Tea house landing page" src="assets/blocks/tea-house.webp"></a><br><b>Tea house landing page</b><br><code>npx copy-any-ui add tea-house</code></td>
     <td width="50%"><a href="blocks/swim-lido"><img alt="Open-air pool landing page" src="assets/blocks/swim-lido.webp"></a><br><b>Open-air pool landing page</b><br><code>npx copy-any-ui add swim-lido</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/barber-queue"><img alt="Barbershop landing page" src="assets/blocks/barber-queue.webp"></a><br><b>Barbershop landing page</b><br><code>npx copy-any-ui add barber-queue</code></td>
+    <td width="50%"><a href="blocks/butcher-counter"><img alt="Butcher landing page" src="assets/blocks/butcher-counter.webp"></a><br><b>Butcher landing page</b><br><code>npx copy-any-ui add butcher-counter</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/car-wash"><img alt="Car wash landing page" src="assets/blocks/car-wash.webp"></a><br><b>Car wash landing page</b><br><code>npx copy-any-ui add car-wash</code></td>
   </tr>
 </table>
 
