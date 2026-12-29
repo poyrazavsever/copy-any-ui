@@ -1,0 +1,25 @@
+{
+  "name": "pet-shop",
+  "title": "Pet shop landing page",
+  "about": "A pet shop that starts with the animal. Choose who lives with you and get the right list, not the longest one.",
+  "kind": "pages",
+  "component": "PetShopPage",
+  "reference": "https://en.wikipedia.org/wiki/Pet_store",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "animals.tsx",
+    "data.ts",
+    "food.tsx",
+    "goods.tsx",
+    "hero.tsx",
+    "list.tsx",
+    "index.tsx",
+    "pet-shop.module.css",
+    "shop.tsx",
+    "visit.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,24 @@
+{
+  "name": "dentist-kids",
+  "title": "Children's dentist landing page",
+  "about": "A children's dentist page a child can tap too. Twenty milk teeth, when they come and when they wobble.",
+  "kind": "pages",
+  "component": "DentistKidsPage",
+  "reference": "https://en.wikipedia.org/wiki/Pediatric_dentistry",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dentist-kids.module.css",
+    "drawings.tsx",
+    "geometry.ts",
+    "hero.tsx",
+    "index.tsx",
+    "ring.tsx",
+    "teeth.ts",
+    "timer.tsx",
+    "visit.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

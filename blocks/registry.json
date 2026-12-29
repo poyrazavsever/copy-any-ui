@@ -552,6 +552,30 @@
     "kind": "pages"
   },
   {
+    "name": "pet-shop",
+    "title": "Pet shop landing page",
+    "about": "A pet shop that starts with the animal. Choose who lives with you and get the right list, not the longest one.",
+    "kind": "pages"
+  },
+  {
+    "name": "dentist-kids",
+    "title": "Children's dentist landing page",
+    "about": "A children's dentist page a child can tap too. Twenty milk teeth, when they come and when they wobble.",
+    "kind": "pages"
+  },
+  {
+    "name": "hardware-store",
+    "title": "Hardware store landing page",
+    "about": "A hardware store that sells one screw at a time. Describe the wall and the weight, get the right plug.",
+    "kind": "pages"
+  },
+  {
+    "name": "physio-pilates",
+    "title": "Pilates studio landing page",
+    "about": "A Pilates studio where you pick your reformer. See the week, take a place, bring a friend for free.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

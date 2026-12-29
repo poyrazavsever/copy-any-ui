@@ -1,8 +1,8 @@
-# All 397 designs
+# All 401 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (92) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (96) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -192,6 +192,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/saas-stock"><img alt="Stock software landing page" src="assets/blocks/saas-stock.webp"></a><br><b>Stock software landing page</b><br><code>npx copy-any-ui add saas-stock</code></td>
     <td width="50%"><a href="blocks/wedding-venue"><img alt="Wedding barn landing page" src="assets/blocks/wedding-venue.webp"></a><br><b>Wedding barn landing page</b><br><code>npx copy-any-ui add wedding-venue</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/pet-shop"><img alt="Pet shop landing page" src="assets/blocks/pet-shop.webp"></a><br><b>Pet shop landing page</b><br><code>npx copy-any-ui add pet-shop</code></td>
+    <td width="50%"><a href="blocks/dentist-kids"><img alt="Children's dentist landing page" src="assets/blocks/dentist-kids.webp"></a><br><b>Children's dentist landing page</b><br><code>npx copy-any-ui add dentist-kids</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/hardware-store"><img alt="Hardware store landing page" src="assets/blocks/hardware-store.webp"></a><br><b>Hardware store landing page</b><br><code>npx copy-any-ui add hardware-store</code></td>
+    <td width="50%"><a href="blocks/physio-pilates"><img alt="Pilates studio landing page" src="assets/blocks/physio-pilates.webp"></a><br><b>Pilates studio landing page</b><br><code>npx copy-any-ui add physio-pilates</code></td>
   </tr>
 </table>
 

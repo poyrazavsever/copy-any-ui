@@ -1,0 +1,25 @@
+{
+  "name": "physio-pilates",
+  "title": "Pilates studio landing page",
+  "about": "A Pilates studio where you pick your reformer. See the week, take a place, bring a friend for free.",
+  "kind": "pages",
+  "component": "PhysioPilatesPage",
+  "reference": "https://en.wikipedia.org/wiki/Pilates",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.tsx",
+    "breathing.tsx",
+    "index.tsx",
+    "physio-pilates.module.css",
+    "pose.ts",
+    "reformer.tsx",
+    "room.tsx",
+    "studio.ts",
+    "waiting.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

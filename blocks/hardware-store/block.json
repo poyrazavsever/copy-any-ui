@@ -1,0 +1,23 @@
+{
+  "name": "hardware-store",
+  "title": "Hardware store landing page",
+  "about": "A hardware store that sells one screw at a time. Describe the wall and the weight, get the right plug.",
+  "kind": "pages",
+  "component": "HardwareStorePage",
+  "reference": "https://en.wikipedia.org/wiki/Hardware_store",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bag.tsx",
+    "counter.tsx",
+    "cut.tsx",
+    "data.ts",
+    "drawers.tsx",
+    "hardware-store.module.css",
+    "hero.tsx",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
