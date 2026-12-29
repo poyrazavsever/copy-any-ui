@@ -1,0 +1,26 @@
+{
+  "name": "baker-simit",
+  "title": "Simit bakery landing page",
+  "about": "A street bakery that sells rings by the dozen. Stack them on the pole and order for the office.",
+  "kind": "pages",
+  "component": "BakerSimitPage",
+  "reference": "https://en.wikipedia.org/wiki/Simit",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "baker-simit.module.css",
+    "box.tsx",
+    "cafes.tsx",
+    "carts.tsx",
+    "data.ts",
+    "order.tsx",
+    "index.tsx",
+    "pole.tsx",
+    "ring.ts",
+    "trays.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

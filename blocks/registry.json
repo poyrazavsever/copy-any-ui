@@ -672,6 +672,30 @@
     "kind": "pages"
   },
   {
+    "name": "language-school",
+    "title": "Language school landing page",
+    "about": "A language school that gives you five sentences before you pay. Pick a language, order the words, hear about the class.",
+    "kind": "pages"
+  },
+  {
+    "name": "garden-centre",
+    "title": "Garden centre landing page",
+    "about": "A garden centre that asks three things about your garden. Then it shows plants that will survive you.",
+    "kind": "pages"
+  },
+  {
+    "name": "repair-appliance",
+    "title": "Appliance repair landing page",
+    "about": "An appliance repair page that listens to the symptom. Machine, noise, error, then likely cause and a fixed fee.",
+    "kind": "pages"
+  },
+  {
+    "name": "baker-simit",
+    "title": "Simit bakery landing page",
+    "about": "A street bakery that sells rings by the dozen. Stack them on the pole and order for the office.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

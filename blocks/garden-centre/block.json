@@ -1,0 +1,22 @@
+{
+  "name": "garden-centre",
+  "title": "Garden centre landing page",
+  "about": "A garden centre that asks three things about your garden. Then it shows plants that will survive you.",
+  "kind": "pages",
+  "component": "GardenCentrePage",
+  "reference": "https://en.wikipedia.org/wiki/Garden_centre",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "garden-centre.module.css",
+    "hero.tsx",
+    "index.tsx",
+    "plants.ts",
+    "shop.tsx",
+    "store.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

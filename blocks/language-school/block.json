@@ -1,0 +1,25 @@
+{
+  "name": "language-school",
+  "title": "Language school landing page",
+  "about": "A language school that gives you five sentences before you pay. Pick a language, order the words, hear about the class.",
+  "kind": "pages",
+  "component": "LanguageSchoolPage",
+  "reference": "https://en.wikipedia.org/wiki/Language_school",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "company.tsx",
+    "data.ts",
+    "finder.tsx",
+    "free-class.tsx",
+    "language-school.module.css",
+    "lesson.tsx",
+    "marks.tsx",
+    "index.tsx",
+    "school.tsx",
+    "sign-up.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,24 @@
+{
+  "name": "repair-appliance",
+  "title": "Appliance repair landing page",
+  "about": "An appliance repair page that listens to the symptom. Machine, noise, error, then likely cause and a fixed fee.",
+  "kind": "pages",
+  "component": "RepairAppliancePage",
+  "reference": "https://en.wikipedia.org/wiki/Major_appliance",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "diagnose.tsx",
+    "drawings.tsx",
+    "error-text.tsx",
+    "filter-steps.tsx",
+    "index.tsx",
+    "repair-appliance.module.css",
+    "shop.tsx",
+    "visit.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,8 +1,8 @@
-# All 417 designs
+# All 421 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (112) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
+[Landing pages](#landing-pages) (116) · [Pricing pages](#pricing-pages) (13) · [Dashboards and app screens](#dashboards-and-app-screens) (40) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (161)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -232,6 +232,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/saas-crm-small"><img alt="Customer list software landing page" src="assets/blocks/saas-crm-small.webp"></a><br><b>Customer list software landing page</b><br><code>npx copy-any-ui add saas-crm-small</code></td>
     <td width="50%"><a href="blocks/car-dealer-used"><img alt="Used car dealer landing page" src="assets/blocks/car-dealer-used.webp"></a><br><b>Used car dealer landing page</b><br><code>npx copy-any-ui add car-dealer-used</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/language-school"><img alt="Language school landing page" src="assets/blocks/language-school.webp"></a><br><b>Language school landing page</b><br><code>npx copy-any-ui add language-school</code></td>
+    <td width="50%"><a href="blocks/garden-centre"><img alt="Garden centre landing page" src="assets/blocks/garden-centre.webp"></a><br><b>Garden centre landing page</b><br><code>npx copy-any-ui add garden-centre</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/repair-appliance"><img alt="Appliance repair landing page" src="assets/blocks/repair-appliance.webp"></a><br><b>Appliance repair landing page</b><br><code>npx copy-any-ui add repair-appliance</code></td>
+    <td width="50%"><a href="blocks/baker-simit"><img alt="Simit bakery landing page" src="assets/blocks/baker-simit.webp"></a><br><b>Simit bakery landing page</b><br><code>npx copy-any-ui add baker-simit</code></td>
   </tr>
 </table>
 
