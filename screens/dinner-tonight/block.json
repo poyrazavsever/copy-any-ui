@@ -1,0 +1,40 @@
+{
+  "name": "dinner-tonight",
+  "title": "Recipe picker",
+  "about": "Turn a giant plate like a dial to change dinner, then swap it for a short shopping list you can tick off.",
+  "kind": "screens",
+  "component": "DinnerTonight",
+  "dependencies": [
+    "@expo-google-fonts/epilogue",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "dishes.ts",
+    "index.tsx",
+    "plates.tsx",
+    "shopping.tsx",
+    "theme.ts",
+    "pictures/caesar.webp",
+    "pictures/clams.webp",
+    "pictures/cod.webp",
+    "pictures/garden.webp",
+    "pictures/saffron.webp",
+    "pictures/salmon.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "caesar, clams, cod, garden, saffron, salmon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Frames For Your Heart"
+    }
+  ]
+}
