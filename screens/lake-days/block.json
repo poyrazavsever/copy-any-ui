@@ -1,0 +1,66 @@
+{
+  "name": "lake-days",
+  "title": "Outdoor guide",
+  "about": "A lake photo shrinks into a frame as you scroll. Pick a walk, then tick off the bag and watch its weight.",
+  "kind": "screens",
+  "component": "LakeDays",
+  "pages": [
+    "welcome",
+    "place",
+    "pack"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/figtree",
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "pack.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "place.tsx",
+    "theme.ts",
+    "welcome.tsx",
+    "pictures/cabin.webp",
+    "pictures/forest.webp",
+    "pictures/lake.webp",
+    "pictures/river.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "cabin",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fernando Paredes Murillo"
+    },
+    {
+      "what": "lake",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1449158743715-0a90ebb6d2d8, photo-1482192505345-5655af888cc4, photo-1518780664697-55e3ad937233, photo-1510798831971-661eb04b3739"
+    },
+    {
+      "what": "forest",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1506452305024-9d3f02d1c9b5, photo-1421789665209-c9b2a435e3dc, photo-1544039161-b0c20826c6f6, photo-1580873317794-1e8b7816efbb"
+    },
+    {
+      "what": "river",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1628268656182-e765dfeab298, photo-1688799401080-a4e6fe51a861, photo-1565574509383-0d36da087afd, photo-1768232707549-3127f283efab"
+    }
+  ]
+}

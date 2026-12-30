@@ -1,0 +1,47 @@
+{
+  "name": "chef-table",
+  "title": "Restaurant booking",
+  "about": "Swipe through five courses as the plates turn on a wheel, then book guests, day and hour in one sentence.",
+  "kind": "screens",
+  "component": "ChefTable",
+  "pages": [
+    "courses",
+    "book"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/albert-sans",
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "book.tsx",
+    "courses.tsx",
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "row.tsx",
+    "theme.ts",
+    "wheel.tsx",
+    "pictures/clams.webp",
+    "pictures/cod.webp",
+    "pictures/saffron.webp",
+    "pictures/salmon.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "cod, salmon, clams, saffron",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "mk. s"
+    }
+  ]
+}

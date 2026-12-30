@@ -1,0 +1,46 @@
+{
+  "name": "bowl-order",
+  "title": "Lunch bowls",
+  "about": "A plate rolls in, then pick a lunch bowl from big round plates, add extras and order.",
+  "kind": "screens",
+  "component": "BowlOrder",
+  "pages": [
+    "welcome",
+    "menu",
+    "dish"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/figtree",
+    "@expo-google-fonts/young-serif",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "dish.tsx",
+    "index.tsx",
+    "menu.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "welcome.tsx",
+    "pictures/caesar.webp",
+    "pictures/clams.webp",
+    "pictures/garden.webp",
+    "pictures/saffron.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "garden, caesar, saffron, clams",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Md Shohan Ridoy"
+    }
+  ]
+}

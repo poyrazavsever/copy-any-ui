@@ -1,0 +1,36 @@
+{
+  "name": "boarding-pass",
+  "title": "Flights and boarding",
+  "about": "Choose a flight and the page turns to its hour, tap a seat on the plane, then show a big code at the gate.",
+  "kind": "screens",
+  "component": "BoardingPass",
+  "pages": [
+    "flights",
+    "seat",
+    "pass"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/lexend",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "code.tsx",
+    "data.ts",
+    "flights.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pass.tsx",
+    "route.tsx",
+    "seat.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
