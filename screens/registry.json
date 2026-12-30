@@ -178,5 +178,65 @@
     "title": "Homes on a map",
     "about": "Pick a price on a drawn town map, watch the home's photo rise, then choose your nights and book.",
     "kind": "screens"
+  },
+  {
+    "name": "little-quests",
+    "title": "Quests and characters",
+    "about": "Do small real tasks as a quest, swipe to choose who walks with you, and climb a podium of friends.",
+    "kind": "screens"
+  },
+  {
+    "name": "daily-gift",
+    "title": "Daily reward",
+    "about": "Tap the patterned box: it hops open, today's coins fly to your count, and a small shop takes them.",
+    "kind": "screens"
+  },
+  {
+    "name": "word-streak",
+    "title": "Language streak",
+    "about": "Answer five words on a deck of cards, keep your days in a row, and race friends as animals.",
+    "kind": "screens"
+  },
+  {
+    "name": "receipt-points",
+    "title": "Receipt rewards",
+    "about": "Scan a receipt, watch it climb out of a slot line by line as points count up, then claim a coffee.",
+    "kind": "screens"
+  },
+  {
+    "name": "mole-care",
+    "title": "Self-care pet",
+    "about": "Tick a small task and the mole hops and turns round. The week page shows seven simple columns.",
+    "kind": "screens"
+  },
+  {
+    "name": "stress-check",
+    "title": "Stress check",
+    "about": "Turn a half dial from 1 to 10, watch the word and the ground change, then take a two-minute walk.",
+    "kind": "screens"
+  },
+  {
+    "name": "body-stats",
+    "title": "Health stats",
+    "about": "Three big readings of your day. Run a finger over the night's sleep stages or the heart line to read any moment.",
+    "kind": "screens"
+  },
+  {
+    "name": "workout-set",
+    "title": "Gym workout",
+    "about": "Pick up your gym plan, set weight and reps on a full photo, then rest while the orange drains down the screen.",
+    "kind": "screens"
+  },
+  {
+    "name": "weight-ruler",
+    "title": "Body setup",
+    "about": "Set up a body profile in three steps: slide a tall ruler for height, a wide one for weight, then pick a goal.",
+    "kind": "screens"
+  },
+  {
+    "name": "meal-rings",
+    "title": "Meal tracker",
+    "about": "Swipe today's plates through a calorie ring, open one and change the portion to see protein, carbs and fat follow.",
+    "kind": "screens"
   }
 ]

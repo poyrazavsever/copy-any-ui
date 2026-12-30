@@ -1,0 +1,46 @@
+{
+  "name": "meal-rings",
+  "title": "Meal tracker",
+  "about": "Swipe today's plates through a calorie ring, open one and change the portion to see protein, carbs and fat follow.",
+  "kind": "screens",
+  "component": "MealRings",
+  "pages": [
+    "today",
+    "meal"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/figtree",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "meal.tsx",
+    "nutrient.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "plates.tsx",
+    "ring.tsx",
+    "theme.ts",
+    "today.tsx",
+    "pictures/cod.webp",
+    "pictures/garden.webp",
+    "pictures/salmon.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "garden, salmon, cod",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Md Shohan Ridoy"
+    }
+  ]
+}

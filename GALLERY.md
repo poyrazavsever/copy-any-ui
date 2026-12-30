@@ -1,8 +1,8 @@
-# All 481 designs
+# All 491 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (10) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (20) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -30,6 +30,26 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/material-board"><img alt="Material board" src="assets/screens/material-board.webp"></a><br><b>Material board</b><br><code>npx copy-any-ui add material-board</code></td>
     <td width="50%" valign="top"><a href="screens/homes-map"><img alt="Homes on a map" src="assets/screens/homes-map.webp"></a><br><b>Homes on a map</b><br><code>npx copy-any-ui add homes-map</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/little-quests"><img alt="Quests and characters" src="assets/screens/little-quests.webp"></a><br><b>Quests and characters</b><br><code>npx copy-any-ui add little-quests</code></td>
+    <td width="50%" valign="top"><a href="screens/daily-gift"><img alt="Daily reward" src="assets/screens/daily-gift.webp"></a><br><b>Daily reward</b><br><code>npx copy-any-ui add daily-gift</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/word-streak"><img alt="Language streak" src="assets/screens/word-streak.webp"></a><br><b>Language streak</b><br><code>npx copy-any-ui add word-streak</code></td>
+    <td width="50%" valign="top"><a href="screens/receipt-points"><img alt="Receipt rewards" src="assets/screens/receipt-points.webp"></a><br><b>Receipt rewards</b><br><code>npx copy-any-ui add receipt-points</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/mole-care"><img alt="Self-care pet" src="assets/screens/mole-care.webp"></a><br><b>Self-care pet</b><br><code>npx copy-any-ui add mole-care</code></td>
+    <td width="50%" valign="top"><a href="screens/stress-check"><img alt="Stress check" src="assets/screens/stress-check.webp"></a><br><b>Stress check</b><br><code>npx copy-any-ui add stress-check</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/body-stats"><img alt="Health stats" src="assets/screens/body-stats.webp"></a><br><b>Health stats</b><br><code>npx copy-any-ui add body-stats</code></td>
+    <td width="50%" valign="top"><a href="screens/workout-set"><img alt="Gym workout" src="assets/screens/workout-set.webp"></a><br><b>Gym workout</b><br><code>npx copy-any-ui add workout-set</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/weight-ruler"><img alt="Body setup" src="assets/screens/weight-ruler.webp"></a><br><b>Body setup</b><br><code>npx copy-any-ui add weight-ruler</code></td>
+    <td width="50%" valign="top"><a href="screens/meal-rings"><img alt="Meal tracker" src="assets/screens/meal-rings.webp"></a><br><b>Meal tracker</b><br><code>npx copy-any-ui add meal-rings</code></td>
   </tr>
 </table>
 

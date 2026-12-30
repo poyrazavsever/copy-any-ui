@@ -1,0 +1,46 @@
+{
+  "name": "little-quests",
+  "title": "Quests and characters",
+  "about": "Do small real tasks as a quest, swipe to choose who walks with you, and climb a podium of friends.",
+  "kind": "screens",
+  "component": "LittleQuests",
+  "pages": [
+    "quests",
+    "crew",
+    "ranks"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/sora",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "crew.tsx",
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "quests.tsx",
+    "ranks.tsx",
+    "theme.ts",
+    "pictures/dune.webp",
+    "pictures/fern.webp",
+    "pictures/kobb.webp",
+    "pictures/pip.webp",
+    "pictures/rusk.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "dune, fern, kobb, pip, rusk",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

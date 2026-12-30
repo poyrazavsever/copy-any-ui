@@ -1,0 +1,34 @@
+{
+  "name": "stress-check",
+  "title": "Stress check",
+  "about": "Turn a half dial from 1 to 10, watch the word and the ground change, then take a two-minute walk.",
+  "kind": "screens",
+  "component": "StressCheck",
+  "pages": [
+    "check",
+    "today"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/albert-sans",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "check.tsx",
+    "data.ts",
+    "dial.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "today.tsx",
+    "walk.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
