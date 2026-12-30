@@ -1,0 +1,28 @@
+{
+  "name": "run-finish",
+  "title": "Run finished",
+  "about": "Your route draws itself in one thick line. Drag along it to see the distance, time and pace of every kilometre.",
+  "kind": "screens",
+  "component": "RunFinish",
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/figtree",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "index.tsx",
+    "parts.tsx",
+    "route.tsx",
+    "run.ts",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

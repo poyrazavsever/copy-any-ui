@@ -1,0 +1,38 @@
+{
+  "name": "cabin-stay",
+  "title": "Cabin booking",
+  "about": "Drag across the month to choose your nights at a lakeside cabin. Taken nights stop you, and the total keeps up.",
+  "kind": "screens",
+  "component": "CabinStay",
+  "dependencies": [
+    "@expo-google-fonts/instrument-sans",
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "calendar.tsx",
+    "index.tsx",
+    "photo.tsx",
+    "stay.ts",
+    "theme.ts",
+    "pictures/cabins.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "cabins",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1779279307459-d6df7aecc388"
+    }
+  ]
+}
