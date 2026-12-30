@@ -412,3 +412,35 @@ fn dresses_nativewind() {
     app.write("global.css", "@import \"tailwindcss/theme.css\" layer(theme);\n");
     assert!(app.ok(&["apply", "harbor", "--no-install"]).contains("design.js"));
 }
+
+#[test]
+fn adds_a_phone_screen() {
+    let package = r#"{"dependencies":{"expo":"58","react-native":"0.88","react":"19","expo-image":"58"}}"#;
+    let app = App::new(&[("package.json", package), ("src/app/index.tsx", "")]);
+    let report = app.ok(&["add", "dog-day", "--no-install"]);
+    assert!(report.contains("import DogDay from \"@/components/blocks/dog-day\";"), "{report}");
+    assert!(report.contains("npx expo install @expo-google-fonts/bricolage-grotesque"), "{report}");
+    assert!(!report.contains("expo-image"), "{report}");
+    let picture = std::fs::read(app.path("src/components/blocks/dog-day/pictures/head.webp")).unwrap();
+    assert_eq!(&picture[8..12], b"WEBP");
+    assert!(!app.path("src/components/blocks/dog-day/reset.module.css").exists());
+    app.fails(&["add", "dog-day"], "is already there");
+    app.fails(&["add", "dog-dya"], "Did you mean dog-day");
+    assert!(app.ok(&["add", "--list"]).contains("Phone screens"));
+
+    // A page for the web becomes a brief in a phone app, and a phone screen one everywhere else.
+    assert!(app.ok(&["add", "law"]).contains("rebuilds it in React Native (Expo)"));
+    let brief = app.read(".copy-any-ui/blocks/law/AGENT.md");
+    assert!(brief.contains("Make it a phone screen") && brief.contains("`pictures/law/`"), "{brief}");
+
+    let site = App::next();
+    assert!(site.ok(&["add", "dog-day"]).contains("rebuilds it in Next.js"));
+    let brief = site.read(".copy-any-ui/blocks/dog-day/AGENT.md");
+    for part in ["Rebuild the screen in Next.js", "Bricolage Grotesque", "`theme.ts`", "Unsplash License"] {
+        assert!(brief.contains(part), "{part} isn't in:\n{brief}");
+    }
+    let bare = App::new(&[("package.json", r#"{"dependencies":{"react-native":"0.88"}}"#)]);
+    bare.ok(&["add", "dog-day"]);
+    let brief = bare.read(".copy-any-ui/blocks/dog-day/AGENT.md");
+    assert!(brief.contains("Move the screen into this project's components"), "{brief}");
+}

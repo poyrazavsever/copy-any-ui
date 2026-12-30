@@ -231,6 +231,7 @@ fn run_list() -> Result<bool> {
         ("games", "Games"),
         ("heroes", "Hero sections"),
         ("sections", "Sections"),
+        ("screens", "Phone screens, for Expo and React Native"),
     ] {
         say!("{title}\n");
         for Summary { name, title, .. } in blocks.iter().filter(|b| b.kind == kind) {
