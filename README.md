@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="GALLERY.md"><img alt="See all 451 designs" src="assets/gallery-button.webp" width="100%"></a>
+  <a href="GALLERY.md"><img alt="See all 462 designs" src="assets/gallery-button.webp" width="100%"></a>
 </p>
 
 Copy a whole landing page into your project, or dress the app you already have in a design you love. Two commands, for websites and phone apps:
@@ -29,7 +29,7 @@ npx copy-any-ui apply harbor    # a theme for your UI kit
 ```
 
 - **451 website blocks:** 131 landing pages, 15 full pricing pages, 43 dashboards and app screens, 31 games and game screens, 60 heroes and 171 sections, each with a motion of its own.
-- **20 phone screens** in React Native, ready for an [Expo app](#phone-screens): orders, wallets, weather, sign-in and more.
+- **11 phone screens** in React Native, ready for an [Expo app](#phone-screens): orders, wallets, weather, sign-in and more.
 - **Any framework:** blocks drop straight into Next.js. Everywhere else your coding agent rebuilds them in Vue, Svelte, Astro, plain HTML or whatever your project is written in.
 - **90 themes** to start from, or any `DESIGN.md`: your own file, a link, or one of 130+ from awesome-design-md.
 - **Your UI kit:** shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap or plain CSS, found from your project by itself.

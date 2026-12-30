@@ -1,10 +1,34 @@
-# All 451 designs
+# All 462 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone screens](#phone-screens) (11) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
+
+## Phone screens
+
+Written in React Native, [ready to use in an Expo app](README.md#phone-screens).
+
+<table>
+  <tr>
+    <td width="25%" valign="top"><a href="screens/dog-day"><img alt="Dog care" src="assets/screens/dog-day.webp"></a><br><b>Dog care</b><br><code>npx copy-any-ui add dog-day</code></td>
+    <td width="25%" valign="top"><a href="screens/smoothie-order"><img alt="Smoothie order" src="assets/screens/smoothie-order.webp"></a><br><b>Smoothie order</b><br><code>npx copy-any-ui add smoothie-order</code></td>
+    <td width="25%" valign="top"><a href="screens/scoop-stack"><img alt="Ice cream order" src="assets/screens/scoop-stack.webp"></a><br><b>Ice cream order</b><br><code>npx copy-any-ui add scoop-stack</code></td>
+    <td width="25%" valign="top"><a href="screens/chair-pick"><img alt="Armchair shop" src="assets/screens/chair-pick.webp"></a><br><b>Armchair shop</b><br><code>npx copy-any-ui add chair-pick</code></td>
+  </tr>
+  <tr>
+    <td width="25%" valign="top"><a href="screens/headphones"><img alt="Headphone control" src="assets/screens/headphones.webp"></a><br><b>Headphone control</b><br><code>npx copy-any-ui add headphones</code></td>
+    <td width="25%" valign="top"><a href="screens/onboarding-crew"><img alt="Onboarding with characters" src="assets/screens/onboarding-crew.webp"></a><br><b>Onboarding with characters</b><br><code>npx copy-any-ui add onboarding-crew</code></td>
+    <td width="25%" valign="top"><a href="screens/send-money"><img alt="Send money" src="assets/screens/send-money.webp"></a><br><b>Send money</b><br><code>npx copy-any-ui add send-money</code></td>
+    <td width="25%" valign="top"><a href="screens/card-wallet"><img alt="Card wallet" src="assets/screens/card-wallet.webp"></a><br><b>Card wallet</b><br><code>npx copy-any-ui add card-wallet</code></td>
+  </tr>
+  <tr>
+    <td width="25%" valign="top"><a href="screens/sky-today"><img alt="Weather" src="assets/screens/sky-today.webp"></a><br><b>Weather</b><br><code>npx copy-any-ui add sky-today</code></td>
+    <td width="25%" valign="top"><a href="screens/sleep-alarm"><img alt="Sleep alarm" src="assets/screens/sleep-alarm.webp"></a><br><b>Sleep alarm</b><br><code>npx copy-any-ui add sleep-alarm</code></td>
+    <td width="25%" valign="top"><a href="screens/mood-check"><img alt="Mood check" src="assets/screens/mood-check.webp"></a><br><b>Mood check</b><br><code>npx copy-any-ui add mood-check</code></td>
+  </tr>
+</table>
 
 ## Landing pages
 

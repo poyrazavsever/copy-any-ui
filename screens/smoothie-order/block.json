@@ -1,0 +1,66 @@
+{
+  "name": "smoothie-order",
+  "title": "Smoothie order",
+  "about": "Swipe between cherry, mango and kiwi: the cup slides, the fruit tumbles and the whole screen takes the colour of the drink.",
+  "kind": "screens",
+  "component": "SmoothieOrder",
+  "dependencies": [
+    "@expo-google-fonts/figtree",
+    "@expo-google-fonts/syne",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "drink.tsx",
+    "index.tsx",
+    "order-bar.tsx",
+    "stage.tsx",
+    "theme.ts",
+    "pictures/cherry-1.webp",
+    "pictures/cherry-2.webp",
+    "pictures/cup-cherry.webp",
+    "pictures/cup-kiwi.webp",
+    "pictures/cup-mango.webp",
+    "pictures/kiwi-1.webp",
+    "pictures/kiwi-2.webp",
+    "pictures/mango-1.webp",
+    "pictures/mango-2.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "cup-cherry, cup-kiwi, cup-mango",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Doug Bagg",
+      "ref": "photo-1575159249868-df58bf5e09ec, photo-1575159240102-4331f59433ac"
+    },
+    {
+      "what": "cherry-1, cherry-2",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Bermix Studio",
+      "ref": "photo-1675584357946-005bfd9442cf, photo-1675584362304-1db534ecb5ce"
+    },
+    {
+      "what": "kiwi-1, kiwi-2",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Stacy",
+      "ref": "photo-1662303645991-185042acc773"
+    },
+    {
+      "what": "mango-1, mango-2",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mockup Graphics",
+      "ref": "photo-1587486936739-78df7470c7e0, photo-1587131808575-655697d61a4e"
+    }
+  ]
+}
