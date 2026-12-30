@@ -1,0 +1,45 @@
+{
+  "name": "client-book",
+  "title": "Clients and deals",
+  "about": "A month with your meeting days filled in, deals in three wide steps with sums, and what to do next for each client.",
+  "kind": "screens",
+  "component": "ClientBook",
+  "pages": [
+    "month",
+    "deals",
+    "client"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/geist",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "client.tsx",
+    "data.ts",
+    "deals.tsx",
+    "index.tsx",
+    "month.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "step.tsx",
+    "theme.ts",
+    "pictures/anna.webp",
+    "pictures/hugh.webp",
+    "pictures/june.webp",
+    "pictures/omar.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "anna, omar, hugh, june",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    }
+  ]
+}

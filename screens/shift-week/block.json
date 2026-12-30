@@ -1,0 +1,44 @@
+{
+  "name": "shift-week",
+  "title": "Team shifts",
+  "about": "Your cafe week as big day rows. Offer a shift, pick a free colleague, and the shift slides over to them.",
+  "kind": "screens",
+  "component": "ShiftWeek",
+  "pages": [
+    "week",
+    "swap"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/red-hat-display",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "day-row.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "sent.tsx",
+    "swap.tsx",
+    "theme.ts",
+    "week.tsx",
+    "pictures/t1.webp",
+    "pictures/t2.webp",
+    "pictures/t3.webp",
+    "pictures/t4.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "t1, t2, t3, t4",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    }
+  ]
+}

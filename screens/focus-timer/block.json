@@ -1,0 +1,36 @@
+{
+  "name": "focus-timer",
+  "title": "Focus timer",
+  "about": "Pull the edge of a red disc to set your minutes. It empties while you work, then asks if the task is finished.",
+  "kind": "screens",
+  "component": "FocusTimer",
+  "pages": [
+    "today",
+    "focus",
+    "done"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/sora",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "disc.tsx",
+    "done.tsx",
+    "focus.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "today.tsx",
+    "use-timer.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

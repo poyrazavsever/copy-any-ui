@@ -1,0 +1,35 @@
+{
+  "name": "day-dial",
+  "title": "Plan the day",
+  "about": "See your day as blocks as tall as their time, and set a new one by pulling two bars around a 24-hour ring.",
+  "kind": "screens",
+  "component": "DayDial",
+  "pages": [
+    "day",
+    "add"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/outfit",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "add.tsx",
+    "block-row.tsx",
+    "data.ts",
+    "day.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "ring.tsx",
+    "theme.ts",
+    "time.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

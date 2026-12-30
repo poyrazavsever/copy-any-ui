@@ -1,8 +1,8 @@
-# All 511 designs
+# All 521 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (40) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (50) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -90,6 +90,26 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/sleeve-notes"><img alt="Album stories" src="assets/screens/sleeve-notes.webp"></a><br><b>Album stories</b><br><code>npx copy-any-ui add sleeve-notes</code></td>
     <td width="50%" valign="top"><a href="screens/jazz-night"><img alt="Jazz collection" src="assets/screens/jazz-night.webp"></a><br><b>Jazz collection</b><br><code>npx copy-any-ui add jazz-night</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/jacket-shop"><img alt="Outdoor clothing" src="assets/screens/jacket-shop.webp"></a><br><b>Outdoor clothing</b><br><code>npx copy-any-ui add jacket-shop</code></td>
+    <td width="50%" valign="top"><a href="screens/shell-drop"><img alt="Limited release" src="assets/screens/shell-drop.webp"></a><br><b>Limited release</b><br><code>npx copy-any-ui add shell-drop</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/quiet-store"><img alt="Ceramics shop" src="assets/screens/quiet-store.webp"></a><br><b>Ceramics shop</b><br><code>npx copy-any-ui add quiet-store</code></td>
+    <td width="50%" valign="top"><a href="screens/cap-lab"><img alt="Design a cap" src="assets/screens/cap-lab.webp"></a><br><b>Design a cap</b><br><code>npx copy-any-ui add cap-lab</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/seat-store"><img alt="Chair shop" src="assets/screens/seat-store.webp"></a><br><b>Chair shop</b><br><code>npx copy-any-ui add seat-store</code></td>
+    <td width="50%" valign="top"><a href="screens/day-dial"><img alt="Plan the day" src="assets/screens/day-dial.webp"></a><br><b>Plan the day</b><br><code>npx copy-any-ui add day-dial</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/bold-tasks"><img alt="Bold task app" src="assets/screens/bold-tasks.webp"></a><br><b>Bold task app</b><br><code>npx copy-any-ui add bold-tasks</code></td>
+    <td width="50%" valign="top"><a href="screens/focus-timer"><img alt="Focus timer" src="assets/screens/focus-timer.webp"></a><br><b>Focus timer</b><br><code>npx copy-any-ui add focus-timer</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/client-book"><img alt="Clients and deals" src="assets/screens/client-book.webp"></a><br><b>Clients and deals</b><br><code>npx copy-any-ui add client-book</code></td>
+    <td width="50%" valign="top"><a href="screens/shift-week"><img alt="Team shifts" src="assets/screens/shift-week.webp"></a><br><b>Team shifts</b><br><code>npx copy-any-ui add shift-week</code></td>
   </tr>
 </table>
 

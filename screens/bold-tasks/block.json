@@ -1,0 +1,35 @@
+{
+  "name": "bold-tasks",
+  "title": "Bold task app",
+  "about": "Tasks fill the screen as blocks of colour. Swipe one done, it folds away and the others take its room.",
+  "kind": "screens",
+  "component": "BoldTasks",
+  "pages": [
+    "tasks",
+    "month",
+    "note"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/bricolage-grotesque",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "block.tsx",
+    "data.ts",
+    "index.tsx",
+    "month.tsx",
+    "note.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "tasks.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

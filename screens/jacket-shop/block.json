@@ -1,0 +1,51 @@
+{
+  "name": "jacket-shop",
+  "title": "Outdoor clothing",
+  "about": "Browse down jackets two in a row, swipe a jacket through its colours as the ground changes, and fill your bag.",
+  "kind": "screens",
+  "component": "JacketShop",
+  "pages": [
+    "shop",
+    "jacket",
+    "bag"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/manrope",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "bag.tsx",
+    "carousel.tsx",
+    "data.ts",
+    "index.tsx",
+    "jacket.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "shop.tsx",
+    "theme.ts",
+    "pictures/long-navy.webp",
+    "pictures/long.webp",
+    "pictures/navy.webp",
+    "pictures/silver.webp",
+    "pictures/steel.webp",
+    "pictures/vest-navy.webp",
+    "pictures/vest.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "navy, silver, steel, long, vest, long-navy, vest-navy",
+      "source": "Wikimedia Commons",
+      "licence": "Public domain",
+      "author": "sand",
+      "ref": "File:Anorak01.jpg"
+    }
+  ]
+}
