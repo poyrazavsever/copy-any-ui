@@ -1,0 +1,35 @@
+{
+  "name": "sleeve-notes",
+  "title": "Album stories",
+  "about": "Browse flat, colourful sleeves. Tap one and it grows into a page with its story and songs to play and keep.",
+  "kind": "screens",
+  "component": "SleeveNotes",
+  "pages": [
+    "hub",
+    "album"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/epilogue",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "album.tsx",
+    "art.tsx",
+    "data.ts",
+    "hub.tsx",
+    "index.tsx",
+    "mini-player.tsx",
+    "seek.tsx",
+    "theme.ts",
+    "tracks.tsx",
+    "use-song.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

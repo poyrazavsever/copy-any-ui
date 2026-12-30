@@ -1,0 +1,78 @@
+{
+  "name": "jazz-night",
+  "title": "Jazz collection",
+  "about": "Swipe records on a night shelf, pull the wave to move through a song, and meet the bass player.",
+  "kind": "screens",
+  "component": "JazzNight",
+  "pages": [
+    "shelf",
+    "player",
+    "artist"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/albert-sans",
+    "@expo-google-fonts/big-shoulders",
+    "expo-font",
+    "expo-image",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "artist.tsx",
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "player.tsx",
+    "shelf.tsx",
+    "theme.ts",
+    "use-song.ts",
+    "wave.tsx",
+    "pictures/bass.webp",
+    "pictures/drums.webp",
+    "pictures/portrait.webp",
+    "pictures/stage.webp",
+    "pictures/synth.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "bass",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "The Metropolitan Museum of Art",
+      "ref": "photo-1787074191744-98b91b5c973d"
+    },
+    {
+      "what": "drums",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Vitalii Khodzinskyi",
+      "ref": "photo-1708961465136-e24550f3acd5"
+    },
+    {
+      "what": "stage",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ivan Lom",
+      "ref": "photo-1631903234610-c25aed8d104c"
+    },
+    {
+      "what": "synth",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ryunosuke Kikuno",
+      "ref": "photo-1600148272607-7bbf03a40d3b"
+    },
+    {
+      "what": "portrait",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    }
+  ]
+}

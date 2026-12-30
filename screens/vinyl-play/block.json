@@ -1,0 +1,46 @@
+{
+  "name": "vinyl-play",
+  "title": "Record player",
+  "about": "Turn a cobalt record with your finger to move through the song, then read along with the current line large.",
+  "kind": "screens",
+  "component": "VinylPlay",
+  "pages": [
+    "player",
+    "lyrics"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/figtree",
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "expo-image",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "lyrics.tsx",
+    "pages.tsx",
+    "player.tsx",
+    "record.tsx",
+    "seek.tsx",
+    "theme.ts",
+    "use-song.ts",
+    "pictures/record.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "record",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Konstantinos Hasandras",
+      "ref": "photo-1542395118-9d95347995bc"
+    }
+  ]
+}

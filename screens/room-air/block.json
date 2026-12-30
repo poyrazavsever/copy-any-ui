@@ -1,0 +1,35 @@
+{
+  "name": "room-air",
+  "title": "Air and heating",
+  "about": "Turn the big wheel and the whole screen goes from cold blue to warm red. Stretch four bars to plan the day.",
+  "kind": "screens",
+  "component": "RoomAir",
+  "pages": [
+    "air",
+    "schedule"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/red-hat-display",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "air.tsx",
+    "data.ts",
+    "day.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "schedule.tsx",
+    "theme.ts",
+    "thermostat.tsx",
+    "wheel.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
