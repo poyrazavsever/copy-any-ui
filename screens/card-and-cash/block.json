@@ -1,0 +1,34 @@
+{
+  "name": "card-and-cash",
+  "title": "Bank card app",
+  "about": "See your balance, flip and freeze a butter-yellow card, and send money to a friend with a number pad.",
+  "kind": "screens",
+  "component": "CardAndCash",
+  "pages": [
+    "home",
+    "card",
+    "send"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/instrument-sans",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "bank-card.tsx",
+    "card.tsx",
+    "data.ts",
+    "home.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "send.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

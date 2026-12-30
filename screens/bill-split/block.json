@@ -1,0 +1,46 @@
+{
+  "name": "bill-split",
+  "title": "Split a bill",
+  "about": "Tap who was at dinner, drag a face to change a share while the others adjust, then see who still owes.",
+  "kind": "screens",
+  "component": "BillSplit",
+  "pages": [
+    "total",
+    "shares",
+    "settle"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/red-hat-display",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "settle.tsx",
+    "share-row.tsx",
+    "shares.tsx",
+    "theme.ts",
+    "total.tsx",
+    "pictures/dan.webp",
+    "pictures/rosa.webp",
+    "pictures/samir.webp",
+    "pictures/tola.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "dan, rosa, tola, samir",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    }
+  ]
+}

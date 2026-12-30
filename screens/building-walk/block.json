@@ -1,0 +1,70 @@
+{
+  "name": "building-walk",
+  "title": "City building walk",
+  "about": "Touch a narrow facade to open it, then look, listen or read at each of five stops on a city walk.",
+  "kind": "screens",
+  "component": "BuildingWalk",
+  "pages": [
+    "walk",
+    "building"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "building.tsx",
+    "data.ts",
+    "index.tsx",
+    "modes.tsx",
+    "pages.tsx",
+    "strips.tsx",
+    "theme.ts",
+    "walk.tsx",
+    "pictures/corn.webp",
+    "pictures/loom.webp",
+    "pictures/north.webp",
+    "pictures/seven.webp",
+    "pictures/weir.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "corn",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "Vc3_2lB9GgM"
+    },
+    {
+      "what": "loom",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "NuJslpSMHMw"
+    },
+    {
+      "what": "north",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "LCLOu3ON8F4"
+    },
+    {
+      "what": "seven",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "p0n6Kntq-4w"
+    },
+    {
+      "what": "weir",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "9A42JPe_b8Q"
+    }
+  ]
+}

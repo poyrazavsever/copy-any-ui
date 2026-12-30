@@ -1,0 +1,33 @@
+{
+  "name": "spend-report",
+  "title": "Spending report",
+  "about": "Slide across a month of dots to see each day, then open a category sized by what it cost.",
+  "kind": "screens",
+  "component": "SpendReport",
+  "pages": [
+    "month",
+    "category"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/onest",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "category.tsx",
+    "data.ts",
+    "day-chart.tsx",
+    "index.tsx",
+    "month.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

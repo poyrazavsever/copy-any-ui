@@ -1,14 +1,41 @@
-# All 471 designs
+# All 481 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (10) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
+## Phone apps
+
+Several pages of one app in a single package, written in React Native, [ready to use in an Expo app](README.md#phone-screens).
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/card-and-cash"><img alt="Bank card app" src="assets/screens/card-and-cash.webp"></a><br><b>Bank card app</b><br><code>npx copy-any-ui add card-and-cash</code></td>
+    <td width="50%" valign="top"><a href="screens/coin-trade"><img alt="Coin trading app" src="assets/screens/coin-trade.webp"></a><br><b>Coin trading app</b><br><code>npx copy-any-ui add coin-trade</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/bill-split"><img alt="Split a bill" src="assets/screens/bill-split.webp"></a><br><b>Split a bill</b><br><code>npx copy-any-ui add bill-split</code></td>
+    <td width="50%" valign="top"><a href="screens/grow-invest"><img alt="Investing app" src="assets/screens/grow-invest.webp"></a><br><b>Investing app</b><br><code>npx copy-any-ui add grow-invest</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/spend-report"><img alt="Spending report" src="assets/screens/spend-report.webp"></a><br><b>Spending report</b><br><code>npx copy-any-ui add spend-report</code></td>
+    <td width="50%" valign="top"><a href="screens/house-journal"><img alt="Architecture studio" src="assets/screens/house-journal.webp"></a><br><b>Architecture studio</b><br><code>npx copy-any-ui add house-journal</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/villa-finder"><img alt="Luxury homes" src="assets/screens/villa-finder.webp"></a><br><b>Luxury homes</b><br><code>npx copy-any-ui add villa-finder</code></td>
+    <td width="50%" valign="top"><a href="screens/building-walk"><img alt="City building walk" src="assets/screens/building-walk.webp"></a><br><b>City building walk</b><br><code>npx copy-any-ui add building-walk</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/material-board"><img alt="Material board" src="assets/screens/material-board.webp"></a><br><b>Material board</b><br><code>npx copy-any-ui add material-board</code></td>
+    <td width="50%" valign="top"><a href="screens/homes-map"><img alt="Homes on a map" src="assets/screens/homes-map.webp"></a><br><b>Homes on a map</b><br><code>npx copy-any-ui add homes-map</code></td>
+  </tr>
+</table>
+
 ## Phone screens
 
-Written in React Native, [ready to use in an Expo app](README.md#phone-screens).
+One screen each, also for [Expo](README.md#phone-screens).
 
 <table>
   <tr>

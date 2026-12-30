@@ -179,7 +179,8 @@ Made a screen for a phone app that others could start from? Put it in the librar
    | `pictures/` | Its pictures as WebP, loaded with `require("./pictures/name.webp")` |
 
    It imports only its own files and packages, never `@/…`. Use packages that `npx expo install` knows, and as few as you can.
-2. **Copy the folder** to `screens/<name>/` and add a `block.json`: `name`, `title`, `about` (one or two sentences), `"kind": "screens"`, `component`, the `dependencies` it imports, every file in `files`, `"pictures": []`, and where each picture comes from in `credits`.
+   An app of several pages has one file per page beside them. Its component takes `start`, the page to open, and the phone's back button goes back through its pages first. [`screens/card-and-cash`](screens/card-and-cash) shows how.
+2. **Copy the folder** to `screens/<name>/` and add a `block.json`: `name`, `title`, `about` (one or two sentences), `"kind": "screens"`, `component`, the `dependencies` it imports, every file in `files`, `"pictures": []`, and where each picture comes from in `credits`. For an app, also name its `pages`, the first one first.
 3. **List it** with `cargo test --test gallery -- --ignored`, which writes `screens/registry.json`.
 4. **Try it** in a new app: `COPY_ANY_UI_HOME=. cargo run -- add <name> --cwd ../my-app`.
 5. **Open a pull request** with pictures from a small phone and a large one, and a short recording if it moves.

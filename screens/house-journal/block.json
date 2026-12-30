@@ -1,0 +1,60 @@
+{
+  "name": "house-journal",
+  "title": "Architecture studio",
+  "about": "Browse an architect's houses in full-width photos, swipe from one to the next, then ask to visit one.",
+  "kind": "screens",
+  "component": "HouseJournal",
+  "pages": [
+    "projects",
+    "project",
+    "contact"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "contact.tsx",
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "photos.tsx",
+    "project.tsx",
+    "projects.tsx",
+    "theme.ts",
+    "pictures/cantilever.webp",
+    "pictures/clerestory.webp",
+    "pictures/cube.webp",
+    "pictures/passage.webp",
+    "pictures/stone.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "cube, cantilever, stone",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1544984243-ec57ea16fe25, photo-1523217582562-09d0def993a6, photo-1748063578185-3d68121b11ff, photo-1512917774080-9991f1c4c750, photo-1706164971309-fb4785fe6ceb, photo-1613977257363-707ba9348227, photo-1786550860403-4a58f184643e"
+    },
+    {
+      "what": "clerestory",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Spacejoy",
+      "ref": "photo-1618221195710-dd6b41faaea6"
+    },
+    {
+      "what": "passage",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1741524915518-3ee884ae7928"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "homes-map",
+  "title": "Homes on a map",
+  "about": "Pick a price on a drawn town map, watch the home's photo rise, then choose your nights and book.",
+  "kind": "screens",
+  "component": "HomesMap",
+  "pages": [
+    "places",
+    "map",
+    "home"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/outfit",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "home.tsx",
+    "index.tsx",
+    "map.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "places.tsx",
+    "raised.tsx",
+    "theme.ts",
+    "town.tsx",
+    "pictures/cedar.webp",
+    "pictures/cottage.webp",
+    "pictures/palms.webp",
+    "pictures/pool.webp",
+    "pictures/steps.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "pool, steps, palms",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1544984243-ec57ea16fe25, photo-1523217582562-09d0def993a6, photo-1748063578185-3d68121b11ff, photo-1512917774080-9991f1c4c750, photo-1706164971309-fb4785fe6ceb, photo-1613977257363-707ba9348227, photo-1786550860403-4a58f184643e"
+    },
+    {
+      "what": "cedar",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "R ARCHITECTURE",
+      "ref": "photo-1600585154340-be6161a56a0c, photo-1600047509807-ba8f99d2cdde"
+    },
+    {
+      "what": "cottage",
+      "source": "Unsplash, through Wikimedia Commons",
+      "licence": "CC0",
+      "ref": "sejLyCD2UQE"
+    }
+  ]
+}

@@ -118,5 +118,65 @@
     "title": "Cabin booking",
     "about": "Drag across the month to choose your nights at a lakeside cabin. Taken nights stop you, and the total keeps up.",
     "kind": "screens"
+  },
+  {
+    "name": "card-and-cash",
+    "title": "Bank card app",
+    "about": "See your balance, flip and freeze a butter-yellow card, and send money to a friend with a number pad.",
+    "kind": "screens"
+  },
+  {
+    "name": "coin-trade",
+    "title": "Coin trading app",
+    "about": "Scrub a chart made of dots, pick how much to buy or sell on a lime panel, and get a full-lime receipt.",
+    "kind": "screens"
+  },
+  {
+    "name": "bill-split",
+    "title": "Split a bill",
+    "about": "Tap who was at dinner, drag a face to change a share while the others adjust, then see who still owes.",
+    "kind": "screens"
+  },
+  {
+    "name": "grow-invest",
+    "title": "Investing app",
+    "about": "Start from a drawn sprout, open one of four colour bands, scrub its price line and buy from €25.",
+    "kind": "screens"
+  },
+  {
+    "name": "spend-report",
+    "title": "Spending report",
+    "about": "Slide across a month of dots to see each day, then open a category sized by what it cost.",
+    "kind": "screens"
+  },
+  {
+    "name": "house-journal",
+    "title": "Architecture studio",
+    "about": "Browse an architect's houses in full-width photos, swipe from one to the next, then ask to visit one.",
+    "kind": "screens"
+  },
+  {
+    "name": "villa-finder",
+    "title": "Luxury homes",
+    "about": "Swipe up through houses lit for the evening, see rooms and price, then book a day and hour to visit.",
+    "kind": "screens"
+  },
+  {
+    "name": "building-walk",
+    "title": "City building walk",
+    "about": "Touch a narrow facade to open it, then look, listen or read at each of five stops on a city walk.",
+    "kind": "screens"
+  },
+  {
+    "name": "material-board",
+    "title": "Material board",
+    "about": "Drag big samples of wall, floor and cloth over each other, swap them, and see the price add up.",
+    "kind": "screens"
+  },
+  {
+    "name": "homes-map",
+    "title": "Homes on a map",
+    "about": "Pick a price on a drawn town map, watch the home's photo rise, then choose your nights and book.",
+    "kind": "screens"
   }
 ]

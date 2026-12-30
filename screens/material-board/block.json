@@ -1,0 +1,71 @@
+{
+  "name": "material-board",
+  "title": "Material board",
+  "about": "Drag big samples of wall, floor and cloth over each other, swap them, and see the price add up.",
+  "kind": "screens",
+  "component": "MaterialBoard",
+  "pages": [
+    "board",
+    "sample",
+    "order"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "board.tsx",
+    "close-up.tsx",
+    "data.ts",
+    "index.tsx",
+    "order.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "sample.tsx",
+    "theme.ts",
+    "pictures/basalt.webp",
+    "pictures/boucle.webp",
+    "pictures/limestone.webp",
+    "pictures/linen.webp",
+    "pictures/oak.webp",
+    "pictures/walnut.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "limestone",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "Amal Kumar",
+      "ref": "marble_rock_02, marble_rock_01"
+    },
+    {
+      "what": "basalt",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "Charlotte Baglioni",
+      "ref": "granite_tile"
+    },
+    {
+      "what": "oak, walnut",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "Jenelle van Heerden",
+      "ref": "white_oak_veneer, smoked_walnut_veneer, black_oak_veneer"
+    },
+    {
+      "what": "linen, boucle",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "colormass, Rico Cilliers",
+      "ref": "curly_teddy_natural, rough_linen, poly_wool_herringbone"
+    }
+  ]
+}
