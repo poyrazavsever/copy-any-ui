@@ -1,0 +1,707 @@
+.root {
+  --line: 3px;
+  --pad: clamp(16px, 3vw, 72px);
+  --glide: cubic-bezier(0.22, 1, 0.3, 1);
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+.root :is(h2, h3, p, ol, dl, dd, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+:where(.root) :where(button, input, select) {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+.root button {
+  cursor: pointer;
+}
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Three flat fields: the week, the board, the soup */
+.frame {
+  --h: clamp(740px, 100svh, 1180px);
+  --band: 0px;
+  display: grid;
+  grid-template: "days main soup" minmax(var(--h), auto) / clamp(112px, 8.6vw, 190px) minmax(0, 1fr) clamp(
+      280px,
+      23vw,
+      520px
+    );
+}
+.frame[data-view="kitchen"] {
+  --band: 116px;
+  grid-template:
+    "days main kitchen" calc(var(--h) - var(--band))
+    "days soup kitchen" minmax(var(--band), 1fr) / clamp(112px, 8.6vw, 190px) minmax(0, 1fr) clamp(
+      460px,
+      35vw,
+      620px
+    );
+}
+
+.days {
+  grid-area: days;
+  display: flex;
+  flex-direction: column;
+  max-height: var(--h);
+  background: var(--sec-fg);
+}
+.frame[data-view="kitchen"] .days {
+  max-height: none;
+}
+.days button {
+  position: relative;
+  flex: 1;
+  max-height: calc(var(--h) / 6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sec-sky);
+  transition: background-color 160ms;
+}
+.days span {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.35vw, 52px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.days small {
+  position: absolute;
+  top: calc(50% + clamp(20px, 1.6vw, 36px));
+  font-size: 15px;
+  font-weight: 500;
+}
+.days button[aria-selected="true"] {
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+}
+.days button:focus-visible {
+  outline-offset: -6px;
+}
+@media (hover: hover) {
+  .days button[aria-selected="false"]:hover {
+    background: color-mix(in srgb, var(--sec-sky) 18%, var(--sec-fg));
+  }
+}
+
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  padding: 32px var(--pad) 24px;
+}
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+  height: 92px;
+}
+.head h2 {
+  font-size: clamp(28px, 2.4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.head p {
+  color: var(--sec-muted);
+}
+.view {
+  flex: none;
+  display: flex;
+  border: 2px solid var(--sec-fg) !important;
+}
+.view button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+}
+.view button[aria-pressed="true"] {
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.list {
+  --goneh: 54px;
+  container-type: size;
+  flex: 1;
+  min-height: 0;
+  list-style: none;
+}
+.row {
+  --row: calc((100cqh - var(--gone) * var(--goneh)) / var(--n));
+  --size: min(var(--row) * 0.46, 100cqw / (var(--em) + 3.05), 150px);
+  position: relative;
+  display: grid;
+  grid-template: "name cost shapes" auto "words words shapes" auto / auto 1fr auto;
+  align-content: center;
+  align-items: center;
+  height: var(--row);
+  max-height: calc(var(--size) * 1.7 + 72px);
+}
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--line);
+  background: var(--sec-fg);
+}
+.name,
+.cost {
+  font-size: var(--size);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  white-space: nowrap;
+  transform-origin: 0 0;
+}
+.name {
+  grid-area: name;
+  position: relative;
+}
+.cost {
+  grid-area: cost;
+  padding-left: 0.3em;
+  color: var(--sec-accent);
+}
+.words {
+  grid-area: words;
+  margin-top: 5px;
+  font-size: clamp(17px, 1.05vw, 23px);
+  color: var(--sec-muted);
+}
+.codes {
+  display: inline-flex;
+  gap: 7px;
+  color: var(--sec-fg);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.shapes {
+  grid-area: shapes;
+  display: flex;
+  gap: calc(var(--size) * 0.1);
+  transform-origin: 0 0;
+}
+.shapes svg {
+  display: block;
+  width: calc(var(--size) * 0.82);
+  height: calc(var(--size) * 0.82);
+}
+
+/* One stroke, and the row lets go of its room */
+.stroke {
+  position: absolute;
+  left: -0.12em;
+  top: 0.29em;
+  width: calc(100% + 0.24em);
+  height: 0.52em;
+  fill: var(--sec-accent);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 300ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+.row[data-gone] .stroke {
+  clip-path: inset(0);
+}
+.row[data-gone] {
+  --size: 24px;
+  height: var(--goneh);
+}
+.row[data-gone] :is(.cost, .words, .shapes) {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+}
+.row[data-gone] .words {
+  top: 28px;
+  left: 0;
+}
+.row[data-gone] .cost {
+  top: 14px;
+  left: calc((var(--em) - 1.4) * 24px);
+}
+.row[data-gone] .shapes {
+  top: 16px;
+  right: 0;
+}
+.gone {
+  grid-area: shapes;
+  color: var(--sec-accent);
+  font-weight: 600;
+}
+.empty {
+  position: relative;
+  padding: 28px 0;
+  border-top: var(--line) solid var(--sec-fg);
+  font-size: clamp(32px, 9cqw, 96px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.list[data-turned] .row {
+  animation: turn 360ms var(--glide) backwards;
+}
+.list[data-turned] .row:nth-child(2) {
+  animation-delay: 30ms;
+}
+.list[data-turned] .row:nth-child(3) {
+  animation-delay: 60ms;
+}
+.list[data-turned] .row:nth-child(4) {
+  animation-delay: 90ms;
+}
+.list[data-turned] .row:nth-child(5) {
+  animation-delay: 120ms;
+}
+@keyframes turn {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+.foot {
+  padding-top: 14px;
+  border-top: var(--line) solid var(--sec-fg);
+  font-size: 15px;
+}
+.foot dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+.foot dl div {
+  display: flex;
+  gap: 5px;
+}
+.foot dt {
+  font-weight: 700;
+}
+.foot dd,
+.foot p {
+  color: var(--sec-muted);
+}
+.foot p {
+  margin-top: 4px;
+}
+
+.soup {
+  grid-area: soup;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: var(--sec-sky);
+}
+.soupText {
+  position: relative;
+  z-index: 1;
+  padding: 36px 32px 0;
+}
+.soup h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.soupName {
+  margin: 10px 0 12px !important;
+  font-size: min(64px, (100cqw - 64px) / var(--long));
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+.bowl {
+  position: absolute;
+  top: 42%;
+  left: 14%;
+  width: 135%;
+}
+.bowl svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.frame[data-view="kitchen"] .soupText {
+  padding: 18px 150px 0 var(--pad);
+}
+.frame[data-view="kitchen"] .soupName {
+  margin: 2px 0 !important;
+  font-size: min(34px, (100cqw - 190px) / var(--full, 9.5));
+}
+.frame[data-view="kitchen"] .bowl {
+  top: 14px;
+  left: auto;
+  right: -20px;
+  width: 160px;
+}
+
+/* Kitchen */
+.kitchen {
+  grid-area: kitchen;
+  padding: 32px 28px 28px;
+  border-left: var(--line) solid var(--sec-fg);
+}
+.kitchen h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.kitchen :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--sec-fg);
+  background: var(--sec-bg);
+}
+.kitchen input::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+.edits {
+  list-style: none;
+  margin-bottom: 28px !important;
+}
+.edit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 74px 86px 42px;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.kitchen .nameField {
+  font-weight: 600;
+}
+.price {
+  position: relative;
+}
+.price span {
+  position: absolute;
+  left: 11px;
+  top: 10px;
+}
+.kitchen .price input {
+  padding-left: 25px;
+  font-variant-numeric: tabular-nums;
+}
+.kitchen .price input[aria-invalid] {
+  border-color: var(--sec-accent);
+  color: var(--sec-accent);
+}
+.goneButton,
+.more,
+.saveSvg {
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--sec-fg);
+  background: var(--sec-bg);
+  font-weight: 600;
+}
+.goneButton[aria-pressed="true"] {
+  border-color: var(--sec-accent);
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+.goneButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.more {
+  display: grid;
+  place-items: center;
+}
+.more svg {
+  transition: transform 200ms var(--glide);
+}
+.more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.details {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  padding-bottom: 16px;
+}
+.picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.picks label {
+  position: relative;
+}
+.picks svg {
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+.kitchen .picks select {
+  padding: 0 4px 0 36px;
+}
+.contains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.contains legend {
+  padding: 0;
+  font-weight: 600;
+}
+.contains label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.contains input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--sec-fg);
+}
+.soupEdit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px 108px;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.share {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 28px;
+}
+.share p {
+  color: var(--sec-muted);
+}
+.poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 2px solid var(--sec-fg);
+}
+.save,
+.saveSvg {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  min-height: 46px;
+  margin-top: 8px;
+}
+.save {
+  margin-top: 14px;
+  border: 0;
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+  font-weight: 600;
+}
+.save:disabled,
+.saveSvg:disabled {
+  opacity: 0.6;
+}
+.note {
+  min-height: 1.4em;
+  margin-top: 8px !important;
+  overflow-wrap: anywhere;
+}
+
+/* Below a laptop the soup lies under the board, and the kitchen takes the board's place */
+@media (max-width: 1099px) {
+  .frame,
+  .frame[data-view="kitchen"] {
+    grid-template: "days main" auto "days soup" auto / 104px minmax(0, 1fr);
+  }
+  .frame[data-view="kitchen"] {
+    grid-template-areas: "days main" "days kitchen";
+  }
+  .frame[data-view="kitchen"] :is(.board, .soup) {
+    display: none;
+  }
+  .days,
+  .frame[data-view="kitchen"] .days {
+    max-height: none;
+  }
+  .days button {
+    max-height: 150px;
+  }
+  .main {
+    padding-inline: 28px;
+  }
+  .frame[data-view="kitchen"] .main {
+    padding-bottom: 0;
+  }
+  .list {
+    container-type: inline-size;
+  }
+  .row {
+    --row: calc(120px + (5 - var(--n)) * 8px);
+  }
+  .soup {
+    min-height: 250px;
+  }
+  .soupText {
+    padding: 32px 44% 28px 28px;
+  }
+  .soupName {
+    font-size: min(60px, (56cqw - 40px) / var(--long));
+  }
+  .bowl {
+    top: 30px;
+    left: 60%;
+    width: 52%;
+  }
+  .kitchen {
+    padding: 0 28px 40px;
+    border: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .frame,
+  .frame[data-view="kitchen"] {
+    grid-template: "days" auto "main" auto "soup" auto / minmax(0, 1fr);
+  }
+  .frame[data-view="kitchen"] {
+    grid-template-areas: "days" "main" "kitchen";
+  }
+  .days {
+    flex-direction: row;
+  }
+  .days button {
+    height: 68px;
+  }
+  .days span {
+    font-size: clamp(15px, 4.9vw, 28px);
+  }
+  .days small {
+    top: 44px;
+    font-size: 13px;
+  }
+  .main {
+    padding: 22px 16px 20px;
+  }
+  .head {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    margin-bottom: 20px;
+  }
+  .view button {
+    flex: 1;
+  }
+  .row {
+    --size: min(100cqw / var(--em), 40px + (5 - var(--n)) * 3px);
+    grid-template: "name cost" auto "words shapes" auto / auto minmax(0, 1fr);
+    height: auto;
+    max-height: none;
+    padding: 15px 0 14px;
+  }
+  .row:not([data-gone]) {
+    grid-template: "name cost" auto "words shapes" auto / minmax(0, 1fr) auto;
+  }
+  .cost {
+    justify-self: end;
+    padding: 0;
+  }
+  .shapes {
+    gap: 4px;
+    margin: 6px 0 0 16px;
+  }
+  .shapes svg {
+    width: 28px;
+    height: 28px;
+  }
+  .words {
+    line-height: 1.3;
+  }
+  .row[data-gone] .cost {
+    left: 0;
+    justify-self: start;
+  }
+  .row[data-gone] {
+    --size: 22px;
+    height: 50px;
+    padding: 0;
+  }
+  .gone {
+    grid-area: cost;
+    justify-self: end;
+  }
+  .soup {
+    min-height: 236px;
+  }
+  .soupText {
+    padding: 26px 40% 24px 16px;
+  }
+  .soupName {
+    font-size: min(44px, (60cqw - 24px) / var(--long));
+  }
+  .kitchen {
+    padding: 0 16px 32px;
+  }
+  .edit {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 44px;
+    margin-bottom: 18px;
+  }
+  .edit .nameField,
+  .soupEdit .nameField {
+    grid-column: 1 / -1;
+  }
+  .soupEdit {
+    grid-template-columns: 1fr 1fr;
+  }
+  .picks {
+    grid-template-columns: 1fr;
+  }
+  .share {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

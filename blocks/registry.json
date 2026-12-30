@@ -2662,5 +2662,29 @@
     "title": "Open for another 40 minutes: Opening hours section",
     "about": "Opening hours that answer the question. Open now or not, until when, and what about the holiday.",
     "kind": "sections"
+  },
+  {
+    "name": "quote-painter",
+    "title": "Two rooms and a hallway: Quote calculator section",
+    "about": "A quote calculator for a painter. Rooms, walls, colours, and a price range you can send off.",
+    "kind": "sections"
+  },
+  {
+    "name": "price-list-salon",
+    "title": "The whole price list: Price list section",
+    "about": "A price list people can actually read. Filter by who and how long, tap to add, and see the total.",
+    "kind": "sections"
+  },
+  {
+    "name": "menu-day-board",
+    "title": "Today, handwritten nowhere: Daily menu section",
+    "about": "A daily menu for small restaurants. Change the day, mark what has sold out, share it as a picture.",
+    "kind": "sections"
+  },
+  {
+    "name": "find-branch",
+    "title": "Six shops and which are open: Store finder section",
+    "about": "A store finder for a small chain. Which branch is open, near and has what you need.",
+    "kind": "sections"
   }
 ]

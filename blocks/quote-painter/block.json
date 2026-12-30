@@ -1,0 +1,22 @@
+{
+  "name": "quote-painter",
+  "title": "Two rooms and a hallway: Quote calculator section",
+  "about": "A quote calculator for a painter. Rooms, walls, colours, and a price range you can send off.",
+  "kind": "sections",
+  "component": "QuotePainterSection",
+  "reference": "https://en.wikipedia.org/wiki/House_painter_and_decorator",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "calculator.tsx",
+    "iso.ts",
+    "index.tsx",
+    "quote-painter.module.css",
+    "quote.ts",
+    "room-view.tsx",
+    "send.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

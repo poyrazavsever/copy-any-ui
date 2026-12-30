@@ -1,0 +1,772 @@
+@property --gap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 9px;
+}
+
+.root {
+  --pad: clamp(20px, 4.4vw, 120px);
+  --glide: cubic-bezier(0.25, 0.85, 0.25, 1);
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+.root button,
+.root input {
+  font: inherit;
+  color: inherit;
+}
+.root button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.root :focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+.root h2,
+.root h3,
+.root p,
+.root ul,
+.root fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: 400;
+  list-style: none;
+}
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* The sentence. Its second line is the switch. */
+.top {
+  padding: clamp(28px, 2.6vw, 72px) var(--pad) 0;
+}
+.title,
+.lengths {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 9.35vw, 270px);
+  letter-spacing: -0.045em;
+  word-spacing: 0.05em;
+  line-height: 1.08;
+}
+.root .title {
+  margin-left: -0.065em;
+}
+.root .lengths {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-left: -0.04em;
+}
+.word {
+  position: relative;
+  white-space: pre;
+}
+.option {
+  position: relative;
+  display: inline-block;
+  color: var(--sec-faint);
+  cursor: pointer;
+  transition: color 300ms;
+}
+.option > span::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.02em;
+  left: 0;
+  height: 0.075em;
+  background:
+    radial-gradient(circle closest-side, currentColor 92%, transparent) 0 50% / 0.15em 100% round;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 520ms var(--glide);
+}
+.option:hover,
+.option:has(input:checked) {
+  color: var(--sec-fg);
+}
+.option:has(input:checked) > span::after {
+  clip-path: inset(0);
+}
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 2px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  column-gap: clamp(48px, 6vw, 160px);
+  margin-top: clamp(24px, 2.4vw, 56px);
+}
+.student {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  text-align: left;
+}
+.student small {
+  margin-left: 6px;
+  color: var(--sec-muted);
+  font-size: 16px;
+}
+.student i {
+  flex: none;
+  width: 52px;
+  height: 30px;
+  padding: 4px;
+  border: 2px solid var(--sec-fg);
+  border-radius: 15px;
+  transition: background-color 240ms;
+}
+.student i::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sec-fg);
+  transition:
+    transform 360ms var(--glide),
+    background-color 240ms;
+}
+.student[aria-checked="true"] i {
+  background: var(--sec-accent);
+}
+.student[aria-checked="true"] i::before {
+  background: var(--sec-accent-fg);
+  transform: translateX(22px);
+}
+.search {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  margin-right: 116px;
+}
+.search > svg {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  pointer-events: none;
+}
+.root .search input {
+  width: 100%;
+  height: 48px;
+  padding: 0 44px 0 32px;
+  border: 0;
+  border-bottom: 2px solid var(--sec-fg);
+  border-radius: 0;
+  background: none;
+}
+.search input::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+.root .search input:focus-visible {
+  outline: 0;
+  box-shadow: 0 2px 0 var(--sec-fg);
+}
+.search button {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.print {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  height: 48px;
+}
+.print:hover,
+.student:hover .offer {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* The list */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(48px, 6vw, 160px);
+  padding: clamp(32px, 3.4vw, 80px) var(--pad) 0;
+}
+.group + .group {
+  margin-top: 56px;
+}
+.group h3 {
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.note {
+  max-width: 46ch;
+  padding-top: 12px;
+  color: var(--sec-muted);
+  font-size: 16px;
+}
+.none {
+  grid-column: 1 / -1;
+  max-width: 34ch;
+  min-height: 300px;
+  font-size: 26px;
+  line-height: 1.3;
+}
+.root .row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 0;
+  font-size: 20px;
+  line-height: 30px;
+  text-align: left;
+  transition: color 200ms;
+}
+.row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -14px;
+  background: var(--sec-accent);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 420ms var(--glide);
+}
+.row[aria-pressed="true"] {
+  color: var(--sec-accent-fg);
+}
+.row[aria-pressed="true"]::before {
+  transform: none;
+  transform-origin: 0 50%;
+}
+li + li .row[aria-pressed="true"]::before {
+  top: 1px;
+}
+.time {
+  margin-left: 4px;
+  color: var(--sec-muted);
+  font-size: 16px;
+  white-space: nowrap;
+  transition: color 200ms;
+}
+.row[aria-pressed="true"] .time {
+  color: var(--sec-accent-muted);
+}
+.plus {
+  flex: none;
+  align-self: center;
+  transition: transform 420ms var(--glide);
+}
+.row[aria-pressed="true"] .plus {
+  transform: rotate(135deg);
+}
+
+/* Longer hair, longer gaps between the dots. The student price pulls them a fifth tighter. */
+.list {
+  --rest: 9px;
+}
+.list[data-length="short"] {
+  --rest: 5px;
+}
+.list[data-length="long"] {
+  --rest: 15px;
+}
+.leader {
+  --gap: var(--rest);
+  position: relative;
+  flex: 1 1 20px;
+  min-width: 12px;
+  height: 4px;
+  transition: --gap 760ms cubic-bezier(0.3, 1.35, 0.4, 1) calc(var(--n) * 24ms);
+}
+.list[data-student] .leader {
+  --gap: calc(var(--rest) * 0.8);
+}
+.leader::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin-left: auto;
+  width: round(down, 100%, var(--gap));
+  background:
+    radial-gradient(circle closest-side, currentColor 60%, transparent 100%) 100% 50% / var(--gap)
+    3px repeat-x;
+}
+
+/* Digits that roll */
+.figure {
+  position: relative;
+  white-space: nowrap;
+}
+.digits {
+  display: inline-flex;
+  align-items: baseline;
+}
+.sign::before {
+  content: attr(data-sign);
+}
+.digit {
+  position: relative;
+  width: 0.6em;
+  overflow: clip;
+  text-align: center;
+  transition:
+    width 420ms var(--glide),
+    opacity 300ms;
+}
+.digit::before {
+  content: "0";
+  visibility: hidden;
+}
+.digit::after {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  white-space: pre;
+  transform: translateY(calc(var(--d) * -10%));
+  transition: transform 720ms var(--glide) calc(var(--n, 0) * 24ms + var(--i) * 70ms);
+}
+.digit[data-blank] {
+  width: 0;
+  opacity: 0;
+}
+
+/* The running total */
+.bar {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 64px);
+  min-height: 104px;
+  padding: 12px var(--pad);
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+.root .bar :focus-visible {
+  outline-color: var(--sec-accent-fg);
+}
+.total {
+  font-family: var(--font-display);
+  font-size: 72px;
+  letter-spacing: -0.03em;
+  line-height: 80px;
+}
+.total .digit,
+.clock .digit {
+  transition: opacity 300ms;
+}
+.root .sum {
+  display: grid;
+  flex: 1;
+  order: 1;
+  min-width: 0;
+}
+.names {
+  overflow: hidden;
+  color: var(--sec-accent-muted);
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.root .book {
+  flex: none;
+  min-width: 190px;
+  height: 56px;
+  padding: 0 32px;
+  background: var(--sec-accent-fg);
+  color: var(--sec-accent);
+  font-size: 20px;
+  transition: opacity 200ms;
+}
+.root .book:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.root .book:hover:enabled {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 48px;
+  margin-top: clamp(48px, 5vw, 96px);
+  padding: 0 var(--pad) 40px;
+}
+.root .foot p:first-child {
+  flex: 1 1 auto;
+}
+.paper,
+.root .paperNote {
+  display: none;
+}
+
+/* Booking */
+.dialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 520px);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 28px 36px 36px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+}
+.dialog::backdrop {
+  background: rgb(8 32 22 / 0.72);
+}
+.dialog[open] {
+  animation: arrive 420ms var(--glide);
+}
+@keyframes arrive {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}
+.sheetTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.sheetTop h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 40px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.root .sheetTop h3:focus {
+  outline: 0;
+}
+.sheetTop button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+}
+.root .lines {
+  margin: 18px 0 24px;
+}
+.lines li {
+  display: grid;
+  grid-template-columns: 1fr auto 40px;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--sec-line);
+}
+.lines button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: 10px;
+}
+.root .lines .linesSum {
+  border-bottom: 0;
+}
+.root .tooLong {
+  margin: -12px 0 20px;
+}
+.root .choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.choice legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+.choice small {
+  color: var(--sec-muted);
+  font-size: 16px;
+}
+.pick {
+  position: relative;
+  flex: 1 1 60px;
+  cursor: pointer;
+}
+.pick > span {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border: 2px solid var(--sec-fg);
+}
+.pick input:checked + span {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+.pick input:focus-visible + span {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+.field {
+  display: block;
+  margin-bottom: 18px;
+}
+.root .entry {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--sec-fg);
+  border-radius: 0;
+  background: none;
+  font-size: 20px;
+}
+.root .entry:focus-visible {
+  outline: 0;
+  box-shadow: 0 2px 0 var(--sec-fg);
+}
+.root .send {
+  width: 100%;
+  height: 58px;
+  margin-top: 8px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 20px;
+}
+.sent {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  font-size: 20px;
+}
+
+@media (max-width: 1080px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 56px;
+  }
+  .tools {
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+  }
+  .search {
+    grid-column: 1;
+    grid-row: 2;
+    margin-right: 0;
+  }
+  .print {
+    grid-row: 2;
+  }
+  .student {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .title,
+  .lengths {
+    font-size: 9.5vw;
+  }
+  .title {
+    max-width: 7em;
+    font-size: 15.4vw;
+    line-height: 1;
+  }
+  .root .lengths {
+    margin-top: 6px;
+    word-spacing: 0;
+    line-height: 1.35;
+  }
+  .student small {
+    display: block;
+    margin-left: 0;
+  }
+  .tools {
+    column-gap: 24px;
+  }
+  .group h3 {
+    font-size: 36px;
+  }
+  .root .row {
+    min-height: 62px;
+    padding: 7px 0 5px;
+    line-height: 26px;
+  }
+  .time {
+    display: block;
+    margin-left: 0;
+    line-height: 22px;
+  }
+  .plus {
+    align-self: flex-start;
+    margin-top: 3px;
+  }
+  .root .bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 16px;
+    padding: 10px var(--pad) 12px;
+  }
+  .total {
+    font-size: 48px;
+    line-height: 52px;
+  }
+  .root .sum {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    font-size: 16px;
+  }
+  .root .book {
+    min-width: 0;
+    height: 50px;
+    padding: 0 22px;
+    font-size: 18px;
+  }
+  .foot {
+    display: block;
+  }
+  .dialog {
+    padding: 20px 20px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: nothing may move */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: nothing may move */
+    transition: none !important;
+  }
+}
+
+/* On paper: one sheet for the salon window, with all three lengths side by side. */
+@media print {
+  .root {
+    background: none;
+    font-size: 12pt;
+  }
+  .root,
+  .root * {
+    color: #000;
+  }
+  .root .tools,
+  .root .bar,
+  .root .dialog,
+  .root .plus,
+  .root .time,
+  .root .row::before,
+  .root .row .figure,
+  .option > span::after {
+    display: none;
+  }
+  .top,
+  .columns,
+  .foot {
+    padding: 0;
+  }
+  .title,
+  .lengths {
+    font-size: 40pt;
+  }
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 10mm;
+    padding-top: 9mm;
+  }
+  .group {
+    break-inside: avoid;
+  }
+  .group + .group {
+    margin-top: 6mm;
+  }
+  .group h3 {
+    margin-bottom: 1mm;
+    font-size: 18pt;
+  }
+  .group li {
+    display: flex;
+    align-items: baseline;
+  }
+  .root .row {
+    flex: 1;
+    gap: 2mm;
+    min-width: 0;
+    min-height: 0;
+    padding: 1.3mm 0;
+    font-size: 12pt;
+    line-height: 1.35;
+  }
+  .paper {
+    display: grid;
+    grid-template-columns: repeat(3, 11.5mm);
+    text-align: right;
+  }
+  .note {
+    font-size: 10pt;
+  }
+  .leader::before {
+    width: auto;
+    height: 0;
+    border-bottom: 2px dotted;
+    background: none;
+  }
+  .root .paperNote {
+    display: block;
+    margin-top: 8mm;
+  }
+  .foot {
+    margin-top: 2mm;
+  }
+}

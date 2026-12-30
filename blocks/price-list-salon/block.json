@@ -1,0 +1,21 @@
+{
+  "name": "price-list-salon",
+  "title": "The whole price list: Price list section",
+  "about": "A price list people can actually read. Filter by who and how long, tap to add, and see the total.",
+  "kind": "sections",
+  "component": "PriceListSalonSection",
+  "reference": "https://en.wikipedia.org/wiki/Price",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.tsx",
+    "figure.tsx",
+    "index.tsx",
+    "price-list-salon.module.css",
+    "price-list.tsx",
+    "services.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
