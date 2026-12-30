@@ -1,8 +1,8 @@
-# All 491 designs
+# All 501 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (20) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (30) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -50,6 +50,26 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/weight-ruler"><img alt="Body setup" src="assets/screens/weight-ruler.webp"></a><br><b>Body setup</b><br><code>npx copy-any-ui add weight-ruler</code></td>
     <td width="50%" valign="top"><a href="screens/meal-rings"><img alt="Meal tracker" src="assets/screens/meal-rings.webp"></a><br><b>Meal tracker</b><br><code>npx copy-any-ui add meal-rings</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/bowl-order"><img alt="Lunch bowls" src="assets/screens/bowl-order.webp"></a><br><b>Lunch bowls</b><br><code>npx copy-any-ui add bowl-order</code></td>
+    <td width="50%" valign="top"><a href="screens/burger-night"><img alt="Burger delivery" src="assets/screens/burger-night.webp"></a><br><b>Burger delivery</b><br><code>npx copy-any-ui add burger-night</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/coffee-morning"><img alt="Coffee order" src="assets/screens/coffee-morning.webp"></a><br><b>Coffee order</b><br><code>npx copy-any-ui add coffee-morning</code></td>
+    <td width="50%" valign="top"><a href="screens/chef-table"><img alt="Restaurant booking" src="assets/screens/chef-table.webp"></a><br><b>Restaurant booking</b><br><code>npx copy-any-ui add chef-table</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/order-track"><img alt="Track your order" src="assets/screens/order-track.webp"></a><br><b>Track your order</b><br><code>npx copy-any-ui add order-track</code></td>
+    <td width="50%" valign="top"><a href="screens/rail-trip"><img alt="Train tickets" src="assets/screens/rail-trip.webp"></a><br><b>Train tickets</b><br><code>npx copy-any-ui add rail-trip</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/dune-trip"><img alt="Desert journeys" src="assets/screens/dune-trip.webp"></a><br><b>Desert journeys</b><br><code>npx copy-any-ui add dune-trip</code></td>
+    <td width="50%" valign="top"><a href="screens/peak-plan"><img alt="Mountain trips" src="assets/screens/peak-plan.webp"></a><br><b>Mountain trips</b><br><code>npx copy-any-ui add peak-plan</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/boarding-pass"><img alt="Flights and boarding" src="assets/screens/boarding-pass.webp"></a><br><b>Flights and boarding</b><br><code>npx copy-any-ui add boarding-pass</code></td>
+    <td width="50%" valign="top"><a href="screens/lake-days"><img alt="Outdoor guide" src="assets/screens/lake-days.webp"></a><br><b>Outdoor guide</b><br><code>npx copy-any-ui add lake-days</code></td>
   </tr>
 </table>
 

@@ -1,0 +1,81 @@
+{
+  "name": "burger-night",
+  "title": "Burger delivery",
+  "about": "Moody burger photos, a burger whose layers drop into place as you choose, and a basket with the total.",
+  "kind": "screens",
+  "component": "BurgerNight",
+  "pages": [
+    "menu",
+    "burger",
+    "basket"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "expo-image",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "basket.tsx",
+    "burger.tsx",
+    "data.ts",
+    "index.tsx",
+    "menu.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "stack.tsx",
+    "theme.ts",
+    "pictures/bacon.webp",
+    "pictures/basket.webp",
+    "pictures/bun.webp",
+    "pictures/heel.webp",
+    "pictures/house.webp",
+    "pictures/onion.webp",
+    "pictures/patty.webp",
+    "pictures/shake.webp",
+    "pictures/tomato.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "bun, heel, patty, onion, tomato",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1625813506062-0aeb1d7a094b"
+    },
+    {
+      "what": "bacon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Carlos Davila Cepeda",
+      "ref": "photo-1595531172949-30922c28a240"
+    },
+    {
+      "what": "house",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "amirali mirhashemian",
+      "ref": "photo-1568901346375-23c9450c58cd"
+    },
+    {
+      "what": "basket",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "ABHISHEK HAJARE",
+      "ref": "photo-1676566399758-51b0d3927d48"
+    },
+    {
+      "what": "shake",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Clarissa Carbungco",
+      "ref": "photo-1577805947697-89e18249d767"
+    }
+  ]
+}

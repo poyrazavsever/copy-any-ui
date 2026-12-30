@@ -1,0 +1,59 @@
+{
+  "name": "dune-trip",
+  "title": "Desert journeys",
+  "about": "Swipe through three desert places, then scroll one day there from first light to a night camp.",
+  "kind": "screens",
+  "component": "DuneTrip",
+  "pages": [
+    "welcome",
+    "places",
+    "day"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/outfit",
+    "expo-font",
+    "expo-image",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "day.tsx",
+    "index.tsx",
+    "land.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "places.tsx",
+    "theme.ts",
+    "welcome.tsx",
+    "pictures/desert.webp",
+    "pictures/dune.webp",
+    "pictures/red.webp",
+    "pictures/wadi.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "dune, desert",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fernando Paredes Murillo"
+    },
+    {
+      "what": "wadi",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1568323993228-2e26982287a0"
+    },
+    {
+      "what": "red",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1574681366672-266160df263c"
+    }
+  ]
+}

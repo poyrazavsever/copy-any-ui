@@ -1,0 +1,35 @@
+{
+  "name": "rail-trip",
+  "title": "Train tickets",
+  "about": "Swap two stations and the train turns round. Pick a train by its length, then tear the ticket.",
+  "kind": "screens",
+  "component": "RailTrip",
+  "pages": [
+    "search",
+    "trains",
+    "ticket"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pickers.tsx",
+    "search.tsx",
+    "theme.ts",
+    "ticket.tsx",
+    "trains.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -238,5 +238,65 @@
     "title": "Meal tracker",
     "about": "Swipe today's plates through a calorie ring, open one and change the portion to see protein, carbs and fat follow.",
     "kind": "screens"
+  },
+  {
+    "name": "bowl-order",
+    "title": "Lunch bowls",
+    "about": "A plate rolls in, then pick a lunch bowl from big round plates, add extras and order.",
+    "kind": "screens"
+  },
+  {
+    "name": "burger-night",
+    "title": "Burger delivery",
+    "about": "Moody burger photos, a burger whose layers drop into place as you choose, and a basket with the total.",
+    "kind": "screens"
+  },
+  {
+    "name": "coffee-morning",
+    "title": "Coffee order",
+    "about": "Pick a size and the iced latte grows to its mark, choose milk and ice, then a pick-up time.",
+    "kind": "screens"
+  },
+  {
+    "name": "chef-table",
+    "title": "Restaurant booking",
+    "about": "Swipe through five courses as the plates turn on a wheel, then book guests, day and hour in one sentence.",
+    "kind": "screens"
+  },
+  {
+    "name": "order-track",
+    "title": "Track your order",
+    "about": "Tick the foods you can't eat, then drag the timeline to move the bag along the map to your door.",
+    "kind": "screens"
+  },
+  {
+    "name": "rail-trip",
+    "title": "Train tickets",
+    "about": "Swap two stations and the train turns round. Pick a train by its length, then tear the ticket.",
+    "kind": "screens"
+  },
+  {
+    "name": "dune-trip",
+    "title": "Desert journeys",
+    "about": "Swipe through three desert places, then scroll one day there from first light to a night camp.",
+    "kind": "screens"
+  },
+  {
+    "name": "peak-plan",
+    "title": "Mountain trips",
+    "about": "A mountain stands in front of its giant name. Drag along the height profile to walk the trip day by day.",
+    "kind": "screens"
+  },
+  {
+    "name": "boarding-pass",
+    "title": "Flights and boarding",
+    "about": "Choose a flight and the page turns to its hour, tap a seat on the plane, then show a big code at the gate.",
+    "kind": "screens"
+  },
+  {
+    "name": "lake-days",
+    "title": "Outdoor guide",
+    "about": "A lake photo shrinks into a frame as you scroll. Pick a walk, then tick off the bag and watch its weight.",
+    "kind": "screens"
   }
 ]

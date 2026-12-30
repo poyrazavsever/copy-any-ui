@@ -1,0 +1,51 @@
+{
+  "name": "coffee-morning",
+  "title": "Coffee order",
+  "about": "Pick a size and the iced latte grows to its mark, choose milk and ice, then a pick-up time.",
+  "kind": "screens",
+  "component": "CoffeeMorning",
+  "pages": [
+    "drink",
+    "pickup"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/red-hat-display",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "cup.tsx",
+    "data.ts",
+    "drink.tsx",
+    "index.tsx",
+    "lines.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pickup.tsx",
+    "theme.ts",
+    "pictures/cup.webp",
+    "pictures/sugar.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "cup",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Andrew Valdivia",
+      "ref": "photo-1549652127-2e5e59e86a7a"
+    },
+    {
+      "what": "sugar",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ксения Лапшина",
+      "ref": "photo-1661750646636-d9a565c6c55c"
+    }
+  ]
+}
