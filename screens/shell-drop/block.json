@@ -1,0 +1,46 @@
+{
+  "name": "shell-drop",
+  "title": "Limited release",
+  "about": "One rain shell, 180 made: choose a size, join the line, watch your place move up, then pay within five minutes.",
+  "kind": "screens",
+  "component": "ShellDrop",
+  "pages": [
+    "drop",
+    "line"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/geist",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "drop.tsx",
+    "index.tsx",
+    "line.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "queue.tsx",
+    "theme.ts",
+    "use-line.ts",
+    "yours.tsx",
+    "pictures/mist.webp",
+    "pictures/navy.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "mist, navy",
+      "source": "Wikimedia Commons",
+      "licence": "Public domain",
+      "author": "Ingolfson",
+      "ref": "File:Windbreaker Jacket, Hood Outside.jpg"
+    }
+  ]
+}

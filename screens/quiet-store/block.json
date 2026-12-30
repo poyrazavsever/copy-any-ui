@@ -1,0 +1,47 @@
+{
+  "name": "quiet-store",
+  "title": "Ceramics shop",
+  "about": "Scroll through ceramics one vessel at a time, compare each size with a hand, and send a tidy order.",
+  "kind": "screens",
+  "component": "QuietStore",
+  "pages": [
+    "shop",
+    "vessel",
+    "order"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "order.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "scale.tsx",
+    "shop.tsx",
+    "theme.ts",
+    "vessel.tsx",
+    "pictures/dot.webp",
+    "pictures/dune.webp",
+    "pictures/moss.webp",
+    "pictures/ochre.webp",
+    "pictures/stem.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "moss, ochre, stem, dune, dot",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mark Huang"
+    }
+  ]
+}

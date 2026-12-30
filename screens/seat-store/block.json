@@ -1,0 +1,54 @@
+{
+  "name": "seat-store",
+  "title": "Chair shop",
+  "about": "Tap a chair on a pastel tile and it drops into an empty room with its measurements. Save the ones that fit.",
+  "kind": "screens",
+  "component": "SeatStore",
+  "pages": [
+    "shop",
+    "chair",
+    "saved"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "chair.tsx",
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "room.tsx",
+    "saved.tsx",
+    "shop.tsx",
+    "theme.ts",
+    "pictures/drum.webp",
+    "pictures/perch.webp",
+    "pictures/rung.webp",
+    "pictures/spoon.webp",
+    "pictures/tub.webp",
+    "pictures/wing.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "tub, drum",
+      "source": "3D render made for drapeui",
+      "licence": "Own work",
+      "author": "drapeui"
+    },
+    {
+      "what": "wing, spoon, rung, perch",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sam Moghadam"
+    }
+  ]
+}

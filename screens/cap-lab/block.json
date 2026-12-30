@@ -1,0 +1,46 @@
+{
+  "name": "cap-lab",
+  "title": "Design a cap",
+  "about": "Design a cap: tap a colour and it soaks up the cloth, choose from four fabrics, add a short word, and order your size.",
+  "kind": "screens",
+  "component": "CapLab",
+  "pages": [
+    "make",
+    "yours"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/epilogue",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "cap.tsx",
+    "choices.tsx",
+    "data.ts",
+    "index.tsx",
+    "make.tsx",
+    "pages.tsx",
+    "theme.ts",
+    "yours.tsx",
+    "pictures/corduroy.webp",
+    "pictures/linen.webp",
+    "pictures/shape.webp",
+    "pictures/suede.webp",
+    "pictures/twill.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "twill, corduroy, linen, suede, shape",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "personalgraphic.com",
+      "ref": "photo-1691256676359-20e5c6d4bc92"
+    }
+  ]
+}

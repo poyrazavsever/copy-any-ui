@@ -358,5 +358,65 @@
     "title": "Jazz collection",
     "about": "Swipe records on a night shelf, pull the wave to move through a song, and meet the bass player.",
     "kind": "screens"
+  },
+  {
+    "name": "jacket-shop",
+    "title": "Outdoor clothing",
+    "about": "Browse down jackets two in a row, swipe a jacket through its colours as the ground changes, and fill your bag.",
+    "kind": "screens"
+  },
+  {
+    "name": "shell-drop",
+    "title": "Limited release",
+    "about": "One rain shell, 180 made: choose a size, join the line, watch your place move up, then pay within five minutes.",
+    "kind": "screens"
+  },
+  {
+    "name": "quiet-store",
+    "title": "Ceramics shop",
+    "about": "Scroll through ceramics one vessel at a time, compare each size with a hand, and send a tidy order.",
+    "kind": "screens"
+  },
+  {
+    "name": "cap-lab",
+    "title": "Design a cap",
+    "about": "Design a cap: tap a colour and it soaks up the cloth, choose from four fabrics, add a short word, and order your size.",
+    "kind": "screens"
+  },
+  {
+    "name": "seat-store",
+    "title": "Chair shop",
+    "about": "Tap a chair on a pastel tile and it drops into an empty room with its measurements. Save the ones that fit.",
+    "kind": "screens"
+  },
+  {
+    "name": "day-dial",
+    "title": "Plan the day",
+    "about": "See your day as blocks as tall as their time, and set a new one by pulling two bars around a 24-hour ring.",
+    "kind": "screens"
+  },
+  {
+    "name": "bold-tasks",
+    "title": "Bold task app",
+    "about": "Tasks fill the screen as blocks of colour. Swipe one done, it folds away and the others take its room.",
+    "kind": "screens"
+  },
+  {
+    "name": "focus-timer",
+    "title": "Focus timer",
+    "about": "Pull the edge of a red disc to set your minutes. It empties while you work, then asks if the task is finished.",
+    "kind": "screens"
+  },
+  {
+    "name": "client-book",
+    "title": "Clients and deals",
+    "about": "A month with your meeting days filled in, deals in three wide steps with sums, and what to do next for each client.",
+    "kind": "screens"
+  },
+  {
+    "name": "shift-week",
+    "title": "Team shifts",
+    "about": "Your cafe week as big day rows. Offer a shift, pick a free colleague, and the shift slides over to them.",
+    "kind": "screens"
   }
 ]
