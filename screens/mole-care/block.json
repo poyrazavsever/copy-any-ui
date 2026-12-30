@@ -1,0 +1,43 @@
+{
+  "name": "mole-care",
+  "title": "Self-care pet",
+  "about": "Tick a small task and the mole hops and turns round. The week page shows seven simple columns.",
+  "kind": "screens",
+  "component": "MoleCare",
+  "pages": [
+    "today",
+    "week"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "mole.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "today.tsx",
+    "week.tsx",
+    "pictures/back.webp",
+    "pictures/front.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "front, back",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

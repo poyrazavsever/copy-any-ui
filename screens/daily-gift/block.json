@@ -1,0 +1,47 @@
+{
+  "name": "daily-gift",
+  "title": "Daily reward",
+  "about": "Tap the patterned box: it hops open, today's coins fly to your count, and a small shop takes them.",
+  "kind": "screens",
+  "component": "DailyGift",
+  "pages": [
+    "gift",
+    "shop"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/bricolage-grotesque",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "coins.tsx",
+    "data.ts",
+    "gift.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "shop.tsx",
+    "theme.ts",
+    "week.tsx",
+    "pictures/acorn.webp",
+    "pictures/bell.webp",
+    "pictures/open.webp",
+    "pictures/shut.webp",
+    "pictures/top.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "shut, open, acorn, top, bell",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

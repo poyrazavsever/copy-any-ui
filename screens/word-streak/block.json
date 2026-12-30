@@ -1,0 +1,49 @@
+{
+  "name": "word-streak",
+  "title": "Language streak",
+  "about": "Answer five words on a deck of cards, keep your days in a row, and race friends as animals.",
+  "kind": "screens",
+  "component": "WordStreak",
+  "pages": [
+    "lesson",
+    "streak",
+    "friends"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/lexend",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "choice.tsx",
+    "data.ts",
+    "friends.tsx",
+    "index.tsx",
+    "lesson.tsx",
+    "month.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "streak.tsx",
+    "theme.ts",
+    "word-card.tsx",
+    "pictures/hare.webp",
+    "pictures/heron.webp",
+    "pictures/pig.webp",
+    "pictures/tortoise.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "hare, tortoise, heron, pig",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "receipt-points",
+  "title": "Receipt rewards",
+  "about": "Scan a receipt, watch it climb out of a slot line by line as points count up, then claim a coffee.",
+  "kind": "screens",
+  "component": "ReceiptPoints",
+  "pages": [
+    "start",
+    "receipt",
+    "points"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/epilogue",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "paper.tsx",
+    "parts.tsx",
+    "points.tsx",
+    "receipt.tsx",
+    "start.tsx",
+    "theme.ts",
+    "pictures/cup.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "cup",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Andrew Valdivia",
+      "ref": "photo-1549652127-2e5e59e86a7a"
+    }
+  ]
+}

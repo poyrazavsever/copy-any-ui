@@ -1,0 +1,36 @@
+{
+  "name": "body-stats",
+  "title": "Health stats",
+  "about": "Three big readings of your day. Run a finger over the night's sleep stages or the heart line to read any moment.",
+  "kind": "screens",
+  "component": "BodyStats",
+  "pages": [
+    "today",
+    "sleep",
+    "heart"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/geist",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "charts.tsx",
+    "data.ts",
+    "heart.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "scrub.tsx",
+    "sleep.tsx",
+    "theme.ts",
+    "today.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

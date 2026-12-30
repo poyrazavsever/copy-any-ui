@@ -1,0 +1,37 @@
+{
+  "name": "weight-ruler",
+  "title": "Body setup",
+  "about": "Set up a body profile in three steps: slide a tall ruler for height, a wide one for weight, then pick a goal.",
+  "kind": "screens",
+  "component": "WeightRuler",
+  "pages": [
+    "height",
+    "weight",
+    "goal"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/plus-jakarta-sans",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "goal.tsx",
+    "height.tsx",
+    "index.tsx",
+    "marks.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "ruler.tsx",
+    "theme.ts",
+    "weight.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

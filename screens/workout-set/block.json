@@ -1,0 +1,64 @@
+{
+  "name": "workout-set",
+  "title": "Gym workout",
+  "about": "Pick up your gym plan, set weight and reps on a full photo, then rest while the orange drains down the screen.",
+  "kind": "screens",
+  "component": "WorkoutSet",
+  "pages": [
+    "plan",
+    "set",
+    "rest"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "expo-font",
+    "expo-image",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "plan.tsx",
+    "rest.tsx",
+    "set.tsx",
+    "theme.ts",
+    "pictures/dumbbells.webp",
+    "pictures/kettlebell.webp",
+    "pictures/plates.webp",
+    "pictures/ring.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "kettlebell",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1653647358769-c0465db60293"
+    },
+    {
+      "what": "dumbbells",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1544033527-b192daee1f5b"
+    },
+    {
+      "what": "ring",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1573858129038-6f98c3cb2ac7"
+    },
+    {
+      "what": "plates",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1580794888179-8e1cc4470978"
+    }
+  ]
+}
