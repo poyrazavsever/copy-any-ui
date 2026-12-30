@@ -1,0 +1,24 @@
+{
+  "name": "menu-day-board",
+  "title": "Today, handwritten nowhere: Daily menu section",
+  "about": "A daily menu for small restaurants. Change the day, mark what has sold out, share it as a picture.",
+  "kind": "sections",
+  "component": "MenuDayBoardSection",
+  "reference": "https://en.wikipedia.org/wiki/Menu",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "day-board.tsx",
+    "kitchen.tsx",
+    "menu-day-board.module.css",
+    "index.tsx",
+    "poster.tsx",
+    "save-picture.ts",
+    "shapes.tsx",
+    "use-tighten.ts",
+    "week.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

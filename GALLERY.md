@@ -1,8 +1,8 @@
-# All 444 designs
+# All 448 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (164)
+[Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (168)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -925,6 +925,14 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/book-barber-widget"><img alt="Friday, quarter past four: Booking section" src="assets/blocks/book-barber-widget.webp"></a><br><b>Friday, quarter past four: Booking section</b><br><code>npx copy-any-ui add book-barber-widget</code></td>
     <td width="50%"><a href="blocks/opening-hours"><img alt="Open for another 40 minutes: Opening hours section" src="assets/blocks/opening-hours.webp"></a><br><b>Open for another 40 minutes: Opening hours section</b><br><code>npx copy-any-ui add opening-hours</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/quote-painter"><img alt="Two rooms and a hallway: Quote calculator section" src="assets/blocks/quote-painter.webp"></a><br><b>Two rooms and a hallway: Quote calculator section</b><br><code>npx copy-any-ui add quote-painter</code></td>
+    <td width="50%"><a href="blocks/price-list-salon"><img alt="The whole price list: Price list section" src="assets/blocks/price-list-salon.webp"></a><br><b>The whole price list: Price list section</b><br><code>npx copy-any-ui add price-list-salon</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/menu-day-board"><img alt="Today, handwritten nowhere: Daily menu section" src="assets/blocks/menu-day-board.webp"></a><br><b>Today, handwritten nowhere: Daily menu section</b><br><code>npx copy-any-ui add menu-day-board</code></td>
+    <td width="50%"><a href="blocks/find-branch"><img alt="Six shops and which are open: Store finder section" src="assets/blocks/find-branch.webp"></a><br><b>Six shops and which are open: Store finder section</b><br><code>npx copy-any-ui add find-branch</code></td>
   </tr>
 </table>
 

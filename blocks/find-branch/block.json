@@ -1,0 +1,21 @@
+{
+  "name": "find-branch",
+  "title": "Six shops and which are open: Store finder section",
+  "about": "A store finder for a small chain. Which branch is open, near and has what you need.",
+  "kind": "sections",
+  "component": "FindBranchSection",
+  "reference": "https://en.wikipedia.org/wiki/Retail",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "city.tsx",
+    "find-branch.module.css",
+    "finder.tsx",
+    "map.tsx",
+    "index.tsx",
+    "shops.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
