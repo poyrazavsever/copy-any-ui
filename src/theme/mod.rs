@@ -538,4 +538,27 @@ mod tests {
         assert_eq!(theme.dark.get("border").source, Source::Token("colors.divider-dark".into()));
         assert_eq!(theme.light.get("border").source, Source::Token("colors.hairline".into()));
     }
+
+    #[test]
+    fn takes_the_dark_border_from_hairline_on_dark() {
+        let theme = theme("  hairline: \"#e3e8ee\"\n  hairline-on-dark: \"#2b3139\"\n");
+        assert_eq!(theme.dark.get("border").source, Source::Token("colors.hairline-on-dark".into()));
+        assert_eq!(theme.light.get("border").source, Source::Token("colors.hairline".into()));
+    }
+
+    #[test]
+    fn takes_the_light_border_of_a_dark_design_from_hairline_on_light() {
+        let file = "---\nversion: alpha\nname: Test\ncolors:\n  primary: \"#da291c\"\n  canvas: \"#181818\"\n  ink: \"#ffffff\"\n  hairline: \"#303030\"\n  hairline-on-light: \"#d2d2d2\"\n---\n\n## Overview\nA test.\n";
+        let theme = map_theme(&resolve_design(file, None).system);
+        assert_eq!(theme.light.get("border").source, Source::Token("colors.hairline-on-light".into()));
+        assert_eq!(theme.dark.get("border").source, Source::Token("colors.hairline".into()));
+    }
+
+    #[test]
+    fn takes_dark_muted_text_from_inverse_muted_ink() {
+        for name in ["ink-inverse-muted", "inverse-ink-muted"] {
+            let theme = theme(&format!("  {name}: \"#babec4\"\n"));
+            assert_eq!(theme.dark.get("muted-foreground").source, Source::Token(format!("colors.{name}")));
+        }
+    }
 }
