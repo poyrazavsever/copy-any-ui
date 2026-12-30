@@ -1,0 +1,42 @@
+{
+  "name": "chair-pick",
+  "title": "Armchair shop",
+  "about": "Choose one of three armchairs and a wool: the new colour sweeps over the chair, the wall and the floor in one move.",
+  "kind": "screens",
+  "component": "ChairPick",
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "index.tsx",
+    "room.tsx",
+    "theme.ts",
+    "use-swipe.ts",
+    "pictures/pebble-mask.webp",
+    "pictures/pebble-shadow.webp",
+    "pictures/pebble.webp",
+    "pictures/pod-mask.webp",
+    "pictures/pod-shadow.webp",
+    "pictures/pod.webp",
+    "pictures/ring-mask.webp",
+    "pictures/ring-shadow.webp",
+    "pictures/ring.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "pod, pod-mask, pod-shadow, ring, ring-mask, ring-shadow, pebble, pebble-mask, pebble-shadow",
+      "source": "3D render made for drapeui",
+      "licence": "Own work",
+      "author": "drapeui"
+    }
+  ]
+}

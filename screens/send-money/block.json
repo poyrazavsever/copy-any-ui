@@ -1,0 +1,26 @@
+{
+  "name": "send-money",
+  "title": "Send money",
+  "about": "Type an amount that fills the screen, pick one of three people, send it, and take it back with undo.",
+  "kind": "screens",
+  "component": "SendMoney",
+  "dependencies": [
+    "@expo-google-fonts/geist",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "amount.tsx",
+    "index.tsx",
+    "money.ts",
+    "people.tsx",
+    "send-bar.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

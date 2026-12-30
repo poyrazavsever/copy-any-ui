@@ -1,0 +1,27 @@
+{
+  "name": "sleep-alarm",
+  "title": "Sleep alarm",
+  "about": "Turn the moon and the sun around one big ring to set your night, then set the alarm for the morning.",
+  "kind": "screens",
+  "component": "SleepAlarm",
+  "dependencies": [
+    "@expo-google-fonts/outfit",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "controls.tsx",
+    "index.tsx",
+    "ring.tsx",
+    "theme.ts",
+    "time.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

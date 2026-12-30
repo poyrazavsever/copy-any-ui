@@ -3,13 +3,13 @@
 use crate::error::{Error, Result};
 use crate::files::{self, read_json};
 use crate::lint::distance;
-use crate::project::dependencies_of;
+use crate::project::{dependencies_of, is_native};
 use crate::{NAME, brief, http};
 use serde::Deserialize;
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
-/// `blocks/<name>/block.json` in the repository.
+/// `blocks/<name>/block.json` in the repository, or `screens/<name>/block.json` for a phone screen.
 #[derive(Debug, Deserialize)]
 pub struct Block {
     pub name: String,
@@ -17,7 +17,7 @@ pub struct Block {
     /// What it looks like, in a sentence or two.
     #[serde(default)]
     pub about: String,
-    /// `pages`, `pricing`, `dashboards`, `games`, `heroes` or `sections`.
+    /// `pages`, `pricing`, `dashboards`, `games`, `heroes` or `sections`, or `screens`.
     pub kind: String,
     /// The component `index.tsx` exports.
     pub component: String,
@@ -27,6 +27,16 @@ pub struct Block {
     pub pictures: Vec<Pictures>,
     pub credits: Vec<Credit>,
 }
+
+impl Block {
+    /// A phone screen, written in React Native for Expo. Its pictures are among its files.
+    pub fn is_screen(&self) -> bool {
+        self.kind == SCREENS
+    }
+}
+
+/// The folder and the kind of the phone screens. Their names are never those of blocks.
+const SCREENS: &str = "screens";
 
 /// Pictures live in `blocks/<folder>/pictures/` and go to `public/blocks/<folder>/`, which is
 /// where the code looks for them. Now and then a block borrows another one's folder.
@@ -41,7 +51,7 @@ pub struct Credit {
     pub licence: String,
 }
 
-/// An entry of `blocks/registry.json`.
+/// An entry of `blocks/registry.json` or `screens/registry.json`.
 #[derive(Debug, Deserialize)]
 pub struct Summary {
     pub name: String,
@@ -72,24 +82,31 @@ pub struct Added {
 }
 
 pub enum Ready {
-    /// In a Next.js app the block works as it is.
+    /// A block in a Next.js app and a phone screen in an Expo app work as they are.
     /// `import LawPage from "@/components/blocks/law";`
     Import(String),
     /// Anywhere else an agent rebuilds it from the source, in this framework.
     Rebuild(&'static str),
 }
 
-/// Every block on offer.
+/// Every block and phone screen on offer.
 pub fn list_blocks() -> Result<Vec<Summary>> {
-    let response = http::get(&format!("{}/blocks/registry.json", http::home()))?;
-    if response.status != 200 {
-        return Err(Error::new(format!("The list of blocks answered with {}.", response.status)));
-    }
-    serde_json::from_slice(&response.body).map_err(|_| Error::new("The list of blocks couldn't be read."))
+    let read = |folder: &str| -> Result<Vec<Summary>> {
+        let response = http::get(&format!("{}/{folder}/registry.json", http::home()))?;
+        if response.status != 200 {
+            return Err(Error::new(format!("The list of {folder} answered with {}.", response.status)));
+        }
+        serde_json::from_slice(&response.body)
+            .map_err(|_| Error::new(format!("The list of {folder} couldn't be read.")))
+    };
+    let mut all = read("blocks")?;
+    all.extend(read(SCREENS)?);
+    Ok(all)
 }
 
-/// Copy a block's code and pictures into a project: ready to use in a Next.js app, and as source
-/// with a brief for a coding agent anywhere else. `force` replaces files that are there.
+/// Copy a block's code and pictures into a project: ready to use in a Next.js app (a phone screen:
+/// in an Expo app), and as source with a brief for a coding agent anywhere else. `force` replaces
+/// files that are there.
 pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> {
     let slug = name.trim().to_lowercase();
     if !re!(r"^[a-z0-9-]+$").is_match(&slug) {
@@ -103,15 +120,17 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
         Some(package) => dependencies_of(&package),
         None => HashSet::new(),
     };
-    let is_next = installed.contains("next");
     let stack = brief::find_stack(&root, &installed);
     // shadcn/ui, which writes components.json, needs Tailwind too.
     let has_tailwind =
         installed.iter().any(|name| name.contains("tailwindcss")) || root.join("components.json").exists();
-    let needs_reset = is_next && !has_tailwind;
 
-    let blocks = format!("{}/blocks", http::home());
-    let response = http::get(&format!("{blocks}/{slug}/block.json"))?;
+    let mut blocks = format!("{}/blocks", http::home());
+    let mut response = http::get(&format!("{blocks}/{slug}/block.json"))?;
+    if response.status == 404 {
+        blocks = format!("{}/{SCREENS}", http::home());
+        response = http::get(&format!("{blocks}/{slug}/block.json"))?;
+    }
     match response.status {
         200 => {}
         404 => return Err(Error::new(unknown_block(&slug))),
@@ -122,8 +141,15 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
     let block: Block = serde_json::from_slice(&response.body)
         .map_err(|_| Error::new(format!("{slug} couldn't be read. A newer {NAME} may be needed.")))?;
 
+    let fits = if block.is_screen() {
+        is_native(&installed) && installed.contains("expo")
+    } else {
+        installed.contains("next")
+    };
+    let needs_reset = fits && !block.is_screen() && !has_tailwind;
+
     let (folder, alias) = components_folder(&root)?;
-    let home = if is_next { format!("{folder}/blocks/{slug}") } else { brief::folder(&slug) };
+    let home = if fits { format!("{folder}/blocks/{slug}") } else { brief::folder(&slug) };
     let code = block.files.iter().map(|file| {
         let to = if needs_reset && file == "index.tsx" { INNER_FILE } else { file.as_str() };
         (format!("{home}/{to}"), format!("{blocks}/{slug}/{file}"))
@@ -133,7 +159,7 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
     let mut picture_folders = Vec::new();
     for set in block.pictures.iter().filter(|set| !set.files.is_empty()) {
         let from = format!("{blocks}/{}/pictures", set.folder);
-        let to = if is_next {
+        let to = if fits {
             format!("public/blocks/{}", set.folder)
         } else {
             format!("{home}/pictures/{}", set.folder)
@@ -171,7 +197,7 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
                 ready.push((path, body?));
             }
         }
-        if !is_next {
+        if !fits {
             let mut fonts: Vec<String> = Vec::new();
             for (_, body) in ready.iter().filter(|(path, _)| path.ends_with(".tsx")) {
                 for font in brief::fonts_in(&String::from_utf8_lossy(body)) {
@@ -194,7 +220,7 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
         }
     }
 
-    let missing_packages = if is_next {
+    let missing_packages = if fits {
         block.dependencies.iter().filter(|name| !installed.contains(*name)).cloned().collect()
     } else {
         Vec::new()
@@ -209,8 +235,8 @@ pub fn add(name: &str, cwd: &Path, dry_run: bool, force: bool) -> Result<Added> 
         pictures,
         missing_packages,
         picture_folders,
-        prompt: if is_next { brief::prompt_for_ready(&home) } else { brief::prompt_for_source(&slug) },
-        ready: if is_next {
+        prompt: if fits { brief::prompt_for_ready(&home) } else { brief::prompt_for_source(&slug) },
+        ready: if fits {
             Ready::Import(format!("import {} from \"{alias}/blocks/{slug}\";", block.component))
         } else {
             Ready::Rebuild(stack)

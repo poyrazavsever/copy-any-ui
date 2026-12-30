@@ -1,0 +1,37 @@
+{
+  "name": "onboarding-crew",
+  "title": "Onboarding with characters",
+  "about": "Clay housemates hop in and out as you swipe through a chores app's first steps, then you pick the one who is you.",
+  "kind": "screens",
+  "component": "OnboardingCrew",
+  "dependencies": [
+    "@expo-google-fonts/nunito",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "hopper.tsx",
+    "index.tsx",
+    "stage.tsx",
+    "theme.ts",
+    "pictures/dune.webp",
+    "pictures/fern.webp",
+    "pictures/kobb.webp",
+    "pictures/pip.webp",
+    "pictures/rusk.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "dune, fern, kobb, pip, rusk",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

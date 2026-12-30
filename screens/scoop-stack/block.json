@@ -1,0 +1,40 @@
+{
+  "name": "scoop-stack",
+  "title": "Ice cream order",
+  "about": "Tap a flavour and it drops on the cone with a soft wobble, up to three scoops, while the headline spells out your order.",
+  "kind": "screens",
+  "component": "ScoopStack",
+  "dependencies": [
+    "@expo-google-fonts/fredoka",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "index.tsx",
+    "stack.tsx",
+    "theme.ts",
+    "pictures/apricot.webp",
+    "pictures/blackcurrant.webp",
+    "pictures/blueberry.webp",
+    "pictures/cherry.webp",
+    "pictures/cone.webp",
+    "pictures/cream.webp",
+    "pictures/raspberry.webp",
+    "pictures/shade.webp",
+    "pictures/stracciatella.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "apricot, blackcurrant, blueberry, cherry, cream, raspberry, stracciatella, cone, shade",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

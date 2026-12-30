@@ -45,6 +45,7 @@ src/        the program and the library
 tests/      the program from the outside, and checks for every design and block
 designs/    the gallery, one DESIGN.md each
 blocks/     landing pages, heroes and sections, with their pictures
+screens/    the same for phone apps, in React Native
 skills/     what coding agents read
 npm/        the npm package: a launcher and the built program
 ```
@@ -92,7 +93,7 @@ It is `emoji type(scope): what changed`. A check reads the title and tells you i
 
 Two scopes have an emoji of their own: 🔖 `chore(release)` and ⬆️ `chore(deps)`.
 
-- **The scope is optional.** It names the part you touched, in lower case: `cli`, `lint`, `theme`, `fonts`, `blocks`, `designs`, `skill`, `npm`, or a framework or UI kit such as `vue` or `mui`.
+- **The scope is optional.** It names the part you touched, in lower case: `cli`, `lint`, `theme`, `fonts`, `blocks`, `screens`, `designs`, `skill`, `npm`, or a framework or UI kit such as `vue` or `mui`.
 - **Say what changes for people**, starting with a verb: "add", "read", "keep". No full stop at the end.
 - **A breaking change** gets a `!` before the colon: `feat(cli)!: drop the --old flag`.
 
@@ -164,6 +165,31 @@ A design can follow the look of a product you admire, as long as it:
 Designs that would confuse people about who made them, or that a product asks us to remove, come out of the gallery.
 
 By adding a design you agree to share it under the [MIT License](LICENSE).
+
+## Add a phone screen
+
+Made a screen for a phone app that others could start from? Put it in the library.
+
+1. **Write it** in an Expo app of your own, in `components/blocks/<name>/`. [`screens/dog-day`](screens/dog-day) shows the shape:
+
+   | File | What it holds |
+   | --- | --- |
+   | `index.tsx` | The screen as the default export, with its sample names and prices at the top |
+   | `theme.ts` | Its colours and fonts |
+   | `pictures/` | Its pictures as WebP, loaded with `require("./pictures/name.webp")` |
+
+   It imports only its own files and packages, never `@/…`. Use packages that `npx expo install` knows, and as few as you can.
+2. **Copy the folder** to `screens/<name>/` and add a `block.json`: `name`, `title`, `about` (one or two sentences), `"kind": "screens"`, `component`, the `dependencies` it imports, every file in `files`, `"pictures": []`, and where each picture comes from in `credits`.
+3. **List it** with `cargo test --test gallery -- --ignored`, which writes `screens/registry.json`.
+4. **Try it** in a new app: `COPY_ANY_UI_HOME=. cargo run -- add <name> --cwd ../my-app`.
+5. **Open a pull request** with pictures from a small phone and a large one, and a short recording if it moves.
+
+We look for one strong idea, few things on the screen and a motion that feels good under the finger. A screen also has to:
+
+- fit phones from 320 × 568 to 430 × 932 points, clear of the notch and the home bar
+- have touch targets of at least 44 × 44 points and text that is easy to read on its background
+- work with a screen reader, and stand still when the phone asks for less motion
+- **be yours:** your own design, not a copy of an app you know, with pictures that anyone may use in their own product
 
 ## Code of conduct
 

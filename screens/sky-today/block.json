@@ -1,0 +1,39 @@
+{
+  "name": "sky-today",
+  "title": "Weather",
+  "about": "Drag along the day and the whole sky follows: sun, clouds, dusk, rain and moon, with the temperature on top.",
+  "kind": "screens",
+  "component": "SkyToday",
+  "dependencies": [
+    "@expo-google-fonts/plus-jakarta-sans",
+    "expo-font",
+    "expo-image",
+    "expo-linear-gradient",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "day.ts",
+    "hours.tsx",
+    "index.tsx",
+    "sky.tsx",
+    "theme.ts",
+    "weather.tsx",
+    "pictures/cloud-a.webp",
+    "pictures/cloud-b.webp",
+    "pictures/cloud-c.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "cloud-a, cloud-b, cloud-c",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Spencer DeMera",
+      "ref": "photo-1743220879718-cf018157e48b"
+    }
+  ]
+}

@@ -125,3 +125,69 @@ fn every_block_is_complete() {
         }
     }
 }
+
+/// Writes screens/registry.json: `cargo test --test gallery -- --ignored`. The order stays, new ones
+/// go last.
+#[test]
+#[ignore]
+fn list_the_screens() {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("screens/registry.json");
+    let old: Vec<serde_json::Value> = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    let mut screens: Vec<serde_json::Value> = folders("screens")
+        .iter()
+        .map(|dir| {
+            let text = std::fs::read_to_string(dir.join("block.json")).unwrap();
+            let all: serde_json::Value = serde_json::from_str(&text).unwrap();
+            serde_json::json!({
+                "name": all["name"], "title": all["title"], "about": all["about"], "kind": all["kind"],
+            })
+        })
+        .collect();
+    screens.sort_by_key(|screen| {
+        old.iter().position(|other| other["name"] == screen["name"]).unwrap_or(usize::MAX)
+    });
+    std::fs::write(path, serde_json::to_string_pretty(&screens).unwrap() + "\n").unwrap();
+}
+
+#[test]
+fn every_screen_is_complete() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("screens");
+    let list = std::fs::read_to_string(root.join("registry.json")).unwrap();
+    let list: Vec<serde_json::Value> = serde_json::from_str(&list).unwrap();
+    let listed: BTreeSet<String> = list.iter().map(|b| b["name"].as_str().unwrap().into()).collect();
+    let present: BTreeSet<String> = folders("screens").iter().map(|dir| name(dir)).collect();
+    assert_eq!(listed, present);
+    // `add` looks for a block first, so a screen of the same name could never be added.
+    let blocks: BTreeSet<String> = folders("blocks").iter().map(|dir| name(dir)).collect();
+    assert_eq!(listed.intersection(&blocks).count(), 0);
+
+    let import = regex::Regex::new(r#"from "([^"]+)""#).unwrap();
+    let picture = regex::Regex::new(r#"require\("\./([^"]+)"\)"#).unwrap();
+    for slug in listed {
+        let dir = root.join(&slug);
+        let text = std::fs::read_to_string(dir.join("block.json")).unwrap();
+        let screen: Block = serde_json::from_str(&text).unwrap_or_else(|e| panic!("{slug}: {e}"));
+        assert_eq!(screen.name, slug);
+        assert!(screen.is_screen() && screen.pictures.is_empty(), "{slug}");
+        for file in ["index.tsx", "theme.ts"] {
+            assert!(screen.files.contains(&file.to_string()), "{slug} has no {file}");
+        }
+        for file in &screen.files {
+            assert!(dir.join(file).is_file(), "{slug}: {file}");
+            if !file.ends_with(".ts") && !file.ends_with(".tsx") {
+                continue;
+            }
+            let code = std::fs::read_to_string(dir.join(file)).unwrap();
+            for found in import.captures_iter(&code).filter(|found| !found[1].starts_with('.')) {
+                let depth = if found[1].starts_with('@') { 2 } else { 1 };
+                let package = found[1].split('/').take(depth).collect::<Vec<_>>().join("/");
+                let known =
+                    ["react", "react-native"].contains(&&*package) || screen.dependencies.contains(&package);
+                assert!(known, "{slug}/{file} needs {package}, which block.json doesn't name");
+            }
+            for found in picture.captures_iter(&code) {
+                assert!(screen.files.contains(&found[1].into()), "{slug}/{file} shows {}", &found[1]);
+            }
+        }
+    }
+}

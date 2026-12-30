@@ -1,0 +1,34 @@
+{
+  "name": "dog-day",
+  "title": "Dog care",
+  "about": "A young whippet asks for its walk, dinner and brush. Tick one off and the headline moves on while the dog tilts its head.",
+  "kind": "screens",
+  "component": "DogDay",
+  "dependencies": [
+    "@expo-google-fonts/bricolage-grotesque",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "dog.tsx",
+    "index.tsx",
+    "theme.ts",
+    "pictures/body.webp",
+    "pictures/head.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "head, body",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "S J",
+      "ref": "photo-1633835080106-0832760e904b"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: copy-any-ui
-description: Restyle an app from a DESIGN.md with the copy-any-ui CLI, for shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap, plain CSS, React Native, Expo and NativeWind, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a copy-any-ui gallery design (harbor, kern, cassette, splitflap or any other in the gallery table below), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine"). Also use when the user wants a ready-made landing page, hero or website section to start from.
+description: Restyle an app from a DESIGN.md with the copy-any-ui CLI, for shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap, plain CSS, React Native, Expo and NativeWind, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a copy-any-ui gallery design (harbor, kern, cassette, splitflap or any other in the gallery table below), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine"). Also use when the user wants a ready-made landing page, hero, website section or phone app screen to start from.
 ---
 
 # copy-any-ui
@@ -63,11 +63,13 @@ With NativeWind, add the preset the report names to `tailwind.config.js`, unless
 
 ### Start from a block
 
-When the user wants a whole landing page, a hero or a section rather than a theme:
+When the user wants a whole landing page, a hero, a section or a phone screen rather than a theme:
 
-1. Run `npx copy-any-ui add --list` and pick the closest block. There are 451; the code and pictures of each are at `https://github.com/poyrazavsever/copy-any-ui/tree/main/blocks/<name>`. If two fit, describe both and let the user choose.
+1. Run `npx copy-any-ui add --list` and pick the closest block. There are 451 blocks for the web and, last in the list, 11 phone screens. The code and pictures of each are at `https://github.com/poyrazavsever/copy-any-ui/tree/main/blocks/<name>`, or `screens/<name>` for a phone screen. If two fit, describe both and let the user choose.
 2. Run `npx copy-any-ui add <name>`.
    - In a Next.js project the block is ready: the code goes to `components/blocks/<name>/`, the pictures to `public/blocks/<name>/`, and the command prints the import line.
+   - In an Expo project the phone screens are ready in the same way, with their pictures beside the code. Render the component as a whole route; it takes care of the safe areas and loads its own fonts. Colours are in its `theme.ts`.
+   - A website block in a phone app, or a phone screen on a website, comes as a brief like the ones below.
    - In any other project, whatever the framework or language, the source and pictures go to `.copy-any-ui/blocks/<name>/` with an `AGENT.md`. Read that file and follow it: you rebuild the block in the project's own framework. Don't add React or Next.js for it.
 3. Make it the user's own. Names, texts, prices and pictures in a block are made up: replace them all. Colours and fonts are CSS variables at the top of the block's CSS module; set them from the user's DESIGN.md or brand when there is one.
 4. Keep the composition and the motion. They are what makes the block good; don't add sections or decoration around them.

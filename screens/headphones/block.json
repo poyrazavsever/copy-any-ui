@@ -1,0 +1,33 @@
+{
+  "name": "headphones",
+  "title": "Headphone control",
+  "about": "Turn the big dial around the headphones from everything to quiet, and the screen goes from bright day to night.",
+  "kind": "screens",
+  "component": "Headphones",
+  "dependencies": [
+    "@expo-google-fonts/sora",
+    "expo-font",
+    "expo-image",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "dial.tsx",
+    "index.tsx",
+    "theme.ts",
+    "pictures/day.webp",
+    "pictures/night.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "day, night",
+      "source": "3D render made for drapeui",
+      "licence": "Own work",
+      "author": "drapeui"
+    }
+  ]
+}

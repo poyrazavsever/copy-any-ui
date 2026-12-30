@@ -1,0 +1,26 @@
+{
+  "name": "mood-check",
+  "title": "Mood check",
+  "about": "Drag one big face from awful to great, add a line about today, and see your week as seven small faces.",
+  "kind": "screens",
+  "component": "MoodCheck",
+  "dependencies": [
+    "@expo-google-fonts/lexend",
+    "expo-font",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "answer.tsx",
+    "face.tsx",
+    "index.tsx",
+    "shapes.ts",
+    "theme.ts",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

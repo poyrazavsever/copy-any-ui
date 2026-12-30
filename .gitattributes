@@ -6,6 +6,7 @@
 
 # The program is what's in src/. Blocks are what it copies.
 blocks/** linguist-vendored linguist-detectable=false
+screens/** linguist-vendored linguist-detectable=false
 npm/** linguist-vendored linguist-detectable=false
 tests/fixtures/** linguist-vendored linguist-detectable=false
 registry/*.json linguist-generated=true
