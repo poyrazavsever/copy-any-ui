@@ -1,8 +1,8 @@
-# All 448 designs
+# All 451 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (168)
+[Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -933,6 +933,13 @@ In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML 
   <tr>
     <td width="50%"><a href="blocks/menu-day-board"><img alt="Today, handwritten nowhere: Daily menu section" src="assets/blocks/menu-day-board.webp"></a><br><b>Today, handwritten nowhere: Daily menu section</b><br><code>npx copy-any-ui add menu-day-board</code></td>
     <td width="50%"><a href="blocks/find-branch"><img alt="Six shops and which are open: Store finder section" src="assets/blocks/find-branch.webp"></a><br><b>Six shops and which are open: Store finder section</b><br><code>npx copy-any-ui add find-branch</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/job-ad-trade"><img alt="We need a second baker: Job page" src="assets/blocks/job-ad-trade.webp"></a><br><b>We need a second baker: Job page</b><br><code>npx copy-any-ui add job-ad-trade</code></td>
+    <td width="50%"><a href="blocks/gift-voucher"><img alt="Good for one haircut: Gift voucher section" src="assets/blocks/gift-voucher.webp"></a><br><b>Good for one haircut: Gift voucher section</b><br><code>npx copy-any-ui add gift-voucher</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/review-reply"><img alt="Somebody was unhappy: Reviews section" src="assets/blocks/review-reply.webp"></a><br><b>Somebody was unhappy: Reviews section</b><br><code>npx copy-any-ui add review-reply</code></td>
   </tr>
 </table>
 

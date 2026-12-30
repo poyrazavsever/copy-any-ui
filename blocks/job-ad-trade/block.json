@@ -1,0 +1,23 @@
+{
+  "name": "job-ad-trade",
+  "title": "We need a second baker: Job page",
+  "about": "A job page for a small business that tells the truth. The hours, the pay, the early start, and an application in a minute.",
+  "kind": "sections",
+  "component": "JobAdTradeSection",
+  "reference": "https://en.wikipedia.org/wiki/Baker",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "apply.tsx",
+    "job-ad-trade.module.css",
+    "loaf.tsx",
+    "index.tsx",
+    "pay.tsx",
+    "shift.tsx",
+    "sky.ts",
+    "terms.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
