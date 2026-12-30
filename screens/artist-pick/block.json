@@ -1,0 +1,48 @@
+{
+  "name": "artist-pick",
+  "title": "Choose artists",
+  "about": "Pick three artists, watch them line up on a lemon stage, and play the mix made from their songs.",
+  "kind": "screens",
+  "component": "ArtistPick",
+  "pages": [
+    "pick",
+    "mix"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/bricolage-grotesque",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "lineup.tsx",
+    "mix.tsx",
+    "pages.tsx",
+    "pick.tsx",
+    "portrait.tsx",
+    "seek.tsx",
+    "theme.ts",
+    "use-song.ts",
+    "pictures/b1.webp",
+    "pictures/c1.webp",
+    "pictures/c4.webp",
+    "pictures/t1.webp",
+    "pictures/t2.webp",
+    "pictures/t3.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "b1, c1, c4, t1, t2, t3",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    }
+  ]
+}

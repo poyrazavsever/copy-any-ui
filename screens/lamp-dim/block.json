@@ -1,0 +1,52 @@
+{
+  "name": "lamp-dim",
+  "title": "Lamp control",
+  "about": "One lamp fills the page: drag up or down and its light grows on the wall. A second page switches all four lamps.",
+  "kind": "screens",
+  "component": "LampDim",
+  "pages": [
+    "lamp",
+    "rooms"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/epilogue",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "dimmer.tsx",
+    "index.tsx",
+    "lamp.tsx",
+    "pages.tsx",
+    "rooms.tsx",
+    "theme.ts",
+    "wall.tsx",
+    "pictures/pendant-off.webp",
+    "pictures/pendant-on.webp",
+    "pictures/table-off.webp",
+    "pictures/table-on.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "table-on, table-off",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1596247838521-8b2294dd2b8b, photo-1685735852762-e1325a20da68, photo-1685095897415-5855eea5f39a"
+    },
+    {
+      "what": "pendant-on, pendant-off",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1513506003901-1e6a229e2d15"
+    }
+  ]
+}

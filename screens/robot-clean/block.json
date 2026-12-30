@@ -1,0 +1,35 @@
+{
+  "name": "robot-clean",
+  "title": "Robot vacuum",
+  "about": "Tap rooms on the floor plan, press start, and the robot drives tidy lanes that turn each room green.",
+  "kind": "screens",
+  "component": "RobotClean",
+  "pages": [
+    "robot",
+    "plan"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/geist",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "floor.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pebble.tsx",
+    "plan.tsx",
+    "robot.tsx",
+    "route.ts",
+    "run.ts",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

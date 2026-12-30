@@ -1,0 +1,37 @@
+{
+  "name": "retro-radio",
+  "title": "Retro music app",
+  "about": "Drag the dial between four stations, the striped sleeves slide past, and open the record that is on.",
+  "kind": "screens",
+  "component": "RetroRadio",
+  "pages": [
+    "radio",
+    "album"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/dm-sans",
+    "@expo-google-fonts/young-serif",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "album.tsx",
+    "data.ts",
+    "dial.tsx",
+    "disc.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "radio.tsx",
+    "seek.tsx",
+    "sleeve.tsx",
+    "theme.ts",
+    "use-song.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

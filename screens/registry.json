@@ -298,5 +298,65 @@
     "title": "Outdoor guide",
     "about": "A lake photo shrinks into a frame as you scroll. Pick a walk, then tick off the bag and watch its weight.",
     "kind": "screens"
+  },
+  {
+    "name": "lamp-dim",
+    "title": "Lamp control",
+    "about": "One lamp fills the page: drag up or down and its light grows on the wall. A second page switches all four lamps.",
+    "kind": "screens"
+  },
+  {
+    "name": "robot-clean",
+    "title": "Robot vacuum",
+    "about": "Tap rooms on the floor plan, press start, and the robot drives tidy lanes that turn each room green.",
+    "kind": "screens"
+  },
+  {
+    "name": "room-air",
+    "title": "Air and heating",
+    "about": "Turn the big wheel and the whole screen goes from cold blue to warm red. Stretch four bars to plan the day.",
+    "kind": "screens"
+  },
+  {
+    "name": "cosy-rooms",
+    "title": "Rooms at home",
+    "about": "Tap a point in the room photo to dim the lamp or close the blind right there, or set every room for the evening.",
+    "kind": "screens"
+  },
+  {
+    "name": "power-use",
+    "title": "Home energy",
+    "about": "Follow the sun over the day, tap an hour to compare solar with use, and switch devices off to lower the total.",
+    "kind": "screens"
+  },
+  {
+    "name": "vinyl-play",
+    "title": "Record player",
+    "about": "Turn a cobalt record with your finger to move through the song, then read along with the current line large.",
+    "kind": "screens"
+  },
+  {
+    "name": "artist-pick",
+    "title": "Choose artists",
+    "about": "Pick three artists, watch them line up on a lemon stage, and play the mix made from their songs.",
+    "kind": "screens"
+  },
+  {
+    "name": "retro-radio",
+    "title": "Retro music app",
+    "about": "Drag the dial between four stations, the striped sleeves slide past, and open the record that is on.",
+    "kind": "screens"
+  },
+  {
+    "name": "sleeve-notes",
+    "title": "Album stories",
+    "about": "Browse flat, colourful sleeves. Tap one and it grows into a page with its story and songs to play and keep.",
+    "kind": "screens"
+  },
+  {
+    "name": "jazz-night",
+    "title": "Jazz collection",
+    "about": "Swipe records on a night shelf, pull the wave to move through a song, and meet the bass player.",
+    "kind": "screens"
   }
 ]

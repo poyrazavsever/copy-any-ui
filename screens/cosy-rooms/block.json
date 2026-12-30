@@ -1,0 +1,67 @@
+{
+  "name": "cosy-rooms",
+  "title": "Rooms at home",
+  "about": "Tap a point in the room photo to dim the lamp or close the blind right there, or set every room for the evening.",
+  "kind": "screens",
+  "component": "CosyRooms",
+  "pages": [
+    "room",
+    "home"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/figtree",
+    "@expo-google-fonts/young-serif",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "home.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "photo.tsx",
+    "points.tsx",
+    "room.tsx",
+    "slider.tsx",
+    "theme.ts",
+    "pictures/bath.webp",
+    "pictures/bed.webp",
+    "pictures/lounge.webp",
+    "pictures/room.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "room",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fujiphilm",
+      "ref": "photo-1634954156587-45fcb6564120"
+    },
+    {
+      "what": "lounge",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1758931156918-b1671900a864"
+    },
+    {
+      "what": "bed",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1710388663701-8c4aad200795"
+    },
+    {
+      "what": "bath",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1671497601148-bc2375e45a74"
+    }
+  ]
+}

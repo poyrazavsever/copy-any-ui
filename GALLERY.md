@@ -1,8 +1,8 @@
-# All 501 designs
+# All 511 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (30) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (40) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -70,6 +70,26 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/boarding-pass"><img alt="Flights and boarding" src="assets/screens/boarding-pass.webp"></a><br><b>Flights and boarding</b><br><code>npx copy-any-ui add boarding-pass</code></td>
     <td width="50%" valign="top"><a href="screens/lake-days"><img alt="Outdoor guide" src="assets/screens/lake-days.webp"></a><br><b>Outdoor guide</b><br><code>npx copy-any-ui add lake-days</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/lamp-dim"><img alt="Lamp control" src="assets/screens/lamp-dim.webp"></a><br><b>Lamp control</b><br><code>npx copy-any-ui add lamp-dim</code></td>
+    <td width="50%" valign="top"><a href="screens/robot-clean"><img alt="Robot vacuum" src="assets/screens/robot-clean.webp"></a><br><b>Robot vacuum</b><br><code>npx copy-any-ui add robot-clean</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/room-air"><img alt="Air and heating" src="assets/screens/room-air.webp"></a><br><b>Air and heating</b><br><code>npx copy-any-ui add room-air</code></td>
+    <td width="50%" valign="top"><a href="screens/cosy-rooms"><img alt="Rooms at home" src="assets/screens/cosy-rooms.webp"></a><br><b>Rooms at home</b><br><code>npx copy-any-ui add cosy-rooms</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/power-use"><img alt="Home energy" src="assets/screens/power-use.webp"></a><br><b>Home energy</b><br><code>npx copy-any-ui add power-use</code></td>
+    <td width="50%" valign="top"><a href="screens/vinyl-play"><img alt="Record player" src="assets/screens/vinyl-play.webp"></a><br><b>Record player</b><br><code>npx copy-any-ui add vinyl-play</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/artist-pick"><img alt="Choose artists" src="assets/screens/artist-pick.webp"></a><br><b>Choose artists</b><br><code>npx copy-any-ui add artist-pick</code></td>
+    <td width="50%" valign="top"><a href="screens/retro-radio"><img alt="Retro music app" src="assets/screens/retro-radio.webp"></a><br><b>Retro music app</b><br><code>npx copy-any-ui add retro-radio</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/sleeve-notes"><img alt="Album stories" src="assets/screens/sleeve-notes.webp"></a><br><b>Album stories</b><br><code>npx copy-any-ui add sleeve-notes</code></td>
+    <td width="50%" valign="top"><a href="screens/jazz-night"><img alt="Jazz collection" src="assets/screens/jazz-night.webp"></a><br><b>Jazz collection</b><br><code>npx copy-any-ui add jazz-night</code></td>
   </tr>
 </table>
 
