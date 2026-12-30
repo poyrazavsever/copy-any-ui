@@ -18,9 +18,10 @@ const HELP: &str = "Copy any design into your app.
 
 Usage
   copy-any-ui apply <design>   Apply a gallery design, a DESIGN.md file or an https URL
-  copy-any-ui add <block>      Copy a landing page, hero or section into your project: ready to
-                               use in Next.js, with a brief for your coding agent elsewhere
-  copy-any-ui add --list       Show every block
+  copy-any-ui add <name>       Copy a landing page, a section or a phone screen into your project:
+                               ready to use in Next.js (phone screens: in Expo), with a brief for
+                               your coding agent elsewhere
+  copy-any-ui add --list       Show every block and phone screen
   copy-any-ui undo             Put the stylesheet back the way it was before the last apply
   copy-any-ui undo --list      Show what has been changed
   copy-any-ui lint <design>    Check a DESIGN.md and list its problems
@@ -45,6 +46,7 @@ Examples
   copy-any-ui apply harbor
   copy-any-ui apply harbor --for daisyui
   copy-any-ui add law
+  copy-any-ui add dog-day
   copy-any-ui apply ./DESIGN.md --dry-run
   copy-any-ui apply https://example.com/DESIGN.md --fonts google
   copy-any-ui lint ./DESIGN.md

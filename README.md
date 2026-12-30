@@ -20,14 +20,16 @@
   <a href="GALLERY.md"><img alt="See all 451 designs" src="assets/gallery-button.webp" width="100%"></a>
 </p>
 
-Copy a whole landing page into your project, or dress the app you already have in a design you love. Two commands:
+Copy a whole landing page into your project, or dress the app you already have in a design you love. Two commands, for websites and phone apps:
 
 ```sh
 npx copy-any-ui add law         # a landing page, its code and pictures
+npx copy-any-ui add dog-day     # a phone screen for your Expo app
 npx copy-any-ui apply harbor    # a theme for your UI kit
 ```
 
 - **451 website blocks:** 131 landing pages, 15 full pricing pages, 43 dashboards and app screens, 31 games and game screens, 60 heroes and 171 sections, each with a motion of its own.
+- **20 phone screens** in React Native, ready for an [Expo app](#phone-screens): orders, wallets, weather, sign-in and more.
 - **Any framework:** blocks drop straight into Next.js. Everywhere else your coding agent rebuilds them in Vue, Svelte, Astro, plain HTML or whatever your project is written in.
 - **90 themes** to start from, or any `DESIGN.md`: your own file, a link, or one of 130+ from awesome-design-md.
 - **Your UI kit:** shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap or plain CSS, found from your project by itself.
@@ -72,6 +74,28 @@ Both ways, the command prints the sentence to give your agent. A `BRAND.md` or `
 Blocks are React components with CSS modules and `next/font`, and they are yours to change. The pictures are free for commercial use; each block's `block.json` says where they come from.
 
 Every block has a picture and its command in the [gallery](GALLERY.md).
+
+### Phone screens
+
+Building a phone app? The same command adds a whole screen written in React Native:
+
+```sh
+npx copy-any-ui add dog-day
+```
+
+<p align="center">
+  <a href="GALLERY.md#phone-screens"><img alt="Six phone screens from copy-any-ui side by side" src="assets/demo/screens.webp" width="880"></a>
+</p>
+
+**In an Expo project** the screen is ready to use. It lands in `components/blocks/<name>/` with its pictures, what it needs is installed with `npx expo install`, and the import line is printed. Show it from any route:
+
+```tsx
+export { default } from "@/components/blocks/dog-day";
+```
+
+Colours and fonts are in the screen's `theme.ts`, the made-up names and prices at the top of `index.tsx`. Each screen keeps clear of the notch, fits phones from 320 points wide, works with a screen reader and stands still when motion is turned off.
+
+**In any other project,** such as SwiftUI, Flutter or a website, your agent gets the source and an `AGENT.md`, as with the blocks above. It works the other way round too: add a website block in a phone app, and the brief explains how to turn it into a screen.
 
 ## Apply a design
 
@@ -366,8 +390,8 @@ Or copy [`skills/copy-any-ui`](skills/copy-any-ui) into your project's `.agents/
 | `--explain`                | Say where every value came from and what was adjusted               |
 | `--fonts <loader>`         | `fontsource` (the default), `google`, `expo` (React Native) or `none` |
 | `--no-install`             | Print the font install command instead of running it                |
-| `copy-any-ui add <block>`      | Copy a landing page, hero or section into your project              |
-| `copy-any-ui add --list`       | Show every block                                                    |
+| `copy-any-ui add <name>`       | Copy a landing page, section or phone screen into your project     |
+| `copy-any-ui add --list`       | Show every block and phone screen                                   |
 | `--force`                  | Let `add` replace a block that is already there                     |
 | `copy-any-ui undo`             | Restore the stylesheet from before the last apply                   |
 | `copy-any-ui undo --list`      | Show what has been changed                                          |

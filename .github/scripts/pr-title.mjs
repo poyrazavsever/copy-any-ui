@@ -20,6 +20,7 @@ const scopes = {
   release: { emoji: "🔖", label: "release" },
   deps: { emoji: "⬆️", label: "dependencies" },
   blocks: { label: "blocks" },
+  screens: { label: "blocks" },
 };
 /** Labels that follow from the title. Everything else on a pull request is left alone. */
 export const managed = ["enhancement", "bug", "documentation", "release", "dependencies", "blocks", "breaking"];

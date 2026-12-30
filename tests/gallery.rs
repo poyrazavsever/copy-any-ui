@@ -126,6 +126,29 @@ fn every_block_is_complete() {
     }
 }
 
+/// Writes screens/registry.json: `cargo test --test gallery -- --ignored`. The order stays, new ones
+/// go last.
+#[test]
+#[ignore]
+fn list_the_screens() {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("screens/registry.json");
+    let old: Vec<serde_json::Value> = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    let mut screens: Vec<serde_json::Value> = folders("screens")
+        .iter()
+        .map(|dir| {
+            let text = std::fs::read_to_string(dir.join("block.json")).unwrap();
+            let all: serde_json::Value = serde_json::from_str(&text).unwrap();
+            serde_json::json!({
+                "name": all["name"], "title": all["title"], "about": all["about"], "kind": all["kind"],
+            })
+        })
+        .collect();
+    screens.sort_by_key(|screen| {
+        old.iter().position(|other| other["name"] == screen["name"]).unwrap_or(usize::MAX)
+    });
+    std::fs::write(path, serde_json::to_string_pretty(&screens).unwrap() + "\n").unwrap();
+}
+
 #[test]
 fn every_screen_is_complete() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("screens");
