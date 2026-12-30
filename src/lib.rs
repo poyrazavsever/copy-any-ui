@@ -2,7 +2,8 @@
 //!
 //! `copy-any-ui` reads a [DESIGN.md](https://github.com/google-labs-code/design.md) and turns it
 //! into a theme for the UI kit a project already uses: colours for light and dark mode with
-//! their contrast checked, corner radius, motion and fonts.
+//! their contrast checked, corner radius, motion and fonts. A React Native app gets the same as
+//! a file of plain values.
 //!
 //! ```
 //! use copy_any_ui::{KitId, DarkMode, map_theme, render_kit_css, resolve_design};

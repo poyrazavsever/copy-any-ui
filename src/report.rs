@@ -9,6 +9,7 @@ use crate::lint::{Finding, Severity};
 use crate::term::{bold, dim, green, red, yellow};
 use crate::theme::Mode;
 use crate::theme::kits::KitId;
+use crate::theme::native::TOUCH;
 use crate::{NAME, ResolvedDesign};
 
 fn plural(n: usize, word: &str) -> String {
@@ -56,7 +57,9 @@ pub fn summarize(r: &Applied, dry_run: bool, installing: bool) -> String {
             .collect();
         row("", dim(modes.join(" · ")));
     }
-    row("Motion", format!("{} {}", r.motion.preset.name(), dim(format!("({})", r.motion.reason))));
+    if kit != KitId::Nativewind {
+        row("Motion", format!("{} {}", r.motion.preset.name(), dim(format!("({})", r.motion.reason))));
+    }
 
     let mut fonts = vec![font(&r.fonts.sans)];
     if r.fonts.heading.family() != r.fonts.sans.family() {
@@ -65,23 +68,50 @@ pub fn summarize(r: &Applied, dry_run: bool, installing: bool) -> String {
     if r.fonts.mono.font.is_some() {
         fonts.push(format!("code {}", font(&r.fonts.mono)));
     }
+    if r.font_loader == Loader::Expo {
+        // Only Google's fonts come as files a phone can load.
+        for choice in [&r.fonts.sans, &r.fonts.heading, &r.fonts.mono] {
+            if let Some(font) = choice.font.filter(|font| !font.google)
+                && !fonts.iter().any(|text| text.contains("system font instead"))
+            {
+                fonts.push(format!("system font instead of {}, which isn't on Google Fonts", font.family));
+            }
+        }
+    }
     let loader = match r.font_loader {
         Loader::Fontsource => "self-hosted",
         Loader::Google => "Google Fonts",
+        Loader::Expo => "bundled with the app",
         Loader::None => "not loaded",
     };
     row("Fonts", format!("{} {}", fonts.join(" · "), dim(format!("· {loader}"))));
     if let Some(text) = type_line(r).filter(|_| kit.tailwind()) {
         row("Type", text);
     }
-    if let Some(text) = parts_line(r).filter(|_| kit == KitId::Shadcn) {
+    if let Some(text) = parts_line(r).filter(|_| kit == KitId::Shadcn || kit.is_module()) {
         row("Parts", text);
     }
 
     if let Some(note) = kit.note() {
         lines.push(format!("\n  {note}"));
     }
-    if !kit.tailwind() && kit != KitId::Css && r.before.is_empty() {
+    if kit.is_module() {
+        lines.push(format!(
+            "\n  Use it:  const {{ colors, text, parts }} = useTheme();  {}",
+            dim(format!("from {}", r.file))
+        ));
+        if r.after.contains("@expo-google-fonts") {
+            lines.push(
+                "  Fonts:   const [ready] = useFonts(fontFiles);  in the root layout, from expo-font".into(),
+            );
+        }
+    }
+    if let Some(extra) = &r.extra {
+        lines.push(format!(
+            "\n  Add the colour names to tailwind.config.js:\n  presets: [require(\"nativewind/preset\"), require(\"./{extra}\")]"
+        ));
+    }
+    if !kit.tailwind() && !kit.is_native() && kit != KitId::Css && r.before.is_empty() {
         lines.push(format!("\n  Import {file} after {}'s own CSS.", kit.label()));
     }
     if !r.missing_packages.is_empty() {
@@ -90,8 +120,10 @@ pub fn summarize(r: &Applied, dry_run: bool, installing: bool) -> String {
             Loader::Google => lines.push(format!(
                 "\n  To self-host the fonts instead: {command}\n  then run {NAME} apply again."
             )),
-            Loader::Fontsource if dry_run => lines.push(format!("\n  Would install the fonts: {command}")),
-            Loader::Fontsource if !installing => {
+            Loader::Fontsource | Loader::Expo if dry_run => {
+                lines.push(format!("\n  Would install the fonts: {command}"))
+            }
+            Loader::Fontsource | Loader::Expo if !installing => {
                 lines.push(format!("\n  Install the fonts before you build: {command}"));
             }
             _ => {}
@@ -128,6 +160,7 @@ fn type_line(r: &Applied) -> Option<String> {
 
 /// "buttons 44px, pill · cards shadow, no border · inputs 44px"
 fn parts_line(r: &Applied) -> Option<String> {
+    let module = r.project.kit.is_module();
     let part = |(kind, s): &(Kind, crate::components::Style)| {
         let label = match kind {
             Kind::Button => "buttons",
@@ -136,7 +169,7 @@ fn parts_line(r: &Applied) -> Option<String> {
             Kind::Badge => "badges",
         };
         let traits: Vec<String> = [
-            s.height.map(|h| format!("{}px", num(h))),
+            s.height.map(|h| format!("{}px", num(if module { h.max(TOUCH) } else { h }))),
             (s.radius.as_deref() == Some("9999px")).then(|| "pill".into()),
             s.shadow.as_ref().map(|shadow| if shadow == "none" { "flat" } else { "shadow" }.into()),
             s.border_width

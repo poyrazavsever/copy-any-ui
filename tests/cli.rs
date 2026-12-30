@@ -345,3 +345,70 @@ fn hands_a_block_to_the_agent_outside_next() {
     let site = App::new(&[("index.html", "")]);
     assert!(site.ok(&["add", "globe"]).contains("rebuilds it in plain HTML"));
 }
+
+#[test]
+fn dresses_a_phone_app() {
+    let expo = r#"{"dependencies":{"expo":"58","react-native":"0.88"}}"#;
+    let app = App::new(&[
+        ("package.json", expo),
+        ("tsconfig.json", "{}"),
+        ("src/global.css", ":root { --font-mono: monospace; }"),
+        ("src/constants/theme.ts", "export const Colors = {};"),
+    ]);
+    let report = app.ok(&["apply", "harbor", "--no-install"]);
+    assert!(report.contains("src/constants/design.ts") && report.contains("React Native"), "{report}");
+    assert!(report.contains("npx expo install @expo-google-fonts/nunito-sans expo-font"), "{report}");
+    let theme = app.read("src/constants/design.ts");
+    assert!(theme.contains("const dark: typeof light") && theme.contains("primary: \"#1E4E79\""));
+    assert!(app.ok(&["apply", "harbor"]).contains("already wears"));
+    app.ok(&["apply", "dusk", "--no-install"]);
+    app.ok(&["undo"]);
+    assert_eq!(app.read("src/constants/design.ts"), theme);
+
+    let own = "src/constants/theme.ts";
+    app.fails(&["apply", "harbor", "--css", own], "didn't write it");
+    app.fails(&["apply", "harbor", "--css", "src/global.css"], "a .ts or .js file");
+    app.fails(&["apply", "harbor", "--dark", "media"], "follows the phone's setting");
+    app.fails(&["apply", "harbor", "--fonts", "google"], "--fonts expo or none");
+
+    // Without Expo and TypeScript: the phone's own font, and no types.
+    let bare =
+        App::new(&[("package.json", r#"{"dependencies":{"react-native":"0.88","react-native-paper":"5"}}"#)]);
+    assert!(bare.ok(&["apply", "harbor"]).contains("React Native Paper"));
+    let theme = bare.read("design.js");
+    assert!(theme.contains("export const paper") && theme.contains("fontWeight: \"700\""));
+    assert!(!theme.contains("typeof") && !theme.contains("as const") && !theme.contains(": Colors"));
+
+    // A website that shares code with a phone app stays a website.
+    let both = App::next();
+    let package = both.read("package.json").replacen(
+        "\"dependencies\": {",
+        "\"dependencies\": { \"react-native\": \"1\",",
+        1,
+    );
+    both.write("package.json", &package);
+    assert!(both.ok(&["apply", "harbor", "--dry-run"]).contains("shadcn/ui"));
+}
+
+#[test]
+fn dresses_nativewind() {
+    let package = r#"{"dependencies":{"expo":"58","react-native":"0.88","nativewind":"4"}}"#;
+    let css = "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n";
+    let app = App::new(&[
+        ("package.json", package),
+        ("global.css", css),
+        ("tailwind.config.js", "module.exports = {}"),
+    ]);
+    let report = app.ok(&["apply", "harbor"]);
+    assert!(report.contains("NativeWind") && report.contains("./copy-any-ui.preset.js"), "{report}");
+    let theme = app.read("global.css");
+    assert!(
+        theme.contains("--primary: 208.4 60.3% 29.6%") && theme.contains("prefers-color-scheme"),
+        "{theme}"
+    );
+    assert!(!theme.contains("oklch") && app.path("copy-any-ui.preset.js").exists());
+
+    // Version 5 is on Tailwind CSS v4: those apps get the file of values.
+    app.write("global.css", "@import \"tailwindcss/theme.css\" layer(theme);\n");
+    assert!(app.ok(&["apply", "harbor", "--no-install"]).contains("design.js"));
+}

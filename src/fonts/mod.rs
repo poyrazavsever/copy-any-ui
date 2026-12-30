@@ -319,6 +319,8 @@ pub enum Loader {
     /// Self-hosted through npm, which keeps visitors' requests on your own domain.
     Fontsource,
     Google,
+    /// The font files of `@expo-google-fonts`, bundled with a React Native app.
+    Expo,
     None,
 }
 
@@ -371,7 +373,7 @@ pub fn render_font_css(plan: &FontPlan, loader: Loader, tailwind: bool) -> FontC
                 ));
             }
         }
-        Loader::None => {}
+        Loader::Expo | Loader::None => {}
     }
 
     // Fontsource registers variable fonts as "<Family> Variable".

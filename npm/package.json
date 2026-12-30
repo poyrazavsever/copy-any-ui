@@ -1,7 +1,7 @@
 {
   "name": "copy-any-ui",
   "version": "0.0.0",
-  "description": "Copy any design into your app. Apply a DESIGN.md to shadcn/ui, Tailwind, daisyUI, MUI, Mantine, Bootstrap and more in one command.",
+  "description": "Copy any design into your app. Apply a DESIGN.md to shadcn/ui, Tailwind, daisyUI, MUI, Mantine, Bootstrap, React Native and more in one command.",
   "keywords": [
     "design",
     "design-md",
@@ -14,6 +14,8 @@
     "mui",
     "mantine",
     "bootstrap",
+    "react-native",
+    "expo",
     "cli"
   ],
   "homepage": "https://github.com/poyrazavsever/copy-any-ui#readme",

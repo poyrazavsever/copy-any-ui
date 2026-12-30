@@ -29,10 +29,12 @@ Options
   --dry-run          Show what would change, without writing anything
   --explain          Say where every value came from and what was adjusted
   --for <kit>        shadcn, tailwind, daisyui, heroui, nuxt-ui, radix-themes, mantine,
-                     mui, chakra, bootstrap or css (default: found from your project)
-  --css <file>       The stylesheet to write to (default: found from your project)
+                     mui, chakra, bootstrap, css, nativewind, react-native-paper or
+                     react-native (default: found from your project)
+  --css <file>       The stylesheet, or the theme file of a React Native app, to write to
+                     (default: found from your project)
   --dark <how>       media follows the system setting, class waits for your app's switch
-  --fonts <loader>   auto (default), fontsource, google or none
+  --fonts <loader>   auto (default), fontsource, google, expo or none
   --no-install       Print the install command instead of running it
   --force            Let add replace a block that is already there
   --cwd <dir>        Project folder (default: current folder)
@@ -158,8 +160,9 @@ fn run_apply(args: &Args, cwd: &Path) -> Result<bool> {
         None | Some("auto") => None,
         Some("fontsource") => Some(Loader::Fontsource),
         Some("google") => Some(Loader::Google),
+        Some("expo") => Some(Loader::Expo),
         Some("none") => Some(Loader::None),
-        Some(_) => return Err(Error::new("--fonts takes auto, fontsource, google, none.")),
+        Some(_) => return Err(Error::new("--fonts takes auto, fontsource, google, expo, none.")),
     };
     let kit = match &args.kit {
         None => None,
@@ -192,8 +195,8 @@ fn run_apply(args: &Args, cwd: &Path) -> Result<bool> {
 
     let root = &result.project.root;
     let missing = &result.missing_packages;
-    let install =
-        result.written && !args.no_install && result.font_loader == Loader::Fontsource && !missing.is_empty();
+    let bundled = matches!(result.font_loader, Loader::Fontsource | Loader::Expo);
+    let install = result.written && !args.no_install && bundled && !missing.is_empty();
     say!("{}", summarize(&result, false, install));
     if args.explain {
         say!("\n{}", explain(&result));
@@ -206,7 +209,9 @@ fn run_apply(args: &Args, cwd: &Path) -> Result<bool> {
                 "{}",
                 yellow(format!("\n  ! The font install didn't finish. Run it yourself: {command}"))
             );
-            eprintln!("    Or load the fonts from Google instead: {NAME} apply … --fonts google");
+            if result.font_loader == Loader::Fontsource {
+                eprintln!("    Or load the fonts from Google instead: {NAME} apply … --fonts google");
+            }
         }
     }
     if result.written {
