@@ -1,6 +1,6 @@
 ---
 name: copy-any-ui
-description: Restyle an app from a DESIGN.md with the copy-any-ui CLI, for shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap and plain CSS, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a copy-any-ui gallery design (harbor, kern, cassette, splitflap or any other in the gallery table below), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine"). Also use when the user wants a ready-made landing page, hero or website section to start from.
+description: Restyle an app from a DESIGN.md with the copy-any-ui CLI, for shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap, plain CSS, React Native, Expo and NativeWind, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a copy-any-ui gallery design (harbor, kern, cassette, splitflap or any other in the gallery table below), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine"). Also use when the user wants a ready-made landing page, hero or website section to start from.
 ---
 
 # copy-any-ui
@@ -15,6 +15,7 @@ Check that the project fits:
 - copy-any-ui finds the stylesheet from `components.json` or common paths. If it can't, pass `--css <file>`. For kits without Tailwind that file may be new; import it after the kit's own CSS.
 - With shadcn/ui, Tailwind, daisyUI, HeroUI or Nuxt UI, the stylesheet has to be on Tailwind v4. For Tailwind v3 (`@tailwind base`), tell the user. `--for css` still gives them the theme as plain CSS variables.
 - MUI needs `cssVariables: true` in `createTheme`. Mantine needs its default `primaryColor`.
+- A React Native or Expo app gets a theme file instead of a stylesheet (`react-native`, or `react-native-paper` with Paper's colours); see [React Native](#react-native). An app on NativeWind 4 gets its colours in `global.css` (`nativewind`).
 - Node.js 18 or newer for `npx`. It is a small native program, so nothing else gets installed.
 
 ## Workflow
@@ -46,6 +47,19 @@ Check that the project fits:
    - `undo` restores the stylesheet byte for byte.
    - `npx copy-any-ui undo --list` shows the history.
    - Applying another design on top is fine too: copy-any-ui replaces its own regions.
+
+### React Native
+
+`apply` writes `src/constants/design.ts` (or `constants/design.ts`, `design.js`…). Nothing in the app changes until its screens use it, so that part is yours:
+
+1. Load the fonts once in the root layout: `const [ready] = useFonts(fontFiles)` from `expo-font`, and render nothing until `ready`.
+2. In each screen, `const { colors, text, parts, spacing, radius, motion } = useTheme()`. Replace hard-coded colours, sizes and font families with these. `parts.card`, `parts.button`, `parts.buttonText`, `parts.input` and `parts.badge` are complete styles.
+3. Never put `fontWeight` next to a loaded font: each weight is a family of its own. Use `fonts.medium`, `fonts.semibold` or `fonts.bold`.
+4. Animate with `motion`: `withTiming(1, { duration: motion.base, easing: Easing.bezier(...motion.easeOut) })` or `withSpring(1, motion.spring)`.
+5. If the app has a theme file of its own, such as Expo's `constants/theme.ts`, point it at the new values instead of keeping two.
+6. `userInterfaceStyle` in `app.json` has to be `automatic` for dark mode.
+
+With NativeWind, add the preset the report names to `tailwind.config.js`, unless the config already maps `var(--background)`.
 
 ### Start from a block
 
@@ -86,7 +100,7 @@ Would apply Terminal to app/globals.css
   Parts    buttons 30px, flat · inputs 30px · cards flat, 1px border, padding 16px
 ```
 
-- **For.** The UI kit the theme is written for. Type and Parts below only show where they apply: Type with Tailwind, Parts with shadcn/ui.
+- **For.** The UI kit the theme is written for. Type and Parts below only show where they apply: Type with Tailwind, Parts with shadcn/ui and React Native.
 - **File.** "fixed N small mistakes" means copy-any-ui corrected harmless slips in the DESIGN.md before reading it, such as `letterSpacing: 0` without a unit. Nothing to do.
 - **Colours.**
   - copy-any-ui sets the kit's colour variables for both modes. The report uses copy-any-ui's own role names (`primary`, `muted-foreground`…) for every kit.
@@ -94,7 +108,7 @@ Would apply Terminal to app/globals.css
   - A few chart adjustments are normal. Many text adjustments mean the design's palette fights itself. Say so, and suggest fixing the DESIGN.md.
 - **Motion.** One of three presets: calm, lively or springy. copy-any-ui picks it from the design's motion tokens or its own description, and the reason is in brackets.
 - **Fonts.**
-  - "self-hosted" means Fontsource npm packages; "Google Fonts" means an `@import`.
+  - "self-hosted" means Fontsource npm packages; "Google Fonts" means an `@import`; "bundled with the app" means font files in a React Native app.
   - A proprietary font, e.g. Söhne, is replaced by a close open font, which is named in the report.
 - **Type.** The body size and the heading weight and tracking, mapped onto Tailwind's `text-*` steps.
 - **Parts.**

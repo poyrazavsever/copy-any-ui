@@ -1,6 +1,7 @@
 //! The UI kits a design can dress. A design is resolved to one set of readable roles
 //! (background, primary, border…); each kit here says which of its own variables carry them.
 
+use super::native::hsl_channels;
 use super::{COLOR_VARS, Mode, ModeTheme, Theme};
 use crate::NAME;
 use crate::color::{BLACK, Oklch, WHITE, best_text, contrast, ensure_contrast, mix, to_css, to_rgb};
@@ -19,10 +20,13 @@ pub enum KitId {
     Chakra,
     Bootstrap,
     Css,
+    Nativewind,
+    Paper,
+    ReactNative,
 }
 
 impl KitId {
-    pub const ALL: [KitId; 11] = [
+    pub const ALL: [KitId; 14] = [
         KitId::Shadcn,
         KitId::Tailwind,
         KitId::Daisyui,
@@ -34,6 +38,9 @@ impl KitId {
         KitId::Chakra,
         KitId::Bootstrap,
         KitId::Css,
+        KitId::Nativewind,
+        KitId::Paper,
+        KitId::ReactNative,
     ];
 
     /// What `--for` takes.
@@ -50,6 +57,9 @@ impl KitId {
             KitId::Chakra => "chakra",
             KitId::Bootstrap => "bootstrap",
             KitId::Css => "css",
+            KitId::Nativewind => "nativewind",
+            KitId::Paper => "react-native-paper",
+            KitId::ReactNative => "react-native",
         }
     }
 
@@ -70,12 +80,25 @@ impl KitId {
             KitId::Chakra => "Chakra UI",
             KitId::Bootstrap => "Bootstrap",
             KitId::Css => "plain CSS",
+            KitId::Nativewind => "NativeWind",
+            KitId::Paper => "React Native Paper",
+            KitId::ReactNative => "React Native",
         }
     }
 
     /// Whether the kit's stylesheet is a Tailwind CSS v4 one.
     pub fn tailwind(self) -> bool {
         matches!(self, KitId::Shadcn | KitId::Tailwind | KitId::Daisyui | KitId::Heroui | KitId::NuxtUi)
+    }
+
+    /// Whether the theme is a module of its own instead of part of a stylesheet.
+    pub fn is_module(self) -> bool {
+        matches!(self, KitId::Paper | KitId::ReactNative)
+    }
+
+    /// Whether the kit is for phone apps.
+    pub fn is_native(self) -> bool {
+        self.is_module() || self == KitId::Nativewind
     }
 
     /// Any of these packages means the project uses the kit.
@@ -90,6 +113,9 @@ impl KitId {
             KitId::Mui => &["@mui/material"],
             KitId::Chakra => &["@chakra-ui/react"],
             KitId::Bootstrap => &["bootstrap", "react-bootstrap", "bootstrap-vue-next"],
+            KitId::Nativewind => &["nativewind"],
+            KitId::Paper => &["react-native-paper"],
+            KitId::ReactNative => &["react-native", "expo"],
         }
     }
 
@@ -177,6 +203,12 @@ pub fn render_kit_css(theme: &Theme, kit: KitId, dark: &DarkMode) -> KitCss {
         KitId::Mui => mui(theme, dark),
         KitId::Chakra => chakra(theme),
         KitId::Bootstrap => bootstrap(theme),
+        KitId::Nativewind => {
+            variables = roles();
+            nativewind(theme, dark)
+        }
+        // These get a module instead: see `native::render_native`.
+        KitId::Paper | KitId::ReactNative => Vec::new(),
     };
     let css = format!("/* {} theme {head}\n{}\n", kit.label(), css.join("\n\n"));
     KitCss { css, variables, theme_variables }
@@ -326,6 +358,21 @@ fn plain_css(theme: &Theme, dark: &DarkMode) -> Vec<String> {
     let mut css = modes(theme, at, vars!["--radius" => theme.radius.css()], role_vars);
     css.push(page_body());
     css
+}
+
+/// NativeWind 4 is on Tailwind CSS v3, whose apps keep their colours as bare HSL channels.
+fn nativewind(theme: &Theme, dark: &DarkMode) -> Vec<String> {
+    let at = Selectors {
+        light: &[":root"],
+        dark: if dark.media { &[] } else { &[".dark:root"] },
+        media: dark.media.then_some(":root"),
+    };
+    let radius = format!("{}px", num(round_to(theme.radius.rem * 16.0, 2)));
+    modes(theme, at, vars!["--radius" => radius], |_, t| {
+        let mut out: Vars = COLOR_VARS.iter().map(|v| (format!("--{v}"), hsl_channels(t.color(v)))).collect();
+        out.extend(vars!["--destructive-foreground" => hsl_channels(on(t.color("destructive")))]);
+        out
+    })
 }
 
 fn daisyui(theme: &Theme, dark: &DarkMode) -> Vec<String> {

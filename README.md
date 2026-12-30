@@ -31,6 +31,7 @@ npx copy-any-ui apply harbor    # a theme for your UI kit
 - **Any framework:** blocks drop straight into Next.js. Everywhere else your coding agent rebuilds them in Vue, Svelte, Astro, plain HTML or whatever your project is written in.
 - **90 themes** to start from, or any `DESIGN.md`: your own file, a link, or one of 130+ from awesome-design-md.
 - **Your UI kit:** shadcn/ui, Tailwind CSS, daisyUI, HeroUI, Nuxt UI, Radix Themes, Mantine, MUI, Chakra UI, Bootstrap or plain CSS, found from your project by itself.
+- **Phone apps too:** in Expo and React Native the same design becomes a theme file with colours, text styles and ready-made parts.
 - **Contrast checked** in light and dark mode, and **undo** is one command away.
 - **One small program** written in Rust. Nothing is added to your app but the design.
 
@@ -125,14 +126,43 @@ npx copy-any-ui apply harbor --for daisyui
 | [Chakra UI 3](https://chakra-ui.com) | `chakra` | Semantic colours, radii and fonts |
 | [Bootstrap 5.3](https://getbootstrap.com) | `bootstrap` | The `--bs-*` variables and the parts Bootstrap compiles in, such as buttons |
 | No kit | `css` | Plain CSS variables, with no Tailwind needed |
+| [React Native](https://reactnative.dev) and [Expo](https://expo.dev) | `react-native` | A theme file: see [below](#react-native) |
+| [React Native Paper](https://reactnativepaper.com) | `react-native-paper` | The same file, with Paper's colours in it |
+| [NativeWind 4](https://www.nativewind.dev) | `nativewind` | The colours and radius behind classes such as `bg-primary` |
 
-Every kit gets the same colours with the same contrast checks, in light and dark mode, plus motion and fonts.
+Every kit gets the same colours with the same contrast checks, in light and dark mode. All but NativeWind get motion and fonts too.
 
 For shadcn, button sizes follow the project's own React, Vue or Svelte button variants.
 
 **Dark mode** follows your kit's own switch: the `.dark` class for shadcn/ui, HeroUI, Nuxt UI, Radix Themes, MUI and Chakra UI, `data-theme` for daisyUI, `data-bs-theme` for Bootstrap and the colour scheme for Mantine. Tailwind, daisyUI and plain CSS can also follow the system setting; choose with `--dark media` or `--dark class`.
 
 **Without Tailwind,** the theme can live in a file of its own. Name it with `--css src/theme.css` and import it after the kit's CSS.
+
+### React Native
+
+In an Expo or React Native project the same command writes a theme file, `src/constants/design.ts`, because a phone has no stylesheet:
+
+```sh
+npx copy-any-ui apply harbor
+```
+
+```tsx
+import { useTheme } from "@/constants/design";
+
+export default function Apricots() {
+  const { colors, text, parts } = useTheme();
+  return (
+    <View style={parts.card}>
+      <Text style={[text.title, { color: colors.foreground }]}>Apricots</Text>
+      <Pressable style={parts.button}>
+        <Text style={parts.buttonText}>Put some aside</Text>
+      </Pressable>
+    </View>
+  );
+}
+```
+
+`useTheme()` follows the phone's light or dark setting. Besides colours it has text styles at sizes that fit a phone, styles for buttons, fields, cards and badges, spacing, radius, durations and a spring for Reanimated. Buttons and fields are never lower than 44 points. In Expo the fonts are installed for you: load them once in your root layout with `useFonts(fontFiles)`. The file also has the colours for React Navigation.
 
 ## What changes
 
@@ -330,11 +360,11 @@ Or copy [`skills/copy-any-ui`](skills/copy-any-ui) into your project's `.agents/
 | -------------------------- | ------------------------------------------------------------------- |
 | `copy-any-ui apply <design>`   | Apply a gallery design, file or URL                                 |
 | `--for <kit>`              | The UI kit, when copy-any-ui should not work it out itself              |
-| `--css <file>`             | The stylesheet to write to, for the same reason                     |
+| `--css <file>`             | The stylesheet, or a React Native app's theme file, to write to      |
 | `--dark <how>`             | `media` follows the system setting, `class` waits for your switch   |
 | `--dry-run`                | Show the change without writing it                                  |
 | `--explain`                | Say where every value came from and what was adjusted               |
-| `--fonts <loader>`         | `fontsource` (the default), `google` or `none`                      |
+| `--fonts <loader>`         | `fontsource` (the default), `google`, `expo` (React Native) or `none` |
 | `--no-install`             | Print the font install command instead of running it                |
 | `copy-any-ui add <block>`      | Copy a landing page, hero or section into your project              |
 | `copy-any-ui add --list`       | Show every block                                                    |

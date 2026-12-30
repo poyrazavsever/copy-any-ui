@@ -5,6 +5,7 @@
 
 pub mod kits;
 mod names;
+pub mod native;
 
 use crate::color::{
     BLACK, Oklch, WHITE, best_text, contrast, mix, parse_hex, repair_contrast, to_css, to_gamut,

@@ -10,8 +10,17 @@ fn package_manager(root: &Path) -> &'static str {
     locks.iter().find(|(file, _)| root.join(file).exists()).map_or("npm", |(_, manager)| manager)
 }
 
+/// Expo picks the version of a package that fits the app's SDK, with the project's own manager.
+fn is_expo(root: &Path) -> bool {
+    let package = crate::files::read_json(&root.join("package.json")).ok().flatten();
+    package.is_some_and(|p| crate::project::dependencies_of(&p).contains("expo"))
+}
+
 /// The install command, ready to print.
 pub fn install_command(root: &Path, packages: &[String]) -> String {
+    if is_expo(root) {
+        return format!("npx expo install {}", packages.join(" "));
+    }
     let manager = package_manager(root);
     let verb = if manager == "npm" { "install" } else { "add" };
     format!("{manager} {verb} {}", packages.join(" "))

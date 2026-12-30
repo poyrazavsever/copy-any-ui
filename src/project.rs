@@ -9,7 +9,7 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 /// Where projects usually keep their main stylesheet, most common first.
-const STYLESHEETS: [&str; 24] = [
+const STYLESHEETS: [&str; 27] = [
     "app/globals.css",
     "src/app/globals.css",
     "src/index.css",
@@ -34,6 +34,9 @@ const STYLESHEETS: [&str; 24] = [
     "styles.css",
     "style.css",
     "index.css",
+    "global.css",
+    "src/global.css",
+    "app/global.css",
 ];
 
 #[derive(Debug)]
@@ -53,16 +56,65 @@ fn imports_tailwind(css: &str) -> bool {
         .is_match(css)
 }
 
+/// Whether this is a phone app: React Native, and not a website that shares code with one.
+pub fn is_native(dependencies: &HashSet<String>) -> bool {
+    let has = |name: &str| dependencies.contains(name);
+    (has("react-native") || has("expo")) && !has("next")
+}
+
+/// The kit of a phone app. NativeWind 5 is on Tailwind CSS v4, which keeps its theme differently,
+/// so those apps get the theme file.
+fn native_kit(root: &Path, dependencies: &HashSet<String>) -> KitId {
+    let v3 = || {
+        let file = find_stylesheet(root, None, Some(KitId::Nativewind)).ok()?;
+        Some(is_tailwind_3(&files::read(&file).ok()?))
+    };
+    if dependencies.contains("nativewind") && v3() == Some(true) {
+        KitId::Nativewind
+    } else if dependencies.contains("react-native-paper") {
+        KitId::Paper
+    } else {
+        KitId::ReactNative
+    }
+}
+
+/// Where a phone app's theme module is, or goes: with the app's other constants, where Expo keeps
+/// its colours.
+fn find_module(root: &Path, option: Option<&str>) -> Result<PathBuf> {
+    if let Some(option) = option {
+        if !re!(r"\.(ts|tsx|js|jsx)$").is_match(option) {
+            return Err(Error::new(format!(
+                "For React Native, {NAME} writes a .ts or .js file, not {option}."
+            )));
+        }
+        return Ok(files::resolve(root, option));
+    }
+    let name = if root.join("tsconfig.json").exists() { "design.ts" } else { "design.js" };
+    let folders = ["src/constants", "constants", "src/theme", "theme"];
+    let folder = folders.iter().find(|folder| root.join(folder).is_dir());
+    let folder = folder.copied().unwrap_or(if root.join("src").is_dir() { "src" } else { "" });
+    Ok(files::resolve(root, Path::new(folder).join(name)))
+}
+
 /// Look a project over. `kit` and `css` (relative to the project) skip the guessing.
 pub fn find_project(cwd: &Path, kit: Option<KitId>, css: Option<&str>) -> Result<Project> {
     let root = files::resolve(cwd, ".");
     let dependencies = read_dependencies(&root);
     let by_package = kit.or_else(|| {
+        if is_native(&dependencies) {
+            return Some(native_kit(&root, &dependencies));
+        }
         if root.join("components.json").exists() {
             return Some(KitId::Shadcn);
         }
-        KitId::ALL.into_iter().find(|kit| kit.packages().iter().any(|p| dependencies.contains(*p)))
+        let mut kits = KitId::ALL.into_iter().filter(|kit| !kit.is_native());
+        kits.find(|kit| kit.packages().iter().any(|p| dependencies.contains(*p)))
     });
+
+    if let Some(kit) = by_package.filter(|kit| kit.is_module()) {
+        let stylesheet = find_module(&root, css)?;
+        return Ok(Project { root, stylesheet, kit, dependencies, button: None });
+    }
 
     let stylesheet = find_stylesheet(&root, css, by_package)?;
     let content = if stylesheet.exists() { files::read(&stylesheet)? } else { String::new() };
@@ -70,6 +122,12 @@ pub fn find_project(cwd: &Path, kit: Option<KitId>, css: Option<&str>) -> Result
     let kit =
         kit.or_else(|| kit_of_theme(&content)).or(by_package).unwrap_or_else(|| kit_of_stylesheet(&content));
 
+    if kit == KitId::Nativewind && !is_tailwind_3(&content) {
+        return Err(Error::new(format!(
+            "{} isn't a NativeWind 4 stylesheet (expected @tailwind base). To get the theme as a file of values instead, add --for react-native.",
+            stylesheet.display()
+        )));
+    }
     if kit.tailwind() && !imports_tailwind(&content) {
         let path = stylesheet.display();
         return Err(Error::new(if is_tailwind_3(&content) {
@@ -113,7 +171,7 @@ fn kit_of_stylesheet(css: &str) -> KitId {
 
 fn find_stylesheet(root: &Path, option: Option<&str>, kit: Option<KitId>) -> Result<PathBuf> {
     // Only a kit that doesn't need Tailwind can start from a file that isn't there yet.
-    let can_create = kit.is_some_and(|kit| !kit.tailwind());
+    let can_create = kit.is_some_and(|kit| !kit.tailwind() && kit != KitId::Nativewind);
     if let Some(option) = option {
         if !option.ends_with(".css") {
             return Err(Error::new(format!("--css takes a .css file, not {option}.")));
