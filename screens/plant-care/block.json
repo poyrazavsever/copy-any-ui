@@ -1,0 +1,40 @@
+{
+  "name": "plant-care",
+  "title": "Plant care",
+  "about": "Hold the button and water rises behind the plant while the millilitres count up. Let go when it has had enough.",
+  "kind": "screens",
+  "component": "PlantCare",
+  "dependencies": [
+    "@expo-google-fonts/dm-sans",
+    "@expo-google-fonts/dm-serif-display",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "garden.ts",
+    "index.tsx",
+    "plants.tsx",
+    "theme.ts",
+    "water.tsx",
+    "pictures/lily.webp",
+    "pictures/monstera.webp",
+    "pictures/palm.webp",
+    "pictures/pilea.webp",
+    "pictures/snake.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "monstera, lily, pilea, snake, palm",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

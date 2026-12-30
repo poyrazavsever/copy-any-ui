@@ -64,5 +64,59 @@
     "title": "Mood check",
     "about": "Drag one big face from awful to great, add a line about today, and see your week as seven small faces.",
     "kind": "screens"
+  },
+  {
+    "name": "sign-in-monster",
+    "title": "Sign in with a monster",
+    "about": "A furry monster reads along while you type your email, and ducks behind the form when you type your password.",
+    "kind": "screens"
+  },
+  {
+    "name": "pastry-box",
+    "title": "Pastry pre-order",
+    "about": "Pick six pastries for one price. Each one flies into the box, and the lid closes when it is full.",
+    "kind": "screens"
+  },
+  {
+    "name": "plant-care",
+    "title": "Plant care",
+    "about": "Hold the button and water rises behind the plant while the millilitres count up. Let go when it has had enough.",
+    "kind": "screens"
+  },
+  {
+    "name": "dinner-tonight",
+    "title": "Recipe picker",
+    "about": "Turn a giant plate like a dial to change dinner, then swap it for a short shopping list you can tick off.",
+    "kind": "screens"
+  },
+  {
+    "name": "grocery-basket",
+    "title": "Grocery shop",
+    "about": "Tap a vegetable and it hops into your basket. The green bar adds it up and opens into tomorrow's order.",
+    "kind": "screens"
+  },
+  {
+    "name": "breathe-slow",
+    "title": "Breathing pause",
+    "about": "A pink flower opens as you breathe in, rests, and closes as you breathe out. Choose one, two or five slow minutes.",
+    "kind": "screens"
+  },
+  {
+    "name": "run-finish",
+    "title": "Run finished",
+    "about": "Your route draws itself in one thick line. Drag along it to see the distance, time and pace of every kilometre.",
+    "kind": "screens"
+  },
+  {
+    "name": "balloon-ticket",
+    "title": "Flight ticket",
+    "about": "Pull the stub off a sunrise balloon ticket to check in: it tears, falls away, and the balloon lifts a little.",
+    "kind": "screens"
+  },
+  {
+    "name": "cabin-stay",
+    "title": "Cabin booking",
+    "about": "Drag across the month to choose your nights at a lakeside cabin. Taken nights stop you, and the total keeps up.",
+    "kind": "screens"
   }
 ]

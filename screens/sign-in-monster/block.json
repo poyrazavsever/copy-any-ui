@@ -1,0 +1,30 @@
+{
+  "name": "sign-in-monster",
+  "title": "Sign in with a monster",
+  "about": "A furry monster reads along while you type your email, and ducks behind the form when you type your password.",
+  "kind": "screens",
+  "component": "SignInMonster",
+  "dependencies": [
+    "@expo-google-fonts/figtree",
+    "expo-font",
+    "expo-image",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-worklets"
+  ],
+  "files": [
+    "field.tsx",
+    "index.tsx",
+    "monster.tsx",
+    "theme.ts",
+    "pictures/ruffle.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "ruffle",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work"
+    }
+  ]
+}

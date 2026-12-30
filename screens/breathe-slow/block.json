@@ -1,0 +1,25 @@
+{
+  "name": "breathe-slow",
+  "title": "Breathing pause",
+  "about": "A pink flower opens as you breathe in, rests, and closes as you breathe out. Choose one, two or five slow minutes.",
+  "kind": "screens",
+  "component": "BreatheSlow",
+  "dependencies": [
+    "@expo-google-fonts/albert-sans",
+    "expo-font",
+    "expo-haptics",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "breath.ts",
+    "controls.tsx",
+    "flower.tsx",
+    "index.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

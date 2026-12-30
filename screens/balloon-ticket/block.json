@@ -1,0 +1,37 @@
+{
+  "name": "balloon-ticket",
+  "title": "Flight ticket",
+  "about": "Pull the stub off a sunrise balloon ticket to check in: it tears, falls away, and the balloon lifts a little.",
+  "kind": "screens",
+  "component": "BalloonTicket",
+  "dependencies": [
+    "@expo-google-fonts/red-hat-display",
+    "@expo-google-fonts/red-hat-mono",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "balloon.tsx",
+    "index.tsx",
+    "perforation.tsx",
+    "stub.tsx",
+    "theme.ts",
+    "pictures/balloon.webp",
+    "pictures/morning.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "balloon, morning",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

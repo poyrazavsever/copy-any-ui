@@ -1,8 +1,8 @@
-# All 462 designs
+# All 471 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone screens](#phone-screens) (11) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -27,6 +27,19 @@ Written in React Native, [ready to use in an Expo app](README.md#phone-screens).
     <td width="25%" valign="top"><a href="screens/sky-today"><img alt="Weather" src="assets/screens/sky-today.webp"></a><br><b>Weather</b><br><code>npx copy-any-ui add sky-today</code></td>
     <td width="25%" valign="top"><a href="screens/sleep-alarm"><img alt="Sleep alarm" src="assets/screens/sleep-alarm.webp"></a><br><b>Sleep alarm</b><br><code>npx copy-any-ui add sleep-alarm</code></td>
     <td width="25%" valign="top"><a href="screens/mood-check"><img alt="Mood check" src="assets/screens/mood-check.webp"></a><br><b>Mood check</b><br><code>npx copy-any-ui add mood-check</code></td>
+    <td width="25%" valign="top"><a href="screens/sign-in-monster"><img alt="Sign in with a monster" src="assets/screens/sign-in-monster.webp"></a><br><b>Sign in with a monster</b><br><code>npx copy-any-ui add sign-in-monster</code></td>
+  </tr>
+  <tr>
+    <td width="25%" valign="top"><a href="screens/pastry-box"><img alt="Pastry pre-order" src="assets/screens/pastry-box.webp"></a><br><b>Pastry pre-order</b><br><code>npx copy-any-ui add pastry-box</code></td>
+    <td width="25%" valign="top"><a href="screens/plant-care"><img alt="Plant care" src="assets/screens/plant-care.webp"></a><br><b>Plant care</b><br><code>npx copy-any-ui add plant-care</code></td>
+    <td width="25%" valign="top"><a href="screens/dinner-tonight"><img alt="Recipe picker" src="assets/screens/dinner-tonight.webp"></a><br><b>Recipe picker</b><br><code>npx copy-any-ui add dinner-tonight</code></td>
+    <td width="25%" valign="top"><a href="screens/grocery-basket"><img alt="Grocery shop" src="assets/screens/grocery-basket.webp"></a><br><b>Grocery shop</b><br><code>npx copy-any-ui add grocery-basket</code></td>
+  </tr>
+  <tr>
+    <td width="25%" valign="top"><a href="screens/breathe-slow"><img alt="Breathing pause" src="assets/screens/breathe-slow.webp"></a><br><b>Breathing pause</b><br><code>npx copy-any-ui add breathe-slow</code></td>
+    <td width="25%" valign="top"><a href="screens/run-finish"><img alt="Run finished" src="assets/screens/run-finish.webp"></a><br><b>Run finished</b><br><code>npx copy-any-ui add run-finish</code></td>
+    <td width="25%" valign="top"><a href="screens/balloon-ticket"><img alt="Flight ticket" src="assets/screens/balloon-ticket.webp"></a><br><b>Flight ticket</b><br><code>npx copy-any-ui add balloon-ticket</code></td>
+    <td width="25%" valign="top"><a href="screens/cabin-stay"><img alt="Cabin booking" src="assets/screens/cabin-stay.webp"></a><br><b>Cabin booking</b><br><code>npx copy-any-ui add cabin-stay</code></td>
   </tr>
 </table>
 
