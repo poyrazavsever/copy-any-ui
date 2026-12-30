@@ -6,6 +6,7 @@
 
 use copy_any_ui::http;
 use serde_json::Value;
+use std::collections::HashMap;
 
 const FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/src/fonts/catalog.txt");
 const HEAD: &str = "\
@@ -13,7 +14,16 @@ const HEAD: &str = "\
 # family | Fontsource id | category (s sans, r serif, d display, h handwriting, m mono) | v variable | g on Google Fonts | weights
 ";
 
-fn line(font: &Value) -> Option<String> {
+/// Fontsource files many serif and mono fonts under display or handwriting. The fallback stack needs
+/// their letterforms, so a font that was serif or mono in the last catalogue stays that.
+fn letterform<'a>(now: &'a str, before: Option<&'a str>) -> &'a str {
+    match (now, before) {
+        ("d" | "h", Some(form @ ("r" | "m"))) => form,
+        _ => now,
+    }
+}
+
+fn line(font: &Value, before: &HashMap<&str, &str>) -> Option<String> {
     let text = |key: &str| font[key].as_str().unwrap_or_default();
     let has_latin = font["subsets"].as_array()?.iter().any(|s| s == "latin");
     let licence = text("license").to_lowercase();
@@ -28,6 +38,7 @@ fn line(font: &Value) -> Option<String> {
         "monospace" => "m",
         _ => "s",
     };
+    let category = letterform(category, before.get(text("id")).copied());
     let variable = if font["variable"] == true { "v" } else { "" };
     let google = if text("type") == "google" { "g" } else { "" };
     let weights: Vec<String> = font["weights"].as_array()?.iter().map(Value::to_string).collect();
@@ -38,7 +49,13 @@ fn line(font: &Value) -> Option<String> {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let response = http::get("https://api.fontsource.org/v1/fonts")?;
     let fonts: Vec<Value> = serde_json::from_slice(&response.body)?;
-    let mut lines: Vec<String> = fonts.iter().filter_map(line).collect();
+    let old = std::fs::read_to_string(FILE)?;
+    let before = old.lines().filter(|line| !line.starts_with('#')).filter_map(|line| {
+        let mut fields = line.split('|').skip(1);
+        Some((fields.next()?, fields.next()?))
+    });
+    let before = before.collect();
+    let mut lines: Vec<String> = fonts.iter().filter_map(|font| line(font, &before)).collect();
     lines.sort_by_key(|line| line.split('|').next().unwrap_or_default().to_lowercase());
     std::fs::write(FILE, format!("{HEAD}{}\n", lines.join("\n")))?;
     println!("{} fonts", lines.len());

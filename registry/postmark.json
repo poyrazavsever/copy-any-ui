@@ -6,7 +6,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "dependencies": [
     "@fontsource-variable/familjen-grotesk",
-    "@fontsource/libre-caslon-text",
+    "@fontsource-variable/libre-caslon-text",
     "@fontsource-variable/geist-mono"
   ],
   "cssVars": {
@@ -79,7 +79,7 @@
     },
     "theme": {
       "font-sans": "\"Familjen Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
-      "font-heading": "\"Libre Caslon Text\", ui-serif, Georgia, serif",
+      "font-heading": "\"Libre Caslon Text Variable\", ui-serif, Georgia, serif",
       "font-mono": "\"Geist Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
       "default-transition-duration": "380ms",
       "default-transition-timing-function": "cubic-bezier(0.25, 1, 0.5, 1)",
@@ -90,11 +90,11 @@
   },
   "css": {
     "@import \"@fontsource-variable/familjen-grotesk\"": {},
-    "@import \"@fontsource/libre-caslon-text/400.css\"": {},
+    "@import \"@fontsource-variable/libre-caslon-text\"": {},
     "@import \"@fontsource-variable/geist-mono\"": {},
     "html:root": {
       "--font-sans": "\"Familjen Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
-      "--font-heading": "\"Libre Caslon Text\", ui-serif, Georgia, serif",
+      "--font-heading": "\"Libre Caslon Text Variable\", ui-serif, Georgia, serif",
       "--font-mono": "\"Geist Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace"
     },
     "@layer base": {
