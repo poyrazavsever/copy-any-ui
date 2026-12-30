@@ -1,0 +1,22 @@
+{
+  "name": "review-reply",
+  "title": "Somebody was unhappy: Reviews section",
+  "about": "Reviews for a small shop with the owner's answers left in. Filter by what people mention, good or bad.",
+  "kind": "sections",
+  "component": "ReviewReplySection",
+  "reference": "https://en.wikipedia.org/wiki/Customer_review",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bar.tsx",
+    "notes.ts",
+    "index.tsx",
+    "review-reply.module.css",
+    "reviews.tsx",
+    "use-regroup.ts",
+    "write.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -2686,5 +2686,23 @@
     "title": "Six shops and which are open: Store finder section",
     "about": "A store finder for a small chain. Which branch is open, near and has what you need.",
     "kind": "sections"
+  },
+  {
+    "name": "job-ad-trade",
+    "title": "We need a second baker: Job page",
+    "about": "A job page for a small business that tells the truth. The hours, the pay, the early start, and an application in a minute.",
+    "kind": "sections"
+  },
+  {
+    "name": "gift-voucher",
+    "title": "Good for one haircut: Gift voucher section",
+    "about": "A gift voucher for any local shop. Choose the amount or the service, write two lines, print it or send it.",
+    "kind": "sections"
+  },
+  {
+    "name": "review-reply",
+    "title": "Somebody was unhappy: Reviews section",
+    "about": "Reviews for a small shop with the owner's answers left in. Filter by what people mention, good or bad.",
+    "kind": "sections"
   }
 ]

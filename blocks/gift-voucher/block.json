@@ -1,0 +1,22 @@
+{
+  "name": "gift-voucher",
+  "title": "Good for one haircut: Gift voucher section",
+  "about": "A gift voucher for any local shop. Choose the amount or the service, write two lines, print it or send it.",
+  "kind": "sections",
+  "component": "GiftVoucherSection",
+  "reference": "https://en.wikipedia.org/wiki/Gift_card",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "art.tsx",
+    "designer.tsx",
+    "film.ts",
+    "gift-voucher.module.css",
+    "index.tsx",
+    "shop.ts",
+    "voucher.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
