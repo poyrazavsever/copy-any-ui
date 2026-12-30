@@ -1,0 +1,54 @@
+{
+  "name": "villa-finder",
+  "title": "Luxury homes",
+  "about": "Swipe up through houses lit for the evening, see rooms and price, then book a day and hour to visit.",
+  "kind": "screens",
+  "component": "VillaFinder",
+  "pages": [
+    "explore",
+    "house",
+    "visit"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/red-hat-display",
+    "expo-font",
+    "expo-image",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "evening.tsx",
+    "explore.tsx",
+    "house.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "visit.tsx",
+    "pictures/glasshouse.webp",
+    "pictures/lodge.webp",
+    "pictures/pond.webp",
+    "pictures/ridge.webp",
+    "pictures/terrace.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "lodge, pond, ridge, glasshouse",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1728721529009-bfaab6fcc8e6, photo-1571168538867-ad36fe110cc4, photo-1699965583636-4c9ee0aa317a, photo-1568605114967-8130f3a36994, photo-1679364297777-1db77b6199be"
+    },
+    {
+      "what": "terrace",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1544984243-ec57ea16fe25, photo-1523217582562-09d0def993a6, photo-1748063578185-3d68121b11ff, photo-1512917774080-9991f1c4c750, photo-1706164971309-fb4785fe6ceb, photo-1613977257363-707ba9348227, photo-1786550860403-4a58f184643e"
+    }
+  ]
+}

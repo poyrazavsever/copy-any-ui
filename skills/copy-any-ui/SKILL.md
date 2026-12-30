@@ -65,10 +65,10 @@ With NativeWind, add the preset the report names to `tailwind.config.js`, unless
 
 When the user wants a whole landing page, a hero, a section or a phone screen rather than a theme:
 
-1. Run `npx copy-any-ui add --list` and pick the closest block. There are 451 blocks for the web and, last in the list, 20 phone screens. The code and pictures of each are at `https://github.com/poyrazavsever/copy-any-ui/tree/main/blocks/<name>`, or `screens/<name>` for a phone screen. If two fit, describe both and let the user choose.
+1. Run `npx copy-any-ui add --list` and pick the closest block. There are 451 blocks for the web and, last in the list, 20 phone screens and 10 phone apps of two to four pages. The code and pictures of each are at `https://github.com/poyrazavsever/copy-any-ui/tree/main/blocks/<name>`, or `screens/<name>` for a phone screen. If two fit, describe both and let the user choose.
 2. Run `npx copy-any-ui add <name>`.
    - In a Next.js project the block is ready: the code goes to `components/blocks/<name>/`, the pictures to `public/blocks/<name>/`, and the command prints the import line.
-   - In an Expo project the phone screens are ready in the same way, with their pictures beside the code. Render the component as a whole route; it takes care of the safe areas and loads its own fonts. Colours are in its `theme.ts`.
+   - In an Expo project the phone screens are ready in the same way, with their pictures beside the code. Render the component as a whole route; it takes care of the safe areas and loads its own fonts. Colours are in its `theme.ts`. An app of several pages takes `start` with the page to open; its `block.json` names the `pages`, each in its own file, so you can also give every page its own route.
    - A website block in a phone app, or a phone screen on a website, comes as a brief like the ones below.
    - In any other project, whatever the framework or language, the source and pictures go to `.copy-any-ui/blocks/<name>/` with an `AGENT.md`. Read that file and follow it: you rebuild the block in the project's own framework. Don't add React or Next.js for it.
 3. Make it the user's own. Names, texts, prices and pictures in a block are made up: replace them all. Colours and fonts are CSS variables at the top of the block's CSS module; set them from the user's DESIGN.md or brand when there is one.

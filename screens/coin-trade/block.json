@@ -1,0 +1,37 @@
+{
+  "name": "coin-trade",
+  "title": "Coin trading app",
+  "about": "Scrub a chart made of dots, pick how much to buy or sell on a lime panel, and get a full-lime receipt.",
+  "kind": "screens",
+  "component": "CoinTrade",
+  "pages": [
+    "portfolio",
+    "trade",
+    "done"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "done.tsx",
+    "dot-chart.tsx",
+    "dots.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "portfolio.tsx",
+    "share-dots.tsx",
+    "theme.ts",
+    "trade.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

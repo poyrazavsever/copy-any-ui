@@ -1,0 +1,35 @@
+{
+  "name": "grow-invest",
+  "title": "Investing app",
+  "about": "Start from a drawn sprout, open one of four colour bands, scrub its price line and buy from €25.",
+  "kind": "screens",
+  "component": "GrowInvest",
+  "pages": [
+    "welcome",
+    "portfolio",
+    "company"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "company.tsx",
+    "data.ts",
+    "index.tsx",
+    "line-chart.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "portfolio.tsx",
+    "theme.ts",
+    "welcome.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
