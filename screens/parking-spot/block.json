@@ -1,0 +1,39 @@
+{
+  "name": "parking-spot",
+  "title": "Parking",
+  "about": "Find a car park, tap a free bay and watch your car drive in, then pull the ring to stay longer or find your car.",
+  "kind": "screens",
+  "component": "ParkingSpot",
+  "pages": [
+    "near",
+    "bay",
+    "parked"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/albert-sans",
+    "@expo-google-fonts/big-shoulders",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "bay.tsx",
+    "data.ts",
+    "index.tsx",
+    "level.tsx",
+    "map.tsx",
+    "near.tsx",
+    "pages.tsx",
+    "parked.tsx",
+    "parts.tsx",
+    "ring.tsx",
+    "theme.ts",
+    "use-left.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

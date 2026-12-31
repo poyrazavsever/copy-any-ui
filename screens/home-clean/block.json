@@ -1,0 +1,49 @@
+{
+  "name": "home-clean",
+  "title": "Home cleaning booking",
+  "about": "Tap rooms on your floor plan and blue floods them as price and hours change, then pick a time and follow the visit.",
+  "kind": "screens",
+  "component": "HomeClean",
+  "pages": [
+    "book",
+    "time",
+    "visit"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/outfit",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "book.tsx",
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "plan.tsx",
+    "theme.ts",
+    "time.tsx",
+    "visit.tsx",
+    "pictures/ana.webp",
+    "pictures/room.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "ana",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    },
+    {
+      "what": "room",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1631510390389-c1e4fb20ff31"
+    }
+  ]
+}

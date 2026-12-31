@@ -1,0 +1,34 @@
+{
+  "name": "habit-week",
+  "title": "Habit tracker",
+  "about": "Tick today and a disc rolls into the week; see twelve weeks of dots per habit, or start a new one in three answers.",
+  "kind": "screens",
+  "component": "HabitWeek",
+  "pages": [
+    "today",
+    "habit",
+    "new"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/lexend",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "habit.tsx",
+    "index.tsx",
+    "new.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "row.tsx",
+    "theme.ts",
+    "today.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

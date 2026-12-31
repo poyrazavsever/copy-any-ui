@@ -1,0 +1,54 @@
+{
+  "name": "day-journal",
+  "title": "Journal",
+  "about": "Journal with big dates and a question for today; pick the day's weather and the page takes its colour.",
+  "kind": "screens",
+  "component": "DayJournal",
+  "pages": [
+    "days",
+    "write",
+    "month"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/instrument-sans",
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "days.tsx",
+    "index.tsx",
+    "month.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "signs.tsx",
+    "sky.tsx",
+    "theme.ts",
+    "write.tsx",
+    "pictures/cabin.webp",
+    "pictures/fells.webp",
+    "pictures/shore.webp",
+    "pictures/tea.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "fells",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1581180810571-ffea85f10809"
+    },
+    {
+      "what": "tea, shore, cabin",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fernando Paredes Murillo"
+    }
+  ]
+}

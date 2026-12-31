@@ -1,0 +1,34 @@
+{
+  "name": "subs-list",
+  "title": "Subscriptions",
+  "about": "Subscriptions as colour bands, taller when they cost more; open one to set a reminder, or see the days money leaves.",
+  "kind": "screens",
+  "component": "SubsList",
+  "pages": [
+    "all",
+    "one",
+    "month"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "all.tsx",
+    "data.ts",
+    "index.tsx",
+    "mark.tsx",
+    "month.tsx",
+    "one.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

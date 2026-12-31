@@ -1,0 +1,67 @@
+{
+  "name": "chat-talk",
+  "title": "Messenger",
+  "about": "Messenger with large pinned faces, bubbles that spring in, a voice note, swipe to reply, and a page for each person.",
+  "kind": "screens",
+  "component": "ChatTalk",
+  "pages": [
+    "chats",
+    "chat",
+    "person"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito-sans",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "bubble.tsx",
+    "chat.tsx",
+    "chats.tsx",
+    "composer.tsx",
+    "data.ts",
+    "dots.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "person.tsx",
+    "theme.ts",
+    "threads.ts",
+    "viewer.tsx",
+    "voice.tsx",
+    "pictures/a.webp",
+    "pictures/b.webp",
+    "pictures/c.webp",
+    "pictures/d.webp",
+    "pictures/e.webp",
+    "pictures/f.webp",
+    "pictures/lake.webp",
+    "pictures/tea.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "a, b, c, d, e, f",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    },
+    {
+      "what": "lake",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1513969003778-41135bb6713d"
+    },
+    {
+      "what": "tea",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fernando Paredes Murillo"
+    }
+  ]
+}
