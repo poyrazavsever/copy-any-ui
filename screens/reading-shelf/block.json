@@ -1,0 +1,37 @@
+{
+  "name": "reading-shelf",
+  "title": "Reading tracker",
+  "about": "Tap a spine to pull a book from the shelf, drag the ribbon to your page, and see the year as twelve small stacks of books.",
+  "kind": "screens",
+  "component": "ReadingShelf",
+  "pages": [
+    "shelf",
+    "book",
+    "year"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/dm-sans",
+    "@expo-google-fonts/young-serif",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "book.tsx",
+    "data.ts",
+    "edge.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "shelf.tsx",
+    "spine.tsx",
+    "theme.ts",
+    "year.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,45 @@
+{
+  "name": "doctor-visit",
+  "title": "Doctor appointment",
+  "about": "See your next visit, find a doctor by speciality, pick a free day and hour, and get a slip you can move or cancel.",
+  "kind": "screens",
+  "component": "DoctorVisit",
+  "pages": [
+    "home",
+    "doctor",
+    "booked"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/albert-sans",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "booked.tsx",
+    "data.ts",
+    "doctor.tsx",
+    "home.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "pictures/c1.webp",
+    "pictures/c2.webp",
+    "pictures/c3.webp",
+    "pictures/c4.webp",
+    "pictures/t2.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "c1, c2, c3, c4, t2",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "news-brief",
+  "title": "News reader",
+  "about": "Five local stories numbered by the minutes they take, an article whose bar counts down as you read, and a list of saved ones.",
+  "kind": "screens",
+  "component": "NewsBrief",
+  "pages": [
+    "today",
+    "article",
+    "saved"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "article.tsx",
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "read-bar.tsx",
+    "saved.tsx",
+    "theme.ts",
+    "today.tsx",
+    "pictures/fog.webp",
+    "pictures/harbour.webp",
+    "pictures/lake.webp",
+    "pictures/moor.webp",
+    "pictures/poppies.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "harbour, fog, poppies",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fernando Paredes Murillo"
+    },
+    {
+      "what": "moor",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1449158743715-0a90ebb6d2d8, photo-1482192505345-5655af888cc4, photo-1518780664697-55e3ad937233, photo-1510798831971-661eb04b3739"
+    },
+    {
+      "what": "lake",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1513969003778-41135bb6713d"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "pill-day",
+  "title": "Medicine reminder",
+  "about": "See today's medicine from morning to evening, tap a row to tick it, add a new one and check how many days the pack lasts.",
+  "kind": "screens",
+  "component": "PillDay",
+  "pages": [
+    "today",
+    "add",
+    "medicine"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "add.tsx",
+    "data.ts",
+    "dose.tsx",
+    "index.tsx",
+    "medicine.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "today.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

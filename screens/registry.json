@@ -418,5 +418,65 @@
     "title": "Team shifts",
     "about": "Your cafe week as big day rows. Offer a shift, pick a free colleague, and the shift slides over to them.",
     "kind": "screens"
+  },
+  {
+    "name": "pill-day",
+    "title": "Medicine reminder",
+    "about": "See today's medicine from morning to evening, tap a row to tick it, add a new one and check how many days the pack lasts.",
+    "kind": "screens"
+  },
+  {
+    "name": "doctor-visit",
+    "title": "Doctor appointment",
+    "about": "See your next visit, find a doctor by speciality, pick a free day and hour, and get a slip you can move or cancel.",
+    "kind": "screens"
+  },
+  {
+    "name": "reading-shelf",
+    "title": "Reading tracker",
+    "about": "Tap a spine to pull a book from the shelf, drag the ribbon to your page, and see the year as twelve small stacks of books.",
+    "kind": "screens"
+  },
+  {
+    "name": "charge-stop",
+    "title": "Charging an electric car",
+    "about": "Find a free plug on a small map, watch the whole page fill with amber as the car charges, then read the receipt.",
+    "kind": "screens"
+  },
+  {
+    "name": "film-ticket",
+    "title": "Cinema tickets",
+    "about": "Swipe through flat drawn film posters, choose a time, tap seats in curved rows and keep a torn-edge ticket.",
+    "kind": "screens"
+  },
+  {
+    "name": "news-brief",
+    "title": "News reader",
+    "about": "Five local stories numbered by the minutes they take, an article whose bar counts down as you read, and a list of saved ones.",
+    "kind": "screens"
+  },
+  {
+    "name": "recipe-book",
+    "title": "Recipe book",
+    "about": "Swipe six large plates that roll in on their own colour, set the servings, then cook step by step with a timer.",
+    "kind": "screens"
+  },
+  {
+    "name": "pet-health",
+    "title": "Pet health book",
+    "about": "Tap the cat or dog to bring it forward, slide along a year of weight, see the next vaccination and book a visit to the vet.",
+    "kind": "screens"
+  },
+  {
+    "name": "parcel-way",
+    "title": "Parcel tracking",
+    "about": "Parcels drawn at their true relative size; drag the box along its way, then pick a neighbour, a kiosk or another day.",
+    "kind": "screens"
+  },
+  {
+    "name": "family-calendar",
+    "title": "Family calendar",
+    "about": "A family week as coloured bars; tap an initial to see one person, open a day by the hour, add or remove a plan.",
+    "kind": "screens"
   }
 ]

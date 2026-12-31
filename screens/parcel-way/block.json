@@ -1,0 +1,36 @@
+{
+  "name": "parcel-way",
+  "title": "Parcel tracking",
+  "about": "Parcels drawn at their true relative size; drag the box along its way, then pick a neighbour, a kiosk or another day.",
+  "kind": "screens",
+  "component": "ParcelWay",
+  "pages": [
+    "parcels",
+    "way",
+    "handover"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/lexend",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "box.tsx",
+    "data.ts",
+    "handover.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parcels.tsx",
+    "parts.tsx",
+    "road.tsx",
+    "theme.ts",
+    "way.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
