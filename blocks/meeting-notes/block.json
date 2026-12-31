@@ -1,0 +1,22 @@
+{
+  "name": "meeting-notes",
+  "title": "Meeting notes software landing page",
+  "about": "A landing page for meeting notes software. Click a line of the talk and the note it became lights up beside it.",
+  "kind": "pages",
+  "component": "MeetingNotesPage",
+  "reference": "https://dribbble.com/shots/27786700",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "meeting-notes.module.css",
+    "index.tsx",
+    "prices.tsx",
+    "start.tsx",
+    "talk.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

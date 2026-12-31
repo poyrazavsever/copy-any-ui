@@ -1,0 +1,22 @@
+{
+  "name": "car-hire",
+  "title": "Car hire landing page",
+  "about": "A landing page for a small car hire firm. Choose dates and a car and see the full price with everything in it.",
+  "kind": "pages",
+  "component": "CarHirePage",
+  "reference": "https://dribbble.com/shots/27993975",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "car-hire.module.css",
+    "car-view.tsx",
+    "fleet.ts",
+    "hire.tsx",
+    "index.tsx",
+    "parts.tsx",
+    "road.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

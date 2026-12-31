@@ -1,8 +1,8 @@
-# All 531 designs
+# All 536 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (60) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (60) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (136) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -435,6 +435,15 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/saas-signature"><img alt="E-signature software landing page" src="assets/blocks/saas-signature.webp"></a><br><b>E-signature software landing page</b><br><code>npx copy-any-ui add saas-signature</code></td>
+    <td width="50%"><a href="blocks/meeting-notes"><img alt="Meeting notes software landing page" src="assets/blocks/meeting-notes.webp"></a><br><b>Meeting notes software landing page</b><br><code>npx copy-any-ui add meeting-notes</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/coworking-desks"><img alt="Coworking space landing page" src="assets/blocks/coworking-desks.webp"></a><br><b>Coworking space landing page</b><br><code>npx copy-any-ui add coworking-desks</code></td>
+    <td width="50%"><a href="blocks/car-hire"><img alt="Car hire landing page" src="assets/blocks/car-hire.webp"></a><br><b>Car hire landing page</b><br><code>npx copy-any-ui add car-hire</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/meal-box"><img alt="Meal delivery landing page" src="assets/blocks/meal-box.webp"></a><br><b>Meal delivery landing page</b><br><code>npx copy-any-ui add meal-box</code></td>
+    <td width="50%"><a href="blocks/talk-therapy"><img alt="Therapy practice landing page" src="assets/blocks/talk-therapy.webp"></a><br><b>Therapy practice landing page</b><br><code>npx copy-any-ui add talk-therapy</code></td>
   </tr>
 </table>
 

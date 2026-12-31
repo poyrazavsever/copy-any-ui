@@ -1,0 +1,41 @@
+{
+  "name": "talk-therapy",
+  "title": "Therapy practice landing page",
+  "about": "A landing page for a small therapy practice. Read how a first talk goes, choose a person and ask for a free hour.",
+  "kind": "pages",
+  "component": "TalkTherapyPage",
+  "reference": "https://dribbble.com/shots/26669804",
+  "dependencies": [],
+  "files": [
+    "light.tsx",
+    "index.tsx",
+    "people.ts",
+    "request.tsx",
+    "talk-therapy.module.css",
+    "topics.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "talk-therapy",
+      "files": [
+        "person-1.webp",
+        "person-2.webp",
+        "person-4.webp",
+        "wall.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "hero",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1592236121023-66ce1a30fe80"
+    },
+    {
+      "what": "four portraits",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    }
+  ]
+}

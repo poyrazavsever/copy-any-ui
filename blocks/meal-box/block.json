@@ -1,0 +1,69 @@
+{
+  "name": "meal-box",
+  "title": "Meal delivery landing page",
+  "about": "A landing page for weekly meal delivery. Fill a box with dishes for your days and see what arrives and what it costs.",
+  "kind": "pages",
+  "component": "MealBoxPage",
+  "reference": "https://dribbble.com/shots/25184025",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "filler.tsx",
+    "meal-box.module.css",
+    "menu.ts",
+    "index.tsx",
+    "pause.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "meal-box",
+      "files": [
+        "caesar.webp",
+        "clams.webp",
+        "cod.webp",
+        "garden.webp",
+        "saffron.webp",
+        "salmon.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "salmon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ella Olsson"
+    },
+    {
+      "what": "garden",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Md Shohan Ridoy"
+    },
+    {
+      "what": "cod",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "mk. s"
+    },
+    {
+      "what": "saffron",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ionut Vlad"
+    },
+    {
+      "what": "caesar",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Frames For Your Heart"
+    },
+    {
+      "what": "clams",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Jessie Maxwell"
+    }
+  ]
+}
