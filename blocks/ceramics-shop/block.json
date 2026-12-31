@@ -1,0 +1,78 @@
+{
+  "name": "ceramics-shop",
+  "title": "Ceramics shop landing page",
+  "about": "A landing page for a small ceramics shop. A row of jugs and vases, each on its own colour, and only as many as were made.",
+  "kind": "pages",
+  "component": "CeramicsShopPage",
+  "reference": "https://dribbble.com/shots/28006058",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bag.tsx",
+    "ceramics-shop.module.css",
+    "index.tsx",
+    "pieces.ts",
+    "shelf.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "ceramics-shop",
+      "files": [
+        "blush.webp",
+        "dot.webp",
+        "dune.webp",
+        "milk.webp",
+        "moss.webp",
+        "ochre.webp",
+        "stack.webp",
+        "stem.webp",
+        "tide.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "moss, dune",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mark Huang"
+    },
+    {
+      "what": "stem",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "ORIENTO"
+    },
+    {
+      "what": "dot",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Pascal Bullan"
+    },
+    {
+      "what": "ochre",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Allec Gomes"
+    },
+    {
+      "what": "blush",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Clayton Robbins"
+    },
+    {
+      "what": "stack",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Peaky Frames"
+    },
+    {
+      "what": "tide, milk",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Md Ishak Rahman"
+    }
+  ]
+}

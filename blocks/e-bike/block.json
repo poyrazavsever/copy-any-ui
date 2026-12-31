@@ -1,0 +1,26 @@
+{
+  "name": "e-bike",
+  "title": "Electric bike landing page",
+  "about": "A landing page for one electric bike. Turn the assist up and see how far the battery takes you.",
+  "kind": "pages",
+  "component": "EBikePage",
+  "reference": "https://dribbble.com/shots/26966768",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bike.tsx",
+    "details.tsx",
+    "e-bike.module.css",
+    "facts.ts",
+    "fit.tsx",
+    "geometry.ts",
+    "index.tsx",
+    "price.tsx",
+    "range.tsx",
+    "ride.tsx",
+    "store.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

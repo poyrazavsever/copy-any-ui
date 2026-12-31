@@ -816,6 +816,96 @@
     "kind": "pages"
   },
   {
+    "name": "e-bike",
+    "title": "Electric bike landing page",
+    "about": "A landing page for one electric bike. Turn the assist up and see how far the battery takes you.",
+    "kind": "pages"
+  },
+  {
+    "name": "dog-food",
+    "title": "Dog food landing page",
+    "about": "A landing page for dog food. Tell it about your dog and it works out the daily bowl and the price of a month.",
+    "kind": "pages"
+  },
+  {
+    "name": "portfolio-designer",
+    "title": "Designer portfolio landing page",
+    "about": "A portfolio for one designer. A plain list of work where every line opens into its picture.",
+    "kind": "pages"
+  },
+  {
+    "name": "interior-studio",
+    "title": "Interior design landing page",
+    "about": "A landing page for an interior design studio. Drag between the drawn plan and the finished room.",
+    "kind": "pages"
+  },
+  {
+    "name": "money-app",
+    "title": "Money app landing page",
+    "about": "A landing page for a money app. Drag the days of a month and the phone shows what is left to spend.",
+    "kind": "pages"
+  },
+  {
+    "name": "lake-cabins",
+    "title": "Cabin rental landing page",
+    "about": "A landing page for a few cabins to rent. Switch the season, choose nights on the calendar and see the real price.",
+    "kind": "pages"
+  },
+  {
+    "name": "payroll",
+    "title": "Payroll software landing page",
+    "about": "A landing page for payroll software. Go down the list, see what changed since last month and pay everyone at once.",
+    "kind": "pages"
+  },
+  {
+    "name": "ceramics-shop",
+    "title": "Ceramics shop landing page",
+    "about": "A landing page for a small ceramics shop. A row of jugs and vases, each on its own colour, and only as many as were made.",
+    "kind": "pages"
+  },
+  {
+    "name": "solar-home",
+    "title": "Solar panels landing page",
+    "about": "A landing page for a solar installer. Set your roof, direction and use and get an honest estimate of power and years.",
+    "kind": "pages"
+  },
+  {
+    "name": "creative-agency",
+    "title": "Creative agency landing page",
+    "about": "A landing page for a creative agency. Large pictures cross larger letters and the projects are told in one line each.",
+    "kind": "pages"
+  },
+  {
+    "name": "iced-coffee-bar",
+    "title": "Coffee bar landing page",
+    "about": "A landing page for an iced coffee bar. Mix your cup with milk, ice and syrup and pick it up at the window.",
+    "kind": "pages"
+  },
+  {
+    "name": "headphone-launch",
+    "title": "Headphones landing page",
+    "about": "A product page for one pair of headphones. Turn the outside world down with a slider and choose a finish.",
+    "kind": "pages"
+  },
+  {
+    "name": "project-planner",
+    "title": "Project planning software landing page",
+    "about": "A landing page for project planning software. Drag a job on the timeline and the jobs behind it move along.",
+    "kind": "pages"
+  },
+  {
+    "name": "yoga-studio",
+    "title": "Yoga studio landing page",
+    "about": "A landing page for a yoga studio. See the week at a glance, choose a class and take one of the free mats.",
+    "kind": "pages"
+  },
+  {
+    "name": "two-day-conference",
+    "title": "Conference landing page",
+    "about": "A landing page for a small conference. Build your own two days from the talks and see when they clash.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

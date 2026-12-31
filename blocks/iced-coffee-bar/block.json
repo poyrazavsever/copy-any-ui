@@ -1,0 +1,66 @@
+{
+  "name": "iced-coffee-bar",
+  "title": "Coffee bar landing page",
+  "about": "A landing page for an iced coffee bar. Mix your cup with milk, ice and syrup and pick it up at the window.",
+  "kind": "pages",
+  "component": "IcedCoffeeBarPage",
+  "reference": "https://www.behance.net/gallery/259592351/Cloud-Matcha-Hero-Screen-Design-For-Matcha-Bar",
+  "dependencies": [],
+  "files": [
+    "drink.ts",
+    "glass.tsx",
+    "iced-coffee-bar.module.css",
+    "mixer.tsx",
+    "index.tsx",
+    "stamps.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "iced-coffee-bar",
+      "files": [
+        "bar.webp",
+        "beans.webp",
+        "cup.webp",
+        "latte.webp",
+        "tray.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "cup",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Andrew Valdivia",
+      "ref": "photo-1549652127-2e5e59e86a7a"
+    },
+    {
+      "what": "bar",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Jay lee",
+      "ref": "photo-1767973198381-ad489dc8f351"
+    },
+    {
+      "what": "latte",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Lex Sirikiat",
+      "ref": "photo-1506188044630-210826194885"
+    },
+    {
+      "what": "tray",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Olga Petnyunene",
+      "ref": "photo-1712262583546-8caaeb0e4761"
+    },
+    {
+      "what": "beans",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mockup Graphics",
+      "ref": "photo-1587049016823-69ef9d68bd44"
+    }
+  ]
+}

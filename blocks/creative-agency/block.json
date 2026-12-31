@@ -1,0 +1,66 @@
+{
+  "name": "creative-agency",
+  "title": "Creative agency landing page",
+  "about": "A landing page for a creative agency. Large pictures cross larger letters and the projects are told in one line each.",
+  "kind": "pages",
+  "component": "CreativeAgencyPage",
+  "reference": "https://dribbble.com/shots/27702409",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "creative-agency.module.css",
+    "crossing.tsx",
+    "index.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "creative-agency",
+      "files": [
+        "calm.webp",
+        "coat.webp",
+        "face.webp",
+        "linen.webp",
+        "speaker.webp",
+        "stage.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "portrait",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    },
+    {
+      "what": "portrait",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    },
+    {
+      "what": "linen",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Pew Nguyen"
+    },
+    {
+      "what": "coat",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Connie de Vries"
+    },
+    {
+      "what": "stage",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ivan Lom",
+      "ref": "photo-1631903234610-c25aed8d104c"
+    },
+    {
+      "what": "speaker, headphones and tent, day and night",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

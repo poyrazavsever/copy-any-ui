@@ -1,0 +1,46 @@
+{
+  "name": "yoga-studio",
+  "title": "Yoga studio landing page",
+  "about": "A landing page for a yoga studio. See the week at a glance, choose a class and take one of the free mats.",
+  "kind": "pages",
+  "component": "YogaStudioPage",
+  "reference": "https://dribbble.com/shots/27802054",
+  "dependencies": [],
+  "files": [
+    "booking.tsx",
+    "index.tsx",
+    "week.ts",
+    "yoga-studio.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "yoga-studio",
+      "files": [
+        "blocks.webp",
+        "c1.webp",
+        "c2.webp",
+        "c4.webp",
+        "room.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "studio",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1797675767988-93289d815339"
+    },
+    {
+      "what": "blocks",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1646239646963-b0b9be56d6b5"
+    },
+    {
+      "what": "all fourteen people (a1 to a4, b1, b3, c1 to c4, t1 to t4)",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    }
+  ]
+}

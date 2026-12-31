@@ -1,0 +1,718 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by section of the page */
+/* Odalys Brandt. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --side: clamp(1.25rem, 3.4vw, 5rem);
+  --soft: cubic-bezier(0.3, 0.75, 0.2, 1);
+  position: relative;
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root :where(h1, h2, h3, p, ol, ul, dl, dd, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.root h2 {
+  font-size: clamp(1.75rem, 2.9vw, 3.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.root b {
+  font-weight: 500;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root img {
+  display: block;
+}
+
+.root button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--page-accent);
+  outline-offset: 4px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.header,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem var(--side);
+}
+
+.header a,
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.header nav {
+  display: flex;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.header a:hover,
+.footer a:hover {
+  color: var(--page-accent);
+}
+
+/* The sentence */
+
+.hello {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: min(calc(100svh - 5.25rem), 68rem);
+  padding: clamp(1rem, 5svh, 4rem) var(--side) 2.5rem;
+}
+
+.root h1 {
+  font-size: clamp(2.625rem, min(8vw, 14.2svh), 12rem);
+  letter-spacing: -0.052em;
+  line-height: 1.06;
+  text-wrap: pretty;
+}
+
+.word {
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.word img {
+  display: inline-block;
+  width: 1.32em;
+  height: 0.74em;
+  margin-right: 0.1em;
+  border-radius: 0.37em;
+  background: var(--page-pale);
+  object-fit: cover;
+  vertical-align: -0.06em;
+  transition: width 0.45s var(--soft);
+}
+
+.word img[src*="mugs"] {
+  background: var(--page-lilac);
+  object-fit: contain;
+}
+
+.word:hover {
+  color: var(--page-accent);
+}
+
+.word:hover img {
+  width: 1.75em;
+}
+
+.free {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.5rem;
+}
+
+.free p::before {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.75rem;
+  border-radius: 50%;
+  background: var(--page-accent);
+  content: "";
+}
+
+.root .copy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.root .copy:hover {
+  background: var(--page-fg);
+}
+
+.copied {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.5rem);
+  color: var(--page-accent);
+  white-space: nowrap;
+}
+
+/* The index */
+
+.work {
+  --cols: minmax(5rem, 1.5fr) minmax(0, 5.5fr) minmax(0, 2.2fr) minmax(0, 2.2fr);
+  padding: clamp(4rem, 8vw, 8rem) var(--side) clamp(4rem, 9vw, 9rem);
+}
+
+.workHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding-bottom: 2rem;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+
+.filter label {
+  position: relative;
+}
+
+.filter input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.filterName {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--page-muted);
+}
+
+.filterName sup {
+  margin-left: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1;
+  transform: translateY(-0.3em);
+}
+
+.filter label:hover .filterName {
+  color: var(--page-fg);
+}
+
+.filter input:checked + .filterName {
+  background: linear-gradient(currentcolor, currentcolor) 0 88% / 100% 2px no-repeat;
+  color: var(--page-accent);
+}
+
+.filter input:focus-visible + .filterName {
+  outline: 2px solid var(--page-accent);
+  outline-offset: 2px;
+}
+
+.rows {
+  border-bottom: 1px solid var(--page-fg);
+}
+
+.row {
+  display: grid;
+  grid-template-rows: 1fr;
+  scroll-margin-top: 1.5rem;
+  transition:
+    grid-template-rows 0.55s var(--soft),
+    opacity 0.3s;
+}
+
+.row[data-shown="false"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.rowInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.root .line {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 0 1.5rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--page-fg);
+  outline-offset: -3px;
+}
+
+.title {
+  font-size: clamp(1.75rem, 3.9vw, 4.75rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  transition: color 0.3s;
+}
+
+.year {
+  font-variant-numeric: tabular-nums;
+}
+
+.year,
+.client,
+.role {
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+
+.role {
+  color: var(--page-muted);
+}
+
+.row[data-open="true"] .title {
+  color: var(--page-accent);
+}
+
+/* The drawer grows out of the line; the picture inside settles from slightly larger. */
+.drawer {
+  --h: clamp(20rem, min(37vw, 72svh), 44rem);
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 0 1.5rem;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition:
+    height 0.7s var(--soft),
+    visibility 0s 0.7s;
+}
+
+.row[data-open="true"] .drawer {
+  height: var(--h);
+  visibility: visible;
+  transition:
+    height 0.7s var(--soft),
+    visibility 0s;
+}
+
+.frame {
+  position: relative;
+  grid-column: 2 / span 2;
+  height: calc(var(--h) - 1.5rem);
+  margin-top: 0.25rem;
+  overflow: hidden;
+  background: var(--ground, var(--page-pale));
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.16;
+  transition: scale 1s var(--soft);
+}
+
+.frame[data-cut] img {
+  padding: 5% 0;
+  object-fit: contain;
+}
+
+.row[data-open="true"] .frame img {
+  scale: 1;
+}
+
+.about {
+  align-self: start;
+  padding-top: 0.25rem;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 0.3s,
+    transform 0.6s var(--soft);
+}
+
+.row[data-open="true"] .about {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.18s;
+}
+
+/* Ten weeks, drawn as ten columns */
+
+.steps {
+  padding: 0 var(--side) clamp(5rem, 10vw, 10rem);
+}
+
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  margin-top: 2.5rem;
+  grid-auto-flow: row;
+  background: repeating-linear-gradient(
+    to right,
+    var(--page-line) 0 1px,
+    transparent 1px calc(100% / 10)
+  );
+}
+
+.steps li {
+  grid-row: var(--row);
+  grid-column: var(--from) / var(--to);
+  padding: 0 0 1.25rem;
+}
+
+.steps li:last-child .stepText {
+  width: 100%;
+}
+
+.weeks {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: var(--page-fg);
+  color: var(--page-bg);
+  white-space: nowrap;
+}
+
+.root h3 {
+  font-size: inherit;
+}
+
+.root .steps h3 {
+  padding: 1rem 0.75rem 0;
+  font-size: clamp(1.75rem, 2.9vw, 3.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.stepText {
+  width: max(100%, 19rem);
+  max-width: 24rem;
+  padding: 0.5rem 0.75rem 0;
+  color: var(--page-muted);
+}
+
+/* Prices */
+
+.prices {
+  padding: clamp(4rem, 7vw, 7rem) var(--side);
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+}
+
+.prices ul {
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.prices li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 2.5rem;
+  padding: 0.75rem 0 1rem;
+  border-top: 1px solid var(--page-accent-fg);
+}
+
+.amount {
+  min-width: 4.35em;
+  font-size: clamp(3.25rem, 9.4vw, 11rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.what {
+  font-size: clamp(1.125rem, 1.6vw, 1.75rem);
+  letter-spacing: -0.015em;
+}
+
+.pricesNote {
+  max-width: 34rem;
+  margin-top: 2.5rem;
+}
+
+.prices :focus-visible {
+  outline-color: var(--page-accent-fg);
+}
+
+/* CV */
+
+.cv {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 2.5rem 1.5rem;
+  padding: clamp(5rem, 9vw, 9rem) var(--side);
+}
+
+.cv dl > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.cv dt {
+  color: var(--page-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cv dd {
+  color: var(--page-muted);
+}
+
+.root .cv b {
+  display: block;
+  color: var(--page-fg);
+  font-weight: 400;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+/* Contact */
+
+.contact {
+  padding: clamp(2rem, 4vw, 4rem) var(--side) clamp(5rem, 9vw, 9rem);
+}
+
+.contact h2 {
+  max-width: 21em;
+}
+
+.root .copyLarge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  max-width: 100%;
+  margin-top: clamp(3rem, 7vw, 7rem);
+  padding-bottom: 0.1em;
+  border-bottom: 2px solid;
+  color: var(--page-accent);
+  font-size: clamp(1.375rem, 6.6vw, 8.5rem);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  transition: color 0.2s;
+}
+
+.root .copyLarge:hover {
+  color: var(--page-fg);
+}
+
+.copyLarge svg {
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+}
+
+.copyLarge .copied {
+  right: auto;
+  left: 0;
+  font-size: 1.25rem;
+  letter-spacing: 0;
+}
+
+.footer {
+  padding-bottom: 5.5rem;
+}
+
+@media (max-width: 900px) {
+  .root h1 {
+    font-size: clamp(2.5rem, 11.2vw, 6rem);
+  }
+
+  .hello {
+    min-height: 0;
+    padding-bottom: 1rem;
+  }
+
+  .work {
+    --cols: 3.5rem minmax(0, 1fr) minmax(0, 11rem);
+  }
+
+  .role {
+    display: none;
+  }
+
+  .client {
+    text-align: right;
+  }
+
+  .drawer {
+    --h: calc(62vw + 7rem);
+    display: block;
+  }
+
+  .frame {
+    height: 62vw;
+  }
+
+  .about {
+    max-width: 34rem;
+    padding: 0.75rem 0 1.5rem;
+  }
+
+  .steps ol {
+    display: block;
+    background: none;
+  }
+
+  .steps li {
+    padding-bottom: 2rem;
+  }
+
+  .weeks {
+    padding: 0 0 0.75rem;
+    background: linear-gradient(var(--page-line), var(--page-line)) 0 100% / 100% 2px no-repeat;
+    color: inherit;
+  }
+
+  .weeks::after {
+    position: relative;
+    top: 0.75rem;
+    display: block;
+    width: calc((var(--to) - var(--from)) * 10%);
+    height: 0.625rem;
+    margin-left: calc((var(--from) - 1) * 10%);
+    background: var(--page-accent);
+    content: "";
+  }
+
+  .root .steps h3,
+  .steps .stepText {
+    width: auto;
+    padding-inline: 0;
+  }
+
+  .cv {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .header nav a:first-child {
+    display: none;
+  }
+
+  .free {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .free .copy {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .root .copyLarge {
+    padding: 0.5rem 0;
+  }
+
+  .filter {
+    gap: 0 1.25rem;
+  }
+
+  .work {
+    --cols: 3rem minmax(0, 1fr);
+  }
+
+  .root .line {
+    padding: 0.875rem 0 1rem;
+  }
+
+  .client {
+    grid-column: 2;
+    color: var(--page-muted);
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .drawer {
+    --h: calc(72vw + 9.75rem);
+  }
+
+  .frame {
+    height: 72vw;
+  }
+
+  .prices li {
+    padding-bottom: 1.25rem;
+  }
+
+  .cv dl > div {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+@media (max-width: 350px) {
+  .drawer {
+    --h: calc(72vw + 11.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root *,
+  .root .drawer,
+  .root .about,
+  .root .frame img {
+    scale: none;
+    transition: none;
+    transform: none;
+  }
+}

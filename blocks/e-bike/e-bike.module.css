@@ -1,0 +1,1362 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by section of the page */
+/* Ostrey. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --side: clamp(1.25rem, 4.4vw, 6rem);
+  position: relative;
+  overflow-x: clip;
+  background: var(--page-sheet);
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root :is(h1, h2, h3, p, ol, ul, dl, dd, figure, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root fieldset {
+  min-width: 0;
+}
+
+.root :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-wrap: balance;
+}
+
+.root h2 {
+  font-size: clamp(2.25rem, 4.6vw, 5rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.root h3 {
+  font-size: 1.375rem;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.root b {
+  font-weight: 700;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :is(button, input) {
+  color: inherit;
+  font: inherit;
+}
+
+.root button {
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--page-fg);
+  outline-offset: 3px;
+}
+
+.root .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.root .button:hover {
+  background: var(--page-fg);
+}
+
+.root .plain {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--page-accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
+
+/* The bike */
+
+.bike {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.root :is(.bike, .details svg) :is(path, circle) {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.root .spokes {
+  fill: none;
+  stroke: #8d99a3;
+  stroke-width: 2.6;
+}
+
+.tyre {
+  fill: none;
+  stroke: #262b30;
+  stroke-width: 42;
+}
+
+.tread {
+  fill: none;
+  stroke: #454d54;
+  stroke-width: 5;
+}
+
+.rim {
+  fill: none;
+  stroke: #aeb9c1;
+  stroke-width: 16;
+}
+
+.rimEdge {
+  fill: none;
+  stroke: #7d8a94;
+  stroke-width: 3;
+}
+
+.valve {
+  stroke: #262b30;
+  stroke-width: 6;
+}
+
+.disc,
+.discArms {
+  fill: none;
+  stroke: #96a2ab;
+  stroke-width: 9;
+}
+
+.discArms {
+  stroke-width: 5;
+}
+
+.hub {
+  fill: #c3ccd2;
+  stroke: #7d8a94;
+  stroke-width: 4;
+}
+
+.axle {
+  fill: #262b30;
+}
+
+.guard {
+  fill: none;
+  stroke: #30373d;
+  stroke-width: 15;
+}
+
+.rack {
+  fill: none;
+  stroke: #30373d;
+  stroke-width: 12;
+}
+
+.tail {
+  fill: #cf1c14;
+}
+
+.stay,
+.chainStay,
+.seatTube,
+.fork,
+.headTube,
+.beam {
+  fill: none;
+  stroke: var(--paint);
+  transition: stroke 0.35s;
+}
+
+.stay {
+  stroke-width: 22;
+}
+
+.chainStay {
+  stroke: color-mix(in oklab, var(--paint), #15191c 28%);
+  stroke-width: 28;
+}
+
+.seatTube {
+  stroke-width: 42;
+}
+
+.clamp {
+  stroke: #262b30;
+  stroke-width: 48;
+}
+
+.root .clamp {
+  stroke-linecap: butt;
+}
+
+.fork {
+  stroke: color-mix(in oklab, var(--paint), #15191c 14%);
+  stroke-width: 34;
+}
+
+.headTube {
+  stroke-width: 62;
+}
+
+.beam {
+  stroke-width: 88;
+}
+
+.beamLight {
+  fill: none;
+  stroke: color-mix(in oklab, var(--paint), white 32%);
+  stroke-width: 6;
+  transition: stroke 0.35s;
+}
+
+.cog {
+  fill: #77848d;
+  stroke: #30373d;
+  stroke-width: 5;
+}
+
+.chain {
+  fill: none;
+  stroke: #4c565e;
+  stroke-dasharray: 8 4.7;
+  stroke-width: 9;
+}
+
+.root .chain {
+  stroke-linecap: butt;
+}
+
+.silver {
+  fill: none;
+  stroke: #aeb9c1;
+  stroke-width: 29;
+}
+
+.saddle {
+  fill: #262b30;
+}
+
+.motor {
+  fill: #30373d;
+}
+
+.batteryCase {
+  fill: #30373d;
+}
+
+.batteryMark {
+  fill: #9fe0b0;
+}
+
+.lock {
+  fill: #aeb9c1;
+}
+
+.stem {
+  fill: none;
+  stroke: #30373d;
+  stroke-width: 32;
+}
+
+.bar {
+  fill: none;
+  stroke: #30373d;
+  stroke-width: 23;
+}
+
+.lever {
+  fill: none;
+  stroke: #8d99a3;
+  stroke-width: 10;
+}
+
+.grip {
+  stroke: #15191c;
+  stroke-width: 36;
+}
+
+.bracket {
+  stroke: #30373d;
+  stroke-width: 14;
+}
+
+.lamp {
+  fill: #30373d;
+}
+
+.lens {
+  fill: #fff3c4;
+  stroke: #d9e2e8;
+  stroke-width: 5;
+}
+
+.ring {
+  fill: none;
+  stroke: #7d8a94;
+  stroke-width: 15;
+}
+
+.teeth {
+  fill: none;
+  stroke: #4c565e;
+  stroke-dasharray: 6 6.7;
+  stroke-width: 24;
+  opacity: 0.55;
+}
+
+.root .teeth {
+  stroke-linecap: butt;
+}
+
+.crankNear {
+  stroke: #c3ccd2;
+  stroke-width: 27;
+}
+
+.crankFar {
+  stroke: #7d8a94;
+  stroke-width: 24;
+}
+
+.crankHub {
+  fill: #dfe5e9;
+}
+
+.pedal {
+  fill: #15191c;
+}
+
+/* Header */
+
+.header {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 5.5rem;
+  padding: 0 var(--side);
+}
+
+.root .brand {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.header nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.header nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+}
+
+.header nav a:hover,
+.footer a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* Hero: the lower edge is the hill, and the bike stands on it */
+
+.hero {
+  --w: min(64vw, 104svh, 100rem);
+  position: relative;
+  height: clamp(40rem, 100svh, 72rem);
+  overflow: clip;
+  background: var(--page-bg);
+}
+
+.heroText {
+  position: relative;
+  z-index: 2;
+  padding: clamp(6.5rem, 14svh, 9.5rem) var(--side) 0;
+}
+
+.root h1 {
+  font-size: clamp(2.75rem, min(6.9vw, 12.4svh), 9rem);
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+.heroText p {
+  max-width: 19.5rem;
+  margin-top: 1.75rem;
+}
+
+.heroText .from {
+  margin-top: 1rem;
+}
+
+.from b {
+  display: block;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.hill {
+  position: absolute;
+  top: calc(100% - 6rem);
+  right: -10vw;
+  left: -10vw;
+  height: 40rem;
+  background: var(--page-sheet);
+  rotate: -4deg;
+  transform-origin: 50% 0;
+}
+
+.rider {
+  position: absolute;
+  right: 12.5vw;
+  bottom: 100%;
+  width: var(--w);
+  animation: roll 2.6s both;
+}
+
+.hero .wheel {
+  animation: wheel 2.6s both;
+}
+
+.hero .crank {
+  animation: crank 2.6s both;
+}
+
+.hero .pedalLevel {
+  animation: level 2.6s both;
+}
+
+/* 130% of the drawing is 2431 mm of road: 392 degrees of wheel, 168 degrees of pedals (42 to 18 teeth). */
+
+@keyframes roll {
+  0% {
+    transform: translateX(-130%);
+    animation-timing-function: cubic-bezier(0.22, 0.7, 0.28, 1);
+  }
+  84% {
+    transform: translateX(1%);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+}
+
+@keyframes wheel {
+  0% {
+    transform: rotate(-392.4deg);
+    animation-timing-function: cubic-bezier(0.22, 0.7, 0.28, 1);
+  }
+  84% {
+    transform: rotate(3deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+}
+
+@keyframes crank {
+  0% {
+    transform: rotate(-168.2deg);
+    animation-timing-function: cubic-bezier(0.22, 0.7, 0.28, 1);
+  }
+  84% {
+    transform: rotate(1.3deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+}
+
+@keyframes level {
+  0% {
+    transform: rotate(168.2deg);
+    animation-timing-function: cubic-bezier(0.22, 0.7, 0.28, 1);
+  }
+  84% {
+    transform: rotate(-1.3deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+}
+
+.root .swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-left: -0.375rem;
+}
+
+.swatches legend {
+  padding: 0 0 0.25rem 0.375rem;
+}
+
+.root .heroText .swatches {
+  margin-top: 1.5rem;
+}
+
+.swatches label {
+  position: relative;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+}
+
+.root :is(.swatches, .choice, .extras) input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.swatches span {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid color-mix(in srgb, var(--page-fg), transparent 70%);
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.swatches input:checked + span {
+  box-shadow:
+    0 0 0 3px var(--page-sheet),
+    0 0 0 5px var(--page-fg);
+}
+
+.root :is(.swatches, .choice, .extras) input:focus-visible ~ :is(span, i) {
+  outline: 3px solid var(--page-accent);
+  outline-offset: 4px;
+}
+
+/* Size */
+
+.fit {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(17rem, 24rem) 1fr;
+  gap: 2rem clamp(2rem, 5vw, 6rem);
+  align-items: end;
+  padding: clamp(5rem, 9vw, 9rem) var(--side) clamp(4rem, 7vw, 7rem);
+}
+
+.fitText > h2 + p {
+  margin: 1.5rem 0 2.5rem;
+}
+
+.slide {
+  display: block;
+  margin-bottom: 2rem;
+}
+
+.slide output {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.root input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+}
+
+.root input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--page-fg);
+}
+
+.root input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: var(--page-fg);
+}
+
+.root input[type="range"]::-webkit-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: calc(2px - 0.875rem);
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--page-accent);
+}
+
+.root input[type="range"]::-moz-range-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--page-accent);
+}
+
+.fitStage {
+  position: relative;
+}
+
+.floor {
+  stroke: var(--page-fg);
+  stroke-width: 4;
+}
+
+.measure {
+  fill: none;
+  stroke: var(--page-accent);
+  stroke-width: 4;
+}
+
+.saddleNote {
+  position: absolute;
+  left: 2.5%;
+  translate: 0 -120%;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.sizeWord {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5rem;
+}
+
+.fitText .sizeWord {
+  margin-bottom: 1.5rem;
+}
+
+.root .sizeWord b {
+  min-width: 0.9em;
+  font-size: 5.5rem;
+  font-weight: 900;
+  line-height: 0.8;
+}
+
+.sizeWord span {
+  max-width: 11rem;
+  line-height: 1.35;
+}
+
+/* Details */
+
+.details {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(3rem, 5vw, 5rem) clamp(1.5rem, 3vw, 3.5rem);
+  padding: clamp(4.5rem, 8vw, 8rem) var(--side);
+  background: var(--page-mist);
+}
+
+.details h2 {
+  grid-column: 1 / -1;
+  max-width: 13em;
+}
+
+.details svg {
+  display: block;
+  width: 100%;
+  background: var(--page-bg);
+}
+
+.partBattery {
+  grid-row: 2 / span 2;
+}
+
+.details figcaption {
+  padding-top: 1.25rem;
+}
+
+.details figcaption p {
+  max-width: 29rem;
+  margin-top: 0.5rem;
+  color: var(--page-muted);
+}
+
+.battery {
+  transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+
+.partBattery[data-out="true"] .battery {
+  transform: translate(-150px, -92px);
+}
+
+.partBattery .batteryCase {
+  stroke: #56616a;
+  stroke-width: 3;
+}
+
+.glow {
+  fill: #fff8dc;
+}
+
+/* Range */
+
+.range {
+  display: grid;
+  grid-template-columns: minmax(20rem, 5fr) 8fr;
+  min-height: 46rem;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: center;
+  padding: clamp(4rem, 6vw, 6rem) clamp(2rem, 4vw, 5rem) clamp(4rem, 6vw, 6rem) var(--side);
+}
+
+.controls .slide {
+  margin: 0;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.choice legend,
+.extras legend {
+  padding-bottom: 0.625rem;
+}
+
+.choice label {
+  position: relative;
+  flex: 1 1 auto;
+  margin-right: -2px;
+}
+
+.choice span {
+  display: grid;
+  min-height: 3rem;
+  padding: 0 0.875rem;
+  border: 2px solid var(--page-fg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  place-items: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.choice label:hover span {
+  background: var(--page-mist);
+}
+
+.choice input:checked + span {
+  background: var(--page-fg);
+  color: var(--page-sheet);
+}
+
+.sum {
+  color: var(--page-muted);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.map {
+  position: relative;
+  min-height: 100%;
+  background: #eef1e6;
+}
+
+.map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sea {
+  fill: var(--page-bg);
+}
+
+.wood {
+  fill: #d9e4cc;
+}
+
+.river {
+  fill: none;
+  stroke: var(--page-bg);
+  stroke-width: 12;
+}
+
+.road {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 7;
+}
+
+.reach,
+.reachLine {
+  transform-origin: 470px 400px;
+  transition: scale 0.7s cubic-bezier(0.25, 0.9, 0.25, 1);
+}
+
+.reach {
+  fill: var(--page-accent);
+  fill-opacity: 0.12;
+}
+
+.reachLine {
+  fill: none;
+  stroke: var(--page-accent);
+  stroke-width: 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.place {
+  fill: #5a656e;
+  font-size: 21px;
+  font-weight: 500;
+  transition: fill 0.4s;
+}
+
+.place[data-in="true"] {
+  fill: var(--page-fg);
+  font-weight: 700;
+}
+
+.place[data-in="true"] circle {
+  fill: var(--page-accent);
+}
+
+.shop {
+  fill: var(--page-fg);
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.shop text {
+  text-anchor: end;
+}
+
+.root .far {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  max-width: 21rem;
+  padding: 1.5rem 2rem 1.5rem 1.75rem;
+  background: var(--page-sheet);
+}
+
+.root .far b {
+  display: block;
+  font-size: clamp(3.5rem, 5.6vw, 5.5rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+/* Measures */
+
+.sheet {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: 3rem clamp(2.5rem, 6vw, 7rem);
+  padding: clamp(4.5rem, 8vw, 8rem) var(--side);
+}
+
+.sheet h2 {
+  grid-column: 1 / -1;
+}
+
+.sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet :is(th, td) {
+  padding: 1.125rem 1rem 1.125rem 0;
+  border-bottom: 1px solid var(--page-line);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.sheet thead th {
+  padding-top: 0;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.sheet tbody th {
+  font-weight: 500;
+  color: var(--page-muted);
+}
+
+.sheet tbody td {
+  font-weight: 700;
+}
+
+.sheet dl {
+  align-self: end;
+}
+
+.sheet dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+}
+
+.sheet dt {
+  color: var(--page-muted);
+}
+
+.sheet dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Price */
+
+.price {
+  padding: clamp(4.5rem, 8vw, 8rem) var(--side);
+  background: var(--page-bg);
+}
+
+.priceBody {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 3rem clamp(2.5rem, 7vw, 8rem);
+  align-items: start;
+  margin-top: 3rem;
+}
+
+.price .choice span {
+  background: var(--page-bg);
+}
+
+.price .choice label:hover span {
+  background: var(--page-mist);
+}
+
+.price .choice input:checked + span {
+  background: var(--page-fg);
+}
+
+.extras {
+  display: grid;
+  margin-top: 2.25rem;
+}
+
+.root .extras {
+  margin-top: 2.25rem;
+}
+
+.extras label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--page-fg), transparent 70%);
+}
+
+.extras i {
+  display: grid;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 2px solid var(--page-fg);
+  color: transparent;
+  place-items: center;
+}
+
+.extras input:checked ~ i {
+  background: var(--page-fg);
+  color: var(--page-sheet);
+}
+
+.extras b {
+  margin-left: auto;
+}
+
+.root .big {
+  font-size: clamp(4rem, 10.5vw, 11rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 0.85;
+}
+
+.big span {
+  margin-left: 0.5rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+.bill dl {
+  margin-top: 2.5rem;
+}
+
+.bill dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.bill dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.bill .total {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--page-fg);
+  font-weight: 900;
+}
+
+.root .small {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  font-size: 1rem;
+}
+
+/* Service */
+
+.service {
+  padding: clamp(4.5rem, 8vw, 8rem) var(--side) clamp(3rem, 5vw, 5rem);
+}
+
+.service ol {
+  display: grid;
+  grid-template-columns: 3fr 5fr 4fr;
+  margin-top: 3.5rem;
+  border-top: 4px solid var(--page-fg);
+}
+
+.service li {
+  position: relative;
+  padding: 1.75rem 2.5rem 0 0;
+}
+
+.service li::before {
+  position: absolute;
+  top: -0.75rem;
+  left: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--page-accent);
+  content: "";
+}
+
+.service li > b {
+  color: var(--page-accent);
+}
+
+.service h3 {
+  margin-top: 0.25rem;
+}
+
+.service li p {
+  max-width: 21rem;
+  margin-top: 0.5rem;
+  color: var(--page-muted);
+}
+
+/* Test ride */
+
+.ride {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 3rem clamp(2.5rem, 7vw, 8rem);
+  padding: clamp(3rem, 6vw, 6rem) var(--side) clamp(5rem, 9vw, 9rem);
+}
+
+.ride > div:first-child p {
+  max-width: 25rem;
+  margin-top: 1.5rem;
+}
+
+.ride form {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.fields span {
+  display: block;
+  padding-bottom: 0.5rem;
+}
+
+.fields input {
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 0.875rem;
+  border: 2px solid var(--page-fg);
+  border-radius: 0;
+  background: var(--page-sheet);
+}
+
+.ride form .button {
+  justify-self: start;
+}
+
+.done {
+  align-self: center;
+}
+
+.done h3 {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.done p {
+  margin: 0.75rem 0;
+}
+
+/* Footer */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 3rem;
+  align-items: baseline;
+  padding: 1.75rem var(--side) 5.5rem;
+  border-top: 1px solid var(--page-line);
+}
+
+.root .footer b {
+  font-size: 1.375rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.footer p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-left: auto;
+}
+
+.footer a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    --w: 106vw;
+    height: auto;
+  }
+
+  .heroText {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 6.5rem var(--side) calc(80vw + 1rem);
+  }
+
+  .root h1 {
+    grid-column: 1 / -1;
+    font-size: clamp(2.75rem, 12.6vw, 7rem);
+  }
+
+  .heroText p,
+  .heroText .from {
+    grid-column: 1;
+    margin-top: 1.25rem;
+  }
+
+  .heroText .swatches {
+    grid-row: 2 / span 2;
+    grid-column: 2;
+    justify-self: end;
+    align-self: start;
+    margin-top: 1.25rem;
+  }
+
+  .hill {
+    top: calc(100% - 4.5rem);
+  }
+
+  .rider {
+    right: 7vw;
+  }
+
+  .fit,
+  .details,
+  .range,
+  .sheet,
+  .priceBody,
+  .ride {
+    grid-template-columns: 1fr;
+  }
+
+  .partBattery {
+    grid-row: auto;
+  }
+
+  .map {
+    min-height: 88vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .root {
+    font-size: 1rem;
+  }
+
+  .header {
+    height: 4.5rem;
+  }
+
+  .header nav {
+    display: none;
+  }
+
+  .header .button {
+    min-height: 2.75rem;
+    margin-left: auto;
+    padding: 0 1.125rem;
+  }
+
+  .heroText {
+    display: block;
+    padding-top: 5.75rem;
+  }
+
+  .heroText p {
+    max-width: none;
+  }
+
+  .root .heroText .swatches {
+    justify-self: start;
+  }
+
+  .fitText > h2 + p {
+    margin: 1rem 0 1.75rem;
+  }
+
+  .saddleNote {
+    font-size: 0.875rem;
+  }
+
+  .sheet :is(th, td) {
+    padding: 0.875rem 0.5rem 0.875rem 0;
+    font-size: 0.9375rem;
+  }
+
+  .controls {
+    gap: 1.5rem;
+    padding-right: var(--side);
+  }
+
+  .map {
+    min-height: 0;
+  }
+
+  .map svg {
+    position: static;
+    height: auto;
+  }
+
+  .place {
+    font-size: 32px;
+  }
+
+  .shop {
+    font-size: 34px;
+  }
+
+  .ride .choice label {
+    flex-basis: 40%;
+    margin-bottom: -2px;
+  }
+
+  .root .far {
+    position: static;
+    max-width: none;
+    padding: 1.5rem var(--side) 0;
+  }
+
+  .service ol {
+    grid-template-columns: 1fr;
+    border-top: 0;
+    border-left: 4px solid var(--page-fg);
+  }
+
+  .service li {
+    padding: 0 0 2rem 1.75rem;
+  }
+
+  .service li::before {
+    top: 0.25rem;
+    left: -0.75rem;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .ride form .button {
+    justify-self: stretch;
+  }
+
+  .footer p:last-child {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "money-app",
+  "title": "Money app landing page",
+  "about": "A landing page for a money app. Drag the days of a month and the phone shows what is left to spend.",
+  "kind": "pages",
+  "component": "MoneyAppPage",
+  "reference": "https://dribbble.com/shots/27309053",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "calendar.tsx",
+    "money-app.module.css",
+    "month.ts",
+    "index.tsx",
+    "phone.tsx",
+    "plans.tsx",
+    "pots.tsx",
+    "scale.tsx",
+    "store.tsx",
+    "two.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

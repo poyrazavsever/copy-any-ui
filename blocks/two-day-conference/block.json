@@ -1,0 +1,57 @@
+{
+  "name": "two-day-conference",
+  "title": "Conference landing page",
+  "about": "A landing page for a small conference. Build your own two days from the talks and see when they clash.",
+  "kind": "pages",
+  "component": "TwoDayConferencePage",
+  "reference": "https://dribbble.com/shots/27945325",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "builder.tsx",
+    "index.tsx",
+    "programme.ts",
+    "tickets.tsx",
+    "two-day-conference.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "two-day-conference",
+      "files": [
+        "a1.webp",
+        "a2.webp",
+        "a3.webp",
+        "a4.webp",
+        "b1.webp",
+        "b3.webp",
+        "c1.webp",
+        "c2.webp",
+        "c3.webp",
+        "c4.webp",
+        "p2.webp",
+        "p3.webp",
+        "stage.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "all fourteen people (a1 to a4, b1, b3, c1 to c4, t1 to t4)",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    },
+    {
+      "what": "four portraits",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    },
+    {
+      "what": "stage",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ivan Lom",
+      "ref": "photo-1631903234610-c25aed8d104c"
+    }
+  ]
+}

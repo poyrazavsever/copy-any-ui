@@ -1,0 +1,83 @@
+{
+  "name": "portfolio-designer",
+  "title": "Designer portfolio landing page",
+  "about": "A portfolio for one designer. A plain list of work where every line opens into its picture.",
+  "kind": "pages",
+  "component": "PortfolioDesignerPage",
+  "reference": "https://dribbble.com/shots/23717022",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "copy-email.tsx",
+    "index-list.tsx",
+    "index.tsx",
+    "portfolio-designer.module.css",
+    "work.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "portfolio-designer",
+      "files": [
+        "headphones.webp",
+        "jug.webp",
+        "lamp.webp",
+        "mugs.webp",
+        "sofa.webp",
+        "speaker.webp",
+        "stool.webp",
+        "watches.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stool",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1503602642458-232111445657"
+    },
+    {
+      "what": "lamp",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1513506003901-1e6a229e2d15"
+    },
+    {
+      "what": "sofa",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1555041469-a586c61ea9bc"
+    },
+    {
+      "what": "headphones",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1505740420928-5e560c06d30e"
+    },
+    {
+      "what": "watches",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1523275335684-37898b6baf30"
+    },
+    {
+      "what": "jug",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Pascal Bullan"
+    },
+    {
+      "what": "mugs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Peaky Frames"
+    },
+    {
+      "what": "speaker",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}
