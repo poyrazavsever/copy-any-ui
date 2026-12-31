@@ -1,0 +1,45 @@
+{
+  "name": "headphone-launch",
+  "title": "Headphones landing page",
+  "about": "A product page for one pair of headphones. Turn the outside world down with a slider and choose a finish.",
+  "kind": "pages",
+  "component": "HeadphoneLaunchPage",
+  "reference": "https://dribbble.com/shots/27681157",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bag.tsx",
+    "headphone-launch.module.css",
+    "hero.tsx",
+    "index.tsx",
+    "parts.tsx",
+    "shop.ts",
+    "wave.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "headphone-launch",
+      "files": [
+        "butter.webp",
+        "chalk.webp",
+        "light.webp",
+        "tomato.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "speaker, headphones and tent, day and night",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    },
+    {
+      "what": "headphones",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1505740420928-5e560c06d30e"
+    }
+  ]
+}

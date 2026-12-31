@@ -1,8 +1,8 @@
-# All 546 designs
+# All 561 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (70) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (136) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (70) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (151) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -464,6 +464,37 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/meal-box"><img alt="Meal delivery landing page" src="assets/blocks/meal-box.webp"></a><br><b>Meal delivery landing page</b><br><code>npx copy-any-ui add meal-box</code></td>
     <td width="50%"><a href="blocks/talk-therapy"><img alt="Therapy practice landing page" src="assets/blocks/talk-therapy.webp"></a><br><b>Therapy practice landing page</b><br><code>npx copy-any-ui add talk-therapy</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/e-bike"><img alt="Electric bike landing page" src="assets/blocks/e-bike.webp"></a><br><b>Electric bike landing page</b><br><code>npx copy-any-ui add e-bike</code></td>
+    <td width="50%"><a href="blocks/dog-food"><img alt="Dog food landing page" src="assets/blocks/dog-food.webp"></a><br><b>Dog food landing page</b><br><code>npx copy-any-ui add dog-food</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/portfolio-designer"><img alt="Designer portfolio landing page" src="assets/blocks/portfolio-designer.webp"></a><br><b>Designer portfolio landing page</b><br><code>npx copy-any-ui add portfolio-designer</code></td>
+    <td width="50%"><a href="blocks/interior-studio"><img alt="Interior design landing page" src="assets/blocks/interior-studio.webp"></a><br><b>Interior design landing page</b><br><code>npx copy-any-ui add interior-studio</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/money-app"><img alt="Money app landing page" src="assets/blocks/money-app.webp"></a><br><b>Money app landing page</b><br><code>npx copy-any-ui add money-app</code></td>
+    <td width="50%"><a href="blocks/lake-cabins"><img alt="Cabin rental landing page" src="assets/blocks/lake-cabins.webp"></a><br><b>Cabin rental landing page</b><br><code>npx copy-any-ui add lake-cabins</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/payroll"><img alt="Payroll software landing page" src="assets/blocks/payroll.webp"></a><br><b>Payroll software landing page</b><br><code>npx copy-any-ui add payroll</code></td>
+    <td width="50%"><a href="blocks/ceramics-shop"><img alt="Ceramics shop landing page" src="assets/blocks/ceramics-shop.webp"></a><br><b>Ceramics shop landing page</b><br><code>npx copy-any-ui add ceramics-shop</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/solar-home"><img alt="Solar panels landing page" src="assets/blocks/solar-home.webp"></a><br><b>Solar panels landing page</b><br><code>npx copy-any-ui add solar-home</code></td>
+    <td width="50%"><a href="blocks/creative-agency"><img alt="Creative agency landing page" src="assets/blocks/creative-agency.webp"></a><br><b>Creative agency landing page</b><br><code>npx copy-any-ui add creative-agency</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/iced-coffee-bar"><img alt="Coffee bar landing page" src="assets/blocks/iced-coffee-bar.webp"></a><br><b>Coffee bar landing page</b><br><code>npx copy-any-ui add iced-coffee-bar</code></td>
+    <td width="50%"><a href="blocks/headphone-launch"><img alt="Headphones landing page" src="assets/blocks/headphone-launch.webp"></a><br><b>Headphones landing page</b><br><code>npx copy-any-ui add headphone-launch</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/project-planner"><img alt="Project planning software landing page" src="assets/blocks/project-planner.webp"></a><br><b>Project planning software landing page</b><br><code>npx copy-any-ui add project-planner</code></td>
+    <td width="50%"><a href="blocks/yoga-studio"><img alt="Yoga studio landing page" src="assets/blocks/yoga-studio.webp"></a><br><b>Yoga studio landing page</b><br><code>npx copy-any-ui add yoga-studio</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/two-day-conference"><img alt="Conference landing page" src="assets/blocks/two-day-conference.webp"></a><br><b>Conference landing page</b><br><code>npx copy-any-ui add two-day-conference</code></td>
   </tr>
 </table>
 

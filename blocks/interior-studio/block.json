@@ -1,0 +1,93 @@
+{
+  "name": "interior-studio",
+  "title": "Interior design landing page",
+  "about": "A landing page for an interior design studio. Drag between the drawn plan and the finished room.",
+  "kind": "pages",
+  "component": "InteriorStudioPage",
+  "reference": "https://dribbble.com/shots/27902004",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "budget.tsx",
+    "costs.ts",
+    "drawing.tsx",
+    "interior-studio.module.css",
+    "index.tsx",
+    "samples.tsx",
+    "slider.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "interior-studio",
+      "files": [
+        "armchair.webp",
+        "bedroom.webp",
+        "kitchen.webp",
+        "limestone.webp",
+        "linen.webp",
+        "long-window.webp",
+        "oak.webp",
+        "room.webp",
+        "stairs.webp",
+        "walnut.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "room",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fujiphilm",
+      "ref": "photo-1634954156587-45fcb6564120"
+    },
+    {
+      "what": "armchair",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1613490493576-7fde63acd811, photo-1586023492125-27b2c045efd7"
+    },
+    {
+      "what": "long-window",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Spacejoy",
+      "ref": "photo-1618221195710-dd6b41faaea6"
+    },
+    {
+      "what": "kitchen, stairs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1618221195710-dd6b41faaea6, photo-1600585152220-90363fe7e115, photo-1502005229762-cf1b2da7c5d6, photo-1600585154340-be6161a56a0c"
+    },
+    {
+      "what": "bedroom",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ellen Qin, Phillip Goldsberry, Sunguk Kim and others",
+      "ref": "photo-1724582586529-62622e50c0b3, photo-1554104707-a76b270e4bbb, photo-1555041469-a586c61ea9bc, photo-1632800617920-42b872bf40fa, photo-1594620302200-9a762244a156, photo-1522771739844-6a9f6d5f14af, photo-1503602642458-232111445657, photo-1618220179428-22790b461013, photo-1600585152220-90363fe7e115, photo-1540518614846-7eded433c457, photo-1518455027359-f3f8164ba6bd, photo-1513506003901-1e6a229e2d15, photo-1565193566173-7a0ee3dbe261, photo-1600166898405-da9535204843, photo-1497366811353-6870744d04b2, photo-1524758631624-e2822e304c36"
+    },
+    {
+      "what": "limestone",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "Amal Kumar",
+      "ref": "marble_rock_02, marble_rock_01"
+    },
+    {
+      "what": "oak, walnut",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "Jenelle van Heerden",
+      "ref": "white_oak_veneer, smoked_walnut_veneer, black_oak_veneer"
+    },
+    {
+      "what": "linen",
+      "source": "Poly Haven",
+      "licence": "CC0",
+      "author": "colormass, Rico Cilliers",
+      "ref": "curly_teddy_natural, rough_linen, poly_wool_herringbone"
+    }
+  ]
+}

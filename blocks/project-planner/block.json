@@ -1,0 +1,21 @@
+{
+  "name": "project-planner",
+  "title": "Project planning software landing page",
+  "about": "A landing page for project planning software. Drag a job on the timeline and the jobs behind it move along.",
+  "kind": "pages",
+  "component": "ProjectPlannerPage",
+  "reference": "https://dribbble.com/shots/27902428",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "detail.tsx",
+    "index.tsx",
+    "plan.ts",
+    "project-planner.module.css",
+    "tools.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

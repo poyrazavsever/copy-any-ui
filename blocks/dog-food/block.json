@@ -1,0 +1,59 @@
+{
+  "name": "dog-food",
+  "title": "Dog food landing page",
+  "about": "A landing page for dog food. Tell it about your dog and it works out the daily bowl and the price of a month.",
+  "kind": "pages",
+  "component": "DogFoodPage",
+  "reference": "https://dribbble.com/shots/26971224",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bowl.tsx",
+    "dog-food.module.css",
+    "food.ts",
+    "guide.tsx",
+    "kinds.tsx",
+    "order.tsx",
+    "index.tsx",
+    "store.tsx",
+    "switch.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "dog-food",
+      "files": [
+        "ears.webp",
+        "puppy.webp",
+        "running.webp",
+        "side.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "running",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1548199973-03cce0bbc87b"
+    },
+    {
+      "what": "ears",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1765817345131-fc0c44f1b89b"
+    },
+    {
+      "what": "side",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1758126395835-a3ebb96b1142"
+    },
+    {
+      "what": "puppy",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1630879543794-b5341dc02d99"
+    }
+  ]
+}

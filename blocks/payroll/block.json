@@ -1,0 +1,20 @@
+{
+  "name": "payroll",
+  "title": "Payroll software landing page",
+  "about": "A landing page for payroll software. Go down the list, see what changed since last month and pay everyone at once.",
+  "kind": "pages",
+  "component": "PayrollPage",
+  "reference": "https://dribbble.com/shots/28017363",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "index.tsx",
+    "parts.tsx",
+    "pay-run.tsx",
+    "payroll.module.css",
+    "run.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

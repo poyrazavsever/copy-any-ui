@@ -1,0 +1,51 @@
+{
+  "name": "lake-cabins",
+  "title": "Cabin rental landing page",
+  "about": "A landing page for a few cabins to rent. Switch the season, choose nights on the calendar and see the real price.",
+  "kind": "pages",
+  "component": "LakeCabinsPage",
+  "reference": "https://dribbble.com/shots/27931932",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "doors.tsx",
+    "lake-cabins.module.css",
+    "nights.tsx",
+    "index.tsx",
+    "stay.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "lake-cabins",
+      "files": [
+        "fog.webp",
+        "forest.webp",
+        "jetty.webp",
+        "moor.webp",
+        "snow.webp",
+        "tarn.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "four cabin photos",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1449158743715-0a90ebb6d2d8, photo-1482192505345-5655af888cc4, photo-1518780664697-55e3ad937233, photo-1510798831971-661eb04b3739"
+    },
+    {
+      "what": "fog",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Kyle Glenn"
+    },
+    {
+      "what": "tarn",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1536522615366-2e2899b59348"
+    }
+  ]
+}
