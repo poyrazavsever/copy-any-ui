@@ -1,0 +1,52 @@
+{
+  "name": "salon-book",
+  "title": "Salon booking",
+  "about": "Add services from a price list, pick who as their portrait opens wide, choose an hour and keep the card.",
+  "kind": "screens",
+  "component": "SalonBook",
+  "pages": [
+    "salon",
+    "person",
+    "booked"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/dm-serif-display",
+    "@expo-google-fonts/instrument-sans",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "booked.tsx",
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "person.tsx",
+    "portraits.tsx",
+    "salon.tsx",
+    "theme.ts",
+    "pictures/b.webp",
+    "pictures/c.webp",
+    "pictures/d.webp",
+    "pictures/room.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "room",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1671497601148-bc2375e45a74"
+    },
+    {
+      "what": "b, c, d",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    }
+  ]
+}

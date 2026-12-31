@@ -1,0 +1,75 @@
+{
+  "name": "second-hand",
+  "title": "Second-hand market",
+  "about": "Things for sale near home in two columns, an offer slider between lowest and asking price, and a short form to sell.",
+  "kind": "screens",
+  "component": "SecondHand",
+  "pages": [
+    "near",
+    "thing",
+    "sell"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "near.tsx",
+    "offer.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "sell.tsx",
+    "theme.ts",
+    "thing.tsx",
+    "pictures/boots.webp",
+    "pictures/lamp.webp",
+    "pictures/seller.webp",
+    "pictures/stool.webp",
+    "pictures/tub.webp",
+    "pictures/turntable.webp",
+    "pictures/typewriter.webp",
+    "pictures/wing.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "tub",
+      "source": "3D render made for drapeui",
+      "licence": "Own work",
+      "author": "drapeui"
+    },
+    {
+      "what": "wing, turntable, typewriter, boots",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sam Moghadam"
+    },
+    {
+      "what": "lamp",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fujiphilm",
+      "ref": "photo-1634954156587-45fcb6564120"
+    },
+    {
+      "what": "stool",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1503602642458-232111445657"
+    },
+    {
+      "what": "seller",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    }
+  ]
+}

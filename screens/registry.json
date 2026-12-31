@@ -478,5 +478,65 @@
     "title": "Family calendar",
     "about": "A family week as coloured bars; tap an initial to see one person, open a day by the hour, add or remove a plan.",
     "kind": "screens"
+  },
+  {
+    "name": "habit-week",
+    "title": "Habit tracker",
+    "about": "Tick today and a disc rolls into the week; see twelve weeks of dots per habit, or start a new one in three answers.",
+    "kind": "screens"
+  },
+  {
+    "name": "home-clean",
+    "title": "Home cleaning booking",
+    "about": "Tap rooms on your floor plan and blue floods them as price and hours change, then pick a time and follow the visit.",
+    "kind": "screens"
+  },
+  {
+    "name": "subs-list",
+    "title": "Subscriptions",
+    "about": "Subscriptions as colour bands, taller when they cost more; open one to set a reminder, or see the days money leaves.",
+    "kind": "screens"
+  },
+  {
+    "name": "parking-spot",
+    "title": "Parking",
+    "about": "Find a car park, tap a free bay and watch your car drive in, then pull the ring to stay longer or find your car.",
+    "kind": "screens"
+  },
+  {
+    "name": "salon-book",
+    "title": "Salon booking",
+    "about": "Add services from a price list, pick who as their portrait opens wide, choose an hour and keep the card.",
+    "kind": "screens"
+  },
+  {
+    "name": "chat-talk",
+    "title": "Messenger",
+    "about": "Messenger with large pinned faces, bubbles that spring in, a voice note, swipe to reply, and a page for each person.",
+    "kind": "screens"
+  },
+  {
+    "name": "baby-day",
+    "title": "Baby tracker",
+    "about": "Baby tracker for one hand at night: last feed and sleep in huge words, three big buttons, the day as one band.",
+    "kind": "screens"
+  },
+  {
+    "name": "job-match",
+    "title": "Job finder",
+    "about": "Everyday jobs near you by pay, hours and distance, a normal day at each one, and your applications as steps that fill up.",
+    "kind": "screens"
+  },
+  {
+    "name": "second-hand",
+    "title": "Second-hand market",
+    "about": "Things for sale near home in two columns, an offer slider between lowest and asking price, and a short form to sell.",
+    "kind": "screens"
+  },
+  {
+    "name": "day-journal",
+    "title": "Journal",
+    "about": "Journal with big dates and a question for today; pick the day's weather and the page takes its colour.",
+    "kind": "screens"
   }
 ]

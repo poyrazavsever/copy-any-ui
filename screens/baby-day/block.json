@@ -1,0 +1,37 @@
+{
+  "name": "baby-day",
+  "title": "Baby tracker",
+  "about": "Baby tracker for one hand at night: last feed and sleep in huge words, three big buttons, the day as one band.",
+  "kind": "screens",
+  "component": "BabyDay",
+  "pages": [
+    "now",
+    "day",
+    "week"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/fredoka",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "band.tsx",
+    "data.ts",
+    "day.tsx",
+    "feeding.tsx",
+    "index.tsx",
+    "moon.tsx",
+    "now.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

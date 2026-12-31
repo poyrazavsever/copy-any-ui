@@ -1,8 +1,8 @@
-# All 536 designs
+# All 546 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (60) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (136) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (70) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (136) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -130,6 +130,26 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/parcel-way"><img alt="Parcel tracking" src="assets/screens/parcel-way.webp"></a><br><b>Parcel tracking</b><br><code>npx copy-any-ui add parcel-way</code></td>
     <td width="50%" valign="top"><a href="screens/family-calendar"><img alt="Family calendar" src="assets/screens/family-calendar.webp"></a><br><b>Family calendar</b><br><code>npx copy-any-ui add family-calendar</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/habit-week"><img alt="Habit tracker" src="assets/screens/habit-week.webp"></a><br><b>Habit tracker</b><br><code>npx copy-any-ui add habit-week</code></td>
+    <td width="50%" valign="top"><a href="screens/home-clean"><img alt="Home cleaning booking" src="assets/screens/home-clean.webp"></a><br><b>Home cleaning booking</b><br><code>npx copy-any-ui add home-clean</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/subs-list"><img alt="Subscriptions" src="assets/screens/subs-list.webp"></a><br><b>Subscriptions</b><br><code>npx copy-any-ui add subs-list</code></td>
+    <td width="50%" valign="top"><a href="screens/parking-spot"><img alt="Parking" src="assets/screens/parking-spot.webp"></a><br><b>Parking</b><br><code>npx copy-any-ui add parking-spot</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/salon-book"><img alt="Salon booking" src="assets/screens/salon-book.webp"></a><br><b>Salon booking</b><br><code>npx copy-any-ui add salon-book</code></td>
+    <td width="50%" valign="top"><a href="screens/chat-talk"><img alt="Messenger" src="assets/screens/chat-talk.webp"></a><br><b>Messenger</b><br><code>npx copy-any-ui add chat-talk</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/baby-day"><img alt="Baby tracker" src="assets/screens/baby-day.webp"></a><br><b>Baby tracker</b><br><code>npx copy-any-ui add baby-day</code></td>
+    <td width="50%" valign="top"><a href="screens/job-match"><img alt="Job finder" src="assets/screens/job-match.webp"></a><br><b>Job finder</b><br><code>npx copy-any-ui add job-match</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/second-hand"><img alt="Second-hand market" src="assets/screens/second-hand.webp"></a><br><b>Second-hand market</b><br><code>npx copy-any-ui add second-hand</code></td>
+    <td width="50%" valign="top"><a href="screens/day-journal"><img alt="Journal" src="assets/screens/day-journal.webp"></a><br><b>Journal</b><br><code>npx copy-any-ui add day-journal</code></td>
   </tr>
 </table>
 

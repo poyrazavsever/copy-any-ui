@@ -1,0 +1,37 @@
+{
+  "name": "job-match",
+  "title": "Job finder",
+  "about": "Everyday jobs near you by pay, hours and distance, a normal day at each one, and your applications as steps that fill up.",
+  "kind": "screens",
+  "component": "JobMatch",
+  "pages": [
+    "jobs",
+    "job",
+    "sent"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/sora",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "apply.tsx",
+    "data.ts",
+    "filters.tsx",
+    "index.tsx",
+    "job.tsx",
+    "jobs.tsx",
+    "mark.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "sent.tsx",
+    "steps.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
