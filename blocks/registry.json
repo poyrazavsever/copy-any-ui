@@ -786,6 +786,36 @@
     "kind": "pages"
   },
   {
+    "name": "meeting-notes",
+    "title": "Meeting notes software landing page",
+    "about": "A landing page for meeting notes software. Click a line of the talk and the note it became lights up beside it.",
+    "kind": "pages"
+  },
+  {
+    "name": "coworking-desks",
+    "title": "Coworking space landing page",
+    "about": "A landing page for a shared office. Pick a day and a free desk on the floor plan and see the price at once.",
+    "kind": "pages"
+  },
+  {
+    "name": "car-hire",
+    "title": "Car hire landing page",
+    "about": "A landing page for a small car hire firm. Choose dates and a car and see the full price with everything in it.",
+    "kind": "pages"
+  },
+  {
+    "name": "meal-box",
+    "title": "Meal delivery landing page",
+    "about": "A landing page for weekly meal delivery. Fill a box with dishes for your days and see what arrives and what it costs.",
+    "kind": "pages"
+  },
+  {
+    "name": "talk-therapy",
+    "title": "Therapy practice landing page",
+    "about": "A landing page for a small therapy practice. Read how a first talk goes, choose a person and ask for a free hour.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

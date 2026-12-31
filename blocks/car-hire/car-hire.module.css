@@ -1,0 +1,926 @@
+/* Tarrow Car Hire. Colours and fonts come from the custom properties set on .root; car paint is part of the drawings. */
+
+.root {
+  --edge: clamp(1.25rem, 3.4vw, 4rem);
+  position: relative;
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root h1,
+.root h2,
+.root h3,
+.root p,
+.root ul,
+.root ol,
+.root dl,
+.root dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root button,
+.root input,
+.root select {
+  color: inherit;
+  font: inherit;
+}
+
+.root button {
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--page-accent);
+  outline-offset: 2px;
+}
+
+.root h1,
+.root h2 {
+  font-family: var(--font-display);
+  font-stretch: 116%;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.root h2 {
+  font-size: clamp(2.1rem, 4.3vw, 4.4rem);
+}
+
+.root h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  height: 4.5rem;
+  padding: 0 var(--edge);
+  background: var(--page-air);
+}
+
+.header a,
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.header nav {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: auto;
+  font-weight: 500;
+}
+
+.header nav a:hover,
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.call {
+  font-weight: 700;
+}
+
+/* ---------- the road ---------- */
+.hero {
+  --road: clamp(21rem, min(35vw, 100svh - 21.5rem), 42rem);
+  --lane: min(66vw, var(--road) * 2);
+}
+
+.hero h1 {
+  padding: clamp(0.75rem, 2vh, 1.75rem) var(--edge) 0;
+  background: var(--page-air);
+  font-size: clamp(2.9rem, 9.1vw, 11rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.road {
+  position: relative;
+  height: var(--road);
+  overflow: hidden;
+  background: linear-gradient(var(--page-air) calc(100% - 3.5rem), var(--page-road) 0);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.road:focus-visible {
+  outline-offset: -4px;
+}
+
+.road::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.85rem;
+  left: 0;
+  height: 0.3rem;
+  background: repeating-linear-gradient(90deg, var(--page-road-fg) 0 4rem, transparent 0 7.5rem);
+  opacity: 0.75;
+  content: "";
+}
+
+.lane {
+  position: absolute;
+  bottom: 2.35rem;
+  left: 50%;
+  z-index: 1;
+  width: var(--lane);
+  margin-left: calc(var(--lane) / -2);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lane[data-on] {
+  visibility: visible;
+}
+
+.car {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.about,
+.daily {
+  position: absolute;
+  bottom: 5.5rem;
+}
+
+.about {
+  left: var(--edge);
+  max-width: 11rem;
+}
+
+.about b {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.about span {
+  color: var(--page-muted);
+}
+
+.daily {
+  right: var(--edge);
+  text-align: right;
+}
+
+.daily b {
+  display: block;
+  font-size: clamp(2.5rem, 4.6vw, 5rem);
+  font-stretch: 110%;
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.arrows {
+  position: absolute;
+  top: 1.5rem;
+  right: var(--edge);
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  background: var(--page-bg);
+  transition: background 0.2s;
+}
+
+.arrows button:hover {
+  background: var(--page-accent);
+}
+
+/* ---------- booking row ---------- */
+.row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 1.1fr 1.35fr;
+  background: var(--page-bg);
+}
+
+.row label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.35rem 1.25rem 1.35rem var(--edge);
+  border-right: 1px solid var(--page-line);
+}
+
+.row label:not(:first-child) {
+  padding-left: 1.5rem;
+}
+
+.row label span {
+  color: var(--page-muted);
+  font-size: 0.9375rem;
+}
+
+.row :is(input, select) {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.root .see {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.1rem var(--edge) 1.1rem 1.75rem;
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.see span {
+  display: inline-block;
+  font-weight: 500;
+}
+
+.see b {
+  margin-right: 0.35rem;
+  font-size: 2.25rem;
+  font-stretch: 110%;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+/* ---------- receipt ---------- */
+.receiptPart {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  align-items: start;
+  padding: clamp(5rem, 9vw, 9rem) var(--edge);
+}
+
+.extras {
+  margin-top: clamp(2rem, 4vw, 4rem) !important;
+}
+
+.extras li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--page-line);
+}
+
+.extras li:last-child {
+  border-bottom: 1px solid var(--page-line);
+}
+
+.extras p {
+  max-width: 24rem;
+  color: var(--page-muted);
+}
+
+.extras li > b {
+  max-width: 11.5rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.extras button {
+  width: 4rem;
+  height: 2.5rem;
+  padding: 0.25rem;
+  border: 0;
+  background: var(--page-line);
+  transition: background 0.2s;
+}
+
+.extras button i {
+  display: block;
+  width: 1.75rem;
+  height: 2rem;
+  background: var(--page-bg);
+  transition: transform 0.25s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.extras button[aria-checked="true"] {
+  background: var(--page-accent);
+}
+
+.extras button[aria-checked="true"] i {
+  transform: translateX(1.75rem);
+}
+
+.paper {
+  padding: clamp(1.5rem, 2.6vw, 2.5rem);
+  background: var(--page-air);
+}
+
+.paperHead b {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+.paper table {
+  width: 100%;
+  margin: 1.5rem 0 1.75rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.paper :is(th, td) {
+  padding: 0.7rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--page-fg) 22%, transparent);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: top;
+}
+
+.paper td {
+  text-align: right;
+}
+
+.paper th span {
+  display: block;
+  color: var(--page-muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.paper tfoot :is(th, td) {
+  padding-top: 1rem;
+  border-top: 3px solid var(--page-fg);
+  font-size: 1.375rem;
+  font-weight: 750;
+}
+
+.paper tfoot td {
+  font-size: 2.25rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.paper form label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.paper input {
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--page-bg);
+}
+
+.paper input::placeholder {
+  color: var(--page-muted);
+}
+
+.paper form button {
+  width: 100%;
+  min-height: 3.5rem;
+  margin-top: 0.5rem;
+  border: 0;
+  background: var(--page-fg);
+  color: var(--page-road-fg);
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.paper form button:hover {
+  background: var(--page-road);
+}
+
+.sent button {
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------- seasons ---------- */
+.seasons {
+  padding: 0 var(--edge) clamp(5rem, 9vw, 9rem);
+}
+
+.seasons table {
+  width: 100%;
+  margin-top: clamp(2rem, 4vw, 4rem);
+  border-collapse: collapse;
+}
+
+.seasons :is(th, td) {
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--page-line);
+  text-align: left;
+}
+
+.seasons thead th {
+  padding-bottom: 1rem;
+  border-color: var(--page-fg);
+  font-weight: 700;
+  line-height: 1.35;
+  vertical-align: bottom;
+}
+
+.seasons :is(th, td):first-child {
+  width: 46%;
+  padding-left: 0;
+}
+
+.seasons thead span {
+  display: block;
+  color: var(--page-muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.seasons td {
+  font-size: clamp(1.5rem, 2.9vw, 3rem);
+  font-stretch: 110%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.seasons td[data-now] {
+  font-weight: 750;
+}
+
+.seasons tbody button {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+  width: 100%;
+  padding: 0.9rem 0;
+  border: 0;
+  background: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.seasons button .car {
+  width: clamp(7rem, 15vw, 14rem);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.seasons button:hover .car {
+  transform: translateX(0.6rem);
+}
+
+.seasons small {
+  display: block;
+  color: var(--page-muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.seasons tr[data-on] :is(th, td) {
+  background: var(--page-accent-soft);
+}
+
+.seasons > p {
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  color: var(--page-muted);
+}
+
+/* ---------- what to bring ---------- */
+.bring {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem clamp(3rem, 7vw, 8rem);
+  padding: 0 var(--edge) clamp(5rem, 9vw, 9rem);
+}
+
+.bring h2 {
+  position: sticky;
+  top: 3rem;
+  align-self: start;
+}
+
+.bring li {
+  padding: 0 0 2.75rem;
+}
+
+.bring li:last-child {
+  padding: 0;
+}
+
+.root .bring h3 {
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.bring p {
+  max-width: 32rem;
+  margin-top: 0.6rem;
+  color: var(--page-muted);
+}
+
+/* ---------- fuel and miles ---------- */
+.rules {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+  gap: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 4vw, 4rem);
+  align-items: end;
+  padding: clamp(4rem, 7vw, 7rem) var(--edge);
+  background: var(--page-road);
+  color: var(--page-road-fg);
+}
+
+.root .rules h2 {
+  grid-column: 1 / -1;
+  max-width: none;
+  font-size: clamp(1.6rem, 2.2vw, 2.25rem);
+}
+
+.root .rules p {
+  max-width: 30rem;
+  color: var(--page-road-muted);
+}
+
+.rules h3 {
+  margin-bottom: 0.5rem !important;
+}
+
+.root .rules .big {
+  max-width: none;
+  margin-bottom: 1.25rem;
+  color: var(--page-road-fg);
+  font-size: clamp(6.5rem, 17vw, 18rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+}
+
+.big span {
+  display: block;
+  margin-top: 1.1rem;
+  line-height: 1.2;
+  font-size: clamp(1.25rem, 1.9vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- places ---------- */
+.places {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: clamp(5rem, 9vw, 9rem) var(--edge);
+}
+
+.places h2 {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+
+.places article {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.75rem clamp(1.5rem, 3vw, 3rem) 2rem;
+  border-top: 6px solid var(--page-line);
+  transition: border-color 0.25s;
+}
+
+.places article:first-of-type {
+  padding-left: 0;
+}
+
+.places article[data-on] {
+  border-color: var(--page-accent);
+}
+
+.root .places h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  letter-spacing: -0.03em;
+}
+
+.places p {
+  max-width: 28rem;
+}
+
+.places p + p {
+  color: var(--page-muted);
+}
+
+.places button {
+  min-height: 3rem;
+  margin-top: 0.5rem;
+  padding: 0 1.35rem;
+  border: 2px solid var(--page-fg);
+  background: none;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.root .places button[aria-pressed="true"] {
+  background: var(--page-fg);
+  color: var(--page-road-fg);
+}
+
+/* ---------- questions ---------- */
+.questions {
+  padding: 0 var(--edge) clamp(5rem, 9vw, 9rem);
+}
+
+.questions dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.75rem clamp(2rem, 7vw, 8rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.questions dt {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.questions dd {
+  max-width: 34rem;
+  margin-top: 0.4rem;
+  color: var(--page-muted);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2.5rem;
+  align-items: center;
+  padding: 1.5rem var(--edge) 5.5rem;
+  border-top: 1px solid var(--page-line);
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1000px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .row label:first-child {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-bottom: 1px solid var(--page-line);
+  }
+
+  .row label:nth-child(2) {
+    padding-left: var(--edge);
+  }
+
+  .row label:nth-child(3) {
+    border-right: 0;
+  }
+
+  .row .see {
+    grid-column: 1 / -1;
+    padding-left: var(--edge);
+  }
+
+  .hero {
+    --road: clamp(23rem, 60vw, 38rem);
+    --lane: 88vw;
+  }
+
+  .about {
+    top: 1.5rem;
+    bottom: auto;
+    max-width: 22rem;
+  }
+
+  .daily {
+    top: 5.4rem;
+    bottom: auto;
+  }
+
+  .daily span {
+    display: inline;
+  }
+
+  .daily b {
+    display: inline;
+    margin-right: 0.35rem;
+    font-size: 2.25rem;
+  }
+
+  .receiptPart,
+  .bring {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bring h2 {
+    position: static;
+  }
+
+  .rules {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .miles {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    height: 4rem;
+  }
+
+  .header nav {
+    display: none;
+  }
+
+  .call {
+    margin-left: auto;
+  }
+
+  .hero h1 {
+    font-size: 15.6vw;
+    text-wrap: initial;
+  }
+
+  .hero {
+    --road: 19rem;
+    --lane: 104vw;
+  }
+
+  .about {
+    top: 1rem;
+    max-width: 13rem;
+    line-height: 1.35;
+  }
+
+  .about b {
+    font-size: 1.25rem;
+  }
+
+  .daily {
+    top: 4.1rem;
+  }
+
+  .daily b {
+    font-size: 1.75rem;
+  }
+
+  .arrows {
+    top: 1rem;
+  }
+
+  .arrows button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .row label {
+    padding-top: 0.7rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .row label:nth-child(3) {
+    padding-left: 1rem;
+  }
+
+  .row label span {
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .row :is(input, select) {
+    font-size: 1.0625rem;
+  }
+
+  .extras li {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5rem 1.1rem;
+  }
+
+  .extras li > b {
+    grid-column: 2;
+    max-width: none;
+    text-align: left;
+  }
+
+  .paper {
+    margin: 0 calc(var(--edge) * -1);
+    padding: 1.75rem var(--edge);
+  }
+
+  .seasons :is(th, td) {
+    padding: 0 0.35rem;
+  }
+
+  .seasons :is(th, td):first-child {
+    width: 43%;
+  }
+
+  .seasons thead th {
+    padding-bottom: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .seasons thead span {
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+
+  .seasons tbody button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .rules,
+  .places,
+  .questions dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .places article {
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

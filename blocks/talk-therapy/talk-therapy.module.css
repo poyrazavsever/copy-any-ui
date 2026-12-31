@@ -1,0 +1,729 @@
+/* Priory Steps. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --edge: clamp(1.25rem, 5vw, 6rem);
+  position: relative;
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root h1,
+.root h2,
+.root h3,
+.root p,
+.root ul,
+.root ol,
+.root fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.root a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.root button,
+.root input {
+  color: inherit;
+  font: inherit;
+}
+
+.root button {
+  cursor: pointer;
+}
+
+.root img {
+  display: block;
+}
+
+.root :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.root h1,
+.root h2,
+.root h3 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.root h2 {
+  font-size: clamp(2.1rem, 4vw, 4rem);
+  line-height: 1.1;
+}
+
+/* ---------- first screen ---------- */
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  padding: 1.5rem var(--edge);
+  color: var(--page-accent-fg);
+}
+
+.root .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: max(36rem, 100svh);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--page-dusk), transparent 11rem),
+    linear-gradient(
+      to top,
+      var(--page-dusk) 12%,
+      color-mix(in srgb, var(--page-dusk) 55%, transparent) 42%,
+      transparent 72%
+    );
+  content: "";
+}
+
+/* two soft panes of sun, slanted like the light in the photo */
+.light {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  mix-blend-mode: soft-light;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.light i {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  width: 26%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--page-sun) 22%,
+    var(--page-sun) 78%,
+    transparent
+  );
+  transform: skewX(-42deg);
+}
+
+.light i:first-child {
+  left: -6%;
+}
+
+.light i:last-child {
+  left: 27%;
+  width: 11%;
+}
+
+.heroText {
+  width: 100%;
+  padding: 0 var(--edge) clamp(2.5rem, 7vh, 5rem);
+}
+
+.hero h1 {
+  max-width: 11em;
+  font-size: clamp(3.1rem, 7.6vw, 9rem);
+  font-weight: 250;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.heroText p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2.5rem;
+  margin-top: 1.75rem;
+}
+
+.heroText a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.25rem;
+}
+
+/* ---------- the first talk ---------- */
+.first {
+  padding: clamp(6rem, 13vw, 13rem) var(--edge);
+}
+
+.first h2 {
+  max-width: 16em;
+  font-size: clamp(2.3rem, 5vw, 5.25rem);
+  line-height: 1.06;
+}
+
+.first ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 5vw, 5rem) clamp(2.5rem, 6vw, 7rem);
+  width: min(100%, 62rem);
+  margin: clamp(4rem, 9vw, 9rem) 0 0 auto;
+}
+
+.root h3 {
+  font-size: clamp(1.75rem, 2.4vw, 2.375rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.first li p {
+  max-width: 26rem;
+  margin-top: 0.6rem;
+  color: var(--page-muted);
+}
+
+/* ---------- topics ---------- */
+.topics {
+  padding: clamp(5rem, 9vw, 9rem) var(--edge);
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+}
+
+.root .topics h2 {
+  color: var(--page-accent-muted);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(1.75rem, 4.2vw, 4.5rem);
+  align-items: baseline;
+  margin-top: 1.5rem;
+}
+
+.words button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7.2vw, 8rem);
+  font-weight: 250;
+  letter-spacing: -0.04em;
+  line-height: 1.22;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+  transition:
+    text-decoration-color 0.3s,
+    color 0.3s;
+}
+
+.words button:hover,
+.words button[aria-expanded="true"] {
+  text-decoration-color: currentColor;
+}
+
+/* while one word is open the others step back */
+.words:has(button[aria-expanded="true"]) button[aria-expanded="false"] {
+  color: var(--page-accent-muted);
+}
+
+/* the answer takes the next free line under its word */
+.words p {
+  flex: 1 0 100%;
+  max-width: none;
+  padding: 0.75rem 0 2.25rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  line-height: 1.45;
+  animation: settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.words p[hidden] {
+  display: none;
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(-0.6rem);
+    opacity: 0;
+  }
+}
+
+/* ---------- people ---------- */
+.people {
+  padding-top: clamp(5rem, 9vw, 9rem);
+  background: linear-gradient(
+    var(--page-soft) 0 calc(100% - var(--bio)),
+    var(--page-bg) calc(100% - var(--bio))
+  );
+  --bio: 18.5rem;
+}
+
+.people h2 {
+  padding: 0 var(--edge);
+}
+
+.people ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 3vw, 3.5rem);
+  margin-top: clamp(1rem, 3vw, 3rem);
+  padding: 0 var(--edge);
+}
+
+.portrait {
+  display: flex;
+  align-items: flex-end;
+}
+
+.portrait img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  opacity: 0.62;
+  transition: opacity 0.6s;
+}
+
+.people li[data-on] .portrait img {
+  opacity: 1;
+}
+
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
+  height: var(--bio);
+  padding-top: 1.75rem;
+}
+
+.bio p {
+  max-width: 24rem;
+}
+
+.bio p:nth-of-type(2) {
+  color: var(--page-muted);
+}
+
+.bio button {
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  font-weight: 600;
+}
+
+.bio button[aria-pressed="true"] {
+  border-color: transparent;
+  color: var(--page-muted);
+}
+
+/* ---------- fees ---------- */
+.fees {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem clamp(3rem, 8vw, 9rem);
+  padding: clamp(5rem, 9vw, 9rem) var(--edge);
+}
+
+.root .fees h2 {
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+}
+
+.fees table {
+  width: 100%;
+  margin-bottom: 2.25rem;
+  border-collapse: collapse;
+}
+
+.fees :is(th, td) {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--page-line);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.fees tr:first-child :is(th, td) {
+  padding-top: 0.25rem;
+}
+
+.fees th {
+  font-weight: 600;
+}
+
+.fees td {
+  color: var(--page-muted);
+}
+
+.fees td:last-child {
+  color: var(--page-fg);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  text-align: right;
+}
+
+.fees p {
+  max-width: 38rem;
+}
+
+.fees p + p {
+  margin-top: 1rem;
+}
+
+/* ---------- confidence ---------- */
+.room {
+  padding: 0 var(--edge) clamp(6rem, 11vw, 11rem);
+}
+
+.room h2 {
+  max-width: 21em;
+  font-size: clamp(1.9rem, 3.9vw, 4rem);
+  line-height: 1.16;
+  text-wrap: pretty;
+}
+
+.room span {
+  color: var(--page-muted);
+}
+
+/* ---------- request ---------- */
+.request {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem clamp(3rem, 8vw, 9rem);
+  padding: clamp(5rem, 9vw, 9rem) var(--edge);
+  background: var(--page-soft);
+}
+
+.requestText p {
+  max-width: 27rem;
+  margin-top: 1.5rem;
+}
+
+.requestText .urgent {
+  padding-top: 1.5rem;
+  border-top: 1px solid currentColor;
+}
+
+.urgent b {
+  display: block;
+  font-weight: 600;
+}
+
+.choice {
+  margin-bottom: 2.25rem !important;
+}
+
+.choice legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.choice div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choice label {
+  position: relative;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.15rem;
+  border-radius: 0.25rem;
+  background: var(--page-bg);
+  transition: background 0.3s;
+}
+
+.choice input:hover:enabled + span {
+  background: var(--page-soft-deep);
+}
+
+.choice input:checked + span {
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--page-fg);
+  outline-offset: 3px;
+}
+
+.choice input:disabled {
+  cursor: not-allowed;
+}
+
+.choice input:disabled + span {
+  background: none;
+  color: var(--page-muted);
+  text-decoration: line-through;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.fields label {
+  font-weight: 600;
+}
+
+.fields input {
+  display: block;
+  width: 100%;
+  height: 3.25rem;
+  margin-top: 0.4rem;
+  padding: 0 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--page-fg);
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: var(--page-bg);
+  font-weight: 400;
+}
+
+.hint {
+  margin-top: 0.75rem !important;
+}
+
+.request form > button {
+  min-height: 3.5rem;
+  margin-top: 1.75rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--page-accent);
+  font-weight: 600;
+}
+
+.root .request form > button {
+  color: var(--page-accent-fg);
+}
+
+.done {
+  align-self: center;
+  animation: settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.done:focus {
+  outline: none;
+}
+
+.done p {
+  max-width: 32rem;
+}
+
+.done p:first-child {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.done button {
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  font-weight: 600;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 3vw, 3.5rem);
+  padding: 3rem var(--edge) 6rem;
+}
+
+.footer a {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  min-height: 2.5rem;
+}
+
+.footer p:nth-child(2) {
+  margin-top: -0.35rem;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 900px) {
+  .people {
+    --bio: 24rem;
+  }
+
+  .fees,
+  .request {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .root {
+    font-size: 1.125rem;
+  }
+
+  .hero img {
+    object-position: 30% 50%;
+  }
+
+  .light i {
+    width: 60%;
+  }
+
+  .light i:last-child {
+    left: 60%;
+    width: 24%;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 15vw, 4.5rem);
+  }
+
+  .first ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .words {
+    display: block;
+  }
+
+  .words button {
+    display: block;
+    line-height: 1.25;
+  }
+
+  .people {
+    background: var(--page-soft);
+    padding-bottom: 1rem;
+  }
+
+  .people ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .people li {
+    margin: 0 calc(var(--edge) * -1);
+  }
+
+  .portrait {
+    justify-content: center;
+    padding: 1.5rem var(--edge) 0;
+  }
+
+  .portrait img {
+    width: 88%;
+    opacity: 1;
+  }
+
+  .bio {
+    height: auto;
+    padding: 1.5rem var(--edge) 2rem;
+    background: var(--page-bg);
+  }
+
+  .people {
+    padding-bottom: 0;
+  }
+
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .request form > button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
