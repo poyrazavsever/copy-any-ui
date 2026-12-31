@@ -1,0 +1,52 @@
+{
+  "name": "pet-health",
+  "title": "Pet health book",
+  "about": "Tap the cat or dog to bring it forward, slide along a year of weight, see the next vaccination and book a visit to the vet.",
+  "kind": "screens",
+  "component": "PetHealth",
+  "pages": [
+    "pets",
+    "health",
+    "visit"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/fredoka",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "booked.tsx",
+    "data.ts",
+    "health.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pets.tsx",
+    "theme.ts",
+    "visit.tsx",
+    "weight-line.tsx",
+    "pictures/cat.webp",
+    "pictures/dog.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "dog",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1765817345131-fc0c44f1b89b"
+    },
+    {
+      "what": "cat",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1597838816882-4435b1977fbe"
+    }
+  ]
+}

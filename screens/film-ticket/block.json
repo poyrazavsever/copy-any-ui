@@ -1,0 +1,36 @@
+{
+  "name": "film-ticket",
+  "title": "Cinema tickets",
+  "about": "Swipe through flat drawn film posters, choose a time, tap seats in curved rows and keep a torn-edge ticket.",
+  "kind": "screens",
+  "component": "FilmTicket",
+  "pages": [
+    "films",
+    "seats",
+    "ticket"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/figtree",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "carousel.tsx",
+    "data.ts",
+    "films.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "poster.tsx",
+    "seats.tsx",
+    "theme.ts",
+    "ticket.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

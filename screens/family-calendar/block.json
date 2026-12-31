@@ -1,0 +1,35 @@
+{
+  "name": "family-calendar",
+  "title": "Family calendar",
+  "about": "A family week as coloured bars; tap an initial to see one person, open a day by the hour, add or remove a plan.",
+  "kind": "screens",
+  "component": "FamilyCalendar",
+  "pages": [
+    "week",
+    "day",
+    "new"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/bricolage-grotesque",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "amount.tsx",
+    "bar.tsx",
+    "data.ts",
+    "day.tsx",
+    "index.tsx",
+    "new-plan.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

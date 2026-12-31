@@ -1,0 +1,51 @@
+{
+  "name": "recipe-book",
+  "title": "Recipe book",
+  "about": "Swipe six large plates that roll in on their own colour, set the servings, then cook step by step with a timer.",
+  "kind": "screens",
+  "component": "RecipeBook",
+  "pages": [
+    "home",
+    "recipe",
+    "cook"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/dm-serif-display",
+    "@expo-google-fonts/nunito",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "cook.tsx",
+    "data.ts",
+    "home.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "recipe.tsx",
+    "rolling.tsx",
+    "theme.ts",
+    "use-timer.ts",
+    "pictures/caesar.webp",
+    "pictures/clams.webp",
+    "pictures/cod.webp",
+    "pictures/garden.webp",
+    "pictures/saffron.webp",
+    "pictures/salmon.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "salmon, cod, clams, caesar, garden, saffron",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ella Olsson"
+    }
+  ]
+}

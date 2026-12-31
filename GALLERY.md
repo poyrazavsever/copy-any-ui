@@ -1,8 +1,8 @@
-# All 521 designs
+# All 531 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (50) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (60) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (131) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -110,6 +110,26 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/client-book"><img alt="Clients and deals" src="assets/screens/client-book.webp"></a><br><b>Clients and deals</b><br><code>npx copy-any-ui add client-book</code></td>
     <td width="50%" valign="top"><a href="screens/shift-week"><img alt="Team shifts" src="assets/screens/shift-week.webp"></a><br><b>Team shifts</b><br><code>npx copy-any-ui add shift-week</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/pill-day"><img alt="Medicine reminder" src="assets/screens/pill-day.webp"></a><br><b>Medicine reminder</b><br><code>npx copy-any-ui add pill-day</code></td>
+    <td width="50%" valign="top"><a href="screens/doctor-visit"><img alt="Doctor appointment" src="assets/screens/doctor-visit.webp"></a><br><b>Doctor appointment</b><br><code>npx copy-any-ui add doctor-visit</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/reading-shelf"><img alt="Reading tracker" src="assets/screens/reading-shelf.webp"></a><br><b>Reading tracker</b><br><code>npx copy-any-ui add reading-shelf</code></td>
+    <td width="50%" valign="top"><a href="screens/charge-stop"><img alt="Charging an electric car" src="assets/screens/charge-stop.webp"></a><br><b>Charging an electric car</b><br><code>npx copy-any-ui add charge-stop</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/film-ticket"><img alt="Cinema tickets" src="assets/screens/film-ticket.webp"></a><br><b>Cinema tickets</b><br><code>npx copy-any-ui add film-ticket</code></td>
+    <td width="50%" valign="top"><a href="screens/news-brief"><img alt="News reader" src="assets/screens/news-brief.webp"></a><br><b>News reader</b><br><code>npx copy-any-ui add news-brief</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/recipe-book"><img alt="Recipe book" src="assets/screens/recipe-book.webp"></a><br><b>Recipe book</b><br><code>npx copy-any-ui add recipe-book</code></td>
+    <td width="50%" valign="top"><a href="screens/pet-health"><img alt="Pet health book" src="assets/screens/pet-health.webp"></a><br><b>Pet health book</b><br><code>npx copy-any-ui add pet-health</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/parcel-way"><img alt="Parcel tracking" src="assets/screens/parcel-way.webp"></a><br><b>Parcel tracking</b><br><code>npx copy-any-ui add parcel-way</code></td>
+    <td width="50%" valign="top"><a href="screens/family-calendar"><img alt="Family calendar" src="assets/screens/family-calendar.webp"></a><br><b>Family calendar</b><br><code>npx copy-any-ui add family-calendar</code></td>
   </tr>
 </table>
 
