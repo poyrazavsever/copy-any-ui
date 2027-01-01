@@ -1,0 +1,40 @@
+{
+  "name": "scan-papers",
+  "title": "Scan papers",
+  "about": "Snap four corners onto a crooked letter, cut it straight, sort the pages and send them as one named file.",
+  "kind": "screens",
+  "component": "ScanPapers",
+  "pages": [
+    "scan",
+    "pages",
+    "file"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/onest",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "corners.tsx",
+    "data.ts",
+    "fan.tsx",
+    "file.tsx",
+    "index.tsx",
+    "large.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "scan.tsx",
+    "sheet.tsx",
+    "table.tsx",
+    "theme.ts",
+    "trail.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

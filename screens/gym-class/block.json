@@ -1,0 +1,65 @@
+{
+  "name": "gym-class",
+  "title": "Gym classes",
+  "about": "See the day's classes, read each one minute by minute, then pick your own place on the gym floor.",
+  "kind": "screens",
+  "component": "GymClass",
+  "pages": [
+    "week",
+    "lesson",
+    "spot"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "@expo-google-fonts/syne",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "floor.tsx",
+    "index.tsx",
+    "lesson.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "spot.tsx",
+    "theme.ts",
+    "week.tsx",
+    "pictures/dumbbells.webp",
+    "pictures/kettlebell.webp",
+    "pictures/mat.webp",
+    "pictures/morning.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "morning",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1754839004013-0276d56bc0e7"
+    },
+    {
+      "what": "dumbbells",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1544033527-b192daee1f5b"
+    },
+    {
+      "what": "mat",
+      "source": "rawpixel, through Openverse",
+      "licence": "CC0",
+      "ref": "rawpixel 11515766"
+    },
+    {
+      "what": "kettlebell",
+      "source": "rawpixel, through Openverse",
+      "licence": "CC0",
+      "ref": "rawpixel 6016552"
+    }
+  ]
+}

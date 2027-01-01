@@ -1,0 +1,38 @@
+{
+  "name": "front-door",
+  "title": "Video doorbell",
+  "about": "See who is at the door, answer with one tap or hold to open, and follow the day's parcels on one line.",
+  "kind": "screens",
+  "component": "FrontDoor",
+  "pages": [
+    "door",
+    "day",
+    "rules"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "area.tsx",
+    "data.ts",
+    "day.tsx",
+    "door.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "rules.tsx",
+    "scene.tsx",
+    "street.tsx",
+    "theme.ts",
+    "unlock.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

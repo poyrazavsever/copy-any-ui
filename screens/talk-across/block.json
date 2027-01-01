@@ -1,0 +1,35 @@
+{
+  "name": "talk-across",
+  "title": "Translate a talk",
+  "about": "Lay the phone between two people, hold your half to speak, and both read it in their own language.",
+  "kind": "screens",
+  "component": "TalkAcross",
+  "pages": [
+    "talk",
+    "phrases",
+    "show"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/plus-jakarta-sans",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "cut.tsx",
+    "data.ts",
+    "hearing.ts",
+    "index.tsx",
+    "pages.tsx",
+    "phrases.tsx",
+    "show.tsx",
+    "talk.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

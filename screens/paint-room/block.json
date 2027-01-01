@@ -1,0 +1,39 @@
+{
+  "name": "paint-room",
+  "title": "Paint a room",
+  "about": "Roll twelve colours onto a wall, see them by morning, noon and lamp light, and leave with the right tins.",
+  "kind": "screens",
+  "component": "PaintRoom",
+  "pages": [
+    "room",
+    "pair",
+    "tins"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/outfit",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "coats.tsx",
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "pair.tsx",
+    "parts.tsx",
+    "picture.tsx",
+    "room.tsx",
+    "shelf.tsx",
+    "strip.tsx",
+    "theme.ts",
+    "tins.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -718,5 +718,65 @@
     "title": "A day on skis",
     "about": "See open runs and lift queues, watch the easiest way to the hut light up, and read your morning as a line.",
     "kind": "screens"
+  },
+  {
+    "name": "gym-class",
+    "title": "Gym classes",
+    "about": "See the day's classes, read each one minute by minute, then pick your own place on the gym floor.",
+    "kind": "screens"
+  },
+  {
+    "name": "pressure-log",
+    "title": "Blood pressure log",
+    "about": "Turn two wheels to log blood pressure, see the month as strokes and take tidy averages to your doctor.",
+    "kind": "screens"
+  },
+  {
+    "name": "swim-laps",
+    "title": "Swim training",
+    "about": "Plan a swim as lanes, tap anywhere to count each length, then read your metres and pace per hundred.",
+    "kind": "screens"
+  },
+  {
+    "name": "knee-moves",
+    "title": "Physio exercises",
+    "about": "Do your physio's knee exercises with a leg that shows the pace, and watch the bend open week by week.",
+    "kind": "screens"
+  },
+  {
+    "name": "smoke-free",
+    "title": "Smoke free",
+    "about": "Watch the view clear with every smoke free day, ride out an urge on a wave and keep your reasons close.",
+    "kind": "screens"
+  },
+  {
+    "name": "paint-room",
+    "title": "Paint a room",
+    "about": "Roll twelve colours onto a wall, see them by morning, noon and lamp light, and leave with the right tins.",
+    "kind": "screens"
+  },
+  {
+    "name": "front-door",
+    "title": "Video doorbell",
+    "about": "See who is at the door, answer with one tap or hold to open, and follow the day's parcels on one line.",
+    "kind": "screens"
+  },
+  {
+    "name": "voice-memo",
+    "title": "Voice notes",
+    "about": "Record a note, mark what matters with a tap, read it back as text and find it again by a word you said.",
+    "kind": "screens"
+  },
+  {
+    "name": "scan-papers",
+    "title": "Scan papers",
+    "about": "Snap four corners onto a crooked letter, cut it straight, sort the pages and send them as one named file.",
+    "kind": "screens"
+  },
+  {
+    "name": "talk-across",
+    "title": "Translate a talk",
+    "about": "Lay the phone between two people, hold your half to speak, and both read it in their own language.",
+    "kind": "screens"
   }
 ]
