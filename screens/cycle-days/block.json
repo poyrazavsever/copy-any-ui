@@ -1,0 +1,37 @@
+{
+  "name": "cycle-days",
+  "title": "Cycle diary",
+  "about": "Slide along an open arc of days, note how each one felt as weather, and compare your last six cycles dot by dot.",
+  "kind": "screens",
+  "component": "CycleDays",
+  "pages": [
+    "today",
+    "log",
+    "months"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "@expo-google-fonts/young-serif",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "arc.tsx",
+    "data.ts",
+    "index.tsx",
+    "log.tsx",
+    "marks.tsx",
+    "months.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "today.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

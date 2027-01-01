@@ -1,0 +1,45 @@
+{
+  "name": "fix-it-man",
+  "title": "Repairs at home",
+  "about": "Tap what is broken in a drawn room, choose who comes and when, then see the work ticked off and the true bill.",
+  "kind": "screens",
+  "component": "FixItMan",
+  "pages": [
+    "problem",
+    "helper",
+    "visit"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/instrument-sans",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "helper.tsx",
+    "index.tsx",
+    "objects.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "problem.tsx",
+    "room.tsx",
+    "theme.ts",
+    "visit.tsx",
+    "pictures/ada.webp",
+    "pictures/sam.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "sam, ada",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    }
+  ]
+}

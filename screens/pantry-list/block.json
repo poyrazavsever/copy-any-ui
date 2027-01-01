@@ -1,0 +1,59 @@
+{
+  "name": "pantry-list",
+  "title": "Kitchen stock",
+  "about": "See what must be eaten first on three kitchen shelves, slide to what is left, and cook from it with a shopping list.",
+  "kind": "screens",
+  "component": "PantryList",
+  "pages": [
+    "kitchen",
+    "thing",
+    "cook"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "amount.tsx",
+    "cook.tsx",
+    "data.ts",
+    "index.tsx",
+    "item.tsx",
+    "kitchen.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "thing.tsx",
+    "pictures/apple.webp",
+    "pictures/aubergine.webp",
+    "pictures/cod.webp",
+    "pictures/garden.webp",
+    "pictures/onion.webp",
+    "pictures/pear.webp",
+    "pictures/saffron.webp",
+    "pictures/squash.webp",
+    "pictures/tomato.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "aubergine, onion, pear, squash, tomato, apple",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    },
+    {
+      "what": "garden, saffron, cod",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Md Shohan Ridoy"
+    }
+  ]
+}

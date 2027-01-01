@@ -1,0 +1,50 @@
+{
+  "name": "skin-care",
+  "title": "Skin care shelf",
+  "about": "Bottles stand on a morning and an evening shelf; take them down when used, mark what is left, and follow three timed steps.",
+  "kind": "screens",
+  "component": "SkinCare",
+  "pages": [
+    "shelf",
+    "product",
+    "evening"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/albert-sans",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "evening.tsx",
+    "index.tsx",
+    "level.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "plank.tsx",
+    "product.tsx",
+    "shelf.tsx",
+    "theme.ts",
+    "pictures/balm.webp",
+    "pictures/cleanser.webp",
+    "pictures/cream.webp",
+    "pictures/mist.webp",
+    "pictures/serum.webp",
+    "pictures/tube.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "cleanser, serum, cream, balm, mist, tube",
+      "source": "3D render made for drapeui",
+      "licence": "Own work",
+      "author": "drapeui"
+    }
+  ]
+}

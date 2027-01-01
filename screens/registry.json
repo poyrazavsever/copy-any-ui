@@ -538,5 +538,65 @@
     "title": "Journal",
     "about": "Journal with big dates and a question for today; pick the day's weather and the page takes its colour.",
     "kind": "screens"
+  },
+  {
+    "name": "water-day",
+    "title": "Water reminder",
+    "about": "The page is your glass: pull the water up or tap a glass, mug or bottle, set reminder times and read your week as seven glasses.",
+    "kind": "screens"
+  },
+  {
+    "name": "cycle-days",
+    "title": "Cycle diary",
+    "about": "Slide along an open arc of days, note how each one felt as weather, and compare your last six cycles dot by dot.",
+    "kind": "screens"
+  },
+  {
+    "name": "yoga-home",
+    "title": "Yoga at home",
+    "about": "Pick a class by the minutes you have, see its poses, then follow one pose at a time beside a line that breathes with you.",
+    "kind": "screens"
+  },
+  {
+    "name": "walk-steps",
+    "title": "Walking app",
+    "about": "Your steps fill a winding trail over a hill, a walk draws its line on a small map, and the week stands as seven paths.",
+    "kind": "screens"
+  },
+  {
+    "name": "skin-care",
+    "title": "Skin care shelf",
+    "about": "Bottles stand on a morning and an evening shelf; take them down when used, mark what is left, and follow three timed steps.",
+    "kind": "screens"
+  },
+  {
+    "name": "taxi-ride",
+    "title": "Taxi app",
+    "about": "Say where you are going, pick one of three cars and watch it drive along the line while the minutes count down.",
+    "kind": "screens"
+  },
+  {
+    "name": "laundry-pick",
+    "title": "Laundry pick-up",
+    "about": "Fill a laundry bag piece by piece, set pick-up and return on one week line, and watch your clothes turn in the drum.",
+    "kind": "screens"
+  },
+  {
+    "name": "pantry-list",
+    "title": "Kitchen stock",
+    "about": "See what must be eaten first on three kitchen shelves, slide to what is left, and cook from it with a shopping list.",
+    "kind": "screens"
+  },
+  {
+    "name": "fix-it-man",
+    "title": "Repairs at home",
+    "about": "Tap what is broken in a drawn room, choose who comes and when, then see the work ticked off and the true bill.",
+    "kind": "screens"
+  },
+  {
+    "name": "bike-share",
+    "title": "City bikes",
+    "about": "Find bikes as columns on a map, ride with minutes and price in large type, and slide to lock when you are done.",
+    "kind": "screens"
   }
 ]

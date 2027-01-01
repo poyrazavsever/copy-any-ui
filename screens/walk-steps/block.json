@@ -1,0 +1,36 @@
+{
+  "name": "walk-steps",
+  "title": "Walking app",
+  "about": "Your steps fill a winding trail over a hill, a walk draws its line on a small map, and the week stands as seven paths.",
+  "kind": "screens",
+  "component": "WalkSteps",
+  "pages": [
+    "day",
+    "walk",
+    "week"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/bricolage-grotesque",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "day.tsx",
+    "hold.tsx",
+    "index.tsx",
+    "map.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "trail.tsx",
+    "walk.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
