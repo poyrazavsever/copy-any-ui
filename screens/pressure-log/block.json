@@ -1,0 +1,36 @@
+{
+  "name": "pressure-log",
+  "title": "Blood pressure log",
+  "about": "Turn two wheels to log blood pressure, see the month as strokes and take tidy averages to your doctor.",
+  "kind": "screens",
+  "component": "PressureLog",
+  "pages": [
+    "measure",
+    "month",
+    "doctor"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/ibm-plex-sans",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "doctor.tsx",
+    "index.tsx",
+    "measure.tsx",
+    "month.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "strokes.tsx",
+    "theme.ts",
+    "wheel.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

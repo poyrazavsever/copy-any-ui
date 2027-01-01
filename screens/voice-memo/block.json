@@ -1,0 +1,37 @@
+{
+  "name": "voice-memo",
+  "title": "Voice notes",
+  "about": "Record a note, mark what matters with a tap, read it back as text and find it again by a word you said.",
+  "kind": "screens",
+  "component": "VoiceMemo",
+  "pages": [
+    "record",
+    "note",
+    "notes"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/ibm-plex-mono",
+    "@expo-google-fonts/ibm-plex-sans",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "note.tsx",
+    "notes.tsx",
+    "pages.tsx",
+    "record.tsx",
+    "strip.tsx",
+    "theme.ts",
+    "wave.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

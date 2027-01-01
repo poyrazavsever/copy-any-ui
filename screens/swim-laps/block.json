@@ -1,0 +1,35 @@
+{
+  "name": "swim-laps",
+  "title": "Swim training",
+  "about": "Plan a swim as lanes, tap anywhere to count each length, then read your metres and pace per hundred.",
+  "kind": "screens",
+  "component": "SwimLaps",
+  "pages": [
+    "plan",
+    "pool",
+    "done"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/sora",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "action.tsx",
+    "data.ts",
+    "done.tsx",
+    "floor.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "plan.tsx",
+    "pool.tsx",
+    "theme.ts",
+    "use-clock.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

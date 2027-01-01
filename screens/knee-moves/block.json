@@ -1,0 +1,37 @@
+{
+  "name": "knee-moves",
+  "title": "Physio exercises",
+  "about": "Do your physio's knee exercises with a leg that shows the pace, and watch the bend open week by week.",
+  "kind": "screens",
+  "component": "KneeMoves",
+  "pages": [
+    "today",
+    "move",
+    "weeks"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "angle.tsx",
+    "data.ts",
+    "feel.tsx",
+    "index.tsx",
+    "leg.tsx",
+    "move.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "today.tsx",
+    "weeks.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

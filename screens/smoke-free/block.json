@@ -1,0 +1,38 @@
+{
+  "name": "smoke-free",
+  "title": "Smoke free",
+  "about": "Watch the view clear with every smoke free day, ride out an urge on a wave and keep your reasons close.",
+  "kind": "screens",
+  "component": "SmokeFree",
+  "pages": [
+    "days",
+    "urge",
+    "reasons"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/manrope",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "air.tsx",
+    "data.ts",
+    "days.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "reasons.tsx",
+    "sea.tsx",
+    "slip.tsx",
+    "theme.ts",
+    "urge.tsx",
+    "way.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

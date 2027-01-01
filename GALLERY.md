@@ -1,8 +1,8 @@
-# All 631 designs
+# All 641 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (100) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (161) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (61) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (180)
+[Phone apps](#phone-apps) (110) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (161) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (61) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (180)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -210,6 +210,26 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/car-rent"><img alt="Hire a car" src="assets/screens/car-rent.webp"></a><br><b>Hire a car</b><br><code>npx copy-any-ui add car-rent</code></td>
     <td width="50%" valign="top"><a href="screens/ski-day"><img alt="A day on skis" src="assets/screens/ski-day.webp"></a><br><b>A day on skis</b><br><code>npx copy-any-ui add ski-day</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/gym-class"><img alt="Gym classes" src="assets/screens/gym-class.webp"></a><br><b>Gym classes</b><br><code>npx copy-any-ui add gym-class</code></td>
+    <td width="50%" valign="top"><a href="screens/pressure-log"><img alt="Blood pressure log" src="assets/screens/pressure-log.webp"></a><br><b>Blood pressure log</b><br><code>npx copy-any-ui add pressure-log</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/swim-laps"><img alt="Swim training" src="assets/screens/swim-laps.webp"></a><br><b>Swim training</b><br><code>npx copy-any-ui add swim-laps</code></td>
+    <td width="50%" valign="top"><a href="screens/knee-moves"><img alt="Physio exercises" src="assets/screens/knee-moves.webp"></a><br><b>Physio exercises</b><br><code>npx copy-any-ui add knee-moves</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/smoke-free"><img alt="Smoke free" src="assets/screens/smoke-free.webp"></a><br><b>Smoke free</b><br><code>npx copy-any-ui add smoke-free</code></td>
+    <td width="50%" valign="top"><a href="screens/paint-room"><img alt="Paint a room" src="assets/screens/paint-room.webp"></a><br><b>Paint a room</b><br><code>npx copy-any-ui add paint-room</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/front-door"><img alt="Video doorbell" src="assets/screens/front-door.webp"></a><br><b>Video doorbell</b><br><code>npx copy-any-ui add front-door</code></td>
+    <td width="50%" valign="top"><a href="screens/voice-memo"><img alt="Voice notes" src="assets/screens/voice-memo.webp"></a><br><b>Voice notes</b><br><code>npx copy-any-ui add voice-memo</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/scan-papers"><img alt="Scan papers" src="assets/screens/scan-papers.webp"></a><br><b>Scan papers</b><br><code>npx copy-any-ui add scan-papers</code></td>
+    <td width="50%" valign="top"><a href="screens/talk-across"><img alt="Translate a talk" src="assets/screens/talk-across.webp"></a><br><b>Translate a talk</b><br><code>npx copy-any-ui add talk-across</code></td>
   </tr>
 </table>
 
