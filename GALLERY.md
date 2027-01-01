@@ -1,8 +1,8 @@
-# All 591 designs
+# All 601 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (90) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (151) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (53) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (90) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (156) · [Pricing pages](#pricing-pages) (17) · [Dashboards and app screens](#dashboards-and-app-screens) (53) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (174)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -535,6 +535,15 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/two-day-conference"><img alt="Conference landing page" src="assets/blocks/two-day-conference.webp"></a><br><b>Conference landing page</b><br><code>npx copy-any-ui add two-day-conference</code></td>
+    <td width="50%"><a href="blocks/pet-grooming"><img alt="Dog grooming landing page" src="assets/blocks/pet-grooming.webp"></a><br><b>Dog grooming landing page</b><br><code>npx copy-any-ui add pet-grooming</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/running-club"><img alt="Running club landing page" src="assets/blocks/running-club.webp"></a><br><b>Running club landing page</b><br><code>npx copy-any-ui add running-club</code></td>
+    <td width="50%"><a href="blocks/olive-oil"><img alt="Olive oil landing page" src="assets/blocks/olive-oil.webp"></a><br><b>Olive oil landing page</b><br><code>npx copy-any-ui add olive-oil</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/job-board"><img alt="Job board landing page" src="assets/blocks/job-board.webp"></a><br><b>Job board landing page</b><br><code>npx copy-any-ui add job-board</code></td>
+    <td width="50%"><a href="blocks/home-care"><img alt="Home care landing page" src="assets/blocks/home-care.webp"></a><br><b>Home care landing page</b><br><code>npx copy-any-ui add home-care</code></td>
   </tr>
 </table>
 
@@ -571,6 +580,10 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/pricing-invoices"><img alt="Free until you grow: Pricing page" src="assets/blocks/pricing-invoices.webp"></a><br><b>Free until you grow: Pricing page</b><br><code>npx copy-any-ui add pricing-invoices</code></td>
+    <td width="50%"><a href="blocks/pricing-gym"><img alt="Three ways to train: Pricing page" src="assets/blocks/pricing-gym.webp"></a><br><b>Three ways to train: Pricing page</b><br><code>npx copy-any-ui add pricing-gym</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/pricing-home-cover"><img alt="One plan for the whole house: Pricing page" src="assets/blocks/pricing-home-cover.webp"></a><br><b>One plan for the whole house: Pricing page</b><br><code>npx copy-any-ui add pricing-home-cover</code></td>
   </tr>
 </table>
 
@@ -1224,6 +1237,11 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/review-reply"><img alt="Somebody was unhappy: Reviews section" src="assets/blocks/review-reply.webp"></a><br><b>Somebody was unhappy: Reviews section</b><br><code>npx copy-any-ui add review-reply</code></td>
+    <td width="50%"><a href="blocks/checkout-page"><img alt="The last step: Checkout section" src="assets/blocks/checkout-page.webp"></a><br><b>The last step: Checkout section</b><br><code>npx copy-any-ui add checkout-page</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/shop-filters"><img alt="Find the right chair: Shop listing section" src="assets/blocks/shop-filters.webp"></a><br><b>Find the right chair: Shop listing section</b><br><code>npx copy-any-ui add shop-filters</code></td>
+    <td width="50%"><a href="blocks/my-orders"><img alt="My orders and returns: Order page" src="assets/blocks/my-orders.webp"></a><br><b>My orders and returns: Order page</b><br><code>npx copy-any-ui add my-orders</code></td>
   </tr>
 </table>
 

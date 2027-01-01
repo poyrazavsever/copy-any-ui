@@ -1,0 +1,80 @@
+{
+  "name": "my-orders",
+  "title": "My orders and returns: Order page",
+  "about": "The account page of a shop. See where a parcel is, send something back and order the same again.",
+  "kind": "sections",
+  "component": "MyOrdersPage",
+  "reference": "https://dribbble.com/shots/27609402",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "account.tsx",
+    "data.ts",
+    "give-back.tsx",
+    "journey.tsx",
+    "my-orders.module.css",
+    "index.tsx",
+    "past.tsx",
+    "use-way.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "my-orders",
+      "files": [
+        "blush.webp",
+        "dot.webp",
+        "ochre.webp",
+        "paper-comb.webp",
+        "paper-hatip.webp",
+        "perch-alt.webp",
+        "rung.webp",
+        "stem.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stem",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "ORIENTO"
+    },
+    {
+      "what": "dot",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Pascal Bullan"
+    },
+    {
+      "what": "ochre",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Allec Gomes"
+    },
+    {
+      "what": "blush",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Clayton Robbins"
+    },
+    {
+      "what": "perch",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Gahara Putra"
+    },
+    {
+      "what": "rung",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Rodrigo Rodrigues | WOLF Λ R T"
+    },
+    {
+      "what": "the marbled papers, the tray and the steps",
+      "source": "Drawn in code for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

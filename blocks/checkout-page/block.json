@@ -1,0 +1,50 @@
+{
+  "name": "checkout-page",
+  "title": "The last step: Checkout section",
+  "about": "A checkout on one page. Fill in address, delivery and payment and watch the parcel label write itself.",
+  "kind": "sections",
+  "component": "CheckoutPage",
+  "reference": "https://dribbble.com/shots/26951224",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "basket.tsx",
+    "checkout-page.module.css",
+    "checkout.tsx",
+    "data.ts",
+    "index.tsx",
+    "parcel.tsx",
+    "steps.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "checkout-page",
+      "files": [
+        "blush.webp",
+        "dot.webp",
+        "stem.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "stem",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "ORIENTO"
+    },
+    {
+      "what": "dot",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Pascal Bullan"
+    },
+    {
+      "what": "blush",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Clayton Robbins"
+    }
+  ]
+}

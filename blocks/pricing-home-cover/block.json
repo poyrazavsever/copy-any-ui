@@ -1,0 +1,23 @@
+{
+  "name": "pricing-home-cover",
+  "title": "One plan for the whole house: Pricing page",
+  "about": "A price page for boiler, water and wiring cover. Tap the parts of the house you want looked after and read the monthly price.",
+  "kind": "pricing",
+  "component": "PricingHomeCoverPage",
+  "reference": "https://dribbble.com/shots/27997537",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "begin.tsx",
+    "first.tsx",
+    "house.tsx",
+    "index.tsx",
+    "plan-state.tsx",
+    "plan.ts",
+    "pricing-home-cover.module.css",
+    "year.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
