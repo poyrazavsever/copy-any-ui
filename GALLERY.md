@@ -1,8 +1,8 @@
-# All 616 designs
+# All 621 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (90) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (156) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (61) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (180)
+[Phone apps](#phone-apps) (90) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (161) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (61) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (180)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -544,6 +544,17 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/job-board"><img alt="Job board landing page" src="assets/blocks/job-board.webp"></a><br><b>Job board landing page</b><br><code>npx copy-any-ui add job-board</code></td>
     <td width="50%"><a href="blocks/home-care"><img alt="Home care landing page" src="assets/blocks/home-care.webp"></a><br><b>Home care landing page</b><br><code>npx copy-any-ui add home-care</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dance-school"><img alt="Dance school landing page" src="assets/blocks/dance-school.webp"></a><br><b>Dance school landing page</b><br><code>npx copy-any-ui add dance-school</code></td>
+    <td width="50%"><a href="blocks/honey-farm"><img alt="Honey landing page" src="assets/blocks/honey-farm.webp"></a><br><b>Honey landing page</b><br><code>npx copy-any-ui add honey-farm</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/guided-hikes"><img alt="Guided walks landing page" src="assets/blocks/guided-hikes.webp"></a><br><b>Guided walks landing page</b><br><code>npx copy-any-ui add guided-hikes</code></td>
+    <td width="50%"><a href="blocks/house-painter"><img alt="Painter and decorator landing page" src="assets/blocks/house-painter.webp"></a><br><b>Painter and decorator landing page</b><br><code>npx copy-any-ui add house-painter</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/recording-studio"><img alt="Recording studio landing page" src="assets/blocks/recording-studio.webp"></a><br><b>Recording studio landing page</b><br><code>npx copy-any-ui add recording-studio</code></td>
   </tr>
 </table>
 

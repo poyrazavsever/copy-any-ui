@@ -1,0 +1,23 @@
+{
+  "name": "honey-farm",
+  "title": "Honey landing page",
+  "about": "Honey from forty hives. Taste through the year from pale spring to dark heather and fill a box.",
+  "kind": "pages",
+  "component": "HoneyFarmPage",
+  "reference": "https://dribbble.com/shots/27184365",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "box.tsx",
+    "data.ts",
+    "harvest.tsx",
+    "hero.tsx",
+    "honey-farm.module.css",
+    "jar.tsx",
+    "index.tsx",
+    "shelf.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
