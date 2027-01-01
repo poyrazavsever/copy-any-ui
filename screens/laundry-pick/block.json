@@ -1,0 +1,38 @@
+{
+  "name": "laundry-pick",
+  "title": "Laundry pick-up",
+  "about": "Fill a laundry bag piece by piece, set pick-up and return on one week line, and watch your clothes turn in the drum.",
+  "kind": "screens",
+  "component": "LaundryPick",
+  "pages": [
+    "bag",
+    "time",
+    "order"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "bag.tsx",
+    "clothes.tsx",
+    "data.ts",
+    "drum.tsx",
+    "index.tsx",
+    "order.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "sack.tsx",
+    "theme.ts",
+    "time.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

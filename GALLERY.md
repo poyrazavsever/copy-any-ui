@@ -1,8 +1,8 @@
-# All 561 designs
+# All 571 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (70) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (151) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (80) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (151) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -150,6 +150,26 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/second-hand"><img alt="Second-hand market" src="assets/screens/second-hand.webp"></a><br><b>Second-hand market</b><br><code>npx copy-any-ui add second-hand</code></td>
     <td width="50%" valign="top"><a href="screens/day-journal"><img alt="Journal" src="assets/screens/day-journal.webp"></a><br><b>Journal</b><br><code>npx copy-any-ui add day-journal</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/water-day"><img alt="Water reminder" src="assets/screens/water-day.webp"></a><br><b>Water reminder</b><br><code>npx copy-any-ui add water-day</code></td>
+    <td width="50%" valign="top"><a href="screens/cycle-days"><img alt="Cycle diary" src="assets/screens/cycle-days.webp"></a><br><b>Cycle diary</b><br><code>npx copy-any-ui add cycle-days</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/yoga-home"><img alt="Yoga at home" src="assets/screens/yoga-home.webp"></a><br><b>Yoga at home</b><br><code>npx copy-any-ui add yoga-home</code></td>
+    <td width="50%" valign="top"><a href="screens/walk-steps"><img alt="Walking app" src="assets/screens/walk-steps.webp"></a><br><b>Walking app</b><br><code>npx copy-any-ui add walk-steps</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/skin-care"><img alt="Skin care shelf" src="assets/screens/skin-care.webp"></a><br><b>Skin care shelf</b><br><code>npx copy-any-ui add skin-care</code></td>
+    <td width="50%" valign="top"><a href="screens/taxi-ride"><img alt="Taxi app" src="assets/screens/taxi-ride.webp"></a><br><b>Taxi app</b><br><code>npx copy-any-ui add taxi-ride</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/laundry-pick"><img alt="Laundry pick-up" src="assets/screens/laundry-pick.webp"></a><br><b>Laundry pick-up</b><br><code>npx copy-any-ui add laundry-pick</code></td>
+    <td width="50%" valign="top"><a href="screens/pantry-list"><img alt="Kitchen stock" src="assets/screens/pantry-list.webp"></a><br><b>Kitchen stock</b><br><code>npx copy-any-ui add pantry-list</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/fix-it-man"><img alt="Repairs at home" src="assets/screens/fix-it-man.webp"></a><br><b>Repairs at home</b><br><code>npx copy-any-ui add fix-it-man</code></td>
+    <td width="50%" valign="top"><a href="screens/bike-share"><img alt="City bikes" src="assets/screens/bike-share.webp"></a><br><b>City bikes</b><br><code>npx copy-any-ui add bike-share</code></td>
   </tr>
 </table>
 

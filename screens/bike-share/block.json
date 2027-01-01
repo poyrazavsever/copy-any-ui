@@ -1,0 +1,37 @@
+{
+  "name": "bike-share",
+  "title": "City bikes",
+  "about": "Find bikes as columns on a map, ride with minutes and price in large type, and slide to lock when you are done.",
+  "kind": "screens",
+  "component": "BikeShare",
+  "pages": [
+    "near",
+    "ride",
+    "end"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/sora",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "column.tsx",
+    "data.ts",
+    "end.tsx",
+    "index.tsx",
+    "lock.tsx",
+    "near.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "ride.tsx",
+    "theme.ts",
+    "track.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

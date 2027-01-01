@@ -1,0 +1,36 @@
+{
+  "name": "taxi-ride",
+  "title": "Taxi app",
+  "about": "Say where you are going, pick one of three cars and watch it drive along the line while the minutes count down.",
+  "kind": "screens",
+  "component": "TaxiRide",
+  "pages": [
+    "where",
+    "choose",
+    "ride"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/geist",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "car.tsx",
+    "choose.tsx",
+    "data.ts",
+    "index.tsx",
+    "map.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "ride.tsx",
+    "route.ts",
+    "theme.ts",
+    "where.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
