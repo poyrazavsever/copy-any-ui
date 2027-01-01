@@ -1,0 +1,22 @@
+{
+  "name": "dash-mail",
+  "title": "A quiet inbox: Dashboard",
+  "about": "An inbox with three columns. Read, answer, put a mail away until Monday and watch the list close the gap.",
+  "kind": "dashboards",
+  "component": "DashMailPage",
+  "reference": "https://dribbble.com/shots/23276263",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-mail.module.css",
+    "data.ts",
+    "mailbox.tsx",
+    "menus.tsx",
+    "index.tsx",
+    "reader.tsx",
+    "use-fold.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "dash-fleet",
+  "title": "Nine vans out: Dashboard",
+  "about": "A live board for delivery vans. Follow a van on the map, see its next stops and help the one that is late.",
+  "kind": "dashboards",
+  "component": "DashFleetPage",
+  "reference": "https://dribbble.com/shots/26939451",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-fleet.module.css",
+    "data.ts",
+    "day.tsx",
+    "fleet.tsx",
+    "map.tsx",
+    "index.tsx",
+    "town.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

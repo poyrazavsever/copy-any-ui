@@ -1,0 +1,22 @@
+{
+  "name": "dash-front-desk",
+  "title": "The front desk: Dashboard",
+  "about": "The booking board of a small hotel. Drag a stay to another room, check guests in and see tonight's free rooms.",
+  "kind": "dashboards",
+  "component": "DashFrontDeskPage",
+  "reference": "https://dribbble.com/shots/27135677",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "dash-front-desk.module.css",
+    "data.ts",
+    "desk.tsx",
+    "house.tsx",
+    "index.tsx",
+    "panel.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

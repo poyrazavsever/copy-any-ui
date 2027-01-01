@@ -1,0 +1,22 @@
+{
+  "name": "dash-deals",
+  "title": "Every offer we have out: Dashboard",
+  "about": "A sales board for a small firm. Drag an offer one column on and the month's forecast changes with it.",
+  "kind": "dashboards",
+  "component": "DashDealsPage",
+  "reference": "https://dribbble.com/shots/27999350",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-deals.module.css",
+    "data.ts",
+    "deals.tsx",
+    "forecast.tsx",
+    "index.tsx",
+    "panel.tsx",
+    "use-drag.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

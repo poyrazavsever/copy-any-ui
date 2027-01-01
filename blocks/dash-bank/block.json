@@ -1,0 +1,23 @@
+{
+  "name": "dash-bank",
+  "title": "My money on one screen: Dashboard",
+  "about": "A bank account for the big screen. Open a payment, move money between accounts and see what is left until payday.",
+  "kind": "dashboards",
+  "component": "DashBankPage",
+  "reference": "https://dribbble.com/shots/25353259",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bank.tsx",
+    "dash-bank.module.css",
+    "data.ts",
+    "move-form.tsx",
+    "index.tsx",
+    "payments.tsx",
+    "strips.tsx",
+    "use-tween.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

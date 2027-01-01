@@ -1,0 +1,23 @@
+{
+  "name": "dash-sales",
+  "title": "Shop sales today: Dashboard",
+  "about": "The sales screen of a small shop. Pick a day or a product and every number, bar and order follows.",
+  "kind": "dashboards",
+  "component": "DashSalesPage",
+  "reference": "https://dribbble.com/shots/27201095",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-sales.module.css",
+    "data.ts",
+    "index.tsx",
+    "products.tsx",
+    "roll.tsx",
+    "sales.tsx",
+    "things.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

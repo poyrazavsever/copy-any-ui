@@ -1,8 +1,8 @@
-# All 581 designs
+# All 591 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (90) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (151) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (43) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
+[Phone apps](#phone-apps) (90) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (151) · [Pricing pages](#pricing-pages) (15) · [Dashboards and app screens](#dashboards-and-app-screens) (53) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (171)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -663,6 +663,26 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/dash-garage-jobs"><img alt="Lift two, brakes: Dashboard" src="assets/blocks/dash-garage-jobs.webp"></a><br><b>Lift two, brakes: Dashboard</b><br><code>npx copy-any-ui add dash-garage-jobs</code></td>
+    <td width="50%"><a href="blocks/dash-sales"><img alt="Shop sales today: Dashboard" src="assets/blocks/dash-sales.webp"></a><br><b>Shop sales today: Dashboard</b><br><code>npx copy-any-ui add dash-sales</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-bank"><img alt="My money on one screen: Dashboard" src="assets/blocks/dash-bank.webp"></a><br><b>My money on one screen: Dashboard</b><br><code>npx copy-any-ui add dash-bank</code></td>
+    <td width="50%"><a href="blocks/dash-mail"><img alt="A quiet inbox: Dashboard" src="assets/blocks/dash-mail.webp"></a><br><b>A quiet inbox: Dashboard</b><br><code>npx copy-any-ui add dash-mail</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-leave"><img alt="Who is away: Dashboard" src="assets/blocks/dash-leave.webp"></a><br><b>Who is away: Dashboard</b><br><code>npx copy-any-ui add dash-leave</code></td>
+    <td width="50%"><a href="blocks/dash-front-desk"><img alt="The front desk: Dashboard" src="assets/blocks/dash-front-desk.webp"></a><br><b>The front desk: Dashboard</b><br><code>npx copy-any-ui add dash-front-desk</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-files"><img alt="The shared drive: Dashboard" src="assets/blocks/dash-files.webp"></a><br><b>The shared drive: Dashboard</b><br><code>npx copy-any-ui add dash-files</code></td>
+    <td width="50%"><a href="blocks/dash-course"><img alt="My evening course: Dashboard" src="assets/blocks/dash-course.webp"></a><br><b>My evening course: Dashboard</b><br><code>npx copy-any-ui add dash-course</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-fleet"><img alt="Nine vans out: Dashboard" src="assets/blocks/dash-fleet.webp"></a><br><b>Nine vans out: Dashboard</b><br><code>npx copy-any-ui add dash-fleet</code></td>
+    <td width="50%"><a href="blocks/dash-deals"><img alt="Every offer we have out: Dashboard" src="assets/blocks/dash-deals.webp"></a><br><b>Every offer we have out: Dashboard</b><br><code>npx copy-any-ui add dash-deals</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-visitors"><img alt="Who came by the site: Dashboard" src="assets/blocks/dash-visitors.webp"></a><br><b>Who came by the site: Dashboard</b><br><code>npx copy-any-ui add dash-visitors</code></td>
   </tr>
 </table>
 
