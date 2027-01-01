@@ -1,0 +1,970 @@
+/* Pumphouse Aquarium. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --side: clamp(1.25rem, 5vw, 6.5rem);
+  --gap: clamp(5.5rem, 10vw, 10rem);
+  position: relative;
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root :where(h1, h2, h3, p, ul, ol, dl, dd, dt, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root fieldset {
+  min-width: 0;
+}
+
+.root :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.root h1 {
+  font-size: clamp(2.5rem, 4.1vw, 5.2rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.root h2 {
+  font-size: clamp(2.5rem, 5.6vw, 6.8rem);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.root h3 {
+  font-size: clamp(1.4rem, 1.9vw, 2.1rem);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :is(button, input) {
+  color: inherit;
+  font: inherit;
+}
+
+.root button {
+  cursor: pointer;
+}
+
+.root button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.root :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.root :is(svg, img, canvas) {
+  display: block;
+}
+
+.root .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.root .button:hover {
+  background: color-mix(in srgb, var(--page-accent) 78%, white);
+}
+
+/* Header and the dark first screen */
+
+.header {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 1.25rem var(--side);
+  color: var(--page-bg);
+  line-height: 2.75rem;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.header nav {
+  display: flex;
+  gap: 2.25rem;
+  font-weight: 600;
+}
+
+.header nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+
+.hero {
+  position: relative;
+  height: clamp(40rem, 100svh, 80rem);
+  overflow: clip;
+  background:
+    radial-gradient(70% 60% at 68% 30%, rgb(18 74 150 / 55%), transparent),
+    linear-gradient(#052344, var(--page-night) 62%);
+  color: var(--page-bg);
+  touch-action: pan-y;
+}
+
+.jellies {
+  --unit: min(100cqw, 170cqh);
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.jellies canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The stills: each is 5 bell radii wide, with the top of the bell at 30 percent of its height */
+.jellies img {
+  position: absolute;
+  top: calc(var(--y) * 1cqh - var(--r) * 1.5);
+  left: calc(var(--x) * 1cqw - var(--r) * 2.5);
+  width: calc(var(--r) * 5);
+  height: auto;
+  max-width: none;
+  transform: rotate(var(--lean));
+  transform-origin: 50% 30%;
+}
+
+.jellies[data-ready="true"] img {
+  visibility: hidden;
+}
+
+.jellies img[data-jelly="0"] {
+  --x: 70;
+  --y: 25;
+  --r: calc(var(--unit) * 0.204);
+  --lean: 8deg;
+}
+
+.jellies img[data-jelly="2"] {
+  --x: 41.5;
+  --y: 17;
+  --r: calc(var(--unit) * 0.118);
+  --lean: -17deg;
+  opacity: 0.75;
+}
+
+.jellies img[data-jelly="4"] {
+  --x: 90;
+  --y: 20;
+  --r: calc(var(--unit) * 0.062);
+  --lean: 15deg;
+  opacity: 0.5;
+}
+
+.welcome {
+  position: absolute;
+  bottom: clamp(2rem, 7svh, 5rem);
+  left: var(--side);
+  width: min(31rem, 42vw);
+}
+
+.welcome p {
+  max-width: 21em;
+  margin: 1.25rem 0 1.75rem;
+  font-size: 1.1875rem;
+}
+
+/* The house, cut open */
+
+.house {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem) 5vw;
+  padding: var(--gap) var(--side);
+}
+
+.houseHead {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: inherit;
+  gap: 1.5rem 5vw;
+  align-items: end;
+}
+
+.section {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-areas:
+    "crab crab crab door door"
+    "seahorse seahorse shark shark shark"
+    "lump lump octopus octopus octopus"
+    "jelly jelly jelly jelly jelly";
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  padding: 0 0.75rem 0.75rem 6.5rem;
+}
+
+/* The ground around the shaft: everything below the street */
+.section::before {
+  position: absolute;
+  z-index: -1;
+  top: 25%;
+  right: 0;
+  bottom: 0;
+  left: 5.75rem;
+  border-radius: 0 0 1.5rem 1.5rem;
+  background: var(--page-fg);
+  content: "";
+}
+
+.section button {
+  --water: #7fdde4;
+  --tone: #0b5a72;
+  position: relative;
+  display: grid;
+  min-width: 0;
+  height: clamp(9.5rem, 14.5vw, 17rem);
+  padding: 1.1rem 1.1rem 2.6rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: linear-gradient(color-mix(in srgb, var(--water) 82%, white), var(--water));
+  color: var(--page-fg);
+  place-items: center;
+}
+
+.section button > svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.section button:hover > svg {
+  transform: translateY(-3%);
+}
+
+.section button > span {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 1.1rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.section button[aria-pressed="true"] {
+  --body: var(--page-accent);
+  box-shadow:
+    0 0 0 3px var(--page-bg),
+    0 0 0 7px var(--page-accent);
+}
+
+.root .section button:focus-visible {
+  outline-color: var(--page-bg);
+  outline-offset: -6px;
+}
+
+.section button[data-tank="crab"] {
+  grid-area: crab;
+}
+
+.section button[data-tank="seahorse"] {
+  --water: #56cfda;
+
+  grid-area: seahorse;
+}
+
+.section button[data-tank="shark"] {
+  --water: #56cfda;
+
+  grid-area: shark;
+}
+
+.section button[data-tank="lump"] {
+  --water: #2aa9c0;
+
+  grid-area: lump;
+}
+
+.section button[data-tank="octopus"] {
+  --water: #2aa9c0;
+
+  grid-area: octopus;
+}
+
+.section button[data-tank="jelly"] {
+  --water: #0c4f7d;
+  --tone: #9be3f0;
+
+  grid-area: jelly;
+  color: var(--page-bg);
+}
+
+.door {
+  grid-area: door;
+  align-self: end;
+  justify-self: center;
+  width: 42%;
+  height: 78%;
+  border: 0.75rem solid var(--page-fg);
+  border-bottom: 0;
+  border-radius: 99rem 99rem 0 0;
+}
+
+.section em {
+  position: absolute;
+  left: 0;
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.section em[data-down="0"] {
+  top: calc(25% - 1.9rem);
+}
+
+.section em[data-down="3"] {
+  top: calc(50% - 1.9rem);
+}
+
+.section em[data-down="6"] {
+  top: calc(75% - 1.9rem);
+}
+
+.section em[data-down="9"] {
+  top: calc(100% - 1.9rem);
+}
+
+/* The animals: one body colour that lights up when the tank is chosen */
+.body {
+  fill: var(--body, var(--tone));
+  transition: fill 0.25s;
+}
+
+.limb {
+  fill: color-mix(in srgb, var(--body, var(--tone)) 78%, var(--page-fg));
+  transition: fill 0.25s;
+}
+
+.soft {
+  fill: var(--body, var(--tone));
+  opacity: 0.55;
+}
+
+.detail {
+  fill: none;
+  stroke: var(--water);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.spots {
+  fill: var(--water);
+}
+
+.ink {
+  fill: #03202e;
+}
+
+.white {
+  fill: #fff;
+}
+
+.pupil {
+  fill: none;
+  stroke: #03202e;
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+.about {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.who {
+  font-weight: 700;
+}
+
+.about h3 {
+  font-size: clamp(2.3rem, 4.6vw, 5.6rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* Feeding */
+
+.feeding {
+  padding: var(--gap) var(--side);
+  background: var(--page-pale);
+}
+
+.feeding h2 {
+  max-width: 12em;
+}
+
+.feeding ol {
+  display: grid;
+  grid-template-rows: repeat(5, auto);
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  column-gap: 6vw;
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+
+.feeding li {
+  display: grid;
+  grid-template-columns: clamp(5.75rem, 11vw, 12rem) minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--page-fg) 18%, transparent);
+}
+
+.feeding time {
+  font-size: clamp(2.1rem, 3.7vw, 4.4rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.feeding li p {
+  line-height: 1.35;
+}
+
+.feeding li b {
+  display: block;
+}
+
+.feeding button {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--page-bg);
+  place-items: center;
+  transition: background 0.2s;
+}
+
+.feeding button svg {
+  width: 1.25rem;
+}
+
+.feeding li[data-on="true"] button {
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+}
+
+.feeding li[data-on="true"] button svg {
+  animation: ring 0.6s ease-out;
+  transform-origin: 50% 10%;
+}
+
+@keyframes ring {
+  20% {
+    transform: rotate(18deg);
+  }
+
+  45% {
+    transform: rotate(-14deg);
+  }
+
+  70% {
+    transform: rotate(7deg);
+  }
+}
+
+.feedNote {
+  margin-top: 1.5rem;
+}
+
+/* Tickets */
+
+.tickets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 3rem 7vw;
+  align-items: start;
+  padding: var(--gap) var(--side);
+}
+
+.choose h2 {
+  margin-bottom: 2rem;
+}
+
+.counter {
+  display: grid;
+  grid-template-columns: 1fr 3rem 2.5rem 3rem;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 2px solid var(--page-line);
+}
+
+.counter p {
+  padding-right: 1rem;
+  line-height: 1.35;
+}
+
+.counter b {
+  display: block;
+}
+
+.counter output {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.counter button {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--page-pale);
+  place-items: center;
+}
+
+.counter svg {
+  width: 1.2rem;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+}
+
+.times legend {
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+
+.times label {
+  position: relative;
+  display: grid;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  background: var(--page-pale);
+  cursor: pointer;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  place-items: center;
+}
+
+.times label:has(input:checked) {
+  background: var(--page-fg);
+  color: var(--page-bg);
+}
+
+.times label:has(input:focus-visible) {
+  outline: 3px solid var(--page-fg);
+  outline-offset: 3px;
+}
+
+.times input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A paper ticket: two halves with a bite taken out where they meet */
+.ticket {
+  --bite: 1.1rem;
+  filter: drop-shadow(0 1.25rem 2rem rgb(7 40 58 / 18%));
+}
+
+.top,
+.stub {
+  padding: clamp(1.5rem, 2.6vw, 2.75rem);
+  background: var(--page-aqua);
+}
+
+.top {
+  border-radius: 1.25rem 1.25rem 0 0;
+  mask:
+    radial-gradient(circle var(--bite) at 0 100%, transparent 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% 100%, transparent 98%, #000) 100% 0 / 51% 100%
+    no-repeat;
+}
+
+.top p {
+  font-weight: 600;
+}
+
+.top .bigTime {
+  font-size: clamp(5rem, 10.5vw, 12rem);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.top ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.stub {
+  display: grid;
+  gap: 1rem;
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: var(--page-fg);
+  color: var(--page-bg);
+  mask:
+    radial-gradient(circle var(--bite) at 0 0, transparent 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% 0, transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+}
+
+.stub dl div {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.stub [data-total] {
+  align-items: baseline;
+  margin-top: 0.4rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.saved {
+  line-height: 1.4;
+}
+
+.stub label {
+  font-weight: 650;
+}
+
+.stub input {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  margin-top: 0.35rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: var(--page-bg);
+  color: var(--page-fg);
+}
+
+.bought {
+  padding: 1rem 0 0.5rem;
+}
+
+.bought b {
+  display: block;
+  font-size: 1.5rem;
+}
+
+/* The quiet hour */
+
+.quiet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 2rem 6vw;
+  align-items: center;
+  padding: clamp(4.5rem, 8vw, 8rem) var(--side);
+  background: #a9c4cd;
+}
+
+.nine {
+  color: #86a9b5;
+  font-size: clamp(8rem, 23vw, 27rem);
+  font-weight: 850;
+  letter-spacing: -0.08em;
+  line-height: 0.75;
+  white-space: nowrap;
+}
+
+.nine::before {
+  content: attr(data-hours);
+}
+
+.quiet h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.3rem, 4vw, 4.8rem);
+}
+
+.quiet p + p {
+  margin-top: 1rem;
+}
+
+/* Promises */
+
+.care {
+  padding: var(--gap) var(--side);
+}
+
+.care h2 {
+  max-width: 11em;
+}
+
+.care ol {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3rem 2vw;
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.care li:nth-child(1) {
+  grid-column: 1 / span 5;
+}
+
+.care li:nth-child(2) {
+  grid-column: 7 / span 6;
+}
+
+.care li:nth-child(3) {
+  grid-column: 3 / span 5;
+}
+
+.care li:nth-child(4) {
+  grid-column: 9 / span 4;
+}
+
+.care h3 {
+  font-size: clamp(1.8rem, 2.9vw, 3.4rem);
+}
+
+.care li p {
+  max-width: 24em;
+  margin-top: 0.6rem;
+}
+
+/* The way in */
+
+.way {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 2.5rem 6vw;
+  padding: 0 var(--side) var(--gap);
+}
+
+.way dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.way dl div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-top: 2px solid var(--page-line);
+}
+
+.way dt {
+  font-weight: 750;
+}
+
+.way a {
+  display: inline-block;
+  overflow-wrap: anywhere;
+  line-height: 2.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  justify-content: space-between;
+  padding: 1.5rem var(--side) 6rem;
+  border-top: 2px solid var(--page-line);
+}
+
+@media (max-width: 900px) {
+  .house,
+  .tickets,
+  .quiet,
+  .way {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .houseHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section button {
+    height: clamp(8.5rem, 24vw, 14rem);
+  }
+
+  .welcome {
+    width: min(31rem, 70vw);
+  }
+
+  .feeding ol {
+    display: block;
+  }
+
+  .about {
+    scroll-margin-bottom: 4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .header nav a:not(:last-child) {
+    display: none;
+  }
+
+  .welcome {
+    right: var(--side);
+    bottom: 5rem;
+    width: auto;
+  }
+
+  .welcome p {
+    margin: 0.9rem 0 1.25rem;
+    line-height: 1.4;
+  }
+
+  .welcome .button {
+    width: 100%;
+  }
+
+  .section {
+    grid-template-areas:
+      "crab crab crab door door"
+      "shark shark shark shark shark"
+      "seahorse seahorse octopus octopus octopus"
+      "lump lump lump jelly jelly";
+    gap: 0.5rem;
+    padding: 0 0.5rem 0.5rem;
+  }
+
+  .section::before {
+    left: 0;
+  }
+
+  .section em {
+    display: none;
+  }
+
+  .section button {
+    padding: 0.7rem 0.7rem 2.1rem;
+  }
+
+  .section button > span {
+    bottom: 0.45rem;
+    left: 0.7rem;
+    font-size: 0.9375rem;
+  }
+
+  .times {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .care ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .care li:nth-child(n) {
+    grid-column: 1;
+  }
+
+  .way dl div {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 359px) {
+  .way dd {
+    font-size: 1rem;
+  }
+}
+
+@media (max-aspect-ratio: 9 / 10) {
+  .jellies {
+    --unit: 112cqw;
+  }
+
+  .jellies img[data-jelly="0"] {
+    --x: 60;
+    --y: 30;
+    --r: calc(var(--unit) * 0.25);
+  }
+
+  .jellies img[data-jelly="2"] {
+    --x: 20;
+    --y: 17;
+    --r: calc(var(--unit) * 0.115);
+  }
+
+  .jellies img[data-jelly="4"] {
+    --x: 86;
+    --y: 13;
+    --r: calc(var(--unit) * 0.085);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

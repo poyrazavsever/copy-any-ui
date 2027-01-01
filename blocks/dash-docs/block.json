@@ -1,0 +1,25 @@
+{
+  "name": "dash-docs",
+  "title": "Writing the handbook: Dashboard",
+  "about": "A document to write in, with its outline beside it and the comments of two colleagues in the margin.",
+  "kind": "dashboards",
+  "component": "DashDocsPage",
+  "reference": "https://dribbble.com/shots/26279345",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "comments.tsx",
+    "dash-docs.module.css",
+    "data.ts",
+    "editor.tsx",
+    "outline.tsx",
+    "index.tsx",
+    "rich.ts",
+    "slash-menu.tsx",
+    "toolbar.tsx",
+    "use-document.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

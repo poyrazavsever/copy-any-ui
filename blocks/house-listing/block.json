@@ -1,0 +1,81 @@
+{
+  "name": "house-listing",
+  "title": "A house for sale: Property page",
+  "about": "The page of one house: rooms on the floor plan, costs in a month and an hour to visit.",
+  "kind": "sections",
+  "component": "HouseListingPage",
+  "reference": "https://dribbble.com/shots/27469731",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "costs.tsx",
+    "data.ts",
+    "house-listing.module.css",
+    "house.tsx",
+    "index.tsx",
+    "plan.tsx",
+    "rooms.tsx",
+    "visit.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "house-listing",
+      "files": [
+        "bath.webp",
+        "bed-main.webp",
+        "bed-two.webp",
+        "house.webp",
+        "kitchen.webp",
+        "living.webp",
+        "study.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "the five other houses (eaves, glasshouse, lodge, pond, ridge)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1728721529009-bfaab6fcc8e6, photo-1571168538867-ad36fe110cc4, photo-1699965583636-4c9ee0aa317a, photo-1568605114967-8130f3a36994, photo-1679364297777-1db77b6199be"
+    },
+    {
+      "what": "long-window",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Spacejoy",
+      "ref": "photo-1618221195710-dd6b41faaea6"
+    },
+    {
+      "what": "kitchen, stairs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1618221195710-dd6b41faaea6, photo-1600585152220-90363fe7e115, photo-1502005229762-cf1b2da7c5d6, photo-1600585154340-be6161a56a0c"
+    },
+    {
+      "what": "bedroom",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ellen Qin, Phillip Goldsberry, Sunguk Kim and others",
+      "ref": "photo-1724582586529-62622e50c0b3, photo-1554104707-a76b270e4bbb, photo-1555041469-a586c61ea9bc, photo-1632800617920-42b872bf40fa, photo-1594620302200-9a762244a156, photo-1522771739844-6a9f6d5f14af, photo-1503602642458-232111445657, photo-1618220179428-22790b461013, photo-1600585152220-90363fe7e115, photo-1540518614846-7eded433c457, photo-1518455027359-f3f8164ba6bd, photo-1513506003901-1e6a229e2d15, photo-1565193566173-7a0ee3dbe261, photo-1600166898405-da9535204843, photo-1497366811353-6870744d04b2, photo-1524758631624-e2822e304c36"
+    },
+    {
+      "what": "armchair",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1613490493576-7fde63acd811, photo-1586023492125-27b2c045efd7"
+    },
+    {
+      "what": "bath",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1671497601148-bc2375e45a74"
+    },
+    {
+      "what": "bed",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1710388663701-8c4aad200795"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "name": "watch-tonight",
+  "title": "What to watch tonight: Film library section",
+  "about": "A film library that helps you decide: how long, what mood, and three films instead of three hundred.",
+  "kind": "sections",
+  "component": "WatchTonightPage",
+  "reference": "https://dribbble.com/shots/27736601",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "films.ts",
+    "library.tsx",
+    "index.tsx",
+    "picture.tsx",
+    "player.tsx",
+    "row.tsx",
+    "scenes.tsx",
+    "stage.tsx",
+    "use-library.ts",
+    "watch-tonight.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "watch-tonight",
+      "files": [
+        "cabin.webp",
+        "chair.webp",
+        "cliffs.webp",
+        "fog.webp",
+        "light.webp",
+        "record.webp",
+        "red.webp",
+        "salt.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "cliffs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1772080393375-9697f573e206"
+    },
+    {
+      "what": "red",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1574681366672-266160df263c"
+    },
+    {
+      "what": "fog",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Kyle Glenn"
+    },
+    {
+      "what": "salt",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sifan Liu"
+    },
+    {
+      "what": "light",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Paulius Dragunas"
+    },
+    {
+      "what": "recline",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ed Parker"
+    },
+    {
+      "what": "pressing",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Andras Vas"
+    },
+    {
+      "what": "cabin",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ian Keefe"
+    }
+  ]
+}

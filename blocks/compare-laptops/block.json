@@ -1,0 +1,24 @@
+{
+  "name": "compare-laptops",
+  "title": "Two laptops side by side: Compare page",
+  "about": "Choose up to three laptops, say what matters to you, and see only the differences.",
+  "kind": "sections",
+  "component": "CompareLaptopsPage",
+  "reference": "https://dribbble.com/shots/26945952",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "compare-laptops.module.css",
+    "compare.tsx",
+    "data.ts",
+    "heads.tsx",
+    "judge.ts",
+    "machine.tsx",
+    "index.tsx",
+    "rows.tsx",
+    "use-compare.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

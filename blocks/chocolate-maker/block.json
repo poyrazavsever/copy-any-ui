@@ -1,0 +1,24 @@
+{
+  "name": "chocolate-maker",
+  "title": "Chocolate maker landing page",
+  "about": "A small chocolate maker. Six bars, where the bean grew, and a box you fill yourself.",
+  "kind": "pages",
+  "component": "ChocolateMakerPage",
+  "reference": "https://dribbble.com/shots/25006386",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "box.tsx",
+    "chocolate-maker.module.css",
+    "choice.tsx",
+    "data.ts",
+    "drawing.tsx",
+    "hero.tsx",
+    "origin.tsx",
+    "index.tsx",
+    "scale.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

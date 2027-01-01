@@ -1,0 +1,128 @@
+{
+  "name": "dash-proofs",
+  "title": "Choose your pictures: Dashboard",
+  "about": "A photographer's client gallery. Look large, choose thirty of fifty, compare two and send the choice.",
+  "kind": "dashboards",
+  "component": "DashProofsPage",
+  "reference": "https://dribbble.com/shots/27919925",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "actions.tsx",
+    "compare.tsx",
+    "dash-proofs.module.css",
+    "data.ts",
+    "fly.ts",
+    "large.tsx",
+    "index.tsx",
+    "photo.tsx",
+    "room.tsx",
+    "strip.tsx",
+    "use-choice.ts",
+    "wall.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "dash-proofs",
+      "files": [
+        "bath.webp",
+        "boathouse.webp",
+        "cliffs.webp",
+        "falls.webp",
+        "fell.webp",
+        "fog.webp",
+        "gables.webp",
+        "harbour.webp",
+        "lake.webp",
+        "lighthouse.webp",
+        "lodge-snow.webp",
+        "log-hut.webp",
+        "pond.webp",
+        "red-house.webp",
+        "row.webp",
+        "shore.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "row",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1779279307459-d6df7aecc388"
+    },
+    {
+      "what": "cliffs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1772080393375-9697f573e206"
+    },
+    {
+      "what": "fell",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1581180810571-ffea85f10809"
+    },
+    {
+      "what": "lake",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1513969003778-41135bb6713d"
+    },
+    {
+      "what": "boathouse, red-house, log-hut (three of four cabin photos)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1449158743715-0a90ebb6d2d8, photo-1482192505345-5655af888cc4, photo-1518780664697-55e3ad937233, photo-1510798831971-661eb04b3739"
+    },
+    {
+      "what": "lodge-snow",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ian Keefe"
+    },
+    {
+      "what": "fog",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Kyle Glenn"
+    },
+    {
+      "what": "harbour",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Joshua Kettle"
+    },
+    {
+      "what": "lighthouse",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Paulius Dragunas"
+    },
+    {
+      "what": "falls",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Robert Lukeman"
+    },
+    {
+      "what": "shore",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Shifaaz Shamoon"
+    },
+    {
+      "what": "gables, pond (two of five houses)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1728721529009-bfaab6fcc8e6, photo-1571168538867-ad36fe110cc4, photo-1699965583636-4c9ee0aa317a, photo-1568605114967-8130f3a36994, photo-1679364297777-1db77b6199be"
+    },
+    {
+      "what": "bath",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1671497601148-bc2375e45a74"
+    }
+  ]
+}

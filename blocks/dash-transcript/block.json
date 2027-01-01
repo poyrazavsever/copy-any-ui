@@ -1,0 +1,22 @@
+{
+  "name": "dash-transcript",
+  "title": "Cut the talk like a text: Dashboard",
+  "about": "A recorded talk as text. Delete a sentence and the sound is cut with it.",
+  "kind": "dashboards",
+  "component": "DashTranscriptPage",
+  "reference": "https://dribbble.com/shots/27215810",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-transcript.module.css",
+    "data.ts",
+    "editor.tsx",
+    "index.tsx",
+    "text.tsx",
+    "use-player.ts",
+    "wave.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

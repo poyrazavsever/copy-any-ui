@@ -1,0 +1,45 @@
+{
+  "name": "surf-school",
+  "title": "Surf school landing page",
+  "about": "A surf school on a cold clean coast. See tomorrow's waves, choose a course and get the right board.",
+  "kind": "pages",
+  "component": "SurfSchoolPage",
+  "reference": "https://dribbble.com/shots/27973872",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "book.tsx",
+    "choice.tsx",
+    "courses.tsx",
+    "data.ts",
+    "day.tsx",
+    "figure.tsx",
+    "finder.tsx",
+    "index.tsx",
+    "surf-school.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "surf-school",
+      "files": [
+        "cliffs.webp",
+        "shore.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "shore",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Shifaaz Shamoon"
+    },
+    {
+      "what": "cliffs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1772080393375-9697f573e206"
+    }
+  ]
+}
