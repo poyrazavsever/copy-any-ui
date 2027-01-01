@@ -1,0 +1,26 @@
+{
+  "name": "dance-school",
+  "title": "Dance school landing page",
+  "about": "A dance school for grown-ups and children. Find the class that fits and take a trial hour.",
+  "kind": "pages",
+  "component": "DanceSchoolPage",
+  "reference": "https://dribbble.com/shots/27986653",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "cloth.tsx",
+    "dance-school.module.css",
+    "data.ts",
+    "hero-floor.tsx",
+    "index.tsx",
+    "prices.tsx",
+    "ribbon.ts",
+    "sole.tsx",
+    "step-player.tsx",
+    "teachers.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,25 @@
+{
+  "name": "recording-studio",
+  "title": "Recording studio landing page",
+  "about": "A studio for hire by the half day. Walk through the rooms, hear what they do and hold a date.",
+  "kind": "pages",
+  "component": "RecordingStudioPage",
+  "reference": "https://dribbble.com/shots/27958338",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "clapper.tsx",
+    "data.ts",
+    "diary.tsx",
+    "echoes.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "plan.tsx",
+    "recording-studio.module.css",
+    "rings.tsx",
+    "wave.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

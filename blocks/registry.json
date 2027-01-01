@@ -936,6 +936,36 @@
     "kind": "pages"
   },
   {
+    "name": "dance-school",
+    "title": "Dance school landing page",
+    "about": "A dance school for grown-ups and children. Find the class that fits and take a trial hour.",
+    "kind": "pages"
+  },
+  {
+    "name": "honey-farm",
+    "title": "Honey landing page",
+    "about": "Honey from forty hives. Taste through the year from pale spring to dark heather and fill a box.",
+    "kind": "pages"
+  },
+  {
+    "name": "guided-hikes",
+    "title": "Guided walks landing page",
+    "about": "Walks with a guide. Read the height line, see what to pack and hold a place.",
+    "kind": "pages"
+  },
+  {
+    "name": "house-painter",
+    "title": "Painter and decorator landing page",
+    "about": "A house painter's page. Paint the room, count the tins and ask for a day.",
+    "kind": "pages"
+  },
+  {
+    "name": "recording-studio",
+    "title": "Recording studio landing page",
+    "about": "A studio for hire by the half day. Walk through the rooms, hear what they do and hold a date.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",

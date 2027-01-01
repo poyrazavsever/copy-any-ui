@@ -1,0 +1,26 @@
+{
+  "name": "house-painter",
+  "title": "Painter and decorator landing page",
+  "about": "A house painter's page. Paint the room, count the tins and ask for a day.",
+  "kind": "pages",
+  "component": "HousePainterPage",
+  "reference": "https://dribbble.com/shots/28012577",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "free.tsx",
+    "half-wall.tsx",
+    "hero.tsx",
+    "house-painter.module.css",
+    "index.tsx",
+    "paint-pot.tsx",
+    "room.tsx",
+    "sum.tsx",
+    "two-lights.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

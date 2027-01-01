@@ -1,0 +1,57 @@
+{
+  "name": "guided-hikes",
+  "title": "Guided walks landing page",
+  "about": "Walks with a guide. Read the height line, see what to pack and hold a place.",
+  "kind": "pages",
+  "component": "GuidedHikesPage",
+  "reference": "https://dribbble.com/shots/27600160",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "book.tsx",
+    "choice.tsx",
+    "data.ts",
+    "day.tsx",
+    "guided-hikes.module.css",
+    "hard.tsx",
+    "hero-line.tsx",
+    "pack.tsx",
+    "index.tsx",
+    "profile.ts",
+    "walker.tsx",
+    "walks.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "guided-hikes",
+      "files": [
+        "hut.webp",
+        "lake.webp",
+        "rock.webp",
+        "trees.webp",
+        "wall.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "tarn",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1536522615366-2e2899b59348"
+    },
+    {
+      "what": "lake",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1513969003778-41135bb6713d"
+    },
+    {
+      "what": "carpathians",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "David Iordan"
+    }
+  ]
+}
