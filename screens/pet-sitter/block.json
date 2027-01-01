@@ -1,0 +1,51 @@
+{
+  "name": "pet-sitter",
+  "title": "Pet sitter",
+  "about": "What a sitter must know about your dog, the days Ana is free, and the morning walk drawn as a red lead.",
+  "kind": "screens",
+  "component": "PetSitter",
+  "pages": [
+    "pet",
+    "sitter",
+    "walk"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/bricolage-grotesque",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "days.tsx",
+    "index.tsx",
+    "lead.ts",
+    "map.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pet.tsx",
+    "sitter.tsx",
+    "theme.ts",
+    "walk.tsx",
+    "pictures/ana.webp",
+    "pictures/collie.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "collie",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1758126395835-a3ebb96b1142"
+    },
+    {
+      "what": "ana",
+      "source": "Generated for drapeui",
+      "licence": "AI generated"
+    }
+  ]
+}

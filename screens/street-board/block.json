@@ -1,0 +1,44 @@
+{
+  "name": "street-board",
+  "title": "Neighbourhood board",
+  "about": "A street of drawn houses: a lit window is a new note, and your own lights up when you post one.",
+  "kind": "screens",
+  "component": "StreetBoard",
+  "pages": [
+    "street",
+    "note",
+    "write"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito-sans",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "house.tsx",
+    "index.tsx",
+    "note.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "reach-row.tsx",
+    "street.tsx",
+    "theme.ts",
+    "write.tsx",
+    "pictures/tabby.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "tabby",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1597838816882-4435b1977fbe"
+    }
+  ]
+}

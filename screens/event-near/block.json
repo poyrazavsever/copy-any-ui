@@ -1,0 +1,60 @@
+{
+  "name": "event-near",
+  "title": "Things to do near you",
+  "about": "Tonight as a line of hours with wide photos; open an event, see when to leave, get a ticket and bring friends.",
+  "kind": "screens",
+  "component": "EventNear",
+  "pages": [
+    "tonight",
+    "event",
+    "ticket"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "event.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "stub.tsx",
+    "theme.ts",
+    "ticket.tsx",
+    "tonight.tsx",
+    "pictures/clay.webp",
+    "pictures/stage.webp",
+    "pictures/tea.webp",
+    "pictures/vinyl.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "stage",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ivan Lom",
+      "ref": "photo-1631903234610-c25aed8d104c"
+    },
+    {
+      "what": "vinyl",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Konstantinos Hasandras",
+      "ref": "photo-1542395118-9d95347995bc"
+    },
+    {
+      "what": "clay, tea",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Peaky Frames"
+    }
+  ]
+}

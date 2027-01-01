@@ -1,0 +1,37 @@
+{
+  "name": "podcast-play",
+  "title": "Podcasts",
+  "about": "A podcast queue told in minutes left, bold two-shape covers that move with the voice, and a wave you scrub.",
+  "kind": "screens",
+  "component": "PodcastPlay",
+  "pages": [
+    "listen",
+    "show",
+    "player"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/epilogue",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "cover.tsx",
+    "data.ts",
+    "index.tsx",
+    "listen.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "player.tsx",
+    "sheet.tsx",
+    "show.tsx",
+    "theme.ts",
+    "wave.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

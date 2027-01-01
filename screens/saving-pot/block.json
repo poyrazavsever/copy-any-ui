@@ -1,0 +1,38 @@
+{
+  "name": "saving-pot",
+  "title": "Saving together",
+  "about": "Three glass jars filled to their true level: drop coins in and watch the day you arrive move closer.",
+  "kind": "screens",
+  "component": "SavingPot",
+  "pages": [
+    "pots",
+    "pot",
+    "plan"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/figtree",
+    "@expo-google-fonts/fredoka",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "jar.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "plan.tsx",
+    "pot.tsx",
+    "pots.tsx",
+    "slider.tsx",
+    "switch.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

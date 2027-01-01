@@ -1,0 +1,37 @@
+{
+  "name": "flash-cards",
+  "title": "Study cards",
+  "about": "Study piles as thick as what is due: tap to turn a card, swipe left for again or right for known, see when each comes back.",
+  "kind": "screens",
+  "component": "FlashCards",
+  "pages": [
+    "decks",
+    "cards",
+    "done"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/onest",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "cards.tsx",
+    "data.ts",
+    "decks.tsx",
+    "done.tsx",
+    "face.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pile.tsx",
+    "swipe-card.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
