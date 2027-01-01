@@ -1,0 +1,38 @@
+{
+  "name": "tide-times",
+  "title": "Tide times",
+  "about": "See when the sand path to the island is dry, slide through the hours as the sea rises, and plan when to turn back.",
+  "kind": "screens",
+  "component": "TideTimes",
+  "pages": [
+    "now",
+    "week",
+    "walk"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/lexend",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "beach.tsx",
+    "bowl.tsx",
+    "data.ts",
+    "hours.tsx",
+    "index.tsx",
+    "now.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "rope.tsx",
+    "theme.ts",
+    "walk.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

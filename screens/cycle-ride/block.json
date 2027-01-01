@@ -1,0 +1,38 @@
+{
+  "name": "cycle-ride",
+  "title": "A bicycle ride",
+  "about": "Huge speed, the next turn, and the road ahead rolling towards you. Pick a round, ride it, then see where you were fast.",
+  "kind": "screens",
+  "component": "CycleRide",
+  "pages": [
+    "ride",
+    "route",
+    "after"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/geist",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "after.tsx",
+    "data.ts",
+    "index.tsx",
+    "map.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "ride.tsx",
+    "road.tsx",
+    "route.tsx",
+    "theme.ts",
+    "track.ts",
+    "use-ride.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

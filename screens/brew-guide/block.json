@@ -1,0 +1,48 @@
+{
+  "name": "brew-guide",
+  "title": "Brew filter coffee",
+  "about": "Weigh coffee and water for one to four cups, pour four times with the clock, and let the taste change the next brew.",
+  "kind": "screens",
+  "component": "BrewGuide",
+  "pages": [
+    "recipe",
+    "pour",
+    "notes"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "cone.tsx",
+    "data.ts",
+    "index.tsx",
+    "notes.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pour.tsx",
+    "recipe.tsx",
+    "slide.tsx",
+    "theme.ts",
+    "use-brew.ts",
+    "pictures/beans.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "beans",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mockup Graphics",
+      "ref": "photo-1587049016823-69ef9d68bd44"
+    }
+  ]
+}

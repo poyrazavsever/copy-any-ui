@@ -1,0 +1,39 @@
+{
+  "name": "bird-list",
+  "title": "Birds of this year",
+  "about": "Twelve garden and lake birds stand on a wire for each month. Look one up, or note a new one and watch it land.",
+  "kind": "screens",
+  "component": "BirdList",
+  "pages": [
+    "year",
+    "bird",
+    "note"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "bird-shape.tsx",
+    "bird.tsx",
+    "data.ts",
+    "drawing.ts",
+    "hand.tsx",
+    "index.tsx",
+    "note.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "shapes-large.ts",
+    "shapes-small.ts",
+    "theme.ts",
+    "wire.tsx",
+    "year.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

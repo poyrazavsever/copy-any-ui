@@ -1,8 +1,8 @@
-# All 661 designs
+# All 671 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (110) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (166) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (185)
+[Phone apps](#phone-apps) (120) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (166) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (185)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -230,6 +230,26 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/scan-papers"><img alt="Scan papers" src="assets/screens/scan-papers.webp"></a><br><b>Scan papers</b><br><code>npx copy-any-ui add scan-papers</code></td>
     <td width="50%" valign="top"><a href="screens/talk-across"><img alt="Translate a talk" src="assets/screens/talk-across.webp"></a><br><b>Translate a talk</b><br><code>npx copy-any-ui add talk-across</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/brew-guide"><img alt="Brew filter coffee" src="assets/screens/brew-guide.webp"></a><br><b>Brew filter coffee</b><br><code>npx copy-any-ui add brew-guide</code></td>
+    <td width="50%" valign="top"><a href="screens/pan-timers"><img alt="Kitchen timers" src="assets/screens/pan-timers.webp"></a><br><b>Kitchen timers</b><br><code>npx copy-any-ui add pan-timers</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/bread-day"><img alt="A day for one bread" src="assets/screens/bread-day.webp"></a><br><b>A day for one bread</b><br><code>npx copy-any-ui add bread-day</code></td>
+    <td width="50%" valign="top"><a href="screens/tea-steep"><img alt="A pot of tea" src="assets/screens/tea-steep.webp"></a><br><b>A pot of tea</b><br><code>npx copy-any-ui add tea-steep</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/farm-market"><img alt="Saturday market" src="assets/screens/farm-market.webp"></a><br><b>Saturday market</b><br><code>npx copy-any-ui add farm-market</code></td>
+    <td width="50%" valign="top"><a href="screens/tide-times"><img alt="Tide times" src="assets/screens/tide-times.webp"></a><br><b>Tide times</b><br><code>npx copy-any-ui add tide-times</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/bird-list"><img alt="Birds of this year" src="assets/screens/bird-list.webp"></a><br><b>Birds of this year</b><br><code>npx copy-any-ui add bird-list</code></td>
+    <td width="50%" valign="top"><a href="screens/star-tonight"><img alt="The sky tonight" src="assets/screens/star-tonight.webp"></a><br><b>The sky tonight</b><br><code>npx copy-any-ui add star-tonight</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/garden-beds"><img alt="Vegetable beds" src="assets/screens/garden-beds.webp"></a><br><b>Vegetable beds</b><br><code>npx copy-any-ui add garden-beds</code></td>
+    <td width="50%" valign="top"><a href="screens/cycle-ride"><img alt="A bicycle ride" src="assets/screens/cycle-ride.webp"></a><br><b>A bicycle ride</b><br><code>npx copy-any-ui add cycle-ride</code></td>
   </tr>
 </table>
 

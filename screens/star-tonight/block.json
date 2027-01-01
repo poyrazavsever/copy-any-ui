@@ -1,0 +1,39 @@
+{
+  "name": "star-tonight",
+  "title": "The sky tonight",
+  "about": "Turn the January sky with your thumb, follow the Plough to the Pole star, and switch the whole app to red light.",
+  "kind": "screens",
+  "component": "StarTonight",
+  "pages": [
+    "sky",
+    "find",
+    "night"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/albert-sans",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "chart.tsx",
+    "clouds.tsx",
+    "find.tsx",
+    "index.tsx",
+    "map.tsx",
+    "night.tsx",
+    "pages.tsx",
+    "routes.ts",
+    "sky-page.tsx",
+    "sky.ts",
+    "stars.ts",
+    "tabs.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
