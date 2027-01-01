@@ -1,0 +1,39 @@
+{
+  "name": "bedtime-story",
+  "title": "Bedtime stories",
+  "about": "Pick a story by its length, read it page by page as the scene grows darker, then pull down slowly to put out the lamp.",
+  "kind": "screens",
+  "component": "BedtimeStory",
+  "pages": [
+    "shelf",
+    "read",
+    "night"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/newsreader",
+    "@expo-google-fonts/onest",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "lamp.tsx",
+    "night.tsx",
+    "pages.tsx",
+    "read.tsx",
+    "scene.tsx",
+    "shelf.tsx",
+    "story-boat.ts",
+    "story-hill.ts",
+    "story-snow.ts",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

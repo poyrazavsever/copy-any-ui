@@ -1,0 +1,43 @@
+{
+  "name": "car-rent",
+  "title": "Hire a car",
+  "about": "Swipe cars that roll in with what fits inside, drag your days, mark scratches and hold to unlock.",
+  "kind": "screens",
+  "component": "CarRent",
+  "pages": [
+    "cars",
+    "days",
+    "key"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/instrument-sans",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "car.tsx",
+    "cars.tsx",
+    "data.ts",
+    "days.tsx",
+    "handle.tsx",
+    "hold.tsx",
+    "index.tsx",
+    "inside.tsx",
+    "key.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "shapes.ts",
+    "slide.tsx",
+    "theme.ts",
+    "walk.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

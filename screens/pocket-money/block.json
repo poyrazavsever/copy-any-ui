@@ -1,0 +1,40 @@
+{
+  "name": "pocket-money",
+  "title": "Pocket money",
+  "about": "A child's purse with the real coins in it, a kite to save for euro by euro, and three jobs a grown-up says yes to.",
+  "kind": "screens",
+  "component": "PocketMoney",
+  "pages": [
+    "purse",
+    "wish",
+    "jobs"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "entries.tsx",
+    "hold.tsx",
+    "index.tsx",
+    "jobs.tsx",
+    "kite.tsx",
+    "lying.tsx",
+    "money.tsx",
+    "pages.tsx",
+    "pile.ts",
+    "places.tsx",
+    "purse.tsx",
+    "tabs.tsx",
+    "theme.ts",
+    "wish.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

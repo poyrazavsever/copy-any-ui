@@ -1,0 +1,39 @@
+{
+  "name": "bus-times",
+  "title": "Bus times",
+  "about": "Watch buses creep to your stop, ride along until yours is next, and keep one ticket with a day cap.",
+  "kind": "screens",
+  "component": "BusTimes",
+  "pages": [
+    "stop",
+    "ride",
+    "ticket"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "bus.tsx",
+    "code.tsx",
+    "data.ts",
+    "index.tsx",
+    "line-row.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "ride.tsx",
+    "road.tsx",
+    "stop-list.tsx",
+    "stop.tsx",
+    "theme.ts",
+    "ticket.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,37 @@
+{
+  "name": "quiz-night",
+  "title": "Quiz night",
+  "about": "Name your teams, pass one phone around, and watch the right answer swallow the other three before the score columns grow.",
+  "kind": "screens",
+  "component": "QuizNight",
+  "pages": [
+    "teams",
+    "question",
+    "score"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/bricolage-grotesque",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "answers.tsx",
+    "data.ts",
+    "hand.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "question.tsx",
+    "score.tsx",
+    "teams.tsx",
+    "theme.ts",
+    "told.tsx",
+    "use-clock.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

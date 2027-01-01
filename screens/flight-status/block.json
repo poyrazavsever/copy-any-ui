@@ -1,0 +1,39 @@
+{
+  "name": "flight-status",
+  "title": "Flight status",
+  "about": "Drag the plane along its arc, see if you make the next gate, and tell your sister when to leave home.",
+  "kind": "screens",
+  "component": "FlightStatus",
+  "pages": [
+    "flight",
+    "gate",
+    "pickup"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/sora",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "arc.tsx",
+    "clouds.tsx",
+    "data.ts",
+    "doors.tsx",
+    "flight.tsx",
+    "gate.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pickup.tsx",
+    "plane.tsx",
+    "theme.ts",
+    "times.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

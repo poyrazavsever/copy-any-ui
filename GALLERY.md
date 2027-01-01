@@ -1,8 +1,8 @@
-# All 621 designs
+# All 631 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (90) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (161) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (61) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (180)
+[Phone apps](#phone-apps) (100) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (161) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (61) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (180)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -190,6 +190,26 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/pet-sitter"><img alt="Pet sitter" src="assets/screens/pet-sitter.webp"></a><br><b>Pet sitter</b><br><code>npx copy-any-ui add pet-sitter</code></td>
     <td width="50%" valign="top"><a href="screens/street-board"><img alt="Neighbourhood board" src="assets/screens/street-board.webp"></a><br><b>Neighbourhood board</b><br><code>npx copy-any-ui add street-board</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/class-times"><img alt="School timetable" src="assets/screens/class-times.webp"></a><br><b>School timetable</b><br><code>npx copy-any-ui add class-times</code></td>
+    <td width="50%" valign="top"><a href="screens/pocket-money"><img alt="Pocket money" src="assets/screens/pocket-money.webp"></a><br><b>Pocket money</b><br><code>npx copy-any-ui add pocket-money</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/bedtime-story"><img alt="Bedtime stories" src="assets/screens/bedtime-story.webp"></a><br><b>Bedtime stories</b><br><code>npx copy-any-ui add bedtime-story</code></td>
+    <td width="50%" valign="top"><a href="screens/library-card"><img alt="Library card" src="assets/screens/library-card.webp"></a><br><b>Library card</b><br><code>npx copy-any-ui add library-card</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/quiz-night"><img alt="Quiz night" src="assets/screens/quiz-night.webp"></a><br><b>Quiz night</b><br><code>npx copy-any-ui add quiz-night</code></td>
+    <td width="50%" valign="top"><a href="screens/bus-times"><img alt="Bus times" src="assets/screens/bus-times.webp"></a><br><b>Bus times</b><br><code>npx copy-any-ui add bus-times</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/flight-status"><img alt="Flight status" src="assets/screens/flight-status.webp"></a><br><b>Flight status</b><br><code>npx copy-any-ui add flight-status</code></td>
+    <td width="50%" valign="top"><a href="screens/camp-pitch"><img alt="Camping pitch" src="assets/screens/camp-pitch.webp"></a><br><b>Camping pitch</b><br><code>npx copy-any-ui add camp-pitch</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/car-rent"><img alt="Hire a car" src="assets/screens/car-rent.webp"></a><br><b>Hire a car</b><br><code>npx copy-any-ui add car-rent</code></td>
+    <td width="50%" valign="top"><a href="screens/ski-day"><img alt="A day on skis" src="assets/screens/ski-day.webp"></a><br><b>A day on skis</b><br><code>npx copy-any-ui add ski-day</code></td>
   </tr>
 </table>
 

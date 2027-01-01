@@ -1,0 +1,35 @@
+{
+  "name": "class-times",
+  "title": "School timetable",
+  "about": "Your school day drawn to length: tap a lesson for what to bring, see a subject across the week, tick off homework.",
+  "kind": "screens",
+  "component": "ClassTimes",
+  "pages": [
+    "today",
+    "week",
+    "homework"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "add.tsx",
+    "data.ts",
+    "homework.tsx",
+    "index.tsx",
+    "lesson.tsx",
+    "pages.tsx",
+    "tabs.tsx",
+    "theme.ts",
+    "today.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
