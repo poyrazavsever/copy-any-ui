@@ -1,0 +1,22 @@
+{
+  "name": "dash-visitors",
+  "title": "Who came by the site: Dashboard",
+  "about": "Website numbers for people who are not analysts. Slide over the day and read where visitors came from and what they read.",
+  "kind": "dashboards",
+  "component": "DashVisitorsPage",
+  "reference": "https://dribbble.com/shots/26949806",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "chart.tsx",
+    "dash-visitors.module.css",
+    "data.ts",
+    "live.tsx",
+    "index.tsx",
+    "visitors.tsx",
+    "words.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

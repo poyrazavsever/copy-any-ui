@@ -1,0 +1,87 @@
+{
+  "name": "dash-files",
+  "title": "The shared drive: Dashboard",
+  "about": "A file manager for a small studio. Open folders, drag files into them and see what fills the disk.",
+  "kind": "dashboards",
+  "component": "DashFilesPage",
+  "reference": "https://dribbble.com/shots/25982317",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-files.module.css",
+    "data.ts",
+    "details.tsx",
+    "disk.tsx",
+    "drive.tsx",
+    "index.tsx",
+    "shelf.tsx",
+    "thumb.tsx",
+    "use-carry.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "dash-files",
+      "files": [
+        "arches.webp",
+        "bench.webp",
+        "harbour.webp",
+        "lighthouse.webp",
+        "salt.webp",
+        "shore.webp",
+        "tea.webp",
+        "wall.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "harbour",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Joshua Kettle"
+    },
+    {
+      "what": "lighthouse",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Paulius Dragunas"
+    },
+    {
+      "what": "salt",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sifan Liu"
+    },
+    {
+      "what": "tea",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Vivek Kumar"
+    },
+    {
+      "what": "shore",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Shifaaz Shamoon"
+    },
+    {
+      "what": "bench",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1592236121023-66ce1a30fe80"
+    },
+    {
+      "what": "arches",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1741524915518-3ee884ae7928"
+    },
+    {
+      "what": "wall",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1790513266187-9e79b9fb848c"
+    }
+  ]
+}

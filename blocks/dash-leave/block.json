@@ -1,0 +1,23 @@
+{
+  "name": "dash-leave",
+  "title": "Who is away: Dashboard",
+  "about": "A leave planner for a small team. Drag over the days you want, see who else is away and send the request.",
+  "kind": "dashboards",
+  "component": "DashLeavePage",
+  "reference": "https://dribbble.com/shots/25833052",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "ask.tsx",
+    "balance.tsx",
+    "dash-leave.module.css",
+    "data.ts",
+    "index.tsx",
+    "planner.tsx",
+    "requests.tsx",
+    "ribbon.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

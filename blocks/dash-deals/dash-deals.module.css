@@ -1,0 +1,826 @@
+.root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :where(h1, h2, h3, p, ul, ol, li, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.root :where(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+
+.root button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.root :where(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.desk {
+  position: relative;
+  display: grid;
+  grid-template:
+    "head panel" auto
+    "forecast panel" auto
+    "board panel" minmax(0, 1fr) / minmax(0, 1fr) clamp(310px, 23vw, 400px);
+  height: 100svh;
+  min-height: 700px;
+}
+
+/* Top */
+.head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 32px 0;
+}
+
+.head h1 {
+  font-size: 24px;
+}
+
+.head p {
+  color: var(--sec-muted);
+}
+
+.head fieldset {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.head fieldset button {
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.head fieldset button:hover {
+  background: var(--sec-ground-0);
+}
+
+.root .head fieldset button[aria-pressed="true"] {
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+  font-weight: 600;
+}
+
+/* The forecast */
+.forecast {
+  grid-area: forecast;
+  padding: 14px 32px 28px;
+}
+
+.sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+}
+
+.sum strong {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 4.6vw, 80px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.sum span {
+  color: var(--sec-muted);
+  font-size: 17px;
+}
+
+.bar {
+  position: relative;
+  height: 98px;
+  margin-top: 12px;
+}
+
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 30px 0 0;
+  border-radius: 6px;
+  background: var(--sec-ground-0);
+}
+
+.month p {
+  position: absolute;
+  top: 0;
+  left: calc(var(--label) * 100%);
+  white-space: nowrap;
+  transition: left 0.7s var(--ease);
+}
+
+.month[data-empty="true"] p {
+  display: none;
+}
+
+.month b {
+  margin-right: 4px;
+  font-weight: 700;
+}
+
+.block {
+  position: absolute;
+  top: 30px;
+  bottom: 0;
+  left: calc((var(--begin) + var(--from)) * 100%);
+  width: calc(var(--size) * 100%);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  container-type: inline-size;
+  transition:
+    left 0.7s var(--ease),
+    width 0.7s var(--ease);
+}
+
+.root .block {
+  border: solid var(--sec-bg);
+  border-width: 0 1px;
+}
+
+/* Every month starts with a clear cut. */
+.month .block:first-child {
+  border-left-width: 3px;
+}
+
+.root .block[data-stage="0"] {
+  background: var(--sec-stage-0);
+}
+
+.root .block[data-stage="1"] {
+  background: var(--sec-stage-1);
+}
+
+.root .block[data-stage="2"] {
+  background: var(--sec-stage-2);
+  color: var(--sec-panel);
+}
+
+.root .block[data-stage="3"] {
+  background: var(--sec-stage-3);
+  color: var(--sec-panel);
+}
+
+.root .block[data-stage="won"] {
+  background: var(--sec-stage-4);
+  color: var(--sec-panel);
+}
+
+.root .block[data-on="true"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.block[data-flying="true"] {
+  opacity: 0;
+}
+
+.block span {
+  display: block;
+  padding-left: 9px;
+  overflow: hidden;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* A name that does not fit is left out; it is in the list below. */
+@container (max-width: 84px) {
+  .block span {
+    display: none;
+  }
+}
+
+.block:focus-visible {
+  z-index: 1;
+}
+
+/* The board */
+.board {
+  grid-area: board;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 104px;
+  min-height: 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--ground);
+  transition: box-shadow 0.2s;
+}
+
+.column[data-over="true"] {
+  box-shadow: inset 0 0 0 4px var(--sec-fg);
+}
+
+.column header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px 10px;
+}
+
+.column h2 {
+  font-size: 17px;
+}
+
+.column:first-child header {
+  padding-left: 32px;
+}
+
+.column:first-child .row {
+  padding-left: 32px;
+}
+
+.column:first-child .age {
+  left: 32px;
+}
+
+.column ul {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.row,
+.held {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1px 8px;
+  width: 100%;
+  padding: clamp(13px, 2svh, 20px) 20px clamp(15px, 2.2svh, 22px);
+  text-align: left;
+  cursor: grab;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.root .row:focus-visible {
+  outline-offset: -4px;
+}
+
+.row:hover {
+  background: color-mix(in srgb, var(--sec-panel) 45%, transparent);
+}
+
+.root .row[aria-pressed="true"] {
+  background: var(--sec-panel);
+}
+
+.row[data-held="true"] {
+  opacity: 0.25;
+}
+
+.row b,
+.held b,
+.price {
+  overflow: hidden;
+  font-size: 20px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row b,
+.held b {
+  font-weight: 700;
+}
+
+.room,
+.quiet {
+  color: var(--sec-muted);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.room {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quiet {
+  text-align: right;
+}
+
+.quiet[data-old="true"] {
+  color: var(--sec-accent);
+  font-weight: 600;
+}
+
+/* How long it has been quiet: the longer the line, the older the offer. */
+.age {
+  position: absolute;
+  right: 20px;
+  bottom: clamp(6px, 1svh, 10px);
+  left: 20px;
+  height: 3px;
+  background: var(--sec-fg);
+  transform: scaleX(var(--age));
+  transform-origin: 0 50%;
+}
+
+.age[data-old="true"] {
+  background: var(--sec-accent);
+}
+
+.held {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  border-radius: 5px;
+  background: var(--sec-panel);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--sec-fg) 28%, transparent);
+  pointer-events: none;
+}
+
+.none {
+  padding: 4px 20px;
+  color: var(--sec-muted);
+}
+
+.edges {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  min-height: 0;
+}
+
+.edge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  overflow-y: auto;
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.edge[data-to="lost"] {
+  background: var(--sec-line);
+  color: var(--sec-fg);
+}
+
+.root .edge[data-over="true"] {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.edge > svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.edge h2 {
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+.edge p {
+  font-size: 15px;
+}
+
+.edge ul {
+  margin-top: 6px;
+}
+
+.edge li button {
+  min-height: 32px;
+  padding: 0 2px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.edge :focus-visible {
+  outline-color: currentColor;
+}
+
+/* One offer */
+.panel {
+  grid-area: panel;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 28px 72px;
+  overflow-y: auto;
+  background: var(--sec-panel);
+  scrollbar-width: thin;
+}
+
+.panel > h2 {
+  font-size: 30px;
+}
+
+.panel > p {
+  margin-top: 6px;
+}
+
+.panel > .worth {
+  margin-top: 16px;
+}
+
+.worth strong {
+  display: block;
+  color: var(--sec-accent);
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.worth span {
+  color: var(--sec-muted);
+}
+
+.close {
+  display: none;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pair label {
+  color: var(--sec-muted);
+}
+
+.panel select,
+.panel input {
+  width: 100%;
+  height: 44px;
+  padding: 0 11px;
+  border: 1.5px solid var(--sec-line);
+  border-radius: 6px;
+  background: var(--sec-panel);
+  color: var(--sec-fg);
+}
+
+.pair select {
+  margin-top: 4px;
+  padding: 0 7px;
+  font-weight: 600;
+}
+
+.panel fieldset {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.panel legend {
+  margin-bottom: 6px;
+  color: var(--sec-muted);
+}
+
+.panel fieldset input:first-of-type {
+  font-weight: 600;
+}
+
+.past {
+  margin-top: 22px;
+}
+
+.past h3 {
+  font-size: 18px;
+}
+
+.past form {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.past form button {
+  flex: none;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.root .past form button {
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.root .past form button:disabled {
+  background: var(--sec-ground-0);
+  color: var(--sec-muted);
+}
+
+.past input::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+
+.past ol {
+  margin-top: 8px;
+}
+
+.past li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--sec-line);
+  overflow-wrap: anywhere;
+}
+
+.past li span {
+  color: var(--sec-muted);
+}
+
+/* On the way into the forecast */
+.flyer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 19;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.told {
+  position: fixed;
+  bottom: 20px;
+  left: 32px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  padding: 3px 3px 3px 18px;
+  border-radius: 8px;
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.told button {
+  min-height: 42px;
+  padding: 0 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.told svg {
+  display: block;
+  width: 19px;
+}
+
+.told :focus-visible {
+  outline-color: var(--sec-bg);
+}
+
+@media (min-width: 1800px) {
+  .root {
+    font-size: 18px;
+  }
+
+  .row b,
+  .held b,
+  .price {
+    font-size: 23px;
+  }
+}
+
+/* Without room beside the board the offer opens as a sheet from the right. */
+@media (max-width: 1259px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "forecast" "board";
+  }
+
+  .panel {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 12;
+    width: min(390px, 100%);
+    box-shadow: 0 0 60px color-mix(in srgb, var(--sec-fg) 30%, transparent);
+    animation: come 0.4s var(--ease);
+  }
+
+  .panel[data-open="false"] {
+    display: none;
+  }
+
+  @keyframes come {
+    from {
+      transform: translateX(60px);
+      opacity: 0;
+    }
+  }
+
+  .close {
+    position: absolute;
+    top: 16px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Two and two columns, won and lost below them. */
+@media (max-width: 979px) {
+  .desk {
+    display: block;
+    height: auto;
+  }
+
+  .head {
+    flex-wrap: wrap;
+  }
+
+  .head fieldset {
+    margin: 0 0 0 -4px;
+    width: 100%;
+  }
+
+  .board {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .column {
+    min-height: 220px;
+  }
+
+  .column:nth-child(3) header,
+  .column:nth-child(3) .row {
+    padding-left: 32px;
+  }
+
+  .column:nth-child(3) .age {
+    left: 32px;
+  }
+
+  .edges {
+    grid-column: 1 / -1;
+    grid-template: 130px / 1fr 1fr;
+    padding-bottom: 76px;
+  }
+}
+
+@media (max-width: 639px) {
+  .head {
+    display: block;
+    padding: 20px 20px 0;
+  }
+
+  .head h1 {
+    font-size: 26px;
+  }
+
+  .head fieldset {
+    margin-top: 10px;
+  }
+
+  .head fieldset button {
+    flex: auto;
+    padding: 0 8px;
+  }
+
+  .forecast {
+    padding: 18px 20px 26px;
+  }
+
+  .sum span {
+    font-size: 16px;
+  }
+
+  /* One bar for each month, so that the blocks can still be hit. */
+  .bar {
+    display: grid;
+    gap: 12px;
+    height: auto;
+  }
+
+  .bar::before {
+    display: none;
+  }
+
+  .month[data-empty] p {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .month > div {
+    position: relative;
+    height: 44px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background: var(--sec-ground-0);
+  }
+
+  .month .block {
+    top: 0;
+    left: calc(var(--from) * var(--zoom) * 100%);
+    width: calc(var(--size) * var(--zoom) * 100%);
+  }
+
+  .month .block:first-child {
+    border-left-width: 0;
+  }
+
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .column {
+    min-height: 0;
+    padding-bottom: 8px;
+  }
+
+  .root .column header,
+  .root .column .row {
+    padding-inline: 20px;
+  }
+
+  .root .column .age {
+    left: 20px;
+  }
+
+  .panel {
+    padding-inline: 20px;
+  }
+
+  .told {
+    right: 16px;
+    bottom: 76px;
+    left: 16px;
+  }
+
+  .told span:first-child {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

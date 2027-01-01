@@ -1,0 +1,23 @@
+{
+  "name": "dash-course",
+  "title": "My evening course: Dashboard",
+  "about": "The home screen of an online course. Play the next lesson, tick it off and see the week fill up.",
+  "kind": "dashboards",
+  "component": "DashCoursePage",
+  "reference": "https://dribbble.com/shots/27162670",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "check-up.tsx",
+    "course.tsx",
+    "dash-course.module.css",
+    "data.ts",
+    "notes.tsx",
+    "index.tsx",
+    "player.tsx",
+    "scene.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

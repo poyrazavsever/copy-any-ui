@@ -2824,5 +2824,65 @@
     "title": "Somebody was unhappy: Reviews section",
     "about": "Reviews for a small shop with the owner's answers left in. Filter by what people mention, good or bad.",
     "kind": "sections"
+  },
+  {
+    "name": "dash-sales",
+    "title": "Shop sales today: Dashboard",
+    "about": "The sales screen of a small shop. Pick a day or a product and every number, bar and order follows.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-bank",
+    "title": "My money on one screen: Dashboard",
+    "about": "A bank account for the big screen. Open a payment, move money between accounts and see what is left until payday.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-mail",
+    "title": "A quiet inbox: Dashboard",
+    "about": "An inbox with three columns. Read, answer, put a mail away until Monday and watch the list close the gap.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-leave",
+    "title": "Who is away: Dashboard",
+    "about": "A leave planner for a small team. Drag over the days you want, see who else is away and send the request.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-front-desk",
+    "title": "The front desk: Dashboard",
+    "about": "The booking board of a small hotel. Drag a stay to another room, check guests in and see tonight's free rooms.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-files",
+    "title": "The shared drive: Dashboard",
+    "about": "A file manager for a small studio. Open folders, drag files into them and see what fills the disk.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-course",
+    "title": "My evening course: Dashboard",
+    "about": "The home screen of an online course. Play the next lesson, tick it off and see the week fill up.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-fleet",
+    "title": "Nine vans out: Dashboard",
+    "about": "A live board for delivery vans. Follow a van on the map, see its next stops and help the one that is late.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-deals",
+    "title": "Every offer we have out: Dashboard",
+    "about": "A sales board for a small firm. Drag an offer one column on and the month's forecast changes with it.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-visitors",
+    "title": "Who came by the site: Dashboard",
+    "about": "Website numbers for people who are not analysts. Slide over the day and read where visitors came from and what they read.",
+    "kind": "dashboards"
   }
 ]
