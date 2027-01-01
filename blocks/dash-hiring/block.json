@@ -1,0 +1,19 @@
+{
+  "name": "dash-hiring",
+  "title": "Six people for one job: Dashboard",
+  "about": "One open job and everybody who applied. Compare people, write a note and move them on.",
+  "kind": "dashboards",
+  "component": "DashHiringPage",
+  "reference": "https://dribbble.com/shots/27226120",
+  "dependencies": [],
+  "files": [
+    "dash-hiring.module.css",
+    "data.ts",
+    "hiring.tsx",
+    "lists.tsx",
+    "index.tsx",
+    "person.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

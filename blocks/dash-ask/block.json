@@ -1,0 +1,72 @@
+{
+  "name": "dash-ask",
+  "title": "Ask the shop anything: Dashboard",
+  "about": "An assistant that answers with chairs, tables and measures, and keeps what you liked in a tray.",
+  "kind": "dashboards",
+  "component": "DashAskPage",
+  "reference": "https://dribbble.com/shots/27492399",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "ask.ts",
+    "compare.tsx",
+    "dash-ask.module.css",
+    "data.ts",
+    "delivery.tsx",
+    "fit.tsx",
+    "kept.tsx",
+    "index.tsx",
+    "pieces.tsx",
+    "round-table.tsx",
+    "sheet.tsx",
+    "shop-talk.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "dash-ask",
+      "files": [
+        "burrow.webp",
+        "cobble.webp",
+        "dining.webp",
+        "hoop.webp",
+        "loft.webp",
+        "shell.webp",
+        "stool.webp",
+        "table.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "spoon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "ObjectType RAW"
+    },
+    {
+      "what": "wing",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sam Moghadam"
+    },
+    {
+      "what": "rung",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Rodrigo Rodrigues | WOLF Λ R T"
+    },
+    {
+      "what": "ring, tub, pebble, drum",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    },
+    {
+      "what": "all chairs and rooms",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

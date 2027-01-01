@@ -1,0 +1,27 @@
+{
+  "name": "dash-team-chat",
+  "title": "The workshop channel: Dashboard",
+  "about": "A team chat with threads. Answer, react, pin what was decided and find it again.",
+  "kind": "dashboards",
+  "component": "DashTeamChatPage",
+  "reference": "https://dribbble.com/shots/24430940",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "chat.tsx",
+    "composer.tsx",
+    "dash-team-chat.module.css",
+    "data.ts",
+    "decided.tsx",
+    "found.tsx",
+    "message.tsx",
+    "index.tsx",
+    "rich-text.tsx",
+    "set-drawing.tsx",
+    "thread.tsx",
+    "use-chat.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -2944,5 +2944,95 @@
     "title": "My orders and returns: Order page",
     "about": "The account page of a shop. See where a parcel is, send something back and order the same again.",
     "kind": "sections"
+  },
+  {
+    "name": "dash-rent",
+    "title": "Who has paid the rent: Dashboard",
+    "about": "Fourteen flats in two houses. See who has paid, open a flat and answer a repair.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-stockroom",
+    "title": "Where everything lies: Dashboard",
+    "about": "A stockroom from above. Look for an item, the shelf lights up, and a low shelf can be refilled.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-hiring",
+    "title": "Six people for one job: Dashboard",
+    "about": "One open job and everybody who applied. Compare people, write a note and move them on.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-posts",
+    "title": "Next week's posts: Dashboard",
+    "about": "A week of posts for a small bakery supplier. Write, drag to another day and see how it will look.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-gradebook",
+    "title": "The marks of class 7b: Dashboard",
+    "about": "A teacher's mark book. Type marks with the keyboard, see the class as a picture and who needs a word.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-site-plan",
+    "title": "The house by November: Dashboard",
+    "about": "The plan of a house being built. Push one job and everything that waits for it moves too.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-team-chat",
+    "title": "The workshop channel: Dashboard",
+    "about": "A team chat with threads. Answer, react, pin what was decided and find it again.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-ask",
+    "title": "Ask the shop anything: Dashboard",
+    "about": "An assistant that answers with chairs, tables and measures, and keeps what you liked in a tray.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "stay-search",
+    "title": "Cabins near the water: Search results section",
+    "about": "Places to stay beside a drawn map. Move the map, set dates and price, and the list follows.",
+    "kind": "sections"
+  },
+  {
+    "name": "flight-results",
+    "title": "Lisbon on Friday: Search results section",
+    "about": "Flights for one day, drawn as lines over the clock instead of a wall of boxes.",
+    "kind": "sections"
+  },
+  {
+    "name": "recipe-page",
+    "title": "Roast salmon with too much parsley: Recipe page",
+    "about": "One recipe the way a cook needs it. Change the number of people, tick off, and start the timers.",
+    "kind": "sections"
+  },
+  {
+    "name": "help-centre",
+    "title": "How can we help: Help centre section",
+    "about": "A help page for a parcel service. Type a question, get the answer on the same page, or reach a person.",
+    "kind": "sections"
+  },
+  {
+    "name": "team-settings",
+    "title": "People and what they may do: Settings section",
+    "about": "The members page of a product. Invite, change a role, see exactly what it allows, and undo.",
+    "kind": "sections"
+  },
+  {
+    "name": "moving-quote",
+    "title": "What moving house will cost: Quote form section",
+    "about": "A quote in four short steps. Fill the van with your rooms and the price is there at the end.",
+    "kind": "sections"
+  },
+  {
+    "name": "phone-plans",
+    "title": "Data that never runs out on the train: Pricing page",
+    "about": "A phone plan you set yourself. Slide the data, add countries and see the month's price.",
+    "kind": "pricing"
   }
 ]

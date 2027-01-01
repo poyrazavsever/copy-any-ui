@@ -1,0 +1,26 @@
+{
+  "name": "team-settings",
+  "title": "People and what they may do: Settings section",
+  "about": "The members page of a product. Invite, change a role, see exactly what it allows, and undo.",
+  "kind": "sections",
+  "component": "TeamSettingsPage",
+  "reference": "https://dribbble.com/shots/27931109",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "invite.tsx",
+    "other-pages.tsx",
+    "index.tsx",
+    "parts.tsx",
+    "people.tsx",
+    "rewriting.tsx",
+    "rules.ts",
+    "settings.tsx",
+    "team-settings.module.css",
+    "use-team.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
