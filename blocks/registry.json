@@ -966,6 +966,36 @@
     "kind": "pages"
   },
   {
+    "name": "surf-school",
+    "title": "Surf school landing page",
+    "about": "A surf school on a cold clean coast. See tomorrow's waves, choose a course and get the right board.",
+    "kind": "pages"
+  },
+  {
+    "name": "chocolate-maker",
+    "title": "Chocolate maker landing page",
+    "about": "A small chocolate maker. Six bars, where the bean grew, and a box you fill yourself.",
+    "kind": "pages"
+  },
+  {
+    "name": "lake-sauna",
+    "title": "Sauna landing page",
+    "about": "A wood sauna on a jetty. Ninety degrees, then the lake. Choose an hour and bring a towel.",
+    "kind": "pages"
+  },
+  {
+    "name": "city-aquarium",
+    "title": "Aquarium landing page",
+    "about": "A small city aquarium. See who lives in which tank, when they are fed and buy tickets for the family.",
+    "kind": "pages"
+  },
+  {
+    "name": "farm-box",
+    "title": "Farm shop landing page",
+    "about": "A farm that brings its vegetables every Thursday. See this week's box, swap what you do not like.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -3064,5 +3094,95 @@
     "title": "Data that never runs out on the train: Pricing page",
     "about": "A phone plan you set yourself. Slide the data, add countries and see the month's price.",
     "kind": "pricing"
+  },
+  {
+    "name": "dash-campaigns",
+    "title": "What the adverts bring in: Dashboard",
+    "about": "Five adverts, one budget. Move the money between them and see what each order costs.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-docs",
+    "title": "Writing the handbook: Dashboard",
+    "about": "A document to write in, with its outline beside it and the comments of two colleagues in the margin.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-proofs",
+    "title": "Choose your pictures: Dashboard",
+    "about": "A photographer's client gallery. Look large, choose thirty of fifty, compare two and send the choice.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-survey",
+    "title": "What the guests said: Dashboard",
+    "about": "The answers of 212 guests. Pick a group and every question answers again.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-automation",
+    "title": "When this, then that: Dashboard",
+    "about": "A rule for the shop, built from plain sentences. Add a step, test it with a real order and watch it run.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-logs",
+    "title": "Every call, as it comes: Dashboard",
+    "about": "Requests to a small API as they arrive. Hold the stream, find the slow one and see where its time went.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-budget",
+    "title": "The money of this household: Dashboard",
+    "about": "One month for a family of four. Every euro has a place, and you can move it.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-votes",
+    "title": "What should we build next: Dashboard",
+    "about": "Wishes from users, sorted by votes. Vote, join two that mean the same and say what happens.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-transcript",
+    "title": "Cut the talk like a text: Dashboard",
+    "about": "A recorded talk as text. Delete a sentence and the sound is cut with it.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "dash-foodbank",
+    "title": "Who helps on Saturday: Dashboard",
+    "about": "The week of a food bank. Find the gaps, ask the right people and fill the shift.",
+    "kind": "dashboards"
+  },
+  {
+    "name": "house-listing",
+    "title": "A house for sale: Property page",
+    "about": "The page of one house: rooms on the floor plan, costs in a month and an hour to visit.",
+    "kind": "sections"
+  },
+  {
+    "name": "doctor-booking",
+    "title": "An appointment at the practice: Booking page",
+    "about": "Say what it is about, choose who and when, and know what to bring.",
+    "kind": "sections"
+  },
+  {
+    "name": "watch-tonight",
+    "title": "What to watch tonight: Film library section",
+    "about": "A film library that helps you decide: how long, what mood, and three films instead of three hundred.",
+    "kind": "sections"
+  },
+  {
+    "name": "compare-laptops",
+    "title": "Two laptops side by side: Compare page",
+    "about": "Choose up to three laptops, say what matters to you, and see only the differences.",
+    "kind": "sections"
+  },
+  {
+    "name": "event-page",
+    "title": "One evening in May: Event page",
+    "about": "The page for one evening: who, where, when, who is coming and a seat for you.",
+    "kind": "sections"
   }
 ]

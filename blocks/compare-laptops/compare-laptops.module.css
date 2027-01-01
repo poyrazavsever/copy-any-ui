@@ -1,0 +1,703 @@
+/* Compare page of a shop. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --pad: clamp(1.25rem, 3.4vw, 5rem);
+  --gap: clamp(0.75rem, 2vw, 2.5rem);
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root :where(h1, h2, p, ul, dl, dd, fieldset, legend) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.root :where(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+
+.root :where(button, select, label) {
+  cursor: pointer;
+}
+
+.root :where(button) {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page {
+  display: grid;
+  grid-template-rows: 4rem 12rem auto minmax(0, 1fr);
+  grid-template-columns: clamp(15rem, 20vw, 22rem) minmax(0, 1fr);
+  grid-template-areas:
+    "top top"
+    "intro table"
+    "wishes table"
+    "wishes rows";
+  column-gap: clamp(2rem, 4vw, 5rem);
+  height: 100svh;
+  min-height: 46rem;
+  padding: 0 var(--pad);
+}
+
+/* ---------- top ---------- */
+.top {
+  display: flex;
+  position: relative;
+  z-index: 2;
+  grid-area: top;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--sec-line);
+}
+
+.top > p {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.basket {
+  position: relative;
+}
+
+.basket > button {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  width: min(22rem, calc(100vw - 2.5rem));
+  padding: 1rem 1.25rem;
+  background: var(--sec-field);
+  box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--sec-fg) 22%, transparent);
+}
+
+.sheet li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sheet li + li {
+  border-top: 1px solid var(--sec-line);
+}
+
+.sheet li span {
+  flex: 1;
+  padding: 0.5rem 0;
+  font-weight: 600;
+}
+
+.sheet small {
+  display: block;
+  color: var(--sec-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.sheet b {
+  font-variant-numeric: tabular-nums;
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+}
+
+/* ---------- left side ---------- */
+.intro {
+  grid-area: intro;
+  padding-top: 2rem;
+}
+
+.root h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 2.9vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.wishes {
+  grid-area: wishes;
+  min-height: 0;
+  padding: 1.5rem 0 1rem 0.25rem;
+  margin-left: -0.25rem;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.wishes legend {
+  margin-bottom: 0.5rem;
+  color: var(--sec-muted);
+}
+
+.wishes label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.0625rem;
+}
+
+.wishes input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0 0.75rem 0 0;
+  border: 2px solid var(--sec-fg);
+  border-radius: 3px;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.wishes input:checked {
+  border-color: var(--sec-accent);
+  background: var(--sec-accent);
+  box-shadow: inset 0 0 0 3px var(--sec-bg);
+}
+
+.tip {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sec-line);
+  color: var(--sec-muted);
+}
+
+.tip p:first-child:not(:last-child) {
+  margin-bottom: 0.5rem;
+  color: var(--sec-accent);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.toggle {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.875rem;
+}
+
+.toggle button {
+  border-bottom: 2px solid transparent;
+  color: var(--sec-muted);
+}
+
+.toggle button[aria-pressed="true"] {
+  border-color: var(--sec-accent);
+  color: var(--sec-fg);
+  font-weight: 500;
+}
+
+/* ---------- the machines ---------- */
+.table {
+  grid-area: table;
+  min-width: 0;
+}
+
+.stage {
+  isolation: isolate;
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: end;
+  height: clamp(15rem, 35svh, 26rem);
+  padding-bottom: 1rem;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 1rem;
+  left: 0;
+  height: 1px;
+  background: var(--sec-bar);
+}
+
+/* One scale for all: --mm is the length of a millimetre on this screen. */
+.place {
+  --mm: min(calc(100cqw / var(--n) / 400), calc((clamp(15rem, 35svh, 26rem) - 2.5rem) / 282));
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  transition: transform 0.8s cubic-bezier(0.7, 0, 0.15, 1);
+}
+
+.machine {
+  display: block;
+  width: calc(var(--w) * var(--mm));
+  height: calc(var(--h) * var(--mm));
+  overflow: visible;
+  transition: transform 0.8s cubic-bezier(0.7, 0, 0.15, 1);
+}
+
+/* All of them meet on the left edge of the middle, so the difference shows on two sides. */
+.stage[data-over] .place {
+  transform: translateX(calc(var(--shift) * (100% + var(--gap))));
+}
+
+.size {
+  position: absolute;
+  top: 1.75rem;
+  right: 0;
+  max-width: 13rem;
+  color: var(--sec-muted);
+  text-wrap: balance;
+}
+
+.stage[data-over] .size {
+  animation: appear 0.3s 0.55s backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- name and price ---------- */
+.heads {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: var(--gap);
+  padding-bottom: 1rem;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.name label,
+.options label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.root select {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  appearance: none;
+  field-sizing: content;
+}
+
+.root option {
+  background: var(--sec-field);
+  color: var(--sec-fg);
+}
+
+.name select {
+  max-width: 100%;
+  padding: 0 1.75rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.name label svg,
+.options label svg {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+
+.name label[data-first] {
+  color: var(--sec-accent);
+}
+
+.pay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.625rem;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.price small {
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+}
+
+.options select {
+  padding: 0 1.25rem 0 0;
+}
+
+.options select:disabled {
+  opacity: 1;
+  color: var(--sec-muted);
+  cursor: default;
+}
+
+.root .buy {
+  min-height: 2.5rem;
+  padding: 0 1.125rem;
+  background: var(--sec-fg);
+  color: var(--sec-accent-fg);
+  font-weight: 500;
+}
+
+.root .buy:hover {
+  background: var(--sec-accent);
+}
+
+.root .buy[data-in] {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--sec-accent);
+  color: var(--sec-accent);
+}
+
+.add {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.add:hover {
+  color: var(--sec-accent);
+}
+
+/* ---------- rows ---------- */
+.rows {
+  position: relative;
+  grid-area: rows;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  margin-right: calc(var(--pad) * -1);
+  padding: 0 var(--pad) 4.5rem 0;
+  border-top: 2px solid var(--sec-fg);
+  scrollbar-color: var(--sec-bar) transparent;
+  scrollbar-width: thin;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 0 var(--gap);
+  padding: 0.625rem 0 0.875rem;
+  background: var(--sec-bg);
+}
+
+.row + .row,
+.same {
+  border-top: 1px solid var(--sec-line);
+}
+
+.row h2 {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  gap: 0.75rem;
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.row h2[data-wished] {
+  color: var(--sec-accent);
+  font-weight: 600;
+}
+
+.row h2 small {
+  color: var(--sec-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.row p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+}
+
+.row p b {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.row p span {
+  color: var(--sec-muted);
+}
+
+.row p[data-best] span {
+  color: var(--sec-accent);
+  font-weight: 500;
+}
+
+.row i {
+  flex: 0 0 100%;
+  height: 4px;
+  margin-top: 0.375rem;
+  background: linear-gradient(var(--sec-bar) 0 0) 0 0 / calc(var(--part) * 100%) 100% no-repeat;
+}
+
+.row p[data-best] i {
+  background-image: linear-gradient(var(--sec-accent) 0 0);
+}
+
+.same button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 0;
+  color: var(--sec-muted);
+  font-weight: 400;
+  text-align: left;
+}
+
+.same button b {
+  color: var(--sec-fg);
+  font-weight: 600;
+}
+
+.same button svg {
+  flex: none;
+  transition: transform 0.3s;
+}
+
+.same button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.same dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.75rem var(--gap);
+  padding-bottom: 1.25rem;
+}
+
+.same dt {
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+}
+
+.same dd {
+  font-weight: 600;
+}
+
+/* ---------- smaller ---------- */
+@media (max-width: 999px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .top {
+    flex: none;
+    height: 4rem;
+  }
+
+  .stage {
+    height: auto;
+    padding-top: 1.5rem;
+  }
+
+  .place {
+    --mm: calc(100cqw / var(--n) / 385);
+  }
+
+  .stage[data-over] {
+    padding-top: 4.5rem;
+  }
+
+  .size {
+    top: 1rem;
+    right: auto;
+    left: 0;
+    max-width: none;
+  }
+
+  .wishes {
+    padding: 1rem 0 2rem;
+    margin-left: 0;
+  }
+
+  .wishes fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 2rem;
+  }
+
+  .wishes legend {
+    margin: 0;
+  }
+
+  .rows {
+    overflow: visible;
+    margin-right: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro {
+    padding-top: 1.5rem;
+  }
+
+  .stage {
+    min-height: 11rem;
+  }
+
+  .stage[data-over] .place {
+    transform: translateX(calc(var(--shift) * (100% + var(--gap)))) scale(1.35);
+    transform-origin: 50% 100%;
+  }
+
+  .stage[data-over] {
+    padding-top: 7.5rem;
+  }
+
+  .name select {
+    font-size: clamp(1rem, 4.6vw, 1.1875rem);
+  }
+
+  .head {
+    position: relative;
+  }
+
+  .name .icon {
+    position: absolute;
+    bottom: -3.25rem;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .options {
+    gap: 0 0.75rem;
+  }
+
+  .root .buy {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    margin: 0.375rem 0 0.125rem;
+    font-size: 0.9375rem;
+  }
+
+  .heads {
+    padding-bottom: 3.5rem;
+  }
+
+  .add {
+    top: auto;
+    bottom: 0.5rem;
+    left: 0;
+    justify-content: flex-start;
+  }
+
+  .row p {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .row p b {
+    font-size: 1.125rem;
+  }
+
+  .row p span {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  .row i {
+    flex: none;
+    width: 100%;
+    margin-top: auto;
+    translate: 0 0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Three names need the room of the arrow on the smallest phones. */
+@media (max-width: 380px) {
+  .head:nth-child(3):last-child .name select,
+  .head:has(~ .head:nth-child(3)) .name select {
+    padding-right: 0;
+  }
+
+  .head:nth-child(3):last-child .name label svg,
+  .head:has(~ .head:nth-child(3)) .name label svg {
+    display: none;
+  }
+}

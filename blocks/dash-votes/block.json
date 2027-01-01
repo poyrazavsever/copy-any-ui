@@ -1,0 +1,23 @@
+{
+  "name": "dash-votes",
+  "title": "What should we build next: Dashboard",
+  "about": "Wishes from users, sorted by votes. Vote, join two that mean the same and say what happens.",
+  "kind": "dashboards",
+  "component": "DashVotesPage",
+  "reference": "https://dribbble.com/shots/27838706",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "dash-votes.module.css",
+    "data.ts",
+    "list.tsx",
+    "new-wish.tsx",
+    "open-wish.tsx",
+    "index.tsx",
+    "roll.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

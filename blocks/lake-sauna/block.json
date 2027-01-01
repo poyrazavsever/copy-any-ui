@@ -1,0 +1,44 @@
+{
+  "name": "lake-sauna",
+  "title": "Sauna landing page",
+  "about": "A wood sauna on a jetty. Ninety degrees, then the lake. Choose an hour and bring a towel.",
+  "kind": "pages",
+  "component": "LakeSaunaPage",
+  "reference": "https://dribbble.com/shots/28005390",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "book.tsx",
+    "data.ts",
+    "lake-sauna.module.css",
+    "lake.tsx",
+    "index.tsx",
+    "round.tsx",
+    "thermometer.tsx",
+    "water.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "lake-sauna",
+      "files": [
+        "hut.webp",
+        "mist.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "hut (one of four cabin photos)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1449158743715-0a90ebb6d2d8, photo-1482192505345-5655af888cc4, photo-1518780664697-55e3ad937233, photo-1510798831971-661eb04b3739"
+    },
+    {
+      "what": "mist",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1668757751861-ef0d6fbfe5c6"
+    }
+  ]
+}

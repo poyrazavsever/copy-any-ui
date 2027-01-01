@@ -1,0 +1,23 @@
+{
+  "name": "dash-survey",
+  "title": "What the guests said: Dashboard",
+  "about": "The answers of 212 guests. Pick a group and every question answers again.",
+  "kind": "dashboards",
+  "component": "DashSurveyPage",
+  "reference": "https://dribbble.com/shots/24332259",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "charts.tsx",
+    "dash-survey.module.css",
+    "data.ts",
+    "guests.ts",
+    "index.tsx",
+    "report.tsx",
+    "use-run.ts",
+    "voices.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

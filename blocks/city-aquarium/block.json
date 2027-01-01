@@ -1,0 +1,32 @@
+{
+  "name": "city-aquarium",
+  "title": "Aquarium landing page",
+  "about": "A small city aquarium. See who lives in which tank, when they are fed and buy tickets for the family.",
+  "kind": "pages",
+  "component": "CityAquariumPage",
+  "reference": "https://dribbble.com/shots/28014456",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "animals.tsx",
+    "city-aquarium.module.css",
+    "data.ts",
+    "feeding.tsx",
+    "house.tsx",
+    "jelly.ts",
+    "index.tsx",
+    "tank.tsx",
+    "tickets.tsx",
+    "visit.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "city-aquarium",
+      "files": [
+        "jelly.webp"
+      ]
+    }
+  ],
+  "credits": []
+}

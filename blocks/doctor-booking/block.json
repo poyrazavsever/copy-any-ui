@@ -1,0 +1,21 @@
+{
+  "name": "doctor-booking",
+  "title": "An appointment at the practice: Booking page",
+  "about": "Say what it is about, choose who and when, and know what to bring.",
+  "kind": "sections",
+  "component": "DoctorBookingPage",
+  "reference": "https://dribbble.com/shots/22999890",
+  "dependencies": [],
+  "files": [
+    "booking.tsx",
+    "card.tsx",
+    "data.ts",
+    "doctor-booking.module.css",
+    "index.tsx",
+    "schedule.ts",
+    "steps.tsx",
+    "use-booking.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

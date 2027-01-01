@@ -1,0 +1,25 @@
+{
+  "name": "dash-automation",
+  "title": "When this, then that: Dashboard",
+  "about": "A rule for the shop, built from plain sentences. Add a step, test it with a real order and watch it run.",
+  "kind": "dashboards",
+  "component": "DashAutomationPage",
+  "reference": "https://dribbble.com/shots/27026732",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-automation.module.css",
+    "data.ts",
+    "drawing.tsx",
+    "ground.tsx",
+    "index.tsx",
+    "plan.ts",
+    "settings.tsx",
+    "use-rule.ts",
+    "use-test.ts",
+    "workshop.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

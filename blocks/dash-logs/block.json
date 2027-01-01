@@ -1,0 +1,23 @@
+{
+  "name": "dash-logs",
+  "title": "Every call, as it comes: Dashboard",
+  "about": "Requests to a small API as they arrive. Hold the stream, find the slow one and see where its time went.",
+  "kind": "dashboards",
+  "component": "DashLogsPage",
+  "reference": "https://dribbble.com/shots/27926356",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "call.tsx",
+    "columns.tsx",
+    "dash-logs.module.css",
+    "data.ts",
+    "keys.tsx",
+    "log.tsx",
+    "index.tsx",
+    "stream.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

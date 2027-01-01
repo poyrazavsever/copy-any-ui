@@ -1,8 +1,8 @@
-# All 641 designs
+# All 661 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (110) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (161) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (61) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (180)
+[Phone apps](#phone-apps) (110) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (166) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (185)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -595,6 +595,15 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/recording-studio"><img alt="Recording studio landing page" src="assets/blocks/recording-studio.webp"></a><br><b>Recording studio landing page</b><br><code>npx copy-any-ui add recording-studio</code></td>
+    <td width="50%"><a href="blocks/surf-school"><img alt="Surf school landing page" src="assets/blocks/surf-school.webp"></a><br><b>Surf school landing page</b><br><code>npx copy-any-ui add surf-school</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/chocolate-maker"><img alt="Chocolate maker landing page" src="assets/blocks/chocolate-maker.webp"></a><br><b>Chocolate maker landing page</b><br><code>npx copy-any-ui add chocolate-maker</code></td>
+    <td width="50%"><a href="blocks/lake-sauna"><img alt="Sauna landing page" src="assets/blocks/lake-sauna.webp"></a><br><b>Sauna landing page</b><br><code>npx copy-any-ui add lake-sauna</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/city-aquarium"><img alt="Aquarium landing page" src="assets/blocks/city-aquarium.webp"></a><br><b>Aquarium landing page</b><br><code>npx copy-any-ui add city-aquarium</code></td>
+    <td width="50%"><a href="blocks/farm-box"><img alt="Farm shop landing page" src="assets/blocks/farm-box.webp"></a><br><b>Farm shop landing page</b><br><code>npx copy-any-ui add farm-box</code></td>
   </tr>
 </table>
 
@@ -764,6 +773,26 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/dash-ask"><img alt="Ask the shop anything: Dashboard" src="assets/blocks/dash-ask.webp"></a><br><b>Ask the shop anything: Dashboard</b><br><code>npx copy-any-ui add dash-ask</code></td>
+    <td width="50%"><a href="blocks/dash-campaigns"><img alt="What the adverts bring in: Dashboard" src="assets/blocks/dash-campaigns.webp"></a><br><b>What the adverts bring in: Dashboard</b><br><code>npx copy-any-ui add dash-campaigns</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-docs"><img alt="Writing the handbook: Dashboard" src="assets/blocks/dash-docs.webp"></a><br><b>Writing the handbook: Dashboard</b><br><code>npx copy-any-ui add dash-docs</code></td>
+    <td width="50%"><a href="blocks/dash-proofs"><img alt="Choose your pictures: Dashboard" src="assets/blocks/dash-proofs.webp"></a><br><b>Choose your pictures: Dashboard</b><br><code>npx copy-any-ui add dash-proofs</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-survey"><img alt="What the guests said: Dashboard" src="assets/blocks/dash-survey.webp"></a><br><b>What the guests said: Dashboard</b><br><code>npx copy-any-ui add dash-survey</code></td>
+    <td width="50%"><a href="blocks/dash-automation"><img alt="When this, then that: Dashboard" src="assets/blocks/dash-automation.webp"></a><br><b>When this, then that: Dashboard</b><br><code>npx copy-any-ui add dash-automation</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-logs"><img alt="Every call, as it comes: Dashboard" src="assets/blocks/dash-logs.webp"></a><br><b>Every call, as it comes: Dashboard</b><br><code>npx copy-any-ui add dash-logs</code></td>
+    <td width="50%"><a href="blocks/dash-budget"><img alt="The money of this household: Dashboard" src="assets/blocks/dash-budget.webp"></a><br><b>The money of this household: Dashboard</b><br><code>npx copy-any-ui add dash-budget</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-votes"><img alt="What should we build next: Dashboard" src="assets/blocks/dash-votes.webp"></a><br><b>What should we build next: Dashboard</b><br><code>npx copy-any-ui add dash-votes</code></td>
+    <td width="50%"><a href="blocks/dash-transcript"><img alt="Cut the talk like a text: Dashboard" src="assets/blocks/dash-transcript.webp"></a><br><b>Cut the talk like a text: Dashboard</b><br><code>npx copy-any-ui add dash-transcript</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/dash-foodbank"><img alt="Who helps on Saturday: Dashboard" src="assets/blocks/dash-foodbank.webp"></a><br><b>Who helps on Saturday: Dashboard</b><br><code>npx copy-any-ui add dash-foodbank</code></td>
   </tr>
 </table>
 
@@ -1322,6 +1351,17 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/team-settings"><img alt="People and what they may do: Settings section" src="assets/blocks/team-settings.webp"></a><br><b>People and what they may do: Settings section</b><br><code>npx copy-any-ui add team-settings</code></td>
     <td width="50%"><a href="blocks/moving-quote"><img alt="What moving house will cost: Quote form section" src="assets/blocks/moving-quote.webp"></a><br><b>What moving house will cost: Quote form section</b><br><code>npx copy-any-ui add moving-quote</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/house-listing"><img alt="A house for sale: Property page" src="assets/blocks/house-listing.webp"></a><br><b>A house for sale: Property page</b><br><code>npx copy-any-ui add house-listing</code></td>
+    <td width="50%"><a href="blocks/doctor-booking"><img alt="An appointment at the practice: Booking page" src="assets/blocks/doctor-booking.webp"></a><br><b>An appointment at the practice: Booking page</b><br><code>npx copy-any-ui add doctor-booking</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/watch-tonight"><img alt="What to watch tonight: Film library section" src="assets/blocks/watch-tonight.webp"></a><br><b>What to watch tonight: Film library section</b><br><code>npx copy-any-ui add watch-tonight</code></td>
+    <td width="50%"><a href="blocks/compare-laptops"><img alt="Two laptops side by side: Compare page" src="assets/blocks/compare-laptops.webp"></a><br><b>Two laptops side by side: Compare page</b><br><code>npx copy-any-ui add compare-laptops</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/event-page"><img alt="One evening in May: Event page" src="assets/blocks/event-page.webp"></a><br><b>One evening in May: Event page</b><br><code>npx copy-any-ui add event-page</code></td>
   </tr>
 </table>
 

@@ -1,0 +1,81 @@
+{
+  "name": "farm-box",
+  "title": "Farm shop landing page",
+  "about": "A farm that brings its vegetables every Thursday. See this week's box, swap what you do not like.",
+  "kind": "pages",
+  "component": "FarmBoxPage",
+  "reference": "https://dribbble.com/shots/27733584",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "box.tsx",
+    "crate.tsx",
+    "data.ts",
+    "farm-box.module.css",
+    "heap.tsx",
+    "order.tsx",
+    "index.tsx",
+    "year.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "farm-box",
+      "files": [
+        "brocc-sh.webp",
+        "brocc.webp",
+        "carrot-sh.webp",
+        "carrot.webp",
+        "corn-sh.webp",
+        "corn.webp",
+        "courg-sh.webp",
+        "courg.webp",
+        "cuke-sh.webp",
+        "cuke.webp",
+        "kale-sh.webp",
+        "kale.webp",
+        "onion-sh.webp",
+        "onion.webp",
+        "pod-sh.webp",
+        "pod.webp",
+        "potato-sh.webp",
+        "potato.webp",
+        "radish-sh.webp",
+        "radish.webp",
+        "red-onion-sh.webp",
+        "red-onion.webp",
+        "squash-sh.webp",
+        "squash.webp",
+        "tomato-sh.webp",
+        "tomato.webp",
+        "vine-sh.webp",
+        "vine.webp",
+        "wood-up.webp",
+        "wood.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "kale",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Monika Borys",
+      "ref": "photo-1702487993412-3328f996b765"
+    },
+    {
+      "what": "brocc, onion, pod, vine, squash, corn, courg, red-onion, cuke, tomato, radish, potato",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mockup Graphics",
+      "ref": "photo-1615485291234-9d694218aeb3, photo-1587735243474-5426387356db, photo-1587411768345-867e228218c8, photo-1587411768515-eeac0647deed, photo-1615485020845-601a6d2971a5, photo-1615485291262-eee9f6529056, photo-1583118208563-1654aa5caa31, photo-1587486912758-4367d2015d6c, photo-1587411768638-ec71f8e33b78, photo-1587049668380-64cc7ede130b, photo-1615486171756-90eed2c26961, photo-1587334274084-2def9f57bd27"
+    },
+    {
+      "what": "carrot",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Armando Arauz",
+      "ref": "photo-1589927986089-35812388d1f4"
+    }
+  ]
+}

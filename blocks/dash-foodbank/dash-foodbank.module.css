@@ -1,0 +1,774 @@
+.root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :where(h1, h2, h3, p, ul, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.root :where(button, input, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+.root :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.root :where(i) {
+  font-style: normal;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 2px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Figures that roll */
+.roll {
+  display: inline-flex;
+}
+
+/* The figure itself gives the width, the strip of ten rolls behind it. */
+.digit {
+  position: relative;
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+  line-height: 1.1;
+}
+
+.digit > b {
+  font-weight: inherit;
+  visibility: hidden;
+}
+
+.digit > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--n) * -10%));
+  transition: transform 0.8s var(--ease);
+}
+
+.digit > span > span {
+  height: 1.1em;
+}
+
+.roll > span:not(.digit) {
+  line-height: 1.1;
+}
+
+.week {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) clamp(340px, 26vw, 460px);
+  height: 100svh;
+  min-height: 760px;
+}
+
+.week[data-dragging="true"] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Top */
+.top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 116px;
+  padding: 8px 40px;
+  background: var(--sec-gap);
+}
+
+.top > p:first-child {
+  font-size: 100px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.top h1 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.top h1 span {
+  display: block;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.top > p:last-child {
+  max-width: 400px;
+  margin-left: auto;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* The week */
+.plan {
+  display: grid;
+  grid-template-rows: auto repeat(4, minmax(min-content, 1fr));
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 28px 0 40px;
+}
+
+.days,
+.job {
+  display: grid;
+  grid-template-columns: 92px repeat(5, minmax(0, 1fr)) minmax(0, 1.25fr);
+  column-gap: 8px;
+}
+
+.days button:first-child {
+  grid-column: 2;
+}
+
+.root .days button {
+  min-height: 48px;
+}
+
+.days b {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.days span {
+  color: var(--sec-muted);
+  font-size: 15px;
+}
+
+.root .days button:hover b {
+  text-decoration: underline;
+  text-decoration-color: var(--sec-accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.job {
+  align-items: center;
+  padding: 4px 0;
+  border-top: 1px solid var(--sec-line);
+}
+
+.job h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.job h2 span {
+  display: block;
+  color: var(--sec-muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.job ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.closed {
+  color: var(--sec-muted);
+  font-size: 15px;
+}
+
+.root .seat {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--sec-fg);
+  border-radius: 50%;
+  background: var(--sec-gap);
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.2s;
+}
+
+.root .seat[data-state="taken"] {
+  border-color: var(--sec-accent);
+  background: none;
+}
+
+.root .seat[data-state="asked"] {
+  border-style: dashed;
+  animation: wait 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes wait {
+  to {
+    transform: scale(0.86);
+  }
+}
+
+.seat i {
+  position: absolute;
+  inset: -2px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 14px;
+  font-weight: 600;
+  animation: fill 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes fill {
+  from {
+    transform: scale(0);
+  }
+}
+
+.root .seat:hover {
+  transform: scale(1.08);
+}
+
+.root .seat[aria-pressed="true"] {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 1px;
+}
+
+.root .week[data-dragging="true"] .seat[data-fits="true"] {
+  border-color: var(--sec-accent);
+  transform: scale(1.12);
+}
+
+.root .week[data-dragging="true"] .seat[data-over="true"] {
+  outline: 4px solid var(--sec-accent);
+  outline-offset: 3px;
+}
+
+.ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Who could help */
+.side {
+  grid-row: 2 / 4;
+  grid-column: 2;
+  min-height: 0;
+  background: var(--sec-leaf);
+  scroll-margin-top: 12px;
+}
+
+.helpers,
+.taken {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px 0 0;
+}
+
+.side h2,
+.side p,
+.side form,
+.taken > button {
+  margin-inline: 28px;
+}
+
+.side h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.side h2 span {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.side p {
+  margin-top: 6px;
+}
+
+.helpers ul {
+  flex: 1;
+  min-height: 0;
+  margin-top: 12px;
+  padding: 0 28px 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sec-accent) transparent;
+}
+
+.helpers li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: rise 0.45s var(--ease);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.helpers li label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 60px;
+  user-select: none;
+  cursor: pointer;
+}
+
+.helpers li[data-fits="false"] label {
+  cursor: default;
+}
+
+.helpers li i,
+.taken i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.helpers li[data-fits="false"] i {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--sec-muted);
+  color: var(--sec-muted);
+}
+
+.helpers li input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--sec-fg);
+}
+
+.helpers li[data-fits="false"] input {
+  visibility: hidden;
+}
+
+.helpers li span {
+  min-width: 0;
+  color: var(--sec-muted);
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.helpers li b {
+  display: block;
+  color: var(--sec-fg);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.root .helpers li button {
+  min-height: 44px;
+  padding: 0 4px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--sec-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.ask {
+  padding: 12px 28px 62px;
+  border-top: 1px solid color-mix(in srgb, var(--sec-accent) 30%, var(--sec-leaf));
+}
+
+.root :where(.ask button, .helpers form button[type="submit"], .taken > button) {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 24px;
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+  font-weight: 600;
+}
+
+.root .ask button {
+  width: 100%;
+  text-align: center;
+}
+
+.root .ask button:disabled {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--sec-muted);
+  color: var(--sec-muted);
+  cursor: default;
+}
+
+.helpers form {
+  margin-top: 16px;
+}
+
+.helpers form label {
+  font-weight: 600;
+}
+
+.helpers textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  border: 1.5px solid var(--sec-muted);
+  border-radius: 8px;
+  background: var(--sec-bg);
+  font-size: 17px;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.helpers form p {
+  margin: 8px 0 16px;
+  color: var(--sec-muted);
+  font-size: 15px;
+}
+
+.helpers form div {
+  display: flex;
+  gap: 20px;
+}
+
+.root .helpers form button + button {
+  min-height: 48px;
+  font-weight: 600;
+}
+
+.taken p:has(i) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.taken p:has(i) i {
+  width: 56px;
+  height: 56px;
+  font-size: 18px;
+}
+
+.taken > button {
+  align-self: start;
+  margin-top: 20px;
+}
+
+.helpers li em {
+  display: block;
+  font-style: normal;
+}
+
+.helpers li em::first-letter {
+  text-transform: uppercase;
+}
+
+/* Food */
+.food {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px 28px 20px 40px;
+  border-top: 3px solid var(--sec-accent);
+}
+
+.food strong {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.food h3 {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.food h3 b {
+  font-weight: 700;
+}
+
+.food ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+
+.root .food button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+}
+
+.food button i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--sec-accent);
+  border-radius: 50%;
+}
+
+.food [aria-pressed="true"] i {
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+}
+
+.food svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 3.5;
+}
+
+.food button span {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1240px) and (min-width: 1001px) {
+  .plan {
+    padding-inline: 24px 16px;
+  }
+
+  .food {
+    padding-inline: 24px 16px;
+  }
+
+  .days,
+  .job {
+    grid-template-columns: 80px repeat(5, minmax(0, 1fr)) minmax(0, 1.2fr);
+  }
+}
+
+@media (max-width: 1000px) {
+  .week {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .top {
+    flex-wrap: wrap;
+    padding-inline: 32px;
+  }
+
+  .plan {
+    display: block;
+    overflow: visible;
+    padding: 12px 32px 20px;
+  }
+
+  .days {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-bottom: 8px;
+  }
+
+  .days button:first-child {
+    grid-column: auto;
+  }
+
+  .root .days button {
+    min-height: 56px;
+    padding-left: 10px;
+    border-radius: 6px;
+  }
+
+  .root .days button[aria-pressed="true"] {
+    background: var(--sec-fg);
+    color: var(--sec-bg);
+  }
+
+  .days [aria-pressed="true"] span {
+    color: inherit;
+  }
+
+  .job {
+    grid-template-columns: 130px minmax(0, 1fr);
+    min-height: 76px;
+    padding: 12px 0;
+  }
+
+  .job ul:not([data-day="true"]) {
+    display: none;
+  }
+
+  .job ul {
+    gap: 10px;
+  }
+
+  .root .seat {
+    width: 50px;
+    height: 50px;
+  }
+
+  .seat i {
+    font-size: 16px;
+  }
+
+  .side {
+    padding-bottom: 24px;
+  }
+
+  .helpers ul {
+    flex: none;
+    max-height: 440px;
+  }
+
+  .ask {
+    padding-bottom: 4px;
+  }
+
+  .food {
+    padding: 20px 32px 90px;
+  }
+}
+
+@media (max-width: 600px) {
+  .top {
+    gap: 4px 14px;
+    padding: 10px 20px 14px;
+  }
+
+  .top > p:first-child {
+    font-size: 72px;
+  }
+
+  .top h1 {
+    flex: 1;
+    font-size: 22px;
+  }
+
+  .top h1 span {
+    font-size: 17px;
+  }
+
+  .top > p:last-child {
+    width: 100%;
+    margin: 0;
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .top > p:last-child:empty {
+    display: none;
+  }
+
+  .plan {
+    padding: 12px 20px 16px;
+  }
+
+  .days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .job {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .job ul {
+    gap: 8px;
+  }
+
+  .root .seat {
+    width: 46px;
+    height: 46px;
+  }
+
+  .side h2,
+  .side p,
+  .side form,
+  .taken > button {
+    margin-inline: 20px;
+  }
+
+  .helpers ul,
+  .ask {
+    padding-inline: 20px;
+  }
+
+  .food {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 20px 90px;
+  }
+}
+
+@media (max-width: 359px) {
+  .root .days button {
+    padding-left: 5px;
+  }
+
+  .days b {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

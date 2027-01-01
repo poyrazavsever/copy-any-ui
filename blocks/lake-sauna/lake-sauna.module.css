@@ -1,0 +1,1064 @@
+/* Varn Sauna. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --side: clamp(1.25rem, 5vw, 6.5rem);
+  /* Room for the thermometer on the right edge */
+  --rail: clamp(3.25rem, 9vw, 10rem);
+  --gap: clamp(6rem, 12vw, 12rem);
+  position: relative;
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: linear-gradient(
+    var(--page-bg) 8%,
+    var(--page-wood) 30%,
+    var(--page-dusk) 50%,
+    var(--page-night) 68%,
+    var(--page-deep) 92%
+  );
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  font-size: 1.1875rem;
+  font-weight: 450;
+  line-height: 1.5;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root .lead .button {
+  text-shadow: none;
+}
+
+html:has(.root) {
+  scroll-behavior: smooth;
+}
+
+.root :where(h1, h2, h3, p, ul, ol, dl, dd, dt, fieldset, legend, address) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-style: normal;
+}
+
+.root fieldset {
+  min-width: 0;
+}
+
+.root :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 300;
+  text-wrap: balance;
+}
+
+.root h1 {
+  font-size: clamp(3.7rem, 12.4vw, 17rem);
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+}
+
+.root h2 {
+  font-size: clamp(2.6rem, 5.4vw, 6.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :is(button, input) {
+  color: inherit;
+  font: inherit;
+}
+
+.root button {
+  cursor: pointer;
+}
+
+.root button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--page-fg);
+  outline-offset: 4px;
+}
+
+.root :is(svg, img) {
+  display: block;
+}
+
+.hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.root .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.75rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 99rem;
+  background: var(--page-accent);
+  color: var(--page-accent-fg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.root .button:hover {
+  background: var(--page-fg);
+}
+
+.button svg {
+  width: 1.15rem;
+}
+
+.root .plain {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* The thermometer */
+
+.rail {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 0 auto;
+  width: var(--rail);
+  pointer-events: none;
+}
+
+.glass {
+  --level: 0.9;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+.glass::before,
+.mercury {
+  position: absolute;
+  right: clamp(0.9rem, 2.2vw, 2.25rem);
+  bottom: 0;
+  width: 2px;
+  height: 100%;
+  background: color-mix(in srgb, var(--page-fg) 35%, transparent);
+  content: "";
+}
+
+.mercury {
+  right: calc(clamp(0.9rem, 2.2vw, 2.25rem) - 2px);
+  width: 6px;
+  background: var(--page-fg);
+  transform: scaleY(var(--level));
+  transform-origin: 50% 100%;
+}
+
+.glass i {
+  position: absolute;
+  right: clamp(0.9rem, 2.2vw, 2.25rem);
+  width: 0.8rem;
+  height: 2px;
+  background: color-mix(in srgb, var(--page-fg) 35%, transparent);
+}
+
+.reading {
+  position: absolute;
+  right: calc(clamp(0.9rem, 2.2vw, 2.25rem) + 0.6rem);
+  bottom: 0;
+  height: 100%;
+  font-size: clamp(1.3rem, 3.4vw, 3.75rem);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(calc((1 - var(--level)) * 100%));
+}
+
+/* A light degree sign for the large figures */
+.ring {
+  display: inline-block;
+  width: 0.24em;
+  height: 0.24em;
+  margin-left: 0.07em;
+  border: 0.03em solid;
+  border-radius: 50%;
+  vertical-align: 0.5em;
+}
+
+/* Header and first screen */
+
+.header {
+  position: absolute;
+  z-index: 3;
+  inset: 0 var(--rail) auto 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem 0 0 var(--side);
+  line-height: 2.75rem;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.header nav {
+  display: flex;
+  gap: 2.25rem;
+  font-weight: 600;
+}
+
+.header nav a:hover,
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.hero {
+  position: relative;
+  height: clamp(42rem, 100svh, 76rem);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  mask: linear-gradient(transparent 14%, #000 52% 84%, transparent);
+}
+
+.photo img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: max(100%, 78.5vw);
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--page-bg) 10%,
+    color-mix(in srgb, var(--page-bg) 45%, transparent) 60%,
+    transparent 84%
+  );
+  content: "";
+  mix-blend-mode: multiply;
+}
+
+.hero h1 {
+  position: absolute;
+  top: clamp(5.5rem, 12svh, 8.5rem);
+  left: calc(var(--side) - 0.05em);
+  white-space: nowrap;
+}
+
+.lead {
+  position: absolute;
+  bottom: clamp(1.5rem, 5svh, 4rem);
+  left: var(--side);
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  width: 23rem;
+  font-size: 1.3125rem;
+  font-weight: 550;
+  line-height: 1.4;
+  text-shadow: 0 0 1.5rem rgb(40 12 4 / 75%);
+}
+
+/* A round */
+
+.round {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem 6vw;
+  align-items: center;
+  padding: var(--gap) var(--rail) var(--gap) var(--side);
+}
+
+.dial {
+  position: relative;
+  display: grid;
+  max-width: 42rem;
+  place-items: center;
+}
+
+.dial svg {
+  width: 100%;
+  height: auto;
+  grid-area: 1 / 1;
+}
+
+.dial circle {
+  fill: none;
+  stroke: var(--page-fg);
+  stroke-width: 3;
+}
+
+.dial .spent {
+  stroke-width: 20;
+  transition: stroke-dasharray 0.25s linear;
+}
+
+.dial [data-phase="heat"] .spent {
+  stroke: var(--page-accent);
+}
+
+.dial [data-phase="water"] circle {
+  stroke: var(--page-ice);
+}
+
+.dial p {
+  display: grid;
+  grid-area: 1 / 1;
+  justify-items: center;
+}
+
+.left {
+  font-size: clamp(5rem, 11.5vw, 13rem);
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.phase {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.follow ol {
+  margin: clamp(1.5rem, 3vw, 3rem) 0 2rem;
+}
+
+.follow li {
+  border-top: 1px solid color-mix(in srgb, var(--page-fg) 45%, transparent);
+}
+
+.follow li button {
+  display: grid;
+  grid-template-columns: 1fr 7rem 3.5rem;
+  align-items: center;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.follow li b {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.follow li span:last-child {
+  text-align: right;
+}
+
+.follow li p {
+  display: none;
+  max-width: 29em;
+  padding-bottom: 1.25rem;
+}
+
+.follow li[data-on="true"] p {
+  display: block;
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.controls .button {
+  min-width: 13rem;
+}
+
+.icon {
+  display: grid;
+  width: 3.75rem;
+  height: 3.75rem;
+  border: 1.5px solid var(--page-fg);
+  border-radius: 50%;
+  background: none;
+  place-items: center;
+}
+
+.icon svg {
+  width: 1.25rem;
+}
+
+/* First time */
+
+.first {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 3rem 6vw;
+  padding: 0 var(--rail) var(--gap) var(--side);
+}
+
+.first h2 {
+  font-size: clamp(2.2rem, 3.2vw, 4rem);
+}
+
+.first ol {
+  display: grid;
+  gap: clamp(2rem, 3.4vw, 3.5rem);
+}
+
+.first h3 {
+  font-size: clamp(2.1rem, 4.6vw, 5.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.first p {
+  margin-top: 0.6rem;
+}
+
+/* Booking */
+
+.book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem) 6vw;
+  padding: 0 var(--rail) var(--gap) var(--side);
+}
+
+.book h2,
+.form,
+.done {
+  grid-column: 1 / -1;
+}
+
+.choices {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.choices label {
+  position: relative;
+  display: grid;
+  align-content: center;
+  cursor: pointer;
+  line-height: 1.25;
+}
+
+.choices label:has(input:disabled) {
+  cursor: default;
+  opacity: 0.62;
+}
+
+.choices label:has(input:disabled) b {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.choices input,
+.year input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choices label:has(input:focus-visible),
+.year label:has(input:focus-visible) {
+  outline: 3px solid var(--page-fg);
+  outline-offset: 3px;
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.ways label {
+  align-content: start;
+  padding: 1rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--page-fg) 45%, transparent);
+}
+
+.ways b {
+  font-size: clamp(2rem, 3vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+
+.ways label:has(input:checked) {
+  box-shadow: inset 0 4px 0 var(--page-accent);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.days label {
+  min-height: 4rem;
+  padding: 0 1.1rem;
+  border-radius: 99rem;
+}
+
+.days label:has(input:checked) {
+  background: var(--page-fg);
+  color: var(--page-dusk);
+}
+
+.hours {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours label {
+  grid-auto-flow: column;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 3.75rem;
+  padding: 0 1.25rem;
+  border-radius: 99rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--page-fg) 45%, transparent);
+}
+
+.hours b {
+  font-size: 1.25rem;
+}
+
+.hours label:has(input:checked) {
+  background: var(--page-accent);
+  box-shadow: none;
+  color: var(--page-accent-fg);
+}
+
+.hut {
+  display: grid;
+  gap: 1.75rem;
+  align-content: end;
+}
+
+.bench:nth-child(2) {
+  margin-left: 9%;
+}
+
+.bench > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3%;
+  padding: 0 3%;
+  border-bottom: 1rem solid color-mix(in srgb, var(--page-accent) 55%, var(--page-wood));
+}
+
+.bench > p {
+  margin-top: 0.4rem;
+}
+
+/* A folded towel: three layers, seen from the front */
+.bench i {
+  height: clamp(2.4rem, 4vw, 4rem);
+  border-radius: 0.5rem 0.9rem 0.2rem 0.2rem;
+  background: linear-gradient(
+      transparent 32%,
+      rgb(40 12 4 / 24%) 32% 35%,
+      transparent 35% 65%,
+      rgb(40 12 4 / 24%) 65% 68%,
+      transparent 68%
+    )
+    var(--towel);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 1.3, 0.4, 1),
+    opacity 0.25s;
+}
+
+.bench i[data-seat="taken"] {
+  --towel: color-mix(in srgb, var(--page-fg) 60%, var(--page-dusk));
+}
+
+.bench i[data-seat="mine"] {
+  --towel: var(--page-towel);
+}
+
+.bench i[data-seat="free"] {
+  --towel: var(--page-fg);
+  opacity: 0;
+  transform: translateY(-1.5rem);
+}
+
+.say {
+  color: var(--page-muted);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr auto;
+  gap: 1rem 1.5rem;
+  align-items: end;
+}
+
+.form label {
+  font-weight: 600;
+}
+
+.form input {
+  display: block;
+  width: 100%;
+  height: 3.75rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--page-fg);
+  border-radius: 0;
+  background: none;
+  font-size: 1.375rem;
+}
+
+.form > p {
+  grid-column: 1 / -1;
+  color: var(--page-muted);
+}
+
+.form .button {
+  min-width: 13rem;
+}
+
+.people {
+  display: flex;
+  align-items: center;
+  height: 3.75rem;
+}
+
+.people output {
+  min-width: 6.5rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.people button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1.5px solid var(--page-fg);
+  border-radius: 50%;
+  background: none;
+  place-items: center;
+}
+
+.people svg {
+  width: 1.1rem;
+}
+
+.doneBig {
+  font-size: clamp(2.6rem, 5.4vw, 6.5rem);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+/* Prices */
+
+.prices {
+  padding: 0 var(--rail) var(--gap) var(--side);
+}
+
+.prices dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem 3vw;
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+
+.prices div {
+  display: flex;
+  flex-direction: column;
+}
+
+.prices dt {
+  order: 1;
+  font-size: 1.375rem;
+  font-weight: 650;
+}
+
+.prices dd {
+  order: 2;
+  max-width: 14em;
+}
+
+.prices .euro {
+  order: 0;
+  font-size: clamp(3.5rem, 7vw, 8.5rem);
+  font-weight: 200;
+  line-height: 1;
+}
+
+/* Rules */
+
+.rules {
+  padding: 0 var(--rail) var(--gap) var(--side);
+}
+
+.rules ul {
+  columns: 3;
+  column-gap: 4vw;
+  margin: clamp(1.5rem, 3vw, 3rem) 0;
+}
+
+.rules li {
+  padding: 0.55rem 0;
+  break-inside: avoid;
+}
+
+.rules > p {
+  max-width: 44em;
+  padding: 1.5rem 1.75rem;
+  background: var(--page-fg);
+  color: var(--page-dusk);
+}
+
+/* The lake */
+
+.water {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 6vw;
+  align-items: end;
+  min-height: 100svh;
+  padding: 9rem var(--rail) 5rem var(--side);
+  isolation: isolate;
+}
+
+.mist {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  mask: linear-gradient(transparent, #000 30% 65%, transparent);
+}
+
+.mist img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mist::after {
+  position: absolute;
+  inset: 0;
+  background: var(--page-night);
+  content: "";
+  opacity: 0.62;
+}
+
+.degrees {
+  font-size: clamp(11rem, 31vw, 36rem);
+  font-weight: 200;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.06em;
+  line-height: 0.74;
+  margin-left: -0.04em;
+}
+
+.waterText {
+  display: grid;
+  gap: 1rem;
+}
+
+.waterText p {
+  min-height: 4.5em;
+  max-width: 26em;
+  font-size: 1.3125rem;
+}
+
+.year {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(12, 1fr);
+  margin-top: 3rem;
+}
+
+.year label {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+}
+
+.year label > span {
+  display: grid;
+  height: clamp(7rem, 20svh, 12rem);
+  align-items: end;
+  border-bottom: 2px solid var(--page-ice);
+}
+
+.year i {
+  display: block;
+  background: var(--page-ice);
+  opacity: 0.28;
+  transition: opacity 0.2s;
+}
+
+.year label:hover i {
+  opacity: 0.5;
+}
+
+.year label:has(input:checked) i {
+  opacity: 1;
+}
+
+.year b {
+  padding-top: 0.5rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.year label:has(input:checked) b {
+  color: var(--page-ice);
+  font-weight: 750;
+}
+
+/* The way */
+
+.way {
+  padding: var(--gap) var(--rail) var(--gap) var(--side);
+}
+
+.way ol {
+  display: grid;
+  grid-template-columns: 4fr 7fr 3fr 5fr;
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+
+.way li {
+  position: relative;
+  padding: 1.5rem 1.5rem 0 0;
+  border-top: 2px solid var(--page-ice);
+}
+
+.way li::before {
+  position: absolute;
+  top: -0.5rem;
+  left: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--page-ice);
+  content: "";
+}
+
+.way li:last-child {
+  border-color: transparent;
+}
+
+.way b {
+  font-size: 1.75rem;
+  font-weight: 300;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  align-items: baseline;
+  padding: 0 var(--rail) 6rem var(--side);
+}
+
+.footer .brand {
+  margin-right: auto;
+}
+
+.footer a {
+  line-height: 2.75rem;
+}
+
+@media (max-width: 1000px) {
+  .round,
+  .first,
+  .book {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dial {
+    max-width: 30rem;
+  }
+
+  .prices dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 2rem;
+  }
+
+  .rules ul {
+    columns: 2;
+  }
+
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .people,
+  .form .button {
+    grid-column: 1 / -1;
+  }
+
+  .way ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .way li {
+    padding: 0 0 2rem 1.75rem;
+    border-top: 0;
+    border-left: 2px solid var(--page-ice);
+  }
+
+  .way li::before {
+    top: 0.75rem;
+    left: -0.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .root {
+    font-size: 1.125rem;
+  }
+
+  .header nav a:not(:last-child) {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(4.6rem, 25vw, 8rem);
+    white-space: normal;
+  }
+
+  .photo {
+    mask: linear-gradient(transparent 26%, #000 50% 66%, transparent 82%);
+  }
+
+  .photo img {
+    bottom: 15%;
+    height: 62%;
+    object-position: 62% 100%;
+  }
+
+  .lead {
+    right: var(--rail);
+    width: auto;
+    font-size: 1.1875rem;
+  }
+
+  .water {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 7rem;
+  }
+
+  .follow li button {
+    grid-template-columns: 1fr 6rem 2.5rem;
+  }
+
+  .controls .button {
+    flex: 1;
+    min-width: 0;
+    padding: 0 1rem;
+  }
+
+  .ways {
+    gap: 1rem;
+  }
+
+  .days label {
+    padding: 0;
+    border-radius: 1.5rem;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .hours {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hours label {
+    padding: 0 1rem;
+  }
+
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prices dl {
+    gap: 2rem 1.25rem;
+  }
+
+  .rules ul {
+    columns: 1;
+  }
+
+  .year b span {
+    display: none;
+  }
+
+  .waterText p {
+    min-height: 6em;
+  }
+}
+
+@media (max-width: 365px) {
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .controls .button {
+    flex: 1 0 100%;
+  }
+
+  .hours label {
+    display: grid;
+    grid-auto-flow: row;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .days span {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.root) {
+    scroll-behavior: auto;
+  }
+
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

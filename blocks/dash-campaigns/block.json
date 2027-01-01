@@ -1,0 +1,45 @@
+{
+  "name": "dash-campaigns",
+  "title": "What the adverts bring in: Dashboard",
+  "about": "Five adverts, one budget. Move the money between them and see what each order costs.",
+  "kind": "dashboards",
+  "component": "DashCampaignsPage",
+  "reference": "https://dribbble.com/shots/28004735",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "advert-panel.tsx",
+    "board.tsx",
+    "creative.tsx",
+    "dash-campaigns.module.css",
+    "data.ts",
+    "flow.tsx",
+    "index.tsx",
+    "table.tsx",
+    "use-glide.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "dash-campaigns",
+      "files": [
+        "coast.webp",
+        "road.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "road",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1451337516015-6b6e9a44a8a3"
+    },
+    {
+      "what": "coast",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Paulius Dragunas"
+    }
+  ]
+}

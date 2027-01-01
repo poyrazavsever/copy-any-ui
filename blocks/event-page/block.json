@@ -1,0 +1,22 @@
+{
+  "name": "event-page",
+  "title": "One evening in May: Event page",
+  "about": "The page for one evening: who, where, when, who is coming and a seat for you.",
+  "kind": "sections",
+  "component": "EventPagePage",
+  "reference": "https://dribbble.com/shots/26836229",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking-form.tsx",
+    "evening.tsx",
+    "event-page.module.css",
+    "event.ts",
+    "index.tsx",
+    "table.tsx",
+    "use-booking.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

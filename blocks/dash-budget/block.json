@@ -1,0 +1,22 @@
+{
+  "name": "dash-budget",
+  "title": "The money of this household: Dashboard",
+  "about": "One month for a family of four. Every euro has a place, and you can move it.",
+  "kind": "dashboards",
+  "component": "DashBudgetPage",
+  "reference": "https://dribbble.com/shots/28015009",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "budget.tsx",
+    "column.tsx",
+    "dash-budget.module.css",
+    "data.ts",
+    "index.tsx",
+    "pot.tsx",
+    "roll.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

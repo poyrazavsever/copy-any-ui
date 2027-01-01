@@ -1,0 +1,22 @@
+{
+  "name": "dash-foodbank",
+  "title": "Who helps on Saturday: Dashboard",
+  "about": "The week of a food bank. Find the gaps, ask the right people and fill the shift.",
+  "kind": "dashboards",
+  "component": "DashFoodbankPage",
+  "reference": "https://dribbble.com/shots/27876253",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "dash-foodbank.module.css",
+    "data.ts",
+    "food.tsx",
+    "helpers.tsx",
+    "index.tsx",
+    "roll.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
