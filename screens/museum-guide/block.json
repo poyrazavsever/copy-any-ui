@@ -1,0 +1,88 @@
+{
+  "name": "museum-guide",
+  "title": "Museum audio guide",
+  "about": "A floor plan as menu, paintings you zoom into at three telling points, and a number pad that starts the audio guide.",
+  "kind": "screens",
+  "component": "MuseumGuide",
+  "pages": [
+    "rooms",
+    "picture",
+    "listen"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/red-hat-display",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "listen.tsx",
+    "look.tsx",
+    "mark.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "picture.tsx",
+    "plan.tsx",
+    "rooms.tsx",
+    "theme.ts",
+    "wall.tsx",
+    "pictures/hals.webp",
+    "pictures/holbein.webp",
+    "pictures/manet.webp",
+    "pictures/rembrandt.webp",
+    "pictures/sargent.webp",
+    "pictures/vermeer.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "vermeer",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Johannes Vermeer",
+      "ref": "Met object 437881"
+    },
+    {
+      "what": "holbein",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Hans Holbein the Younger",
+      "ref": "Met object 436658"
+    },
+    {
+      "what": "rembrandt",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Rembrandt van Rijn",
+      "ref": "Met object 437397"
+    },
+    {
+      "what": "manet",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Edouard Manet",
+      "ref": "Met object 436964"
+    },
+    {
+      "what": "hals",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "Frans Hals",
+      "ref": "Met object 436622"
+    },
+    {
+      "what": "sargent",
+      "source": "The Met, Open Access",
+      "licence": "CC0",
+      "author": "John Singer Sargent",
+      "ref": "Met object 12127"
+    }
+  ]
+}

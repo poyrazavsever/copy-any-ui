@@ -1,0 +1,60 @@
+{
+  "name": "table-book",
+  "title": "Book a table",
+  "about": "Four places with free times tonight, then the room from above, where chairs pull up as your party grows.",
+  "kind": "screens",
+  "component": "TableBook",
+  "pages": [
+    "tonight",
+    "place",
+    "table"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/albert-sans",
+    "@expo-google-fonts/young-serif",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "place.tsx",
+    "room.tsx",
+    "table.tsx",
+    "theme.ts",
+    "tonight.tsx",
+    "pictures/bar.webp",
+    "pictures/clams.webp",
+    "pictures/lounge.webp",
+    "pictures/saffron.webp",
+    "pictures/salmon.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "lounge",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1758931156918-b1671900a864"
+    },
+    {
+      "what": "bar",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1775324537644-ec90f40d7d35"
+    },
+    {
+      "what": "salmon, clams, saffron",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ella Olsson"
+    }
+  ]
+}

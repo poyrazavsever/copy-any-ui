@@ -1,0 +1,36 @@
+{
+  "name": "invoice-quick",
+  "title": "Invoices on the go",
+  "about": "See what is owed, late and paid as one bar, write an invoice on the paper itself, and send a friendly reminder.",
+  "kind": "screens",
+  "component": "InvoiceQuick",
+  "pages": [
+    "money",
+    "write",
+    "sent"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/geist",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "lengths.tsx",
+    "line-row.tsx",
+    "money.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "sent.tsx",
+    "theme.ts",
+    "way.tsx",
+    "write.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -598,5 +598,65 @@
     "title": "City bikes",
     "about": "Find bikes as columns on a map, ride with minutes and price in large type, and slide to lock when you are done.",
     "kind": "screens"
+  },
+  {
+    "name": "podcast-play",
+    "title": "Podcasts",
+    "about": "A podcast queue told in minutes left, bold two-shape covers that move with the voice, and a wave you scrub.",
+    "kind": "screens"
+  },
+  {
+    "name": "flash-cards",
+    "title": "Study cards",
+    "about": "Study piles as thick as what is due: tap to turn a card, swipe left for again or right for known, see when each comes back.",
+    "kind": "screens"
+  },
+  {
+    "name": "event-near",
+    "title": "Things to do near you",
+    "about": "Tonight as a line of hours with wide photos; open an event, see when to leave, get a ticket and bring friends.",
+    "kind": "screens"
+  },
+  {
+    "name": "museum-guide",
+    "title": "Museum audio guide",
+    "about": "A floor plan as menu, paintings you zoom into at three telling points, and a number pad that starts the audio guide.",
+    "kind": "screens"
+  },
+  {
+    "name": "photo-album",
+    "title": "Family photo album",
+    "about": "Family photos by month with a slider at the edge, album pages with your own line, and sending or printing a small book.",
+    "kind": "screens"
+  },
+  {
+    "name": "invoice-quick",
+    "title": "Invoices on the go",
+    "about": "See what is owed, late and paid as one bar, write an invoice on the paper itself, and send a friendly reminder.",
+    "kind": "screens"
+  },
+  {
+    "name": "saving-pot",
+    "title": "Saving together",
+    "about": "Three glass jars filled to their true level: drop coins in and watch the day you arrive move closer.",
+    "kind": "screens"
+  },
+  {
+    "name": "table-book",
+    "title": "Book a table",
+    "about": "Four places with free times tonight, then the room from above, where chairs pull up as your party grows.",
+    "kind": "screens"
+  },
+  {
+    "name": "pet-sitter",
+    "title": "Pet sitter",
+    "about": "What a sitter must know about your dog, the days Ana is free, and the morning walk drawn as a red lead.",
+    "kind": "screens"
+  },
+  {
+    "name": "street-board",
+    "title": "Neighbourhood board",
+    "about": "A street of drawn houses: a lit window is a new note, and your own lights up when you post one.",
+    "kind": "screens"
   }
 ]

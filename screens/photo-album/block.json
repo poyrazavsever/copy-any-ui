@@ -1,0 +1,85 @@
+{
+  "name": "photo-album",
+  "title": "Family photo album",
+  "about": "Family photos by month with a slider at the edge, album pages with your own line, and sending or printing a small book.",
+  "kind": "screens",
+  "component": "PhotoAlbum",
+  "pages": [
+    "years",
+    "trip",
+    "share"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/geist",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "rail.tsx",
+    "share-panel.tsx",
+    "share.tsx",
+    "spread.tsx",
+    "theme.ts",
+    "trip.tsx",
+    "years.tsx",
+    "pictures/barn.webp",
+    "pictures/cabin.webp",
+    "pictures/dog.webp",
+    "pictures/dune.webp",
+    "pictures/fells.webp",
+    "pictures/harbour.webp",
+    "pictures/poppies.webp",
+    "pictures/shore.webp",
+    "pictures/skye.webp",
+    "pictures/tarn.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "fells",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1581180810571-ffea85f10809"
+    },
+    {
+      "what": "tarn",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1536522615366-2e2899b59348"
+    },
+    {
+      "what": "skye",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1451337516015-6b6e9a44a8a3"
+    },
+    {
+      "what": "barn",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1792698315148-163a6955af30"
+    },
+    {
+      "what": "harbour, shore, cabin, poppies, dune",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fernando Paredes Murillo"
+    },
+    {
+      "what": "dog",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1607420376568-7751ff7971d2"
+    }
+  ]
+}
