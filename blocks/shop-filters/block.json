@@ -1,0 +1,85 @@
+{
+  "name": "shop-filters",
+  "title": "Find the right chair: Shop listing section",
+  "about": "A shop list with filters that never leaves you with nothing. Set size, colour and price and the shelf rearranges.",
+  "kind": "sections",
+  "component": "ShopFiltersPage",
+  "reference": "https://dribbble.com/shots/27268816",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "compare.tsx",
+    "glide.ts",
+    "index.tsx",
+    "quick.tsx",
+    "seats.ts",
+    "sentence.tsx",
+    "shop-filters.module.css",
+    "shop.tsx",
+    "tile.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "shop-filters",
+      "files": [
+        "block.webp",
+        "drum-alt.webp",
+        "drum.webp",
+        "pebble-alt.webp",
+        "pebble.webp",
+        "perch-alt.webp",
+        "perch.webp",
+        "pod.webp",
+        "ring-alt.webp",
+        "ring.webp",
+        "rung-alt.webp",
+        "rung.webp",
+        "spoon-alt.webp",
+        "spoon.webp",
+        "tub-alt.webp",
+        "tub.webp",
+        "wing-alt.webp",
+        "wing.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "spoon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "ObjectType RAW"
+    },
+    {
+      "what": "wing",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sam Moghadam"
+    },
+    {
+      "what": "perch",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Gahara Putra"
+    },
+    {
+      "what": "rung",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Rodrigo Rodrigues | WOLF Λ R T"
+    },
+    {
+      "what": "ring, tub, pebble, drum",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    },
+    {
+      "what": "all chairs and rooms",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

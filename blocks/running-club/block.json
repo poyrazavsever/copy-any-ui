@@ -1,0 +1,20 @@
+{
+  "name": "running-club",
+  "title": "Running club landing page",
+  "about": "A landing page for a town running club. Pick your pace and a route and see who sets off with you.",
+  "kind": "pages",
+  "component": "RunningClubPage",
+  "reference": "https://dribbble.com/shots/27816491",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "club.tsx",
+    "index.tsx",
+    "running-club.module.css",
+    "town-map.tsx",
+    "town.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

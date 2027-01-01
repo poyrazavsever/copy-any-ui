@@ -1,0 +1,19 @@
+{
+  "name": "job-board",
+  "title": "Job board landing page",
+  "about": "A landing page for a local job board. Say when you can work and how far you travel, and the list answers.",
+  "kind": "pages",
+  "component": "JobBoardPage",
+  "reference": "https://dribbble.com/shots/25523238",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "job-board.module.css",
+    "jobs.ts",
+    "index.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

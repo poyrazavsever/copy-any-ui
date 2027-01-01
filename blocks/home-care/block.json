@@ -1,0 +1,35 @@
+{
+  "name": "home-care",
+  "title": "Home care landing page",
+  "about": "A landing page for care at home. Plan a week of visits for a parent and see hours and price before you ring.",
+  "kind": "pages",
+  "component": "HomeCarePage",
+  "reference": "https://dribbble.com/shots/26997979",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "care.ts",
+    "day.tsx",
+    "home-care.module.css",
+    "index.tsx",
+    "planner.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "home-care",
+      "files": [
+        "room.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "room",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fujiphilm",
+      "ref": "photo-1634954156587-45fcb6564120"
+    }
+  ]
+}

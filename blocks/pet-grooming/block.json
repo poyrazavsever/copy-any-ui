@@ -1,0 +1,62 @@
+{
+  "name": "pet-grooming",
+  "title": "Dog grooming landing page",
+  "about": "A landing page for a dog groomer. Choose the size and coat of your dog and see time and price.",
+  "kind": "pages",
+  "component": "PetGroomingPage",
+  "reference": "https://dribbble.com/shots/27985461",
+  "dependencies": [],
+  "files": [
+    "foam.tsx",
+    "hero.tsx",
+    "index.tsx",
+    "pet-grooming.module.css",
+    "planner.tsx",
+    "prices.ts",
+    "shop.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "pet-grooming",
+      "files": [
+        "collie.webp",
+        "curly.webp",
+        "peek-puppy.webp",
+        "peek-shepherd.webp",
+        "s-coat.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "collie",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1758126395835-a3ebb96b1142"
+    },
+    {
+      "what": "peek-puppy",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1630879543794-b5341dc02d99"
+    },
+    {
+      "what": "peek-shepherd",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1589391225598-c7f9bddf7d72"
+    },
+    {
+      "what": "s-coat",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1664658857429-70483bd7ae82"
+    },
+    {
+      "what": "curly (dog)",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1607420376568-7751ff7971d2"
+    }
+  ]
+}

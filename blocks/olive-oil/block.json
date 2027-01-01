@@ -1,0 +1,46 @@
+{
+  "name": "olive-oil",
+  "title": "Olive oil landing page",
+  "about": "A landing page for an olive oil maker. Move through the harvest weeks and taste how green turns to gold.",
+  "kind": "pages",
+  "component": "OliveOilPage",
+  "reference": "https://dribbble.com/shots/27968651",
+  "dependencies": [],
+  "files": [
+    "bottle.tsx",
+    "harvest.ts",
+    "olive-oil.module.css",
+    "index.tsx",
+    "shop.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "olive-oil",
+      "files": [
+        "bread.webp",
+        "cod.webp",
+        "garden.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "garden",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Md Shohan Ridoy"
+    },
+    {
+      "what": "cod",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "mk. s"
+    },
+    {
+      "what": "bread",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1509440159596-0249088772ff, photo-1574323347407-f5e1ad6d020b, photo-1500382017468-9049fed747ef"
+    }
+  ]
+}

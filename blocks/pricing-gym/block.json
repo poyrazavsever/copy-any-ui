@@ -1,0 +1,45 @@
+{
+  "name": "pricing-gym",
+  "title": "Three ways to train: Pricing page",
+  "about": "A membership price page for a gym. Say how often you come and the cheapest pass steps forward.",
+  "kind": "pricing",
+  "component": "PricingGymPage",
+  "reference": "https://dribbble.com/shots/26373785",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "choice.tsx",
+    "compare.tsx",
+    "first.tsx",
+    "join.tsx",
+    "leaving.tsx",
+    "index.tsx",
+    "passes.ts",
+    "plates.tsx",
+    "pricing-gym.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "pricing-gym",
+      "files": [
+        "morning.webp",
+        "ring.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "ring",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1573858129038-6f98c3cb2ac7"
+    },
+    {
+      "what": "morning",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1754839004013-0276d56bc0e7"
+    }
+  ]
+}

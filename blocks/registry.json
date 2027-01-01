@@ -906,6 +906,36 @@
     "kind": "pages"
   },
   {
+    "name": "pet-grooming",
+    "title": "Dog grooming landing page",
+    "about": "A landing page for a dog groomer. Choose the size and coat of your dog and see time and price.",
+    "kind": "pages"
+  },
+  {
+    "name": "running-club",
+    "title": "Running club landing page",
+    "about": "A landing page for a town running club. Pick your pace and a route and see who sets off with you.",
+    "kind": "pages"
+  },
+  {
+    "name": "olive-oil",
+    "title": "Olive oil landing page",
+    "about": "A landing page for an olive oil maker. Move through the harvest weeks and taste how green turns to gold.",
+    "kind": "pages"
+  },
+  {
+    "name": "job-board",
+    "title": "Job board landing page",
+    "about": "A landing page for a local job board. Say when you can work and how far you travel, and the list answers.",
+    "kind": "pages"
+  },
+  {
+    "name": "home-care",
+    "title": "Home care landing page",
+    "about": "A landing page for care at home. Plan a week of visits for a parent and see hours and price before you ring.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -2884,5 +2914,35 @@
     "title": "Who came by the site: Dashboard",
     "about": "Website numbers for people who are not analysts. Slide over the day and read where visitors came from and what they read.",
     "kind": "dashboards"
+  },
+  {
+    "name": "pricing-gym",
+    "title": "Three ways to train: Pricing page",
+    "about": "A membership price page for a gym. Say how often you come and the cheapest pass steps forward.",
+    "kind": "pricing"
+  },
+  {
+    "name": "pricing-home-cover",
+    "title": "One plan for the whole house: Pricing page",
+    "about": "A price page for boiler, water and wiring cover. Tap the parts of the house you want looked after and read the monthly price.",
+    "kind": "pricing"
+  },
+  {
+    "name": "checkout-page",
+    "title": "The last step: Checkout section",
+    "about": "A checkout on one page. Fill in address, delivery and payment and watch the parcel label write itself.",
+    "kind": "sections"
+  },
+  {
+    "name": "shop-filters",
+    "title": "Find the right chair: Shop listing section",
+    "about": "A shop list with filters that never leaves you with nothing. Set size, colour and price and the shelf rearranges.",
+    "kind": "sections"
+  },
+  {
+    "name": "my-orders",
+    "title": "My orders and returns: Order page",
+    "about": "The account page of a shop. See where a parcel is, send something back and order the same again.",
+    "kind": "sections"
   }
 ]
