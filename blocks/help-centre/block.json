@@ -1,0 +1,24 @@
+{
+  "name": "help-centre",
+  "title": "How can we help: Help centre section",
+  "about": "A help page for a parcel service. Type a question, get the answer on the same page, or reach a person.",
+  "kind": "sections",
+  "component": "HelpCentrePage",
+  "reference": "https://dribbble.com/shots/27750744",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "answer-view.tsx",
+    "answers.ts",
+    "drawings.tsx",
+    "help-centre.module.css",
+    "help.tsx",
+    "index.tsx",
+    "search.ts",
+    "talk.tsx",
+    "track.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

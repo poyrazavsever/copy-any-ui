@@ -1,0 +1,20 @@
+{
+  "name": "dash-rent",
+  "title": "Who has paid the rent: Dashboard",
+  "about": "Fourteen flats in two houses. See who has paid, open a flat and answer a repair.",
+  "kind": "dashboards",
+  "component": "DashRentPage",
+  "reference": "https://dribbble.com/shots/27929823",
+  "dependencies": [],
+  "files": [
+    "dash-rent.module.css",
+    "data.ts",
+    "desk.tsx",
+    "flat-panel.tsx",
+    "houses.tsx",
+    "index.tsx",
+    "window.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "dash-gradebook",
+  "title": "The marks of class 7b: Dashboard",
+  "about": "A teacher's mark book. Type marks with the keyboard, see the class as a picture and who needs a word.",
+  "kind": "dashboards",
+  "component": "DashGradebookPage",
+  "reference": "https://dribbble.com/shots/25761755",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bars.tsx",
+    "dash-gradebook.module.css",
+    "data.ts",
+    "gradebook.tsx",
+    "index.tsx",
+    "pupil.tsx",
+    "table.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

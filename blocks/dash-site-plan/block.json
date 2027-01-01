@@ -1,0 +1,25 @@
+{
+  "name": "dash-site-plan",
+  "title": "The house by November: Dashboard",
+  "about": "The plan of a house being built. Push one job and everything that waits for it moves too.",
+  "kind": "dashboards",
+  "component": "DashSitePlanPage",
+  "reference": "https://dribbble.com/shots/21099259",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "chart.tsx",
+    "dash-site-plan.module.css",
+    "data.ts",
+    "house.tsx",
+    "job-panel.tsx",
+    "labels.ts",
+    "index.tsx",
+    "plan.ts",
+    "use-wave.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

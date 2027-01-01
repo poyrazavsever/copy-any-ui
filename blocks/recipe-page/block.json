@@ -1,0 +1,32 @@
+{
+  "name": "recipe-page",
+  "title": "Roast salmon with too much parsley: Recipe page",
+  "about": "One recipe the way a cook needs it. Change the number of people, tick off, and start the timers.",
+  "kind": "sections",
+  "component": "RecipePage",
+  "reference": "https://dribbble.com/shots/26930661",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "cook-mode.tsx",
+    "flip.ts",
+    "index.tsx",
+    "recipe-page.module.css",
+    "recipe-view.tsx",
+    "recipe.ts",
+    "roll.tsx",
+    "step-text.tsx",
+    "timers.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "recipe-page",
+      "files": [
+        "salmon.webp"
+      ]
+    }
+  ],
+  "credits": []
+}

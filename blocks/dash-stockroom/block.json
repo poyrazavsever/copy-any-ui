@@ -1,0 +1,23 @@
+{
+  "name": "dash-stockroom",
+  "title": "Where everything lies: Dashboard",
+  "about": "A stockroom from above. Look for an item, the shelf lights up, and a low shelf can be refilled.",
+  "kind": "dashboards",
+  "component": "DashStockroomPage",
+  "reference": "https://dribbble.com/shots/27913526",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bay.tsx",
+    "dash-stockroom.module.css",
+    "data.ts",
+    "index.tsx",
+    "plan.tsx",
+    "room.tsx",
+    "search.tsx",
+    "walk.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

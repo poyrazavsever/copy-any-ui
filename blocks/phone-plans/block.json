@@ -1,0 +1,23 @@
+{
+  "name": "phone-plans",
+  "title": "Data that never runs out on the train: Pricing page",
+  "about": "A phone plan you set yourself. Slide the data, add countries and see the month's price.",
+  "kind": "pricing",
+  "component": "PhonePlansPage",
+  "reference": "https://dribbble.com/shots/27701498",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bars.tsx",
+    "country.ts",
+    "hero.tsx",
+    "index.tsx",
+    "phone-plans.module.css",
+    "plan.ts",
+    "sections.tsx",
+    "site.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

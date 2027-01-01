@@ -1,0 +1,24 @@
+{
+  "name": "flight-results",
+  "title": "Lisbon on Friday: Search results section",
+  "about": "Flights for one day, drawn as lines over the clock instead of a wall of boxes.",
+  "kind": "sections",
+  "component": "FlightResultsPage",
+  "reference": "https://dribbble.com/shots/8430198",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "axis.tsx",
+    "data.ts",
+    "flight-results.module.css",
+    "foot.tsx",
+    "index.tsx",
+    "results.tsx",
+    "row.tsx",
+    "search.ts",
+    "use-glide.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

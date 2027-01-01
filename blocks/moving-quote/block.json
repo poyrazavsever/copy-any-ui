@@ -1,0 +1,22 @@
+{
+  "name": "moving-quote",
+  "title": "What moving house will cost: Quote form section",
+  "about": "A quote in four short steps. Fill the van with your rooms and the price is there at the end.",
+  "kind": "sections",
+  "component": "MovingQuotePage",
+  "reference": "https://dribbble.com/shots/27891474",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "controls.tsx",
+    "model.ts",
+    "moving-quote.module.css",
+    "index.tsx",
+    "pieces.tsx",
+    "quote.tsx",
+    "van.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

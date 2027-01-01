@@ -1,0 +1,711 @@
+.root {
+  --ease: cubic-bezier(0.5, 0, 0.1, 1);
+  --edge: 40px;
+  box-sizing: border-box;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :where(h1, h2, p, ul, li, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.root :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+.root button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.root :where(i, em) {
+  font-style: normal;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 760px;
+}
+
+/* Top */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 72px;
+  padding: 0 var(--edge);
+}
+
+.top h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.top p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.top p > i {
+  width: 14px;
+  height: 14px;
+  background: var(--sec-apricot-deep);
+}
+
+.top .said {
+  margin-left: auto;
+  color: var(--sec-muted);
+  text-align: right;
+}
+
+.root .undo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--sec-fg);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.root .undo:hover {
+  background: var(--sec-tint);
+}
+
+.root .undo:disabled {
+  border-color: var(--sec-line);
+  background: none;
+  color: var(--sec-muted);
+  cursor: default;
+}
+
+.undo svg {
+  width: 18px;
+}
+
+/* Bars */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 var(--edge);
+}
+
+.head h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.head h2 span {
+  margin-left: 8px;
+  color: var(--sec-muted);
+  font-weight: 400;
+}
+
+.head fieldset {
+  display: flex;
+  flex: none;
+  gap: 20px;
+}
+
+.head button {
+  height: 40px;
+  border-bottom: 2px solid transparent;
+  color: var(--sec-muted);
+}
+
+.head button:hover {
+  color: var(--sec-fg);
+}
+
+.root .head button[aria-pressed="true"] {
+  border-color: var(--sec-accent);
+  color: var(--sec-fg);
+  font-weight: 650;
+}
+
+.bars {
+  --tall: clamp(96px, 16svh, 170px);
+  padding: 0 var(--edge);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.root .bars:focus-visible {
+  outline-offset: -3px;
+}
+
+.bars ul {
+  position: relative;
+  height: calc(var(--tall) + 56px);
+  min-width: calc(var(--many) * var(--slot, 48px));
+}
+
+.bars li {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / var(--many));
+  transform: translateX(calc(var(--place) * 100%));
+  transition: transform 0.85s var(--ease);
+}
+
+.bars button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bars i {
+  position: absolute;
+  right: 5px;
+  bottom: 28px;
+  left: 5px;
+  height: var(--tall);
+  background: var(--sec-accent);
+  transform: scaleY(calc(var(--value) / 100));
+  transform-origin: 0 100%;
+  transition: transform 0.6s var(--ease);
+}
+
+.bars li[data-word="true"] i {
+  background: var(--sec-apricot-deep);
+}
+
+.bars button:hover i {
+  opacity: 0.8;
+}
+
+.bars b {
+  position: absolute;
+  right: 0;
+  bottom: 31px;
+  left: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(calc(var(--value) / -100 * var(--tall)));
+  transition: transform 0.6s var(--ease);
+}
+
+.bars span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 24px;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.root .bars button[aria-pressed="true"] span {
+  margin: 0 2px;
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.root .bars button[aria-pressed="true"] b {
+  font-weight: 800;
+}
+
+/* Book */
+.desk {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(350px, 27vw, 440px);
+  margin-top: 16px;
+  border-top: 1.5px solid var(--sec-fg);
+  min-height: 0;
+}
+
+.book {
+  overflow: auto;
+  min-width: 0;
+  scroll-padding: 84px 20px 52px 190px;
+}
+
+.book table {
+  width: 100%;
+  min-width: 800px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.book :is(th, td) {
+  height: 42px;
+  padding: 0;
+  border-bottom: 1px solid var(--sec-line);
+  background: var(--sec-bg);
+  text-align: center;
+  font-weight: 400;
+}
+
+.book :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 176px;
+  padding-left: var(--edge);
+  text-align: left;
+}
+
+.book :is(th, td):last-child {
+  width: 104px;
+  padding-right: 14px;
+}
+
+.book thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 76px;
+  border-bottom: 1.5px solid var(--sec-fg);
+  vertical-align: middle;
+}
+
+.book thead th:first-child {
+  z-index: 3;
+  color: var(--sec-muted);
+}
+
+.book thead button {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.book thead button:hover {
+  color: var(--sec-accent);
+}
+
+.root .book thead button[aria-pressed="true"] {
+  color: var(--sec-accent);
+}
+
+.book select {
+  height: 30px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--sec-muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.book select:hover {
+  background: var(--sec-line);
+}
+
+.root .book option {
+  background: var(--sec-bg);
+}
+
+.book [data-at="true"] {
+  background: var(--sec-tint);
+}
+
+.book tbody button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 41px;
+  font-size: 17px;
+  text-align: left;
+}
+
+.book tbody button:hover {
+  color: var(--sec-accent);
+}
+
+.book tbody button i {
+  width: 11px;
+  height: 11px;
+  background: var(--sec-apricot-deep);
+}
+
+.book tr[data-chosen="true"] :is(th, td) {
+  border-color: var(--sec-accent);
+  box-shadow: 0 -1px 0 var(--sec-accent);
+}
+
+.book tr[data-chosen="true"] th button {
+  font-weight: 750;
+}
+
+.root .book input {
+  display: block;
+  width: 100%;
+  height: 41px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 21px;
+  text-align: center;
+  cursor: cell;
+}
+
+.root .book input[data-mark="excused"] {
+  color: var(--sec-muted);
+  font-size: 15px;
+}
+
+.root .book input[data-mark="none"] {
+  background: radial-gradient(
+    circle,
+    transparent 5px,
+    var(--sec-muted) 5.5px 6.5px,
+    transparent 7px
+  );
+}
+
+.root .book input:focus {
+  position: relative;
+  outline: 3px solid var(--sec-accent);
+  outline-offset: -3px;
+  background: var(--sec-bg);
+}
+
+.root .book input::selection {
+  background: var(--sec-tint);
+}
+
+.book :is(td, tfoot td):last-child {
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.book tfoot :is(th, td) {
+  position: sticky;
+  bottom: 0;
+  height: 48px;
+  border-top: 1.5px solid var(--sec-fg);
+  border-bottom: 0;
+  color: var(--sec-muted);
+  font-size: 18px;
+}
+
+.book tfoot th:first-child {
+  z-index: 2;
+}
+
+/* Pupil */
+.side {
+  overflow-y: auto;
+  background: var(--sec-apricot);
+}
+
+.card {
+  padding: 24px 32px 70px;
+}
+
+.card h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.avg {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 2px;
+}
+
+.avg b {
+  font-family: var(--font-display);
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.avg em {
+  display: block;
+  color: var(--sec-alert);
+  font-weight: 700;
+}
+
+.card svg {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  overflow: visible;
+}
+
+.card polyline,
+.half {
+  fill: none;
+}
+
+.half {
+  stroke: color-mix(in srgb, var(--sec-apricot-deep) 60%, transparent);
+  stroke-width: 1;
+}
+
+.card .class {
+  stroke: var(--sec-apricot-deep);
+  stroke-width: 3;
+}
+
+.own {
+  stroke: var(--sec-accent);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.card circle {
+  fill: var(--sec-accent);
+}
+
+.card text {
+  fill: var(--sec-fg);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+  stroke: var(--sec-apricot);
+  stroke-width: 5px;
+  paint-order: stroke;
+}
+
+.card .label {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.key {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.missing {
+  margin-top: 14px;
+  border-top: 1px solid var(--sec-apricot-deep);
+}
+
+.missing li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--sec-apricot-deep);
+}
+
+.missing button {
+  height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.missing button:hover {
+  color: var(--sec-accent);
+}
+
+.note {
+  display: block;
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+.note textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--sec-fg);
+  border-radius: 6px;
+  background: var(--sec-bg);
+  font-weight: 400;
+  resize: vertical;
+}
+
+.note textarea::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+
+/* Three letters tell twenty names apart when the bars stand close. */
+@media (min-width: 641px) and (max-width: 1180px) {
+  .bars ul {
+    --slot: 32px;
+  }
+
+  .bars em {
+    display: none;
+  }
+
+  .bars i {
+    right: 3px;
+    left: 3px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .root {
+    --edge: 32px;
+  }
+
+  .page {
+    height: auto;
+  }
+
+  .desk {
+    display: block;
+  }
+
+  .book {
+    height: 620px;
+    border-bottom: 1.5px solid var(--sec-fg);
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 48px;
+    padding-bottom: 90px;
+  }
+
+  .card h2,
+  .avg,
+  .missing,
+  .note {
+    grid-column: 1;
+  }
+
+  .chart {
+    grid-row: 1 / 6;
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .root {
+    --edge: 18px;
+  }
+
+  .top {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    height: auto;
+    padding-block: 18px 12px;
+  }
+
+  .top h1 {
+    flex: 1;
+  }
+
+  .top > p:nth-of-type(1) {
+    order: 2;
+    width: 100%;
+  }
+
+  .top .said {
+    order: 3;
+    width: 100%;
+    min-height: 22px;
+    margin: 0;
+    text-align: left;
+  }
+
+  .head {
+    flex-wrap: wrap;
+    gap: 2px 20px;
+  }
+
+  .bars {
+    margin-top: 4px;
+  }
+
+  .book {
+    height: 560px;
+    scroll-padding: 100px 10px 52px 122px;
+  }
+
+  .book table {
+    min-width: 700px;
+  }
+
+  .book :is(th, td):first-child {
+    width: 118px;
+  }
+
+  .book tbody button {
+    font-size: 16px;
+    gap: 6px;
+  }
+
+  .book select {
+    height: 40px;
+  }
+
+  .book thead button {
+    min-height: 42px;
+  }
+
+  .book thead th {
+    height: 92px;
+  }
+
+  .card {
+    display: block;
+    padding: 24px 18px 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

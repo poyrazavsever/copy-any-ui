@@ -1,0 +1,92 @@
+{
+  "name": "dash-posts",
+  "title": "Next week's posts: Dashboard",
+  "about": "A week of posts for a small bakery supplier. Write, drag to another day and see how it will look.",
+  "kind": "dashboards",
+  "component": "DashPostsPage",
+  "reference": "https://dribbble.com/shots/28018525",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "board.tsx",
+    "dash-posts.module.css",
+    "data.ts",
+    "index.tsx",
+    "planner.tsx",
+    "post.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "dash-posts",
+      "files": [
+        "cream.webp",
+        "croissants.webp",
+        "latte.webp",
+        "loaf.webp",
+        "plate.webp",
+        "rolls.webp",
+        "row.webp",
+        "swirl.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "croissants",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Conor Brown",
+      "ref": "photo-1623334044303-241021148842"
+    },
+    {
+      "what": "rolls",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Beth Macdonald",
+      "ref": "photo-1609126979532-0f514232d1a8"
+    },
+    {
+      "what": "cream",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Pawel Czerwinski",
+      "ref": "photo-1659007747376-3811b34e458f"
+    },
+    {
+      "what": "loaf",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sergio Arze",
+      "ref": "photo-1586444248902-2f64eddc13df"
+    },
+    {
+      "what": "swirl",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Vicky Nguyen",
+      "ref": "photo-1681218424681-b4f8228ecea9"
+    },
+    {
+      "what": "latte",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Lex Sirikiat",
+      "ref": "photo-1506188044630-210826194885"
+    },
+    {
+      "what": "row",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Olga Petnyunene",
+      "ref": "photo-1712262583546-8caaeb0e4761"
+    },
+    {
+      "what": "plate",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Anto Meneghini",
+      "ref": "photo-1633998908137-d50f3d02e498"
+    }
+  ]
+}
