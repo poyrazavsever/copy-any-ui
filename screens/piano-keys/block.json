@@ -1,0 +1,37 @@
+{
+  "name": "piano-keys",
+  "title": "First piano pieces",
+  "about": "Notes fall as light bars onto piano keys and wait for your finger, through three old tunes in short parts.",
+  "kind": "screens",
+  "component": "PianoKeys",
+  "pages": [
+    "play",
+    "piece",
+    "weeks"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "fall.tsx",
+    "index.tsx",
+    "keys.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "piece.tsx",
+    "play.tsx",
+    "theme.ts",
+    "use-player.ts",
+    "weeks.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

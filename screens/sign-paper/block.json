@@ -1,0 +1,38 @@
+{
+  "name": "sign-paper",
+  "title": "Sign a paper",
+  "about": "Read a rental agreement with plain notes, write your name with a finger, and see it sealed beside the others.",
+  "kind": "screens",
+  "component": "SignPaper",
+  "pages": [
+    "read",
+    "sign",
+    "state"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/dm-sans",
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "ink.ts",
+    "pad.tsx",
+    "parts.tsx",
+    "read.tsx",
+    "seal.tsx",
+    "sign.tsx",
+    "state.tsx",
+    "theme.ts",
+    "trail.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

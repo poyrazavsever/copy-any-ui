@@ -1,0 +1,36 @@
+{
+  "name": "expense-snap",
+  "title": "Travel expenses",
+  "about": "Snap a receipt, check what was read, and hang it on its day as a slip as long as it was dear.",
+  "kind": "screens",
+  "component": "ExpenseSnap",
+  "pages": [
+    "trip",
+    "snap",
+    "send"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/ibm-plex-sans",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "form.tsx",
+    "index.tsx",
+    "paper.tsx",
+    "parts.tsx",
+    "send.tsx",
+    "slip.tsx",
+    "snap.tsx",
+    "theme.ts",
+    "trail.tsx",
+    "trip.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

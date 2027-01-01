@@ -1,0 +1,38 @@
+{
+  "name": "time-track",
+  "title": "Hours for clients",
+  "about": "A working day as a measure tape: start, stop, pull the ends right, cut a length in two and see what the week is worth.",
+  "kind": "screens",
+  "component": "TimeTrack",
+  "pages": [
+    "today",
+    "fix",
+    "week"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/sora",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "ends.tsx",
+    "fix.tsx",
+    "index.tsx",
+    "length.tsx",
+    "parts.tsx",
+    "tape.tsx",
+    "theme.ts",
+    "today.tsx",
+    "trail.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

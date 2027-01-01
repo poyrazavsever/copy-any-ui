@@ -1,8 +1,8 @@
-# All 671 designs
+# All 681 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (120) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (166) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (185)
+[Phone apps](#phone-apps) (130) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (166) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (185)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -250,6 +250,26 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/garden-beds"><img alt="Vegetable beds" src="assets/screens/garden-beds.webp"></a><br><b>Vegetable beds</b><br><code>npx copy-any-ui add garden-beds</code></td>
     <td width="50%" valign="top"><a href="screens/cycle-ride"><img alt="A bicycle ride" src="assets/screens/cycle-ride.webp"></a><br><b>A bicycle ride</b><br><code>npx copy-any-ui add cycle-ride</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/expense-snap"><img alt="Travel expenses" src="assets/screens/expense-snap.webp"></a><br><b>Travel expenses</b><br><code>npx copy-any-ui add expense-snap</code></td>
+    <td width="50%" valign="top"><a href="screens/time-track"><img alt="Hours for clients" src="assets/screens/time-track.webp"></a><br><b>Hours for clients</b><br><code>npx copy-any-ui add time-track</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/sign-paper"><img alt="Sign a paper" src="assets/screens/sign-paper.webp"></a><br><b>Sign a paper</b><br><code>npx copy-any-ui add sign-paper</code></td>
+    <td width="50%" valign="top"><a href="screens/room-book"><img alt="A room for an hour" src="assets/screens/room-book.webp"></a><br><b>A room for an hour</b><br><code>npx copy-any-ui add room-book</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/shop-till"><img alt="A small till" src="assets/screens/shop-till.webp"></a><br><b>A small till</b><br><code>npx copy-any-ui add shop-till</code></td>
+    <td width="50%" valign="top"><a href="screens/guitar-tune"><img alt="Tune the guitar" src="assets/screens/guitar-tune.webp"></a><br><b>Tune the guitar</b><br><code>npx copy-any-ui add guitar-tune</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/nine-grid"><img alt="Sudoku" src="assets/screens/nine-grid.webp"></a><br><b>Sudoku</b><br><code>npx copy-any-ui add nine-grid</code></td>
+    <td width="50%" valign="top"><a href="screens/birthdays"><img alt="Birthdays" src="assets/screens/birthdays.webp"></a><br><b>Birthdays</b><br><code>npx copy-any-ui add birthdays</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/piano-keys"><img alt="First piano pieces" src="assets/screens/piano-keys.webp"></a><br><b>First piano pieces</b><br><code>npx copy-any-ui add piano-keys</code></td>
+    <td width="50%" valign="top"><a href="screens/postcard-send"><img alt="Send a real postcard" src="assets/screens/postcard-send.webp"></a><br><b>Send a real postcard</b><br><code>npx copy-any-ui add postcard-send</code></td>
   </tr>
 </table>
 
