@@ -28,5 +28,12 @@
       ]
     }
   ],
-  "credits": []
+  "credits": [
+    {
+      "what": "salmon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ella Olsson"
+    }
+  ]
 }

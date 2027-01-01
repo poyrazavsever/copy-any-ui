@@ -3004,5 +3004,35 @@
     "title": "Lisbon on Friday: Search results section",
     "about": "Flights for one day, drawn as lines over the clock instead of a wall of boxes.",
     "kind": "sections"
+  },
+  {
+    "name": "recipe-page",
+    "title": "Roast salmon with too much parsley: Recipe page",
+    "about": "One recipe the way a cook needs it. Change the number of people, tick off, and start the timers.",
+    "kind": "sections"
+  },
+  {
+    "name": "help-centre",
+    "title": "How can we help: Help centre section",
+    "about": "A help page for a parcel service. Type a question, get the answer on the same page, or reach a person.",
+    "kind": "sections"
+  },
+  {
+    "name": "team-settings",
+    "title": "People and what they may do: Settings section",
+    "about": "The members page of a product. Invite, change a role, see exactly what it allows, and undo.",
+    "kind": "sections"
+  },
+  {
+    "name": "moving-quote",
+    "title": "What moving house will cost: Quote form section",
+    "about": "A quote in four short steps. Fill the van with your rooms and the price is there at the end.",
+    "kind": "sections"
+  },
+  {
+    "name": "phone-plans",
+    "title": "Data that never runs out on the train: Pricing page",
+    "about": "A phone plan you set yourself. Slide the data, add countries and see the month's price.",
+    "kind": "pricing"
   }
 ]
