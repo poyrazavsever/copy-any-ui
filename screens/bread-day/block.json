@@ -1,0 +1,49 @@
+{
+  "name": "bread-day",
+  "title": "A day for one bread",
+  "about": "A sourdough day as one line: move the start and all times follow, weigh the dough, and drag to the crust you like.",
+  "kind": "screens",
+  "component": "BreadDay",
+  "pages": [
+    "day",
+    "dough",
+    "bake"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "bake.tsx",
+    "crust.tsx",
+    "data.ts",
+    "day.tsx",
+    "dough.tsx",
+    "index.tsx",
+    "line.tsx",
+    "loaf.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "pictures/loaf.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "loaf",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sergio Arze",
+      "ref": "photo-1586444248902-2f64eddc13df"
+    }
+  ]
+}

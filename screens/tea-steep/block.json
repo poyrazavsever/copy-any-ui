@@ -1,0 +1,36 @@
+{
+  "name": "tea-steep",
+  "title": "A pot of tea",
+  "about": "Pick one of eight tins, watch the glass take its colour from below, stop when it looks right, and use the leaves again.",
+  "kind": "screens",
+  "component": "TeaSteep",
+  "pages": [
+    "shelf",
+    "steep",
+    "cup"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/albert-sans",
+    "expo-font",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "cup.tsx",
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "shelf.tsx",
+    "steep.tsx",
+    "theme.ts",
+    "use-steep.ts",
+    "water.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

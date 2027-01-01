@@ -1,0 +1,36 @@
+{
+  "name": "pan-timers",
+  "title": "Kitchen timers",
+  "about": "A hob from above with four rings that are four timers: turn one to set it, or let dinner time say what goes on when.",
+  "kind": "screens",
+  "component": "PanTimers",
+  "pages": [
+    "hob",
+    "meal",
+    "times"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/lexend",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "hob.tsx",
+    "index.tsx",
+    "meal.tsx",
+    "pages.tsx",
+    "ring.tsx",
+    "theme.ts",
+    "times.tsx",
+    "use-hob.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
