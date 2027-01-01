@@ -1,0 +1,38 @@
+{
+  "name": "birthdays",
+  "title": "Birthdays",
+  "about": "The year is a round table with candles: turn it to the next birthday, keep a gift idea, write the card.",
+  "kind": "screens",
+  "component": "BirthdayList",
+  "pages": [
+    "year",
+    "person",
+    "card"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/fredoka",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "candle.tsx",
+    "card.tsx",
+    "data.ts",
+    "dates.ts",
+    "drawings.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "person.tsx",
+    "table.tsx",
+    "theme.ts",
+    "year.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

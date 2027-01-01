@@ -1,0 +1,104 @@
+{
+  "name": "shop-till",
+  "title": "A small till",
+  "about": "Tap flowers onto the sum, hand out the right change in notes and coins, and count the drawer in the evening.",
+  "kind": "screens",
+  "component": "ShopTill",
+  "pages": [
+    "sell",
+    "pay",
+    "evening"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "evening.tsx",
+    "field.tsx",
+    "flight.tsx",
+    "index.tsx",
+    "parts.tsx",
+    "pay.tsx",
+    "sell.tsx",
+    "theme.ts",
+    "trail.tsx",
+    "pictures/aloe.webp",
+    "pictures/anemone.webp",
+    "pictures/butter.webp",
+    "pictures/eucalyptus.webp",
+    "pictures/fern.webp",
+    "pictures/orange.webp",
+    "pictures/pilea.webp",
+    "pictures/poppy.webp",
+    "pictures/ranunculus.webp",
+    "pictures/snake.webp",
+    "pictures/tulip.webp",
+    "pictures/yellow.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "anemone",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sebastian Schuster",
+      "ref": "photo-1757635964096-9633f45c9e14"
+    },
+    {
+      "what": "tulip",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "laura adai",
+      "ref": "photo-1649892231169-8c54be4b9a79"
+    },
+    {
+      "what": "yellow",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Alina Lutskovska",
+      "ref": "photo-1715611918585-b320a0574fed"
+    },
+    {
+      "what": "orange",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "laura adai",
+      "ref": "photo-1680199188772-9fd5947b44fa"
+    },
+    {
+      "what": "poppy",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Eduardo Goody",
+      "ref": "photo-1606952460999-3478d2d51a47"
+    },
+    {
+      "what": "ranunculus, butter",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Pedro Vit",
+      "ref": "photo-1773378803695-f66d5db78128"
+    },
+    {
+      "what": "eucalyptus",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Annie Spratt",
+      "ref": "photo-1533038590840-1cde6e668a91"
+    },
+    {
+      "what": "snake, pilea, aloe, fern",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}

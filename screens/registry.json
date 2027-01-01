@@ -838,5 +838,65 @@
     "title": "A bicycle ride",
     "about": "Huge speed, the next turn, and the road ahead rolling towards you. Pick a round, ride it, then see where you were fast.",
     "kind": "screens"
+  },
+  {
+    "name": "expense-snap",
+    "title": "Travel expenses",
+    "about": "Snap a receipt, check what was read, and hang it on its day as a slip as long as it was dear.",
+    "kind": "screens"
+  },
+  {
+    "name": "time-track",
+    "title": "Hours for clients",
+    "about": "A working day as a measure tape: start, stop, pull the ends right, cut a length in two and see what the week is worth.",
+    "kind": "screens"
+  },
+  {
+    "name": "sign-paper",
+    "title": "Sign a paper",
+    "about": "Read a rental agreement with plain notes, write your name with a finger, and see it sealed beside the others.",
+    "kind": "screens"
+  },
+  {
+    "name": "room-book",
+    "title": "A room for an hour",
+    "about": "Slide through the day and watch free rooms light up on the floor plan, then take one for an hour or give it back.",
+    "kind": "screens"
+  },
+  {
+    "name": "shop-till",
+    "title": "A small till",
+    "about": "Tap flowers onto the sum, hand out the right change in notes and coins, and count the drawer in the evening.",
+    "kind": "screens"
+  },
+  {
+    "name": "guitar-tune",
+    "title": "Tune the guitar",
+    "about": "Six strings fill the screen: pick one, play it until it hangs straight, then learn eight first chords.",
+    "kind": "screens"
+  },
+  {
+    "name": "nine-grid",
+    "title": "Sudoku",
+    "about": "Daily sudoku for the thumb: take a number or a field first, and get the next step explained without the answer.",
+    "kind": "screens"
+  },
+  {
+    "name": "birthdays",
+    "title": "Birthdays",
+    "about": "The year is a round table with candles: turn it to the next birthday, keep a gift idea, write the card.",
+    "kind": "screens"
+  },
+  {
+    "name": "piano-keys",
+    "title": "First piano pieces",
+    "about": "Notes fall as light bars onto piano keys and wait for your finger, through three old tunes in short parts.",
+    "kind": "screens"
+  },
+  {
+    "name": "postcard-send",
+    "title": "Send a real postcard",
+    "about": "Pick a photo, turn the card over, write on the back and drop it in the red letterbox for up to three people.",
+    "kind": "screens"
   }
 ]

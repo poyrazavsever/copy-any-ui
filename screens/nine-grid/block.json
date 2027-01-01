@@ -1,0 +1,38 @@
+{
+  "name": "nine-grid",
+  "title": "Sudoku",
+  "about": "Daily sudoku for the thumb: take a number or a field first, and get the next step explained without the answer.",
+  "kind": "screens",
+  "component": "NineGrid",
+  "pages": [
+    "play",
+    "hint",
+    "days"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/albert-sans",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "choice.tsx",
+    "data.ts",
+    "days.tsx",
+    "grid.tsx",
+    "hint.tsx",
+    "index.tsx",
+    "logic.ts",
+    "pad.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "play.tsx",
+    "theme.ts",
+    "use-games.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

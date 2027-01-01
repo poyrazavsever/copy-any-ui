@@ -1,0 +1,38 @@
+{
+  "name": "guitar-tune",
+  "title": "Tune the guitar",
+  "about": "Six strings fill the screen: pick one, play it until it hangs straight, then learn eight first chords.",
+  "kind": "screens",
+  "component": "GuitarTune",
+  "pages": [
+    "tune",
+    "ways",
+    "chords"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/sora",
+    "@expo-google-fonts/syne",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "chords.tsx",
+    "data.ts",
+    "index.tsx",
+    "neck.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "row.tsx",
+    "string.tsx",
+    "theme.ts",
+    "tune.tsx",
+    "ways.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,79 @@
+{
+  "name": "postcard-send",
+  "title": "Send a real postcard",
+  "about": "Pick a photo, turn the card over, write on the back and drop it in the red letterbox for up to three people.",
+  "kind": "screens",
+  "component": "PostcardSend",
+  "pages": [
+    "picture",
+    "write",
+    "way"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "card.tsx",
+    "data.ts",
+    "days.tsx",
+    "desk.tsx",
+    "face.tsx",
+    "index.tsx",
+    "letterbox.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "picture.tsx",
+    "theme.ts",
+    "way.tsx",
+    "write.tsx",
+    "pictures/cliffs.webp",
+    "pictures/coast.webp",
+    "pictures/fog.webp",
+    "pictures/harbour.webp",
+    "pictures/jetty.webp",
+    "pictures/lake.webp",
+    "pictures/poppies.webp",
+    "pictures/snow.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "lake",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1536522615366-2e2899b59348"
+    },
+    {
+      "what": "jetty, snow",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1449158743715-0a90ebb6d2d8, photo-1482192505345-5655af888cc4, photo-1518780664697-55e3ad937233, photo-1510798831971-661eb04b3739"
+    },
+    {
+      "what": "harbour, poppies, fog",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fernando Paredes Murillo"
+    },
+    {
+      "what": "coast",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1526970498195-e45b3ea092b1, photo-1502073360-e9d7f21d79f3, photo-1486357641016-fe5bb6e043b4, photo-1599582386002-a10937f7d4a8, photo-1540056145750-91179d279b66"
+    },
+    {
+      "what": "cliffs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1772080393375-9697f573e206"
+    }
+  ]
+}
