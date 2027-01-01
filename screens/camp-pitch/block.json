@@ -1,0 +1,55 @@
+{
+  "name": "camp-pitch",
+  "title": "Camping pitch",
+  "about": "Find a free pitch from above, switch on shade, taps and lake, check its sun and neighbours, then pack.",
+  "kind": "screens",
+  "component": "CampPitch",
+  "pages": [
+    "site",
+    "pitch",
+    "pack"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "item-row.tsx",
+    "items.ts",
+    "map.tsx",
+    "pack.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pitch.tsx",
+    "plan.ts",
+    "site.tsx",
+    "sun.tsx",
+    "theme.ts",
+    "pictures/forest.webp",
+    "pictures/moor.webp",
+    "pictures/tarn.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "moor, forest",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1449158743715-0a90ebb6d2d8, photo-1482192505345-5655af888cc4, photo-1518780664697-55e3ad937233, photo-1510798831971-661eb04b3739"
+    },
+    {
+      "what": "tarn",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1536522615366-2e2899b59348"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "ski-day",
+  "title": "A day on skis",
+  "about": "See open runs and lift queues, watch the easiest way to the hut light up, and read your morning as a line.",
+  "kind": "screens",
+  "component": "SkiDay",
+  "pages": [
+    "mountain",
+    "way",
+    "day"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "badge.tsx",
+    "data.ts",
+    "day-line.tsx",
+    "day-page.tsx",
+    "index.tsx",
+    "mountain-page.tsx",
+    "mountain.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "way-map.tsx",
+    "way-page.tsx",
+    "way-steps.tsx",
+    "way.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

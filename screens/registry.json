@@ -658,5 +658,65 @@
     "title": "Neighbourhood board",
     "about": "A street of drawn houses: a lit window is a new note, and your own lights up when you post one.",
     "kind": "screens"
+  },
+  {
+    "name": "class-times",
+    "title": "School timetable",
+    "about": "Your school day drawn to length: tap a lesson for what to bring, see a subject across the week, tick off homework.",
+    "kind": "screens"
+  },
+  {
+    "name": "pocket-money",
+    "title": "Pocket money",
+    "about": "A child's purse with the real coins in it, a kite to save for euro by euro, and three jobs a grown-up says yes to.",
+    "kind": "screens"
+  },
+  {
+    "name": "bedtime-story",
+    "title": "Bedtime stories",
+    "about": "Pick a story by its length, read it page by page as the scene grows darker, then pull down slowly to put out the lamp.",
+    "kind": "screens"
+  },
+  {
+    "name": "library-card",
+    "title": "Library card",
+    "about": "Show your library card, renew what is at home, search ten drawn covers and hold one at your branch for a day you pick.",
+    "kind": "screens"
+  },
+  {
+    "name": "quiz-night",
+    "title": "Quiz night",
+    "about": "Name your teams, pass one phone around, and watch the right answer swallow the other three before the score columns grow.",
+    "kind": "screens"
+  },
+  {
+    "name": "bus-times",
+    "title": "Bus times",
+    "about": "Watch buses creep to your stop, ride along until yours is next, and keep one ticket with a day cap.",
+    "kind": "screens"
+  },
+  {
+    "name": "flight-status",
+    "title": "Flight status",
+    "about": "Drag the plane along its arc, see if you make the next gate, and tell your sister when to leave home.",
+    "kind": "screens"
+  },
+  {
+    "name": "camp-pitch",
+    "title": "Camping pitch",
+    "about": "Find a free pitch from above, switch on shade, taps and lake, check its sun and neighbours, then pack.",
+    "kind": "screens"
+  },
+  {
+    "name": "car-rent",
+    "title": "Hire a car",
+    "about": "Swipe cars that roll in with what fits inside, drag your days, mark scratches and hold to unlock.",
+    "kind": "screens"
+  },
+  {
+    "name": "ski-day",
+    "title": "A day on skis",
+    "about": "See open runs and lift queues, watch the easiest way to the hut light up, and read your morning as a line.",
+    "kind": "screens"
   }
 ]

@@ -1,0 +1,39 @@
+{
+  "name": "library-card",
+  "title": "Library card",
+  "about": "Show your library card, renew what is at home, search ten drawn covers and hold one at your branch for a day you pick.",
+  "kind": "screens",
+  "component": "LibraryCard",
+  "pages": [
+    "card",
+    "find",
+    "hold"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/nunito-sans",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "card.tsx",
+    "choose.tsx",
+    "code.tsx",
+    "cover.tsx",
+    "data.ts",
+    "find.tsx",
+    "hold.tsx",
+    "index.tsx",
+    "loan.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "slip.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
