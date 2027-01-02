@@ -1018,5 +1018,17 @@
     "title": "A small crossword",
     "about": "Solve a small daily crossword, check or reveal a letter, browse the clues and see your week's times stacked in squares.",
     "kind": "screens"
+  },
+  {
+    "name": "ferry-pass",
+    "title": "Ferry ticket",
+    "about": "Pick a ferry on a map of the strait, pay for people, bikes and cars, then see which lane to wait in and by when.",
+    "kind": "screens"
+  },
+  {
+    "name": "money-change",
+    "title": "Currency at a glance",
+    "about": "Type a price in either half and read it in the other currency, check common prices, and see what the trip cost in both.",
+    "kind": "screens"
   }
 ]

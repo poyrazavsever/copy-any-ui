@@ -1,0 +1,37 @@
+{
+  "name": "money-change",
+  "title": "Currency at a glance",
+  "about": "Type a price in either half and read it in the other currency, check common prices, and see what the trip cost in both.",
+  "kind": "screens",
+  "component": "MoneyChange",
+  "pages": [
+    "change",
+    "table",
+    "trip"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "add.tsx",
+    "change.tsx",
+    "data.ts",
+    "index.tsx",
+    "keypad.tsx",
+    "money.ts",
+    "parts.tsx",
+    "picker.tsx",
+    "table.tsx",
+    "theme.ts",
+    "trip.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
