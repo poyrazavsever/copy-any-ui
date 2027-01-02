@@ -1,8 +1,8 @@
-# All 731 designs
+# All 733 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (154) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (175) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (198)
+[Phone apps](#phone-apps) (156) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (175) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (198)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -318,6 +318,10 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/tennis-match"><img alt="Score a tennis match" src="assets/screens/tennis-match.webp"></a><br><b>Score a tennis match</b><br><code>npx copy-any-ui add tennis-match</code></td>
     <td width="50%" valign="top"><a href="screens/draw-along"><img alt="Learn to draw" src="assets/screens/draw-along.webp"></a><br><b>Learn to draw</b><br><code>npx copy-any-ui add draw-along</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/round-timer"><img alt="Interval timer" src="assets/screens/round-timer.webp"></a><br><b>Interval timer</b><br><code>npx copy-any-ui add round-timer</code></td>
+    <td width="50%" valign="top"><a href="screens/lend-a-hand"><img alt="Neighbour help" src="assets/screens/lend-a-hand.webp"></a><br><b>Neighbour help</b><br><code>npx copy-any-ui add lend-a-hand</code></td>
   </tr>
 </table>
 

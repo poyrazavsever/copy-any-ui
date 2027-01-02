@@ -1042,5 +1042,17 @@
     "title": "Learn to draw",
     "about": "Trace a pear, a cup or a bird line by line, test how even your circle is, and keep every page in a book.",
     "kind": "screens"
+  },
+  {
+    "name": "round-timer",
+    "title": "Interval timer",
+    "about": "An interval timer that fills the screen: colour drains with the seconds, tap to pause, swipe to skip, and see your week.",
+    "kind": "screens"
+  },
+  {
+    "name": "lend-a-hand",
+    "title": "Neighbour help",
+    "about": "Tap a lit window to see which neighbour needs a hand, promise to help, or light your own window in three taps.",
+    "kind": "screens"
   }
 ]
