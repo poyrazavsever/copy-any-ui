@@ -1,0 +1,36 @@
+{
+  "name": "tooth-time",
+  "title": "Tooth care at home",
+  "about": "Brush for two minutes as each tooth turns white, see the family's week, and keep what to ask at the next check.",
+  "kind": "screens",
+  "component": "ToothTime",
+  "pages": [
+    "brush",
+    "week",
+    "visits"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "brush.tsx",
+    "data.ts",
+    "index.tsx",
+    "jaw.ts",
+    "parts.tsx",
+    "teeth.tsx",
+    "theme.ts",
+    "toothbrush.tsx",
+    "visits.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,37 @@
+{
+  "name": "my-scooter",
+  "title": "Your own scooter",
+  "about": "See how far your scooter still goes, slide to lock and watch it fold, and know when tyres, screws and brake are due.",
+  "kind": "screens",
+  "component": "MyScooter",
+  "pages": [
+    "ride",
+    "lock",
+    "care"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/onest",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "care.tsx",
+    "data.ts",
+    "index.tsx",
+    "lock.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "ride.tsx",
+    "scooter.tsx",
+    "slide.tsx",
+    "theme.ts",
+    "wheel.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
