@@ -910,5 +910,17 @@
     "title": "Your hotel stay",
     "about": "Slide the key to open your hotel room, pick breakfast, book the bar or a boat, and pay the bill before you leave.",
     "kind": "screens"
+  },
+  {
+    "name": "home-energy",
+    "title": "Power at home",
+    "about": "See where your solar power goes, send the spare to battery or grid, slide through a day and check the month's bill.",
+    "kind": "screens"
+  },
+  {
+    "name": "speak-spanish",
+    "title": "Spanish for the trip",
+    "about": "Ten scenes for a trip to Spain: tap word tiles into a sentence, try it softer or formal, and keep the words.",
+    "kind": "screens"
   }
 ]
