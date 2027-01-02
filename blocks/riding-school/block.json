@@ -1,0 +1,27 @@
+{
+  "name": "riding-school",
+  "title": "Riding school landing page",
+  "about": "A riding school that starts on the ground: meet the horses, find your level and book a first hour.",
+  "kind": "pages",
+  "component": "RidingSchoolPage",
+  "reference": "https://dribbble.com/shots/27996315",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "gait.ts",
+    "horse.tsx",
+    "horses.ts",
+    "lessons.ts",
+    "level.tsx",
+    "index.tsx",
+    "prices.tsx",
+    "ride.tsx",
+    "riding-school.module.css",
+    "school-context.tsx",
+    "week.tsx",
+    "yard.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

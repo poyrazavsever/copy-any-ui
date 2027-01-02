@@ -1050,6 +1050,12 @@
     "kind": "pages"
   },
   {
+    "name": "riding-school",
+    "title": "Riding school landing page",
+    "about": "A riding school that starts on the ground: meet the horses, find your level and book a first hour.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -3351,6 +3357,12 @@
     "name": "letter-signup",
     "title": "Newsletter: Newsletter section section",
     "about": "One letter on Sundays. Read the last one before you give your address.",
+    "kind": "sections"
+  },
+  {
+    "name": "photo-fan",
+    "title": "Gallery in a fan: Gallery section section",
+    "about": "Nine photographs in a wide arc. Drag them round, and the one in the middle tells where it was taken.",
     "kind": "sections"
   }
 ]

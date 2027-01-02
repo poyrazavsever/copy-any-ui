@@ -1,0 +1,90 @@
+{
+  "name": "photo-fan",
+  "title": "Gallery in a fan: Gallery section section",
+  "about": "Nine photographs in a wide arc. Drag them round, and the one in the middle tells where it was taken.",
+  "kind": "sections",
+  "component": "PhotoFanPage",
+  "reference": "https://dribbble.com/shots/27066447",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "fan.tsx",
+    "index.tsx",
+    "photo-fan.module.css",
+    "photos.ts",
+    "use-ring.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "photo-fan",
+      "files": [
+        "cabin.webp",
+        "dune.webp",
+        "falls.webp",
+        "fog.webp",
+        "harbour.webp",
+        "light.webp",
+        "poppies.webp",
+        "salt.webp",
+        "tea.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "dune",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Fernando Paredes Murillo"
+    },
+    {
+      "what": "cabin",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ian Keefe"
+    },
+    {
+      "what": "harbour",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Joshua Kettle"
+    },
+    {
+      "what": "falls",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Robert Lukeman"
+    },
+    {
+      "what": "light",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Paulius Dragunas"
+    },
+    {
+      "what": "tea",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Vivek Kumar"
+    },
+    {
+      "what": "salt",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sifan Liu"
+    },
+    {
+      "what": "fog",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Kyle Glenn"
+    },
+    {
+      "what": "poppies",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Alexandr Hovhannisyan"
+    }
+  ]
+}
