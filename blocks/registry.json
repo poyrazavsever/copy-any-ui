@@ -1002,6 +1002,12 @@
     "kind": "pages"
   },
   {
+    "name": "wine-bar",
+    "title": "Wine bar landing page",
+    "about": "A neighbourhood wine bar and shop: tonight's open bottles, a helper that finds your glass, small plates and a table to book.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -3219,6 +3225,12 @@
     "name": "footer-evening",
     "title": "Footer with a skyline: Footer section",
     "about": "A footer with everything people look for, over a small drawn town whose windows light up as evening comes.",
+    "kind": "sections"
+  },
+  {
+    "name": "faq-split",
+    "title": "Questions and answers: FAQ section section",
+    "about": "Questions on the left, the answer large on the right, a search that finds words inside answers, and a person to call.",
     "kind": "sections"
   }
 ]
