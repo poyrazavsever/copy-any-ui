@@ -1,0 +1,74 @@
+{
+  "name": "hotel-stay",
+  "title": "Your hotel stay",
+  "about": "Slide the key to open your hotel room, pick breakfast, book the bar or a boat, and pay the bill before you leave.",
+  "kind": "screens",
+  "component": "HotelStay",
+  "pages": [
+    "home",
+    "house",
+    "bill"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/instrument-sans",
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "bill.tsx",
+    "data.ts",
+    "home.tsx",
+    "house.tsx",
+    "index.tsx",
+    "key.tsx",
+    "parts.tsx",
+    "theme.ts",
+    "pictures/bar.webp",
+    "pictures/bed.webp",
+    "pictures/hall.webp",
+    "pictures/lake.webp",
+    "pictures/lounge.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "bed",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1710388663701-8c4aad200795"
+    },
+    {
+      "what": "bar",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1775324537644-ec90f40d7d35"
+    },
+    {
+      "what": "hall",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1583769925968-19a0ccef4158"
+    },
+    {
+      "what": "lake",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1668757751861-ef0d6fbfe5c6"
+    },
+    {
+      "what": "lounge",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1758931156918-b1671900a864"
+    }
+  ]
+}
