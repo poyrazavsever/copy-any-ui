@@ -1,8 +1,8 @@
-# All 701 designs
+# All 703 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (140) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (168) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (190)
+[Phone apps](#phone-apps) (140) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (169) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (191)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -668,6 +668,9 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/ski-resort"><img alt="Ski resort landing page" src="assets/blocks/ski-resort.webp"></a><br><b>Ski resort landing page</b><br><code>npx copy-any-ui add ski-resort</code></td>
     <td width="50%"><a href="blocks/wine-bar"><img alt="Wine bar landing page" src="assets/blocks/wine-bar.webp"></a><br><b>Wine bar landing page</b><br><code>npx copy-any-ui add wine-bar</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/apartment-building"><img alt="Property development landing page" src="assets/blocks/apartment-building.webp"></a><br><b>Property development landing page</b><br><code>npx copy-any-ui add apartment-building</code></td>
   </tr>
 </table>
 
@@ -1442,6 +1445,9 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/faq-split"><img alt="Questions and answers: FAQ section section" src="assets/blocks/faq-split.webp"></a><br><b>Questions and answers: FAQ section section</b><br><code>npx copy-any-ui add faq-split</code></td>
     <td width="50%"><a href="blocks/journal-row"><img alt="Journal row: Blog section section" src="assets/blocks/journal-row.webp"></a><br><b>Journal row: Blog section section</b><br><code>npx copy-any-ui add journal-row</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/app-banner"><img alt="App download banner: Call to action section" src="assets/blocks/app-banner.webp"></a><br><b>App download banner: Call to action section</b><br><code>npx copy-any-ui add app-banner</code></td>
   </tr>
 </table>
 

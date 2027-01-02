@@ -1,0 +1,70 @@
+{
+  "name": "app-banner",
+  "title": "App download banner: Call to action section",
+  "about": "A download section with one phone in the middle and holiday pictures that slide past behind it.",
+  "kind": "sections",
+  "component": "AppBannerPage",
+  "reference": "https://dribbble.com/shots/27946010",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "app-banner.module.css",
+    "banner.tsx",
+    "mail-link.tsx",
+    "index.tsx",
+    "use-glide.ts",
+    "walks.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "app-banner",
+      "files": [
+        "barn.webp",
+        "cliffs.webp",
+        "head.webp",
+        "lake.webp",
+        "light.webp",
+        "tarn.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "barn",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1792698315148-163a6955af30"
+    },
+    {
+      "what": "lake",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1513969003778-41135bb6713d"
+    },
+    {
+      "what": "tarn",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1536522615366-2e2899b59348"
+    },
+    {
+      "what": "cliffs",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1772080393375-9697f573e206"
+    },
+    {
+      "what": "head",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1719456490989-acd23c816cf8"
+    },
+    {
+      "what": "light",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Paulius Dragunas"
+    }
+  ]
+}
