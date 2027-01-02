@@ -1030,5 +1030,17 @@
     "title": "Currency at a glance",
     "about": "Type a price in either half and read it in the other currency, check common prices, and see what the trip cost in both.",
     "kind": "screens"
+  },
+  {
+    "name": "tennis-match",
+    "title": "Score a tennis match",
+    "about": "Tap the half of the clay court that won the point; it keeps the score, draws the match as a line and counts the season.",
+    "kind": "screens"
+  },
+  {
+    "name": "draw-along",
+    "title": "Learn to draw",
+    "about": "Trace a pear, a cup or a bird line by line, test how even your circle is, and keep every page in a book.",
+    "kind": "screens"
   }
 ]

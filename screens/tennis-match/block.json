@@ -1,0 +1,43 @@
+{
+  "name": "tennis-match",
+  "title": "Score a tennis match",
+  "about": "Tap the half of the clay court that won the point; it keeps the score, draws the match as a line and counts the season.",
+  "kind": "screens",
+  "component": "TennisMatch",
+  "pages": [
+    "point",
+    "match",
+    "season"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/red-hat-display",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "calls.ts",
+    "court.tsx",
+    "data.ts",
+    "flight.tsx",
+    "half.tsx",
+    "index.tsx",
+    "match.tsx",
+    "matches.ts",
+    "pages.tsx",
+    "parts.tsx",
+    "point.tsx",
+    "rally.tsx",
+    "run.tsx",
+    "score.ts",
+    "season.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

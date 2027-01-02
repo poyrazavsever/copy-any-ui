@@ -1,0 +1,43 @@
+{
+  "name": "draw-along",
+  "title": "Learn to draw",
+  "about": "Trace a pear, a cup or a bird line by line, test how even your circle is, and keep every page in a book.",
+  "kind": "screens",
+  "component": "DrawAlong",
+  "pages": [
+    "lesson",
+    "shapes",
+    "book"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/outfit",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "book.tsx",
+    "canvas.tsx",
+    "data.ts",
+    "guide.tsx",
+    "index.tsx",
+    "lesson.tsx",
+    "line.ts",
+    "measure.ts",
+    "pager.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "shapes.tsx",
+    "sheet.tsx",
+    "sketchbook.ts",
+    "subjects.ts",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
