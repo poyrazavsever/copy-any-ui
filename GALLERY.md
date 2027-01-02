@@ -1,8 +1,8 @@
-# All 723 designs
+# All 725 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (150) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (173) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (196)
+[Phone apps](#phone-apps) (152) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (173) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (196)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -310,6 +310,10 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/label-check"><img alt="Allergy label reader" src="assets/screens/label-check.webp"></a><br><b>Allergy label reader</b><br><code>npx copy-any-ui add label-check</code></td>
     <td width="50%" valign="top"><a href="screens/small-crossword"><img alt="A small crossword" src="assets/screens/small-crossword.webp"></a><br><b>A small crossword</b><br><code>npx copy-any-ui add small-crossword</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/ferry-pass"><img alt="Ferry ticket" src="assets/screens/ferry-pass.webp"></a><br><b>Ferry ticket</b><br><code>npx copy-any-ui add ferry-pass</code></td>
+    <td width="50%" valign="top"><a href="screens/money-change"><img alt="Currency at a glance" src="assets/screens/money-change.webp"></a><br><b>Currency at a glance</b><br><code>npx copy-any-ui add money-change</code></td>
   </tr>
 </table>
 

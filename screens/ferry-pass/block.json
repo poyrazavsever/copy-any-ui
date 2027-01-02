@@ -1,0 +1,37 @@
+{
+  "name": "ferry-pass",
+  "title": "Ferry ticket",
+  "about": "Pick a ferry on a map of the strait, pay for people, bikes and cars, then see which lane to wait in and by when.",
+  "kind": "screens",
+  "component": "FerryPass",
+  "pages": [
+    "cross",
+    "ticket",
+    "deck"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/red-hat-display",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "code-strip.tsx",
+    "code.ts",
+    "cross.tsx",
+    "data.ts",
+    "deck.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "quay.tsx",
+    "strait.tsx",
+    "theme.ts",
+    "ticket.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
