@@ -1,0 +1,678 @@
+.root {
+  --hero-bg: #d5e0e7;
+  --hero-fg: #14263f;
+  --hero-muted: #40526a;
+  --hero-accent: #a5351f;
+  --hero-accent-fg: #ffffff;
+  --hero-field: #ffffff;
+  --hero-ground: #14263f;
+  --hero-ground-fg: #d5e0e7;
+  --hero-veil: rgb(20 38 63 / 0.55);
+  --font-display: var(--hero-font-display), Rockwell, serif;
+  --font-body: var(--hero-font-body), "Helvetica Neue", Arial, sans-serif;
+
+  --pad: clamp(20px, 4.4vw, 120px);
+  --header: 88px;
+  --ground: 64px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-variant-numeric: lining-nums;
+  line-height: 1.5;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--hero-accent);
+  outline-offset: 3px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Navigation */
+.header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(24px, 2.8vw, 56px);
+  height: var(--header);
+  padding: 0 var(--pad);
+}
+
+.header a {
+  color: inherit;
+  line-height: 44px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo {
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  display: flex;
+  gap: inherit;
+}
+
+.nav a {
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 0.2s;
+}
+
+.nav a:hover {
+  text-decoration-color: var(--hero-accent);
+}
+
+.phone {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.menuButton {
+  display: none;
+}
+
+/* Words left, the wall right, both on one ground */
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  grid-template-rows: auto 1fr;
+}
+
+.words {
+  padding: clamp(8px, 5vh, 84px) 0 0 var(--pad);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(56px, min(7.3vw, 12.4vh), 184px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.lead {
+  max-width: 27em;
+  margin: clamp(16px, 2.8vh, 36px) 0 0;
+  font-size: clamp(18px, 1.35vw, 28px);
+  text-wrap: pretty;
+}
+
+/* three bricks in a course */
+.choice {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  max-width: 540px;
+  min-width: 0;
+  margin: clamp(18px, 3.4vh, 48px) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  padding: 0 6px;
+  border-radius: 2px;
+  background: var(--hero-field);
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option:hover {
+  color: var(--hero-accent);
+}
+
+.option:has(input:checked) {
+  background: var(--hero-accent);
+  color: var(--hero-accent-fg);
+}
+
+.option:has(input:focus-visible) {
+  z-index: 1;
+  outline: 3px solid var(--hero-fg);
+  outline-offset: 3px;
+}
+
+.offer {
+  grid-column: 1;
+  padding: clamp(16px, 2.8vh, 44px) 0 calc(var(--ground) + clamp(18px, 2.6vh, 56px)) var(--pad);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(24px, 2.6vw, 56px);
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--hero-muted);
+  font-size: 16px;
+}
+
+.facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.05vw, 46px);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.covers {
+  max-width: 30em;
+  margin: 10px 0 0;
+  color: var(--hero-muted);
+  font-size: 16px;
+  text-wrap: balance;
+}
+
+/* room for two lines, so the button stays where it is */
+@media (min-width: 1024px) {
+  .covers {
+    min-height: 3em;
+  }
+}
+
+.button {
+  min-height: 58px;
+  margin-top: clamp(12px, 2vh, 32px);
+  padding: 0 30px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--hero-fg);
+  color: var(--hero-accent-fg);
+  font: 700 18px / 1.2 var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background: var(--hero-accent);
+}
+
+/* The wall */
+.stage {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-height: 560px;
+  margin: 0;
+}
+
+.wall {
+  position: absolute;
+  inset: 0 0 var(--ground) clamp(16px, 2.4vw, 70px);
+  display: block;
+  width: calc(100% - clamp(16px, 2.4vw, 70px));
+  height: calc(100% - var(--ground));
+  overflow: visible;
+}
+
+.ground {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--ground);
+  padding-left: clamp(36px, 4.4vw, 120px);
+  background: var(--hero-ground);
+  color: var(--hero-ground-fg);
+  font-size: 16px;
+  line-height: var(--ground);
+  white-space: nowrap;
+}
+
+/* the same ground under the words */
+.ground::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 100%;
+  width: 100vw;
+  height: 100%;
+  background: inherit;
+}
+
+.count {
+  display: inline-block;
+  min-width: 3ch;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: right;
+}
+
+/* the last courses, until the script lays them */
+.later {
+  opacity: 0;
+}
+
+.tone0,
+.tone1,
+.tone2,
+.tone3,
+.tone4 {
+  stroke: #dccfc7;
+  stroke-width: 2;
+}
+
+.tone0 {
+  fill: #a93a24;
+}
+
+.tone1 {
+  fill: #b2432b;
+}
+
+.tone2 {
+  fill: #9d3320;
+}
+
+.tone3 {
+  fill: #bb4e35;
+}
+
+.tone4 {
+  fill: #7d2a20;
+}
+
+.render {
+  fill: #f1f5f7;
+}
+
+.plinth {
+  fill: #c0ced8;
+}
+
+.slate {
+  fill: #33475f;
+}
+
+.stone {
+  fill: #ffffff;
+  stroke: #b3c1cc;
+  stroke-width: 1.5;
+}
+
+.frame {
+  fill: #14263f;
+}
+
+.glass {
+  fill: #56758c;
+}
+
+.light {
+  fill: #7e9bae;
+}
+
+.door {
+  fill: #23446b;
+}
+
+.boards {
+  stroke: #14263f;
+  stroke-width: 2.5;
+}
+
+.metal {
+  fill: #e4ebef;
+}
+
+.shade {
+  fill: #14263f;
+  opacity: 0.28;
+}
+
+.tree {
+  fill: #b3c6d1;
+}
+
+.branches {
+  fill: #8fa8b8;
+}
+
+/* Form */
+.dialog {
+  width: min(500px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 40px;
+  overflow: auto;
+  border: 0;
+  border-radius: 2px;
+  background: var(--hero-field);
+  color: var(--hero-fg);
+}
+
+.dialog::backdrop {
+  background: var(--hero-veil);
+}
+
+.closeForm {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.close,
+.menuButton {
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.close {
+  display: grid;
+}
+
+.dialogTitle {
+  margin: 0 36px 14px 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.08;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+.dialogText {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dialogText a {
+  color: inherit;
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  margin: 22px 0 18px;
+}
+
+.form label {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.form input {
+  width: 100%;
+  height: 50px;
+  margin-bottom: 14px;
+  padding: 0 14px;
+  border: 1.5px solid var(--hero-muted);
+  border-radius: 2px;
+  background: var(--hero-field);
+  color: inherit;
+  font: inherit;
+}
+
+.form .button {
+  margin-top: 8px;
+}
+
+/* Very wide */
+@media (min-width: 1900px) and (min-height: 1000px) {
+  .root {
+    --header: 112px;
+    --ground: 84px;
+    font-size: 22px;
+  }
+
+  .logo {
+    font-size: 32px;
+  }
+
+  .choice {
+    max-width: 680px;
+  }
+
+  .option {
+    min-height: 70px;
+  }
+
+  .facts dt,
+  .covers,
+  .ground {
+    font-size: 20px;
+  }
+
+  .main .button {
+    min-height: 72px;
+    padding: 0 38px;
+    font-size: 22px;
+  }
+}
+
+/* One column: choice, wall, price */
+@media (max-width: 1023px) {
+  .root {
+    --header: 72px;
+    --ground: 48px;
+  }
+
+  .header {
+    gap: 8px;
+    padding-right: calc(var(--pad) - 10px);
+  }
+
+  .menuButton {
+    display: grid;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px var(--pad) 20px;
+    background: var(--hero-bg);
+    box-shadow: 0 24px 24px -20px var(--hero-veil);
+  }
+
+  .nav[data-open="true"] {
+    display: flex;
+  }
+
+  .nav a {
+    font-size: 21px;
+    line-height: 52px;
+  }
+
+  .main {
+    display: block;
+  }
+
+  .words {
+    padding: 20px var(--pad) 0;
+  }
+
+  .title {
+    font-size: clamp(44px, 14.2vw, 124px);
+  }
+
+  .lead {
+    font-size: 20px;
+  }
+
+  .choice {
+    max-width: none;
+  }
+
+  .stage {
+    min-height: 0;
+    margin-top: 32px;
+  }
+
+  .wall {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding-left: calc(var(--pad) - 20px);
+  }
+
+  .ground {
+    position: relative;
+    padding-left: var(--pad);
+  }
+
+  .offer {
+    padding: 32px var(--pad) 48px;
+  }
+
+  .facts dd {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 639px) {
+  .root {
+    --header: 64px;
+    --ground: 44px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .phone {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .phone span {
+    display: none;
+  }
+
+  .words {
+    padding-top: 10px;
+  }
+
+  .lead {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+
+  .choice {
+    margin-top: 20px;
+  }
+
+  .option {
+    min-height: 50px;
+    font-size: 16px;
+  }
+
+  .stage {
+    margin-top: 20px;
+  }
+
+  .offer {
+    padding: 22px var(--pad) 32px;
+  }
+
+  .facts {
+    gap: 8px 28px;
+  }
+
+  .facts dd {
+    font-size: 24px;
+  }
+
+  .offer .button {
+    width: 100%;
+  }
+
+  .dialog {
+    padding: 30px 22px 24px;
+  }
+}
+
+@media (scripting: none) {
+  .later {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .later {
+    opacity: 1;
+  }
+
+  .nav a,
+  .option,
+  .button {
+    animation: none !important;
+    transition: none !important;
+  }
+}

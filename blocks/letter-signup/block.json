@@ -1,0 +1,24 @@
+{
+  "name": "letter-signup",
+  "title": "Newsletter: Newsletter section section",
+  "about": "One letter on Sundays. Read the last one before you give your address.",
+  "kind": "sections",
+  "component": "LetterSignupPage",
+  "reference": "https://dribbble.com/shots/27066478",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "drawing.tsx",
+    "envelope.tsx",
+    "form.tsx",
+    "letter-signup.module.css",
+    "letters.ts",
+    "index.tsx",
+    "pose.ts",
+    "signup.tsx",
+    "use-story.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

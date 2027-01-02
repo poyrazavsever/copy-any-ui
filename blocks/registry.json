@@ -1434,6 +1434,12 @@
     "kind": "heroes"
   },
   {
+    "name": "building-hero",
+    "title": "Builder hero: Hero section",
+    "about": "A builder's first screen where a house front goes up brick by brick and the price of a job can be asked for.",
+    "kind": "heroes"
+  },
+  {
     "name": "mega-menu",
     "title": "Mega menu: Navigation section",
     "about": "A furniture shop mega menu with photo tiles and short lists. The panel slides between topics, and goes three levels deep on a phone.",
@@ -3339,6 +3345,12 @@
     "name": "old-and-new",
     "title": "Before and with us: Comparison section section",
     "about": "A working week without us beside the same week with us, hour by hour.",
+    "kind": "sections"
+  },
+  {
+    "name": "letter-signup",
+    "title": "Newsletter: Newsletter section section",
+    "about": "One letter on Sundays. Read the last one before you give your address.",
     "kind": "sections"
   }
 ]
