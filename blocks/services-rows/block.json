@@ -1,0 +1,18 @@
+{
+  "name": "services-rows",
+  "title": "Services in rows: Services section section",
+  "about": "Five services as wide rows. The open one grows, shows what you get, how long it takes and where it starts in price.",
+  "kind": "sections",
+  "component": "ServicesRowsSection",
+  "reference": "https://dribbble.com/shots/25526712",
+  "dependencies": [],
+  "files": [
+    "art.tsx",
+    "index.tsx",
+    "service-rows.tsx",
+    "services-rows.module.css",
+    "services.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,482 @@
+/* Services in rows. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --move: 0.68s cubic-bezier(0.5, 0, 0.12, 1);
+  --ahead: 0.34s cubic-bezier(0.3, 0.1, 0.2, 1);
+  --art: clamp(20rem, 29vw, 27.5rem);
+  --side: max(clamp(1.25rem, 4vw, 3.5rem), calc((100% - 92rem) / 2));
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding-block: clamp(3rem, 5.5svh, 6rem);
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.root h2,
+.root h3,
+.root p,
+.root ul,
+.root dl,
+.root dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intro {
+  display: flex;
+  align-items: last baseline;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding-inline: var(--side);
+  margin-bottom: clamp(1.75rem, 3.6svh, 3rem);
+}
+
+.intro h2 {
+  max-width: 15em;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.intro p {
+  flex: none;
+  width: var(--art);
+  max-width: 100%;
+  color: var(--sec-muted);
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+}
+
+/* The rows */
+
+.list {
+  position: relative;
+  overflow-anchor: none;
+}
+
+.band {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  overflow: clip;
+  pointer-events: none;
+  transition: height var(--move);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--sec-accent);
+  transition: top var(--move);
+}
+
+.band[data-going="down"] {
+  transition: height var(--ahead);
+}
+
+.band[data-going="up"] .fill {
+  transition: top var(--ahead);
+}
+
+.row {
+  position: relative;
+  overflow: clip;
+  transition: background-color 0.25s;
+}
+
+/* Until the band has been measured the open row carries the colour itself. */
+.list:not([data-ready]) .row[data-open] {
+  background: var(--sec-accent);
+  transition: none;
+}
+
+/* Hairline above every row, one more under the last. */
+.row::before,
+.row:last-child::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--sec-line);
+  content: "";
+  transition: opacity 0.3s;
+}
+
+.row:last-child::after {
+  inset: auto 0 0;
+}
+
+.row[data-open]::before,
+.row[data-open]::after,
+.row[data-open] + .row::before {
+  opacity: 0;
+}
+
+.title {
+  font: inherit;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.625rem var(--side) 0.75rem;
+  min-height: 3.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.head[aria-disabled] {
+  cursor: default;
+}
+
+.head:focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: -6px;
+}
+
+.name {
+  margin-left: -0.045em;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 0.9rem + 4vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Air above the open name, without moving the measured rows. */
+.row[data-open] .name {
+  transform: translateY(0.625rem);
+}
+
+.hint {
+  margin-left: auto;
+  color: var(--sec-fg);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateX(0.75rem);
+  transition:
+    opacity 0.25s,
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.plus {
+  position: relative;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 2rem;
+  transition:
+    opacity 0.3s,
+    transform var(--move);
+}
+
+.plus::before,
+.plus::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  background: currentColor;
+  content: "";
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.row[data-open] .plus {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+@media (hover: hover) {
+  .row:not([data-open]):hover {
+    background: color-mix(in srgb, var(--sec-accent) 26%, transparent);
+  }
+
+  .row:not([data-open]):hover .name {
+    margin-left: -0.045em;
+    transform: translateX(0.75rem);
+  }
+
+  .row:not([data-open]):hover .hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.row:not([data-open]) .head:focus-visible .hint {
+  opacity: 1;
+  transform: none;
+}
+
+/* The open part */
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  color: var(--sec-accent-fg);
+  transition:
+    grid-template-rows var(--move),
+    visibility 0s 0.68s;
+}
+
+.row[data-open] .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--move),
+    visibility 0s;
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.body {
+  display: grid;
+  grid-template-areas:
+    "text gets"
+    "facts ask";
+  grid-template-columns: minmax(0, 25rem) minmax(0, 17.5rem);
+  grid-template-rows: 1fr auto;
+  gap: 1.5rem clamp(2rem, 4.5vw, 5rem);
+  min-height: 15rem;
+  padding: 1.125rem calc(var(--side) + var(--art) + 2.5rem) 1.875rem var(--side);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.row[data-open] .body {
+  opacity: 1;
+  transition: opacity 0.4s 0.26s;
+}
+
+.text {
+  grid-area: text;
+  text-wrap: pretty;
+}
+
+.gets {
+  grid-area: gets;
+}
+
+.gets li {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--sec-accent-line);
+  line-height: 1.4;
+}
+
+.gets li:first-child {
+  padding-top: 0;
+}
+
+.facts {
+  display: flex;
+  grid-area: facts;
+  gap: 2.5rem;
+  align-self: end;
+}
+
+.facts dt {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.facts dd {
+  font-size: 1.625rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ask {
+  display: inline-flex;
+  grid-area: ask;
+  align-items: center;
+  align-self: end;
+  justify-self: start;
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 4px;
+  background: var(--sec-accent-fg);
+  color: var(--sec-button-fg);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.ask:hover {
+  background: color-mix(in srgb, var(--sec-accent-fg) 84%, var(--sec-accent));
+}
+
+.ask:focus-visible {
+  outline: 3px solid var(--sec-accent-fg);
+  outline-offset: 3px;
+}
+
+/* The drawing stands over the whole height of the open row, beside the name. */
+
+.art {
+  position: absolute;
+  top: 1.75rem;
+  right: var(--side);
+  width: var(--art);
+  height: auto;
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.01;
+  stroke-linejoin: round;
+  transition: stroke-dashoffset 0s 0.3s;
+}
+
+.thin {
+  stroke-width: 1.25;
+}
+
+.cover {
+  fill: var(--sec-accent);
+}
+
+.solid {
+  fill: currentColor;
+}
+
+.cover,
+.solid {
+  opacity: 0;
+  transition: opacity 0s 0.3s;
+}
+
+.row[data-open] .line {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.45, 0, 0.2, 1) calc(0.24s + var(--at) * 0.07s);
+}
+
+.row[data-open] :is(.cover, .solid) {
+  opacity: 1;
+  transition: opacity 0.3s calc(0.3s + var(--at) * 0.07s);
+}
+
+.row[data-open] .solid {
+  transition-delay: calc(0.5s + var(--at) * 0.07s);
+}
+
+/* Middle widths: the drawing moves under the list, beside the numbers. */
+
+@media (max-width: 1120px) {
+  .intro p {
+    width: auto;
+  }
+
+  .body {
+    grid-template-areas:
+      "text art"
+      "gets art"
+      "facts ask";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    padding-right: var(--side);
+  }
+
+  .art {
+    position: static;
+    grid-area: art;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+  }
+
+  .ask {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 760px) {
+  .root {
+    justify-content: flex-start;
+  }
+
+  .intro {
+    display: grid;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .plus {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-left: auto;
+  }
+
+  .body {
+    grid-template-areas: "text" "art" "gets" "facts" "ask";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .art {
+    max-width: 24rem;
+    justify-self: start;
+  }
+
+  .facts {
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+  }
+
+  .facts dd {
+    font-size: 1.375rem;
+  }
+
+  .ask {
+    justify-content: center;
+    justify-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

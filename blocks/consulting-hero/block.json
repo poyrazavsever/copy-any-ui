@@ -1,0 +1,34 @@
+{
+  "name": "consulting-hero",
+  "title": "Consulting hero: Hero section",
+  "about": "A calm first screen for an advisory firm: one clear sentence, a large quiet photo, and three questions that lead to the right talk.",
+  "kind": "heroes",
+  "component": "ConsultingHero",
+  "reference": "https://dribbble.com/shots/26970672",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "consulting-hero.module.css",
+    "hero.tsx",
+    "index.tsx",
+    "questions.ts",
+    "talk-dialog.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "consulting-hero",
+      "files": [
+        "bench.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "bench",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1592236121023-66ce1a30fe80"
+    }
+  ]
+}
