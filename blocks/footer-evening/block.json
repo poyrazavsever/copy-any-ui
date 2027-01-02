@@ -1,0 +1,21 @@
+{
+  "name": "footer-evening",
+  "title": "Footer with a skyline: Footer section",
+  "about": "A footer with everything people look for, over a small drawn town whose windows light up as evening comes.",
+  "kind": "sections",
+  "component": "FooterEveningSection",
+  "reference": "https://dribbble.com/shots/27783542",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "evening.tsx",
+    "footer-evening.module.css",
+    "letter.tsx",
+    "index.tsx",
+    "town-plan.ts",
+    "town.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
