@@ -946,5 +946,17 @@
     "title": "My wine shelf",
     "about": "Your own wine rack: tap a cap and the bottle slides out, see when to drink it, and find three that suit dinner.",
     "kind": "screens"
+  },
+  {
+    "name": "shared-list",
+    "title": "Shopping list for two",
+    "about": "Swipe things off a list for two, aisle by aisle, add what won't last the week, and split the bill at the till.",
+    "kind": "screens"
+  },
+  {
+    "name": "run-track",
+    "title": "Go for a run",
+    "about": "Pick one of three runs, watch each kilometre close its ring, then read your pace bar by bar and see when to rest.",
+    "kind": "screens"
   }
 ]

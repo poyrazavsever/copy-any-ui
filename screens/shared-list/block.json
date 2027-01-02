@@ -1,0 +1,78 @@
+{
+  "name": "shared-list",
+  "title": "Shopping list for two",
+  "about": "Swipe things off a list for two, aisle by aisle, add what won't last the week, and split the bill at the till.",
+  "kind": "screens",
+  "component": "SharedList",
+  "pages": [
+    "list",
+    "usual",
+    "trip"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "add-bar.tsx",
+    "aisle.tsx",
+    "data.ts",
+    "halves.tsx",
+    "index.tsx",
+    "lane.tsx",
+    "line.tsx",
+    "list.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "receipt.tsx",
+    "theme.ts",
+    "trip.tsx",
+    "usual.tsx",
+    "pictures/bread.webp",
+    "pictures/carrot.webp",
+    "pictures/courg.webp",
+    "pictures/eggs.webp",
+    "pictures/kale.webp",
+    "pictures/lemon.webp",
+    "pictures/tomato.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "carrot",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Armando Arauz",
+      "ref": "photo-1589927986089-35812388d1f4"
+    },
+    {
+      "what": "lemon, eggs, tomato, courg",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Mockup Graphics",
+      "ref": "photo-1615485021022-dec8994adeba, photo-1615485291234-9d694218aeb3, photo-1587735243474-5426387356db, photo-1615484477201-9f4953340fab, photo-1587411768345-867e228218c8, photo-1587735243475-46f39636076a, photo-1587411768515-eeac0647deed, photo-1615485020845-601a6d2971a5, photo-1615485291262-eee9f6529056, photo-1583118208563-1654aa5caa31, photo-1587486912758-4367d2015d6c, photo-1587411768638-ec71f8e33b78, photo-1587049300929-3d2195b7e5f8, photo-1587049668380-64cc7ede130b, photo-1615486171756-90eed2c26961, photo-1587131766835-e5dfaf70ea20, photo-1587334274535-5f82e7e55dc0, photo-1615485500551-a968b29b07fa, photo-1587486913049-53fc88980cfc, photo-1615485499978-1279c3d6302f, photo-1587334274084-2def9f57bd27, photo-1615484477915-040a4c70c0cd, photo-1576561601677-ac33c580a70b, photo-1587049633312-d628ae50a8ae, photo-1615485500710-aa71300612aa, photo-1615484477778-ca3b77940c25, photo-1615485290885-c7273a06c79e"
+    },
+    {
+      "what": "kale",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Monika Borys",
+      "ref": "photo-1702487993412-3328f996b765"
+    },
+    {
+      "what": "bread",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sergio Arze",
+      "ref": "photo-1586444248902-2f64eddc13df"
+    }
+  ]
+}

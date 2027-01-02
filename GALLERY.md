@@ -1,8 +1,8 @@
-# All 699 designs
+# All 701 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (138) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (168) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (190)
+[Phone apps](#phone-apps) (140) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (168) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (190)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -286,6 +286,10 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/golf-round"><img alt="A round of golf" src="assets/screens/golf-round.webp"></a><br><b>A round of golf</b><br><code>npx copy-any-ui add golf-round</code></td>
     <td width="50%" valign="top"><a href="screens/wine-cellar"><img alt="My wine shelf" src="assets/screens/wine-cellar.webp"></a><br><b>My wine shelf</b><br><code>npx copy-any-ui add wine-cellar</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/shared-list"><img alt="Shopping list for two" src="assets/screens/shared-list.webp"></a><br><b>Shopping list for two</b><br><code>npx copy-any-ui add shared-list</code></td>
+    <td width="50%" valign="top"><a href="screens/run-track"><img alt="Go for a run" src="assets/screens/run-track.webp"></a><br><b>Go for a run</b><br><code>npx copy-any-ui add run-track</code></td>
   </tr>
 </table>
 

@@ -1,0 +1,40 @@
+{
+  "name": "run-track",
+  "title": "Go for a run",
+  "about": "Pick one of three runs, watch each kilometre close its ring, then read your pace bar by bar and see when to rest.",
+  "kind": "screens",
+  "component": "RunTrack",
+  "pages": [
+    "ready",
+    "run",
+    "after"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/onest",
+    "@expo-google-fonts/syne",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "after.tsx",
+    "bars.tsx",
+    "data.ts",
+    "index.tsx",
+    "lock.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "ready.tsx",
+    "ring.tsx",
+    "route.tsx",
+    "run.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
