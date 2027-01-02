@@ -1,0 +1,36 @@
+{
+  "name": "day-weather",
+  "title": "Weather for the day",
+  "about": "Drag through the day and the whole screen takes the colour of the hour; see the best day to be outside and three towns' skies.",
+  "kind": "screens",
+  "component": "DayWeather",
+  "pages": [
+    "today",
+    "week",
+    "places"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/dm-sans",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "parts.tsx",
+    "places.tsx",
+    "strip.tsx",
+    "theme.ts",
+    "today.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
