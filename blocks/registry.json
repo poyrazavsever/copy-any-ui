@@ -1032,6 +1032,12 @@
     "kind": "pages"
   },
   {
+    "name": "hearing-aids",
+    "title": "Product page landing page",
+    "about": "Small hearing aids explained without shame or jargon: how they sit, how long they last, what they cost for both ears.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -3291,6 +3297,12 @@
     "name": "first-call",
     "title": "From call to keys: Steps section section",
     "about": "How a house gets built in five steps, each with its weeks, and the house grows as you go through them.",
+    "kind": "sections"
+  },
+  {
+    "name": "big-stats",
+    "title": "One number: Numbers section section",
+    "about": "One big number and four small ones, with the years behind them to slide through.",
     "kind": "sections"
   }
 ]
