@@ -1,0 +1,42 @@
+{
+  "name": "wine-cellar",
+  "title": "My wine shelf",
+  "about": "Your own wine rack: tap a cap and the bottle slides out, see when to drink it, and find three that suit dinner.",
+  "kind": "screens",
+  "component": "WineCellar",
+  "pages": [
+    "rack",
+    "bottle",
+    "tonight"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/figtree",
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "bottle.tsx",
+    "cellar.ts",
+    "data.ts",
+    "dishes.ts",
+    "glass.tsx",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pulled.tsx",
+    "rack.tsx",
+    "shelf.tsx",
+    "slot.tsx",
+    "theme.ts",
+    "tonight.tsx",
+    "trio.tsx",
+    "years.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
