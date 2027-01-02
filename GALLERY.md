@@ -1,8 +1,8 @@
-# All 707 designs
+# All 709 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (142) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (170) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (192)
+[Phone apps](#phone-apps) (144) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (170) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (192)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -294,6 +294,10 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/wedding-plan"><img alt="Plan a wedding" src="assets/screens/wedding-plan.webp"></a><br><b>Plan a wedding</b><br><code>npx copy-any-ui add wedding-plan</code></td>
     <td width="50%" valign="top"><a href="screens/lunch-round"><img alt="Lunch for the office" src="assets/screens/lunch-round.webp"></a><br><b>Lunch for the office</b><br><code>npx copy-any-ui add lunch-round</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/window-air"><img alt="Air in the room" src="assets/screens/window-air.webp"></a><br><b>Air in the room</b><br><code>npx copy-any-ui add window-air</code></td>
+    <td width="50%" valign="top"><a href="screens/house-move"><img alt="Moving house" src="assets/screens/house-move.webp"></a><br><b>Moving house</b><br><code>npx copy-any-ui add house-move</code></td>
   </tr>
 </table>
 

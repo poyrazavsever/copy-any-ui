@@ -1,0 +1,39 @@
+{
+  "name": "window-air",
+  "title": "Air in the room",
+  "about": "Slide the window open, watch the CO2 fall, and hear in plain words when to shut it and which room to air next.",
+  "kind": "screens",
+  "component": "WindowAir",
+  "pages": [
+    "room",
+    "day",
+    "house"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/fredoka",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "air.ts",
+    "curve.tsx",
+    "data.ts",
+    "day.tsx",
+    "house.tsx",
+    "index.tsx",
+    "parts.tsx",
+    "plan.tsx",
+    "room.tsx",
+    "sash.tsx",
+    "theme.ts",
+    "view.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

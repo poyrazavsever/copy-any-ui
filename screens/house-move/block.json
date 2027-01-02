@@ -1,0 +1,40 @@
+{
+  "name": "house-move",
+  "title": "Moving house",
+  "about": "Number your moving boxes, watch them load into a lorry to see if they fit, and tick off jobs up to moving day.",
+  "kind": "screens",
+  "component": "HouseMove",
+  "pages": [
+    "boxes",
+    "lorry",
+    "days"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "big-box.tsx",
+    "boxes.tsx",
+    "cargo.tsx",
+    "data.ts",
+    "days.tsx",
+    "index.tsx",
+    "lorry.tsx",
+    "measures.tsx",
+    "packing.ts",
+    "parts.tsx",
+    "road.tsx",
+    "step-row.tsx",
+    "theme.ts",
+    "thing-picture.tsx",
+    "truck.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

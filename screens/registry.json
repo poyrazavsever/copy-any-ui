@@ -970,5 +970,17 @@
     "title": "Lunch for the office",
     "about": "Turn a round table to pick your plate, order with the whole office, follow the bike and tick off who paid you back.",
     "kind": "screens"
+  },
+  {
+    "name": "window-air",
+    "title": "Air in the room",
+    "about": "Slide the window open, watch the CO2 fall, and hear in plain words when to shut it and which room to air next.",
+    "kind": "screens"
+  },
+  {
+    "name": "house-move",
+    "title": "Moving house",
+    "about": "Number your moving boxes, watch them load into a lorry to see if they fit, and tick off jobs up to moving day.",
+    "kind": "screens"
   }
 ]
