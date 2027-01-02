@@ -1,0 +1,289 @@
+.root {
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.section {
+  /* The standing picture sets the scale of everything on the table. */
+  --stand: min(40vw, 66svh, 980px);
+  --flat: 0.4;
+  --radius: calc(var(--stand) * 1.78);
+  --tilt: 54deg;
+  --step: 15.8;
+  --room: 7.5;
+
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  min-height: 100svh;
+  padding: clamp(40px, 7svh, 88px) clamp(20px, 5vw, 96px) clamp(64px, 9svh, 96px);
+  overflow: clip;
+}
+
+.head {
+  text-align: center;
+}
+
+.head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 112px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.head p {
+  margin: 16px 0 0;
+  color: var(--sec-muted);
+  font-size: clamp(17px, 0.86vw, 22px);
+  line-height: 1.5;
+}
+
+/* The table: tipped away from you, its front edge where the middle picture stands. */
+.stage {
+  display: grid;
+  align-items: end;
+  margin-inline: calc(clamp(20px, 5vw, 96px) * -1);
+  perspective: calc(var(--stand) * 2.7);
+  perspective-origin: 50% 20%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ring {
+  --lift: 1;
+
+  position: relative;
+  height: calc(var(--stand) * 0.84);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  outline: none;
+  /* The flat pictures lie behind this box, so it must let the pointer through to them. */
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+/* A place on the ring, then up on its lower edge and towards you. */
+.photo {
+  --turn: calc(
+    (var(--d) * var(--step) + clamp(-1, var(--d), 1) * var(--room) * var(--lift)) *
+    1deg
+  );
+
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--stand) / 2);
+  width: var(--stand);
+  aspect-ratio: 3 / 2;
+  opacity: var(--show);
+  pointer-events: auto;
+  outline: none;
+  transform-origin: 50% 100%;
+  transform: rotateX(var(--tilt)) translateY(calc(var(--radius) * -1))
+    rotateZ(calc(var(--turn) * -1)) translateY(var(--radius))
+    rotateX(calc(var(--tilt) * var(--up) * -1))
+    scale(calc(var(--flat) + (1 - var(--flat)) * var(--up)));
+  will-change: transform;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo::after {
+  position: absolute;
+  inset: 0;
+  background: var(--sec-bg);
+  content: "";
+  opacity: calc(0.34 * (1 - var(--up)));
+}
+
+.ring:focus-visible .photo[aria-selected="true"],
+.ring:has(:focus-visible) .photo[aria-selected="true"] {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 5px;
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+.caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 17.6em);
+  column-gap: 28px;
+  width: var(--stand);
+  justify-content: space-between;
+}
+
+.where,
+.note {
+  animation: arrive 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.where h3 {
+  margin: 0;
+  color: var(--sec-accent);
+  font-family: var(--font-display);
+  font-size: clamp(32px, 2.8vw, 52px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.where p {
+  margin: 8px 0 0;
+  color: var(--sec-muted);
+  font-size: clamp(17px, 0.86vw, 22px);
+  line-height: 1.5;
+}
+
+.note {
+  min-height: 4.5em;
+  margin: 8px 0 0;
+  font-size: clamp(17px, 0.86vw, 22px);
+  line-height: 1.5;
+}
+
+.turn {
+  display: flex;
+  gap: 12px;
+  justify-self: start;
+}
+
+.turn button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid var(--sec-line);
+  border-radius: 50%;
+  background: none;
+  color: var(--sec-fg);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.turn button:hover {
+  border-color: var(--sec-fg);
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+}
+
+.print {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  min-height: 52px;
+  padding: 0 26px;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: clamp(17px, 0.86vw, 22px);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.print:hover {
+  background: var(--sec-fg);
+}
+
+.turn button:focus-visible,
+.print:focus-visible {
+  outline: 2px solid var(--sec-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1240px) {
+  .section {
+    --stand: min(60vw, 56svh);
+  }
+
+  .head h2 {
+    font-size: clamp(44px, 8.4vw, 84px);
+  }
+
+  .foot {
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+  }
+
+  .caption {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: auto;
+    grid-template-columns: auto minmax(0, 340px);
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 620px) {
+  .section {
+    --stand: min(74vw, 60svh);
+    --flat: 0.34;
+    --radius: calc(var(--stand) * 1.24);
+    --step: 19.5;
+    --room: 10;
+  }
+
+  .caption {
+    display: block;
+  }
+
+  .note {
+    min-height: 3em;
+    margin-top: 16px;
+  }
+
+  .foot {
+    gap: 24px 16px;
+  }
+
+  .print {
+    padding: 0 clamp(14px, 5vw, 26px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .where,
+  .note,
+  .turn button,
+  .print {
+    animation: none !important;
+    transition: none !important;
+  }
+}
