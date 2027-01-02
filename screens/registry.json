@@ -898,5 +898,17 @@
     "title": "Send a real postcard",
     "about": "Pick a photo, turn the card over, write on the back and drop it in the red letterbox for up to three people.",
     "kind": "screens"
+  },
+  {
+    "name": "sill-garden",
+    "title": "Water the plants",
+    "about": "Six plants on a window sill: hold a thirsty one until its pot turns dark, read its care, and do or skip the week's jobs.",
+    "kind": "screens"
+  },
+  {
+    "name": "hotel-stay",
+    "title": "Your hotel stay",
+    "about": "Slide the key to open your hotel room, pick breakfast, book the bar or a boat, and pay the bill before you leave.",
+    "kind": "screens"
   }
 ]
