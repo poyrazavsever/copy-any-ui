@@ -65,7 +65,7 @@ With NativeWind, add the preset the report names to `tailwind.config.js`, unless
 
 When the user wants a whole landing page, a hero, a section or a phone screen rather than a theme:
 
-1. Run `npx copy-any-ui add --list` and pick the closest block. There are 557 blocks for the web and, last in the list, 20 phone screens and 156 phone apps of two to four pages. The code and pictures of each are at `https://github.com/poyrazavsever/copy-any-ui/tree/main/blocks/<name>`, or `screens/<name>` for a phone screen. If two fit, describe both and let the user choose.
+1. Run `npx copy-any-ui add --list` and pick the closest block. There are 557 blocks for the web and, last in the list, 20 phone screens and 158 phone apps of two to four pages. The code and pictures of each are at `https://github.com/poyrazavsever/copy-any-ui/tree/main/blocks/<name>`, or `screens/<name>` for a phone screen. If two fit, describe both and let the user choose.
 2. Run `npx copy-any-ui add <name>`.
    - In a Next.js project the block is ready: the code goes to `components/blocks/<name>/`, the pictures to `public/blocks/<name>/`, and the command prints the import line.
    - In an Expo project the phone screens are ready in the same way, with their pictures beside the code. Render the component as a whole route; it takes care of the safe areas and loads its own fonts. Colours are in its `theme.ts`. An app of several pages takes `start` with the page to open; its `block.json` names the `pages`, each in its own file, so you can also give every page its own route.

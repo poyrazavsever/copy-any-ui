@@ -1,0 +1,43 @@
+{
+  "name": "world-hours",
+  "title": "World clock for friends",
+  "about": "Drag one line of time across four skies, find the hours when all your friends are awake, and share the one you pick.",
+  "kind": "screens",
+  "component": "WorldHours",
+  "pages": [
+    "now",
+    "meet",
+    "places"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/instrument-sans",
+    "expo-font",
+    "expo-haptics",
+    "expo-linear-gradient",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "add.tsx",
+    "data.ts",
+    "hours.tsx",
+    "index.tsx",
+    "meet.tsx",
+    "now.tsx",
+    "parts.tsx",
+    "places.tsx",
+    "plan.ts",
+    "row.tsx",
+    "skies.tsx",
+    "sky.ts",
+    "theme.ts",
+    "time.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

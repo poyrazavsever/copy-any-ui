@@ -1054,5 +1054,17 @@
     "title": "Neighbour help",
     "about": "Tap a lit window to see which neighbour needs a hand, promise to help, or light your own window in three taps.",
     "kind": "screens"
+  },
+  {
+    "name": "baby-wait",
+    "title": "Forty weeks",
+    "about": "See your week, compare the baby's length with a ukulele or a spoon, pack the bag and tap each movement you feel.",
+    "kind": "screens"
+  },
+  {
+    "name": "world-hours",
+    "title": "World clock for friends",
+    "about": "Drag one line of time across four skies, find the hours when all your friends are awake, and share the one you pick.",
+    "kind": "screens"
   }
 ]
