@@ -1356,6 +1356,12 @@
     "kind": "heroes"
   },
   {
+    "name": "consulting-hero",
+    "title": "Consulting hero: Hero section",
+    "about": "A calm first screen for an advisory firm: one clear sentence, a large quiet photo, and three questions that lead to the right talk.",
+    "kind": "heroes"
+  },
+  {
     "name": "mega-menu",
     "title": "Mega menu: Navigation section",
     "about": "A furniture shop mega menu with photo tiles and short lists. The panel slides between topics, and goes three levels deep on a phone.",
@@ -3183,6 +3189,12 @@
     "name": "event-page",
     "title": "One evening in May: Event page",
     "about": "The page for one evening: who, where, when, who is coming and a seat for you.",
+    "kind": "sections"
+  },
+  {
+    "name": "services-rows",
+    "title": "Services in rows: Services section section",
+    "about": "Five services as wide rows. The open one grows, shows what you get, how long it takes and where it starts in price.",
     "kind": "sections"
   }
 ]

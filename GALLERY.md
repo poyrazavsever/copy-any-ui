@@ -1,8 +1,8 @@
-# All 681 designs
+# All 683 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (130) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (166) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (60) · [Sections](#sections) (185)
+[Phone apps](#phone-apps) (130) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (166) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (61) · [Sections](#sections) (186)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -1027,6 +1027,9 @@ One screen each, also for [Expo](README.md#phone-screens).
     <td width="50%"><a href="blocks/anamorph-hero"><img alt="Seen from the side: Hero section" src="assets/blocks/anamorph-hero.webp"></a><br><b>Seen from the side: Hero section</b><br><code>npx copy-any-ui add anamorph-hero</code></td>
     <td width="50%"><a href="blocks/balloon-rise"><img alt="Lighter than morning: Hero section" src="assets/blocks/balloon-rise.webp"></a><br><b>Lighter than morning: Hero section</b><br><code>npx copy-any-ui add balloon-rise</code></td>
   </tr>
+  <tr>
+    <td width="50%"><a href="blocks/consulting-hero"><img alt="Consulting hero: Hero section" src="assets/blocks/consulting-hero.webp"></a><br><b>Consulting hero: Hero section</b><br><code>npx copy-any-ui add consulting-hero</code></td>
+  </tr>
 </table>
 
 ## Sections
@@ -1402,6 +1405,7 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/event-page"><img alt="One evening in May: Event page" src="assets/blocks/event-page.webp"></a><br><b>One evening in May: Event page</b><br><code>npx copy-any-ui add event-page</code></td>
+    <td width="50%"><a href="blocks/services-rows"><img alt="Services in rows: Services section section" src="assets/blocks/services-rows.webp"></a><br><b>Services in rows: Services section section</b><br><code>npx copy-any-ui add services-rows</code></td>
   </tr>
 </table>
 
