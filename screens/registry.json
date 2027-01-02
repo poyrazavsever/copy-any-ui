@@ -958,5 +958,17 @@
     "title": "Go for a run",
     "about": "Pick one of three runs, watch each kilometre close its ring, then read your pace bar by bar and see when to rest.",
     "kind": "screens"
+  },
+  {
+    "name": "wedding-plan",
+    "title": "Plan a wedding",
+    "about": "Count the days to a wedding, drag guests to chairs at round tables, and move one moment so the rest of the day follows.",
+    "kind": "screens"
+  },
+  {
+    "name": "lunch-round",
+    "title": "Lunch for the office",
+    "about": "Turn a round table to pick your plate, order with the whole office, follow the bike and tick off who paid you back.",
+    "kind": "screens"
   }
 ]

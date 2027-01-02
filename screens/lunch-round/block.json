@@ -1,0 +1,48 @@
+{
+  "name": "lunch-round",
+  "title": "Lunch for the office",
+  "about": "Turn a round table to pick your plate, order with the whole office, follow the bike and tick off who paid you back.",
+  "kind": "screens",
+  "component": "LunchRound",
+  "pages": [
+    "menu",
+    "order",
+    "way"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "index.tsx",
+    "menu.tsx",
+    "order.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "plates.tsx",
+    "rim.tsx",
+    "theme.ts",
+    "way.tsx",
+    "pictures/caesar.webp",
+    "pictures/clams.webp",
+    "pictures/garden.webp",
+    "pictures/salmon.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "caesar, clams, salmon, garden",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Frames For Your Heart"
+    }
+  ]
+}
