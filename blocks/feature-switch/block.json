@@ -1,0 +1,24 @@
+{
+  "name": "feature-switch",
+  "title": "Feature with tabs: Feature section section",
+  "about": "Four things a phone system does, each with a small working picture that changes in place.",
+  "kind": "sections",
+  "component": "FeatureSwitchPage",
+  "reference": "https://dribbble.com/shots/27404643",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "calls.tsx",
+    "data.ts",
+    "feature-switch.module.css",
+    "feature.tsx",
+    "hours.tsx",
+    "notes.tsx",
+    "index.tsx",
+    "team.tsx",
+    "use-caller.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,0 +1,47 @@
+{
+  "name": "eye-clinic",
+  "title": "Clinic landing page",
+  "about": "An eye practice where the page itself shows what sharp sight means, with honest treatments, costs and a visit to book.",
+  "kind": "pages",
+  "component": "EyeClinicPage",
+  "reference": "https://dribbble.com/shots/27977073",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "booking.tsx",
+    "clinic.ts",
+    "drawings.tsx",
+    "eye-clinic.module.css",
+    "lens.tsx",
+    "light-check.tsx",
+    "nav.tsx",
+    "index.tsx",
+    "reasons.tsx",
+    "state.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "eye-clinic",
+      "files": [
+        "lighthouse-soft.webp",
+        "lighthouse.webp",
+        "red-house.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "lighthouse",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Paulius Dragunas"
+    },
+    {
+      "what": "four cabin photos",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1449158743715-0a90ebb6d2d8, photo-1482192505345-5655af888cc4, photo-1518780664697-55e3ad937233, photo-1510798831971-661eb04b3739"
+    }
+  ]
+}
