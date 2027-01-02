@@ -1044,6 +1044,12 @@
     "kind": "pages"
   },
   {
+    "name": "backpack-shop",
+    "title": "Product page landing page",
+    "about": "One backpack, opened up: what fits, how it is mended, and which size suits your back.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -3327,6 +3333,12 @@
     "name": "tools-connect",
     "title": "Works with: Integrations section section",
     "about": "Pick the tools you already use and see what each of them will send across.",
+    "kind": "sections"
+  },
+  {
+    "name": "old-and-new",
+    "title": "Before and with us: Comparison section section",
+    "about": "A working week without us beside the same week with us, hour by hour.",
     "kind": "sections"
   }
 ]

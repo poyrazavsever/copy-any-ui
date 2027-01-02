@@ -1,8 +1,8 @@
-# All 729 designs
+# All 731 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (154) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (174) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (197)
+[Phone apps](#phone-apps) (154) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (175) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (198)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -708,6 +708,9 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/hearing-aids"><img alt="Product page landing page" src="assets/blocks/hearing-aids.webp"></a><br><b>Product page landing page</b><br><code>npx copy-any-ui add hearing-aids</code></td>
     <td width="50%"><a href="blocks/bowling-alley"><img alt="Bowling alley landing page" src="assets/blocks/bowling-alley.webp"></a><br><b>Bowling alley landing page</b><br><code>npx copy-any-ui add bowling-alley</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/backpack-shop"><img alt="Product page landing page" src="assets/blocks/backpack-shop.webp"></a><br><b>Product page landing page</b><br><code>npx copy-any-ui add backpack-shop</code></td>
   </tr>
 </table>
 
@@ -1498,6 +1501,7 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/tools-connect"><img alt="Works with: Integrations section section" src="assets/blocks/tools-connect.webp"></a><br><b>Works with: Integrations section section</b><br><code>npx copy-any-ui add tools-connect</code></td>
+    <td width="50%"><a href="blocks/old-and-new"><img alt="Before and with us: Comparison section section" src="assets/blocks/old-and-new.webp"></a><br><b>Before and with us: Comparison section section</b><br><code>npx copy-any-ui add old-and-new</code></td>
   </tr>
 </table>
 

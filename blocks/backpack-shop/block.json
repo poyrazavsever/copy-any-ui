@@ -1,0 +1,28 @@
+{
+  "name": "backpack-shop",
+  "title": "Product page landing page",
+  "about": "One backpack, opened up: what fits, how it is mended, and which size suits your back.",
+  "kind": "pages",
+  "component": "BackpackShopPage",
+  "reference": "https://dribbble.com/shots/27161130",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "backpack-shop.module.css",
+    "bag.tsx",
+    "buy.tsx",
+    "data.ts",
+    "fits.tsx",
+    "hero.tsx",
+    "objects.tsx",
+    "index.tsx",
+    "parts.tsx",
+    "shop.tsx",
+    "size.tsx",
+    "weave.tsx",
+    "years.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
