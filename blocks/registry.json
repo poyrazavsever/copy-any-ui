@@ -1008,6 +1008,12 @@
     "kind": "pages"
   },
   {
+    "name": "apartment-building",
+    "title": "Property development landing page",
+    "about": "One new building with fourteen flats: pick a floor on the drawn front, see plan, light and price, and book a visit.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -3243,6 +3249,12 @@
     "name": "journal-row",
     "title": "Journal row: Blog section section",
     "about": "Four stories side by side; the one you point at opens wide and shows how it begins.",
+    "kind": "sections"
+  },
+  {
+    "name": "app-banner",
+    "title": "App download banner: Call to action section",
+    "about": "A download section with one phone in the middle and holiday pictures that slide past behind it.",
     "kind": "sections"
   }
 ]
