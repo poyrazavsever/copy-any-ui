@@ -1,8 +1,8 @@
-# All 725 designs
+# All 727 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (152) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (173) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (196)
+[Phone apps](#phone-apps) (152) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (174) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (197)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -703,6 +703,7 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/hearing-aids"><img alt="Product page landing page" src="assets/blocks/hearing-aids.webp"></a><br><b>Product page landing page</b><br><code>npx copy-any-ui add hearing-aids</code></td>
+    <td width="50%"><a href="blocks/bowling-alley"><img alt="Bowling alley landing page" src="assets/blocks/bowling-alley.webp"></a><br><b>Bowling alley landing page</b><br><code>npx copy-any-ui add bowling-alley</code></td>
   </tr>
 </table>
 
@@ -1490,6 +1491,9 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/big-stats"><img alt="One number: Numbers section section" src="assets/blocks/big-stats.webp"></a><br><b>One number: Numbers section section</b><br><code>npx copy-any-ui add big-stats</code></td>
     <td width="50%"><a href="blocks/lets-talk"><img alt="Write to us: Contact section section" src="assets/blocks/lets-talk.webp"></a><br><b>Write to us: Contact section section</b><br><code>npx copy-any-ui add lets-talk</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/tools-connect"><img alt="Works with: Integrations section section" src="assets/blocks/tools-connect.webp"></a><br><b>Works with: Integrations section section</b><br><code>npx copy-any-ui add tools-connect</code></td>
   </tr>
 </table>
 

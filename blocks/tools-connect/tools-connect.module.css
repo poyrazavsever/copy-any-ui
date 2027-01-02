@@ -1,0 +1,614 @@
+/* Works with. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :where(h2, h3, h4, p, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.root .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.75rem, 4.5svh, 3.25rem);
+  max-width: 88rem;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4svh, 4rem) clamp(1.25rem, 5vw, 5rem);
+}
+
+.intro,
+.stage {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) clamp(4.5rem, 9vw, 8.5rem) minmax(0, 27rem)
+    clamp(4.5rem, 9vw, 8.5rem) minmax(0, 1fr);
+}
+
+.intro {
+  align-items: end;
+}
+
+.intro h2 {
+  grid-column: 1 / 4;
+  font-family: var(--font-display);
+  font-size: clamp(2.375rem, 4.3vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.03;
+}
+
+.intro h2 span {
+  display: block;
+}
+
+.intro p {
+  grid-column: 5;
+  padding-bottom: 0.3rem;
+  color: var(--sec-muted);
+  text-wrap: pretty;
+}
+
+/* Tiles, lines, panel, lines, tiles. Tiles share the height evenly, which is what geometry.ts counts on. */
+
+.stage {
+  height: 35rem;
+}
+
+.tiles {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tiles li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.root .tile {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  padding: 1.375rem 1.5rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--sec-tile);
+  box-shadow: 0 0 0 0 var(--sec-fg);
+  transition: box-shadow 0.25s;
+}
+
+.root .tile:hover {
+  box-shadow: 0 0 0 2px var(--sec-quiet-line);
+}
+
+.root .tile[aria-pressed="true"] {
+  box-shadow: 0 0 0 2.5px var(--sec-fg);
+}
+
+.mark {
+  width: 4rem;
+  height: 4rem;
+  margin-left: -0.25rem;
+  transition: transform 0.35s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.tile:active .mark {
+  transform: scale(0.92);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.kind {
+  color: var(--sec-muted);
+  font-size: 1.0625rem;
+}
+
+.state {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--sec-quiet-line);
+}
+
+.tile[data-on] .state {
+  background: var(--sec-fg);
+  box-shadow: none;
+  color: var(--sec-tile);
+}
+
+/* The lines */
+
+.gap {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.layer[data-shape="stacked"] {
+  display: none;
+}
+
+.layer svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.layer path {
+  fill: none;
+  stroke-width: 3.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.layer .quiet {
+  stroke: var(--sec-quiet-line);
+  stroke-width: 1.5;
+}
+
+.live [data-way="over"] {
+  stroke: var(--sec-accent);
+}
+
+.live [data-way="back"] {
+  stroke: var(--sec-back);
+}
+
+.live[data-draw] {
+  animation: draw 0.5s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.gap {
+  --hide: inset(-10% 100% -10% 0);
+}
+
+.gap[data-flipped] {
+  --hide: inset(-10% 0 -10% 100%);
+}
+
+@keyframes draw {
+  from {
+    clip-path: var(--hide);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+
+.port {
+  position: absolute;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: -0.4375rem;
+  border-radius: 50%;
+}
+
+.parcel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.625rem;
+  height: 1.625rem;
+  margin: -0.8125rem;
+  border-radius: 0.375rem;
+}
+
+.parcel::before {
+  position: absolute;
+  inset: 0 calc(50% - 0.1875rem);
+  background: var(--tape);
+  content: "";
+}
+
+.port[data-way="over"],
+.parcel[data-way="over"] {
+  --tape: var(--sec-accent-deep);
+  background: var(--sec-accent);
+}
+
+.port[data-way="back"],
+.parcel[data-way="back"] {
+  --tape: var(--sec-back-deep);
+  background: var(--sec-back);
+}
+
+.parcel[data-parcel],
+.parcel[data-rest="out"] {
+  opacity: 0;
+}
+
+/* The panel. Its rows have fixed heights, so the two headings meet the two ports. */
+
+.middle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--sec-panel);
+  color: var(--sec-panel-fg);
+  scroll-margin: 1rem;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  height: 3rem;
+  margin-bottom: 1.625rem;
+}
+
+.head h3 {
+  font-family: var(--font-display);
+  font-size: 2.125rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 3rem;
+}
+
+.head p,
+.stays {
+  color: var(--sec-panel-muted);
+  font-size: 1rem;
+}
+
+.list + .list {
+  margin-top: 1.25rem;
+}
+
+.list h4 {
+  color: var(--tone);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+
+.list[data-way="over"] {
+  --tone: var(--sec-accent);
+}
+
+.list[data-way="back"] {
+  --tone: var(--sec-back-light);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.625rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--sec-panel-line);
+  line-height: 1.3;
+}
+
+.list i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.375rem;
+  box-shadow: inset 0 0 0 1.5px var(--sec-panel-muted);
+  color: var(--sec-panel);
+}
+
+.list i svg {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.list [data-done] i {
+  background: var(--tone);
+  box-shadow: none;
+  animation: pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.list [data-done] i svg {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+.stays {
+  margin-top: auto;
+  line-height: 1.4;
+}
+
+.stays b {
+  display: block;
+  color: var(--sec-panel-fg);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.root .actions button {
+  min-height: 2.875rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.root .actions .main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1.375rem;
+  border-radius: 0.75rem;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  transition: background 0.2s;
+}
+
+.root .actions .main:hover {
+  background: var(--sec-panel-fg);
+}
+
+.root .actions .quit {
+  padding: 0 0.25rem;
+  color: var(--sec-panel-muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.root .actions .quit:hover {
+  color: var(--sec-panel-fg);
+}
+
+.panel :focus-visible {
+  outline-color: var(--sec-panel-fg);
+}
+
+/* Narrow: three tools above the panel, three below, the lines run up and down. */
+
+@media (max-width: 1359px) {
+  .intro p {
+    grid-column: 4 / 6;
+    padding-left: 2.5rem;
+  }
+}
+
+@media (max-width: 1099px) {
+  .section {
+    padding-block: 3.5rem;
+  }
+
+  .stage {
+    grid-template-rows: auto 5rem auto 5rem auto;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 46rem;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .intro {
+    width: 100%;
+    max-width: 46rem;
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .intro h2 {
+    grid-column: 1;
+    text-wrap: balance;
+  }
+
+  .intro p {
+    grid-column: 1;
+    max-width: 30rem;
+    padding-left: 0;
+  }
+
+  .tiles {
+    grid-template-rows: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mark {
+    margin-bottom: 1.5rem;
+  }
+
+  .layer[data-shape="wide"] {
+    display: none;
+  }
+
+  .layer[data-shape="stacked"] {
+    display: block;
+  }
+
+  .gap {
+    --hide: inset(0 -10% 100% -10%);
+  }
+
+  .gap[data-flipped] {
+    --hide: inset(100% -10% 0 -10%);
+  }
+
+  .stays {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .section {
+    gap: 2rem;
+    padding-block: 2.5rem;
+  }
+
+  .stage {
+    grid-template-rows: auto 3.75rem auto 3.75rem auto;
+  }
+
+  .intro h2 span {
+    display: inline;
+  }
+
+  .tiles {
+    gap: 0.5rem;
+  }
+
+  .root .tile {
+    padding: 0.875rem 0.75rem 0.75rem;
+    border-radius: 1rem;
+  }
+
+  .mark {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .name {
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+
+  .kind {
+    font-size: 0.875rem;
+  }
+
+  .state {
+    top: 0.625rem;
+    right: 0.625rem;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .state svg {
+    width: 0.8125rem;
+  }
+
+  .panel {
+    padding: 1.125rem 1.25rem 1.25rem;
+    border-radius: 1.25rem;
+  }
+
+  .head {
+    margin-bottom: 0.5rem;
+  }
+
+  .head h3 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .panel {
+    padding-inline: 1rem;
+  }
+
+  .actions {
+    gap: 0.5rem;
+  }
+
+  .root .tile {
+    padding-inline: 0.5rem;
+  }
+
+  .name {
+    font-size: 1rem;
+  }
+
+  .mark {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .state {
+    right: 0.5rem;
+  }
+
+  .root .actions .main {
+    padding: 0 1rem;
+  }
+}

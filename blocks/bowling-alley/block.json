@@ -1,0 +1,29 @@
+{
+  "name": "bowling-alley",
+  "title": "Bowling alley landing page",
+  "about": "Twelve lanes, a kitchen and shoes that fit. See which lane is free tonight and what it costs for all of you.",
+  "kind": "pages",
+  "component": "BowlingAlleyPage",
+  "reference": "https://dribbble.com/shots/26546175",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bowling-alley.module.css",
+    "data.ts",
+    "hero-lane.tsx",
+    "kitchen.tsx",
+    "lane-sim.ts",
+    "leagues.tsx",
+    "index.tsx",
+    "party.tsx",
+    "pin.tsx",
+    "score-card.tsx",
+    "scoring.ts",
+    "stepper.tsx",
+    "tonight.tsx",
+    "way-there.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
