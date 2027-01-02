@@ -1,0 +1,43 @@
+{
+  "name": "fish-log",
+  "title": "A day by the water",
+  "about": "Tap a fish in a cut-open lake to see how deep it lives, measure your catch on a ruler, and count your year by the water.",
+  "kind": "screens",
+  "component": "FishLog",
+  "pages": [
+    "lake",
+    "catch",
+    "year"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/ibm-plex-sans",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "board.tsx",
+    "catch.tsx",
+    "data.ts",
+    "fish.tsx",
+    "index.tsx",
+    "lake.tsx",
+    "lines.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "photo.tsx",
+    "scene.tsx",
+    "shapes.ts",
+    "swimmer.tsx",
+    "theme.ts",
+    "water.tsx",
+    "year.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
