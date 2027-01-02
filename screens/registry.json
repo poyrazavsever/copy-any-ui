@@ -994,5 +994,17 @@
     "title": "A day by the water",
     "about": "Tap a fish in a cut-open lake to see how deep it lives, measure your catch on a ruler, and count your year by the water.",
     "kind": "screens"
+  },
+  {
+    "name": "tooth-time",
+    "title": "Tooth care at home",
+    "about": "Brush for two minutes as each tooth turns white, see the family's week, and keep what to ask at the next check.",
+    "kind": "screens"
+  },
+  {
+    "name": "my-scooter",
+    "title": "Your own scooter",
+    "about": "See how far your scooter still goes, slide to lock and watch it fold, and know when tyres, screws and brake are due.",
+    "kind": "screens"
   }
 ]
