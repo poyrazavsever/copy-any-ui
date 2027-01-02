@@ -1,0 +1,41 @@
+{
+  "name": "sleep-well",
+  "title": "Sleep better",
+  "about": "Turn a clock hand to your wake-up time and see when to lie down, then how the night went and which habits go with rest.",
+  "kind": "screens",
+  "component": "SleepWell",
+  "pages": [
+    "evening",
+    "morning",
+    "habits"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "data.ts",
+    "dial.tsx",
+    "evening.tsx",
+    "face.tsx",
+    "habits.tsx",
+    "hand.tsx",
+    "index.tsx",
+    "morning.tsx",
+    "night.tsx",
+    "pages.tsx",
+    "tabs.tsx",
+    "theme.ts",
+    "turn.ts",
+    "weeks.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

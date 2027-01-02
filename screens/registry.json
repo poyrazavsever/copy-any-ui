@@ -922,5 +922,17 @@
     "title": "Spanish for the trip",
     "about": "Ten scenes for a trip to Spain: tap word tiles into a sentence, try it softer or formal, and keep the words.",
     "kind": "screens"
+  },
+  {
+    "name": "day-weather",
+    "title": "Weather for the day",
+    "about": "Drag through the day and the whole screen takes the colour of the hour; see the best day to be outside and three towns' skies.",
+    "kind": "screens"
+  },
+  {
+    "name": "sleep-well",
+    "title": "Sleep better",
+    "about": "Turn a clock hand to your wake-up time and see when to lie down, then how the night went and which habits go with rest.",
+    "kind": "screens"
   }
 ]
