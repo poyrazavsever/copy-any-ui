@@ -1416,6 +1416,12 @@
     "kind": "heroes"
   },
   {
+    "name": "bank-hero",
+    "title": "Bank hero: Hero section",
+    "about": "A bank with three cards that fan open, and the one you pick shows what it costs and what it gives.",
+    "kind": "heroes"
+  },
+  {
     "name": "mega-menu",
     "title": "Mega menu: Navigation section",
     "about": "A furniture shop mega menu with photo tiles and short lists. The panel slides between topics, and goes three levels deep on a phone.",
@@ -3303,6 +3309,12 @@
     "name": "big-stats",
     "title": "One number: Numbers section section",
     "about": "One big number and four small ones, with the years behind them to slide through.",
+    "kind": "sections"
+  },
+  {
+    "name": "lets-talk",
+    "title": "Write to us: Contact section section",
+    "about": "A contact form you fill in like one sentence, with the address, the hours and who will answer.",
     "kind": "sections"
   }
 ]

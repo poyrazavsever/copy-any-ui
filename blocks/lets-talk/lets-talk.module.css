@@ -1,0 +1,615 @@
+/* A contact form written as one sentence. Every colour and font comes from the properties set on .root. */
+
+.root {
+  --edge: clamp(1.25rem, 4vw, 4rem);
+  --line: 1.72;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  display: grid;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-variation-settings: "ROND" 100;
+  line-height: 1.5;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root h2,
+.root h3,
+.root p,
+.root ul,
+.root address {
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  list-style: none;
+}
+
+.root b {
+  font-weight: 650;
+}
+
+.root a {
+  color: inherit;
+}
+
+.root button,
+.root input,
+.root select {
+  margin: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+}
+
+.root button {
+  cursor: pointer;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.inner {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr) 18.5rem;
+  column-gap: clamp(3rem, 7vw, 8rem);
+  row-gap: clamp(2rem, 5.5svh, 4.5rem);
+  width: 100%;
+  max-width: 112rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4svh, 3.5rem) var(--edge) clamp(2rem, 4svh, 3.5rem);
+}
+
+.title {
+  grid-column: 1 / -1;
+  margin-left: -0.05em !important;
+  font-family: var(--font-display);
+  font-size: 13.2cqw;
+  font-stretch: 151%;
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  white-space: nowrap;
+}
+
+/* The sentence */
+
+.stage {
+  position: relative;
+  min-width: 0;
+}
+
+.form {
+  position: relative;
+}
+
+.sentence {
+  container-type: inline-size;
+  font-size: clamp(1.5rem, min(3.25vw, 5.9svh), 3.75rem);
+  font-stretch: 112%;
+  font-weight: 450;
+  letter-spacing: -0.015em;
+  line-height: var(--line);
+}
+
+.word,
+.hold {
+  display: inline-block;
+}
+
+.hold {
+  white-space: nowrap;
+}
+
+.unit {
+  margin-left: 0.16em;
+}
+
+.gap {
+  position: relative;
+  display: inline-grid;
+  max-width: calc(100cqw - 1.9em);
+  min-width: 2.2em;
+  margin-right: 0.07em;
+  height: 1.4em;
+  align-items: center;
+  border-radius: 0.42em;
+  line-height: 1.4;
+  vertical-align: baseline;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--sec-gap);
+  transition: background-color 0.25s;
+}
+
+.gap[data-bad] .sheet {
+  background: var(--sec-accent);
+}
+
+.gap:focus-within .sheet {
+  box-shadow: 0 0 0 3px var(--sec-fg);
+}
+
+.measure,
+.printed,
+.control {
+  grid-area: 1 / 1;
+  padding: 0 0.38em;
+  overflow: hidden;
+  white-space: pre;
+}
+
+.gap[data-pick] > :is(.measure, .printed, .control) {
+  padding-right: 1.25em;
+}
+
+.gap[data-pick] {
+  max-width: calc(100cqw - 0.4em);
+}
+
+.measure {
+  visibility: hidden;
+}
+
+.printed {
+  position: relative;
+}
+
+.root .control {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border-radius: inherit;
+  outline: none;
+  appearance: none;
+  background: none;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+
+.root select.control {
+  cursor: pointer;
+}
+
+.control option {
+  background: var(--sec-gap);
+  color: var(--sec-fg);
+  font-size: 1rem;
+}
+
+.control::placeholder {
+  color: var(--sec-gap-hint);
+  opacity: 1;
+}
+
+.gap[data-bad] .control::placeholder {
+  color: var(--sec-accent-fg);
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 0.4em;
+  width: 0.62em;
+  height: 0.62em;
+  margin-top: -0.28em;
+  pointer-events: none;
+}
+
+.send {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin-top: clamp(1rem, 3svh, 2rem);
+}
+
+.root .sun {
+  flex: none;
+  width: clamp(6.5rem, 15svh, 8.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  font-size: 1.5rem;
+  font-stretch: 112%;
+  font-weight: 600;
+  transition: scale 0.4s var(--out);
+}
+
+.sun:hover {
+  scale: 1.06;
+}
+
+.sun:active {
+  scale: 0.96;
+}
+
+.say {
+  max-width: 34rem;
+}
+
+.say li + li {
+  margin-top: 0.1rem;
+}
+
+/* Beside it */
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 0.7rem;
+}
+
+.side b,
+.side span {
+  display: block;
+}
+
+.side address a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.root .phone {
+  display: inline-block;
+  font-size: 1.75rem;
+  font-stretch: 112%;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.75rem;
+  text-decoration: none;
+}
+
+.root a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.now {
+  font-weight: 650;
+}
+
+.who b {
+  animation: arrive 0.45s var(--out);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* The sheet that folds: --w and --h are measured from the sentence when it is sent. */
+
+.paper {
+  position: absolute;
+  top: calc(var(--margin) * -1);
+  left: calc(var(--margin) * -1);
+  display: flex;
+  width: var(--w);
+  height: var(--h);
+  perspective: 3000px;
+  transform-style: preserve-3d;
+  perspective-origin: 30% 40%;
+  animation: settle 0.5s 1.2s var(--out) both;
+}
+
+.quarter,
+.right,
+.lower {
+  position: relative;
+  width: calc(var(--w) / 2);
+  height: calc(var(--h) / 2);
+  transform-style: preserve-3d;
+}
+
+.quarter,
+.right {
+  flex: none;
+}
+
+.lower {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  transform-origin: 50% 0;
+  animation: fold-up 0.56s 0.3s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.right {
+  transform-origin: 0 50%;
+  animation: fold-over 0.62s 0.76s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.front {
+  animation: whiten 0.26s ease-out both;
+}
+
+.back {
+  background: var(--sec-fold);
+  transform: rotateX(180deg);
+}
+
+.outside {
+  background: var(--sec-gap);
+  transform: rotateY(180deg);
+}
+
+.crop {
+  position: absolute;
+  width: calc(var(--w) - var(--margin) * 2);
+}
+
+.topLeft {
+  top: var(--margin);
+  left: var(--margin);
+}
+
+.topRight {
+  top: var(--margin);
+  left: calc(var(--margin) - var(--w) / 2);
+}
+
+.lowLeft {
+  top: calc(var(--margin) - var(--h) / 2);
+  left: var(--margin);
+}
+
+.lowRight {
+  top: calc(var(--margin) - var(--h) / 2);
+  left: calc(var(--margin) - var(--w) / 2);
+}
+
+@keyframes whiten {
+  from {
+    background: transparent;
+  }
+  to {
+    background: var(--sec-gap);
+  }
+}
+
+@keyframes fold-up {
+  to {
+    transform: translateZ(1px) rotateX(180deg);
+  }
+}
+
+@keyframes fold-over {
+  to {
+    transform: translateZ(3px) rotateY(-180deg);
+  }
+}
+
+@keyframes settle {
+  to {
+    transform: translate(var(--margin), var(--margin));
+  }
+}
+
+/* The sent note */
+
+.done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.75rem clamp(1.75rem, 3vw, 3rem);
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: calc(var(--w) / 2);
+  min-width: 11rem;
+  max-width: 100%;
+  min-height: calc(var(--h) / 2);
+  padding: clamp(1rem, 2vw, 1.75rem);
+  background: var(--sec-gap);
+  overflow-wrap: anywhere;
+}
+
+.to {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-stretch: 112%;
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.to span {
+  display: block;
+  color: var(--sec-gap-hint);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+.from {
+  max-width: calc(100% - 5.5rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.to,
+.from,
+.thanks {
+  animation: arrive 0.5s var(--out) both;
+}
+
+.thanks {
+  flex: 1 1 17rem;
+  overflow-wrap: anywhere;
+}
+
+.thanks h3 {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-stretch: 125%;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  outline: none;
+}
+
+.thanks p {
+  margin-top: 0.9rem;
+}
+
+.root .again {
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  background: none;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* The yellow button comes down from its place and closes the note. */
+.seal {
+  --px: 72;
+  --seal: calc(var(--px) * 1px);
+  --x: calc(var(--w) / 2 - var(--seal) - 1.25rem);
+  --y: calc(var(--h) / 2 - var(--seal) - 1.25rem);
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--seal);
+  height: var(--seal);
+  border-radius: 50%;
+  background: var(--sec-accent);
+  color: var(--sec-accent-fg);
+  transform: translate(var(--x), var(--y));
+  transform-origin: 0 0;
+}
+
+.seal svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.seal[data-step="fold"] {
+  animation: seal 0.62s 1.13s cubic-bezier(0.45, 0, 0.15, 1) backwards;
+}
+
+.seal[data-step="fold"] svg {
+  animation: arrive 0.3s 1.45s var(--out) backwards;
+}
+
+@keyframes seal {
+  from {
+    transform: translate(var(--sun-x), var(--sun-y)) scale(calc(var(--sun) / var(--px)));
+  }
+}
+
+@media (max-width: 1100px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-content: start;
+    row-gap: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .sentence {
+    font-size: clamp(1.5rem, 4.4vw, 2.75rem);
+  }
+
+  .side {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    padding-top: 1rem;
+  }
+
+  .root .phone {
+    margin-top: -0.55rem;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .root {
+    --line: 2;
+  }
+
+  .gap {
+    height: 1.72em;
+  }
+
+  .root .sun {
+    width: 6.5rem;
+  }
+
+  .from {
+    display: none;
+  }
+
+  .seal {
+    --px: 56;
+    --x: calc(var(--w) / 2 - var(--seal) - 1rem);
+    --y: calc(var(--h) / 2 - var(--seal) - 1rem);
+  }
+
+  .send {
+    gap: 1.25rem;
+  }
+
+  .side {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding-bottom: 4rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .sentence {
+    font-size: 1.35rem;
+  }
+
+  .gap {
+    height: 1.87em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

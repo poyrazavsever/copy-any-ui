@@ -1,0 +1,578 @@
+.root {
+  --sec-bg: #dff1e8;
+  --sec-bg-light: #f1faf5;
+  --sec-fg: #123a2d;
+  --sec-muted: #42655a;
+  --sec-accent: #c8341b;
+  --sec-accent-fg: #ffffff;
+  --sec-line: #a9cbbc;
+  --sec-field: #ffffff;
+  --sec-veil: rgb(18 58 45 / 0.45);
+  --sec-shadow: rgb(9 48 35 / 0.34);
+  --card-day: #ffd83d;
+  --card-day-edge: #c99700;
+  --card-day-ink: #123a2d;
+  --card-away: #f0492e;
+  --card-away-edge: #a72713;
+  --card-away-ink: #ffffff;
+  --card-pair: #14573f;
+  --card-pair-edge: #08301f;
+  --card-pair-ink: #ffffff;
+  --font-display: var(--sec-font-display), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--sec-font-body), "Helvetica Neue", Arial, sans-serif;
+
+  --pad: clamp(20px, 4.4vw, 120px);
+  --card: clamp(200px, min(20.4vw, 32.5svh), 560px);
+  --glide: cubic-bezier(0.2, 0.75, 0.15, 1);
+
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: linear-gradient(115deg, var(--sec-bg-light), var(--sec-bg) 62%);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: clamp(16px, 0.55vw + 10px, 26px);
+  line-height: 1.45;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 4px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header */
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(68px, 9.4svh, 112px);
+  padding: 0 var(--pad);
+}
+
+.header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.5em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo svg {
+  width: 0.95em;
+  fill: var(--sec-accent);
+}
+
+.nav {
+  display: flex;
+  gap: clamp(24px, 2.8vw, 64px);
+  font-weight: 500;
+}
+
+.nav a {
+  line-height: 44px;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 0.2s;
+}
+
+.nav a:hover {
+  text-decoration-color: currentcolor;
+}
+
+.menuButton,
+.close {
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menuButton {
+  display: none;
+}
+
+/* Words left, cards and their facts right */
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 1.1fr;
+  column-gap: clamp(24px, 3vw, 80px);
+  padding: 0 var(--pad) clamp(20px, 3.6svh, 64px);
+}
+
+.title {
+  grid-area: 1 / 1;
+  align-self: end;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.9vw, 152px);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.action {
+  grid-area: 2 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(24px, 3.8svh, 48px);
+  padding-top: clamp(20px, 3.2svh, 44px);
+}
+
+.action p {
+  max-width: 25em;
+  margin: 0;
+  font-size: 1.14em;
+  text-wrap: pretty;
+}
+
+.button {
+  min-height: 3.3em;
+  padding: 0 1.7em;
+  border: 0;
+  border-radius: 10px;
+  background: var(--sec-fg);
+  color: var(--sec-accent-fg);
+  font: 600 1.06em / 1.2 var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background: var(--sec-accent);
+}
+
+.choice {
+  grid-area: 1 / 2 / 3 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+/* The fan */
+.stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: calc(1.78 * var(--card));
+  perspective: calc(5.4 * var(--card));
+}
+
+.hand {
+  position: relative;
+  left: calc(-0.1 * var(--card));
+  width: var(--card);
+  height: calc(1.587 * var(--card));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card,
+.deal,
+.edge,
+.shadow,
+.face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: calc(0.072 * var(--card));
+}
+
+.card {
+  color: var(--ink);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card[data-picked="true"] {
+  cursor: default;
+}
+
+.root [data-card="day"] {
+  --paint: var(--card-day);
+  --side: var(--card-day-edge);
+  --ink: var(--card-day-ink);
+}
+
+.root [data-card="away"] {
+  --paint: var(--card-away);
+  --side: var(--card-away-edge);
+  --ink: var(--card-away-ink);
+}
+
+.root [data-card="pair"] {
+  --paint: var(--card-pair);
+  --side: var(--card-pair-edge);
+  --ink: var(--card-pair-ink);
+}
+
+.deal {
+  transform-style: preserve-3d;
+  animation: open 1.15s cubic-bezier(0.3, 0.9, 0.2, 1) 0.15s backwards;
+  transition: translate 0.35s var(--glide);
+}
+
+@keyframes open {
+  from {
+    transform: var(--closed);
+  }
+}
+
+.edge {
+  background: var(--side);
+}
+
+.face {
+  overflow: hidden;
+  background: var(--paint);
+}
+
+/* lit from the upper left: a thin bright rim there, none below */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 1px 1.5px 0 rgb(255 255 255 / 0.55),
+    inset -1px -1px 0 rgb(0 0 0 / 0.1);
+}
+
+.shadow {
+  inset: 3%;
+  box-shadow: calc(0.05 * var(--card)) calc(0.09 * var(--card)) calc(0.15 * var(--card))
+    calc(0.01 * var(--card)) var(--sec-shadow);
+  transform: translateZ(calc(-0.06 * var(--card)));
+  pointer-events: none;
+}
+
+.shine {
+  position: absolute;
+  inset: -10% -75%;
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.3) 43%,
+    rgb(255 255 255 / 0.07) 50%,
+    rgb(255 255 255 / 0.2) 50.3%,
+    transparent 60%
+  );
+}
+
+.print,
+.marks {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cardName {
+  fill: currentcolor;
+  font-family: var(--font-display);
+  font-size: 37px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+@media (hover: hover) {
+  .card[data-picked="false"]:hover .deal {
+    translate: 0 -4%;
+  }
+}
+
+/* The picker and what the picked card costs and gives */
+.picker {
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.option {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center start;
+  min-height: 48px;
+  border-bottom: 2px solid var(--sec-line);
+  font-family: var(--font-display);
+  font-size: 1.1em;
+  font-weight: 600;
+  color: var(--sec-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.option::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 6px;
+  background: var(--paint);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--glide);
+}
+
+.option:hover,
+.option:has(input:checked) {
+  color: var(--sec-fg);
+}
+
+.option:has(input:checked)::after {
+  transform: none;
+}
+
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sheet {
+  padding-top: clamp(12px, 1.9svh, 26px);
+}
+
+.about {
+  margin: 0;
+  color: var(--sec-muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: clamp(8px, 1.5svh, 20px) 0 0;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--sec-muted);
+  line-height: 1.3;
+}
+
+.facts .figure {
+  color: var(--sec-fg);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.7vw, 76px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Order */
+.dialog {
+  width: min(500px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 44px 40px 40px;
+  overflow: auto;
+  border: 0;
+  border-top: 14px solid var(--paint);
+  border-radius: 14px;
+  background: var(--sec-field);
+  color: var(--sec-fg);
+  font-size: 17px;
+}
+
+.dialog::backdrop {
+  background: var(--sec-veil);
+}
+
+.closeForm {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.close {
+  display: grid;
+}
+
+.orderTitle {
+  margin: 0 24px 14px 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.orderText {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.orderForm {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.orderForm label {
+  font-weight: 600;
+}
+
+.orderForm input {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  border: 1.5px solid var(--sec-muted);
+  border-radius: 10px;
+  background: var(--sec-field);
+  color: inherit;
+  font: inherit;
+}
+
+.orderForm input::placeholder {
+  color: var(--sec-muted);
+  opacity: 1;
+}
+
+.orderForm .button {
+  margin-top: 10px;
+}
+
+/* One column: pick first, order below */
+@media (max-width: 899px) {
+  .root {
+    --card: clamp(120px, min(39.5vw, 30svh), 330px);
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 88px;
+  }
+
+  .title {
+    align-self: auto;
+    padding-top: clamp(8px, 2vw, 32px);
+    font-size: clamp(33px, 10vw, 84px);
+  }
+
+  .stage {
+    flex: none;
+    min-height: calc(1.95 * var(--card));
+  }
+
+  .action {
+    flex-direction: column-reverse;
+    gap: 20px;
+    padding-top: 28px;
+  }
+}
+
+@media (max-width: 639px) {
+  .menuButton {
+    display: grid;
+    margin-right: -9px;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px var(--pad) 20px;
+    background: var(--sec-bg-light);
+    box-shadow: 0 1px 0 var(--sec-line);
+    font-size: 20px;
+  }
+
+  .nav[data-open="true"] {
+    display: flex;
+  }
+
+  .nav a {
+    line-height: 52px;
+  }
+
+  .action .button {
+    width: 100%;
+  }
+
+  .facts dd {
+    font-size: 15px;
+  }
+
+  .facts .figure {
+    font-size: 28px;
+  }
+
+  .dialog {
+    padding: 36px 24px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deal,
+  .button,
+  .nav a,
+  .option,
+  .option::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
