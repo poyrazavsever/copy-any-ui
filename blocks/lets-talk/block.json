@@ -1,0 +1,24 @@
+{
+  "name": "lets-talk",
+  "title": "Write to us: Contact section section",
+  "about": "A contact form you fill in like one sentence, with the address, the hours and who will answer.",
+  "kind": "sections",
+  "component": "LetsTalkSection",
+  "reference": "https://dribbble.com/shots/27801377",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "clock.ts",
+    "contact.tsx",
+    "folding.tsx",
+    "lets-talk.module.css",
+    "message.ts",
+    "office.ts",
+    "index.tsx",
+    "sentence.tsx",
+    "use-reflow.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

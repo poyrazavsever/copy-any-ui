@@ -1,0 +1,24 @@
+{
+  "name": "bank-hero",
+  "title": "Bank hero: Hero section",
+  "about": "A bank with three cards that fan open, and the one you pick shows what it costs and what it gives.",
+  "kind": "heroes",
+  "component": "BankHeroPage",
+  "reference": "https://dribbble.com/shots/25952955",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bank-hero.module.css",
+    "card-face.tsx",
+    "card-fan.tsx",
+    "cards.ts",
+    "hero.tsx",
+    "order-dialog.tsx",
+    "index.tsx",
+    "poses.ts",
+    "site-header.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

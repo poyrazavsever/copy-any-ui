@@ -1,8 +1,8 @@
-# All 721 designs
+# All 723 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (150) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (173) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (195)
+[Phone apps](#phone-apps) (150) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (173) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (196)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -1088,6 +1088,7 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/sailing-hero"><img alt="Sailing hero: Hero section" src="assets/blocks/sailing-hero.webp"></a><br><b>Sailing hero: Hero section</b><br><code>npx copy-any-ui add sailing-hero</code></td>
+    <td width="50%"><a href="blocks/bank-hero"><img alt="Bank hero: Hero section" src="assets/blocks/bank-hero.webp"></a><br><b>Bank hero: Hero section</b><br><code>npx copy-any-ui add bank-hero</code></td>
   </tr>
 </table>
 
@@ -1484,6 +1485,7 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/big-stats"><img alt="One number: Numbers section section" src="assets/blocks/big-stats.webp"></a><br><b>One number: Numbers section section</b><br><code>npx copy-any-ui add big-stats</code></td>
+    <td width="50%"><a href="blocks/lets-talk"><img alt="Write to us: Contact section section" src="assets/blocks/lets-talk.webp"></a><br><b>Write to us: Contact section section</b><br><code>npx copy-any-ui add lets-talk</code></td>
   </tr>
 </table>
 
