@@ -1,0 +1,546 @@
+/* Two weeks side by side. Colours and fonts come from the custom properties on .root. */
+
+.root {
+  --side: clamp(1rem, 4.5vw, 8rem);
+  --gap: clamp(2rem, 5vw, 7rem);
+  --row: clamp(3.25rem, 8.4svh, 6rem);
+  --crack: 6px;
+  --names: 3.25rem;
+  --move: 380ms cubic-bezier(0.3, 0.8, 0.3, 1);
+  box-sizing: border-box;
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6svh, 5rem) var(--side) clamp(3.5rem, 9vw, 8rem);
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.root *,
+.root *::before {
+  box-sizing: border-box;
+}
+
+.root :where(h2, h3, p, ol, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: clamp(1.75rem, 5.4svh, 4rem);
+}
+
+.head h2 {
+  max-width: 12em;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.9vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* ---------- how many people ---------- */
+
+.staff {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  align-self: end;
+  padding-left: var(--names);
+}
+
+.staff label {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.staff output {
+  font-size: clamp(2.25rem, 3.1vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.staff input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  appearance: none;
+  touch-action: pan-y;
+}
+
+.staff input:active {
+  cursor: grabbing;
+}
+
+.staff input:focus-visible {
+  border-radius: 0.75rem;
+  outline-offset: 0;
+}
+
+.staff input::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(
+    to right,
+    var(--sec-fg) calc(0.875rem + (100% - 1.75rem) * var(--filled)),
+    var(--sec-line) 0
+  );
+}
+
+.staff input::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(
+    to right,
+    var(--sec-fg) calc(0.875rem + (100% - 1.75rem) * var(--filled)),
+    var(--sec-line) 0
+  );
+}
+
+.staff input::-webkit-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.625rem;
+  border: 0.25rem solid var(--sec-bg);
+  border-radius: 50%;
+  background: var(--sec-fg);
+  box-shadow: 0 0 0 2px var(--sec-fg);
+  appearance: none;
+}
+
+.staff input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0.25rem solid var(--sec-bg);
+  border-radius: 50%;
+  background: var(--sec-fg);
+  box-shadow: 0 0 0 2px var(--sec-fg);
+}
+
+/* ---------- the sum above each week ---------- */
+
+.sum {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  padding: 0 0 1.125rem var(--names);
+}
+
+.sum h3 {
+  grid-column: 1;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.total {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 2.9vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.note {
+  grid-column: 1 / -1;
+  color: var(--sec-muted);
+}
+
+.again {
+  display: inline-flex;
+  grid-row: 1;
+  grid-column: 2;
+  gap: 0.5rem;
+  align-items: center;
+  align-self: center;
+  min-height: 2.75rem;
+  margin: -0.75rem 0;
+  padding: 0 0 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--sec-accent);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.again:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------- five days, 9 am to 5 pm ---------- */
+
+.week {
+  position: relative;
+  padding-left: var(--names);
+}
+
+.bands i {
+  display: block;
+  height: calc(var(--row) - var(--crack));
+  margin-bottom: var(--crack);
+  border-radius: 10px;
+  background: var(--sec-day);
+}
+
+.days {
+  position: absolute;
+  inset: 0 0 auto var(--names);
+}
+
+.days li {
+  position: relative;
+  height: var(--row);
+}
+
+.day {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--names));
+  display: grid;
+  height: calc(100% - var(--crack));
+  align-items: center;
+  font-weight: 500;
+}
+
+.block,
+.label {
+  position: absolute;
+  top: 0;
+  height: calc(100% - var(--crack));
+}
+
+.block {
+  left: var(--start);
+  width: var(--length);
+  border-radius: 10px;
+  background: var(--sec-lost);
+  transition: width var(--move);
+}
+
+.label {
+  left: var(--label);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 0.625rem;
+  font-size: 1rem;
+  line-height: 1.25;
+  transition: left var(--move);
+}
+
+.name {
+  font-weight: 500;
+}
+
+.time {
+  color: var(--sec-muted);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.125rem;
+  color: var(--sec-muted);
+  font-size: 0.875rem;
+}
+
+/* ---------- the won time ---------- */
+
+.filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.melt {
+  position: absolute;
+  inset: 0 0 auto var(--names);
+  height: calc(var(--row) * 5);
+  filter: url("#old-and-new-melt");
+}
+
+.melt i {
+  position: absolute;
+  top: calc(var(--row) * var(--day));
+  left: var(--start);
+  width: var(--length);
+  height: calc(var(--row) - var(--crack));
+  background: var(--sec-accent);
+  transition:
+    top var(--move),
+    left var(--move),
+    width var(--move),
+    height var(--move),
+    background-color 260ms linear;
+}
+
+/* reaches over the crack to the free afternoon below */
+.melt i[data-joined] {
+  height: calc(var(--row) + 2px);
+}
+
+.side[data-apart] .melt {
+  filter: none;
+}
+
+.side[data-apart] .melt i {
+  border-radius: 10px;
+  background: var(--sec-lost);
+}
+
+/* Sideways first, then down: the pieces pour into the corner one after the other. */
+.side[data-melting] .melt i {
+  --late: calc(var(--turn) * 90ms);
+  animation: drop 1180ms linear var(--late);
+  transition:
+    left 900ms cubic-bezier(0.6, 0, 0.2, 1) var(--late),
+    width 900ms cubic-bezier(0.6, 0, 0.2, 1) var(--late),
+    top 820ms cubic-bezier(0.65, 0, 0.25, 1) calc(var(--late) + 260ms),
+    height 400ms ease calc(var(--late) + 800ms),
+    background-color 240ms linear calc(1500ms + var(--turn) * 45ms);
+}
+
+/* a block goes soft, falls as a drop and spreads out where it lands */
+@keyframes drop {
+  0%,
+  100% {
+    border-radius: 0;
+    transform: none;
+  }
+  30% {
+    border-radius: 50%;
+    transform: scale(0.94, 0.72);
+  }
+  62% {
+    border-radius: 50%;
+    transform: scale(0.96, 0.8);
+  }
+  84% {
+    border-radius: 30%;
+    transform: scale(1.16, 0.94);
+  }
+}
+
+.side[data-melting] .label {
+  transition: left 700ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+/* drops pass behind the times */
+.side[data-melting] .time {
+  color: var(--sec-fg);
+}
+
+.free {
+  position: absolute;
+  top: calc(var(--row) * var(--day));
+  left: calc(var(--names) + (100% - var(--names)) * var(--from));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: calc(var(--row) - var(--crack));
+  padding-left: 1.125rem;
+  color: var(--sec-accent-fg);
+  line-height: 1.15;
+  white-space: nowrap;
+  transition: opacity 260ms linear;
+}
+
+.free strong {
+  font-size: clamp(1.375rem, 1.75vw, 2.25rem);
+  font-weight: 600;
+}
+
+.side[data-apart] .free {
+  opacity: 0;
+  transition-duration: 80ms;
+}
+
+.side[data-melting] .free {
+  transition-delay: 1700ms;
+}
+
+/* ---------- the honest part ---------- */
+
+.honest {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+  margin-top: clamp(4rem, 9vw, 9rem);
+}
+
+.honest h3 {
+  grid-row: 1 / 3;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.3vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.honest ul {
+  padding-left: var(--names);
+}
+
+.honest li {
+  padding: 1.375rem 0;
+  border-top: 1px solid var(--sec-line);
+  font-size: clamp(1.125rem, 1.45vw, 1.75rem);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.honest li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.honest p {
+  padding: 1.375rem 0 0 var(--names);
+  border-top: 0;
+  color: var(--sec-muted);
+  font-size: 1rem;
+  text-wrap: balance;
+}
+
+/* ---------- one week under the other ---------- */
+
+@media (max-width: 900px) {
+  .root {
+    --names: 3.25rem;
+    --row: 3.75rem;
+  }
+
+  .compare,
+  .honest {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* stays in reach while both weeks pass by */
+  .staff {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    align-self: start;
+    margin: 0 calc(-1 * var(--side));
+    padding: 0.625rem var(--side) 0;
+    border-bottom: 1px solid var(--sec-line);
+    background: var(--sec-bg);
+  }
+
+  .staff output {
+    font-size: 2rem;
+  }
+
+  .honest {
+    row-gap: 1.75rem;
+  }
+
+  .honest h3 {
+    grid-row: auto;
+  }
+
+  .honest ul,
+  .honest p {
+    padding-left: 0;
+  }
+
+  .honest p {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .root {
+    --names: 2.5rem;
+    --row: 3.125rem;
+    --crack: 5px;
+  }
+
+  .compare {
+    row-gap: 1.5rem;
+  }
+
+  .sum {
+    padding-left: 0;
+    padding-bottom: 0.875rem;
+  }
+
+  .label {
+    padding-left: 0.4375rem;
+    font-size: 0.875rem;
+    line-height: 1.15;
+  }
+
+  .time {
+    font-size: 0.8125rem;
+  }
+
+  /* the names stand in the first week, in the same rows */
+  .side + .side .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .free {
+    padding-left: 0.75rem;
+  }
+
+  .free strong {
+    font-size: 1.1875rem;
+  }
+
+  .free span {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .root {
+    --names: 2.25rem;
+  }
+
+  .day {
+    font-size: 0.9375rem;
+  }
+
+  .label {
+    padding-left: 0.3125rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root .block,
+  .root .label,
+  .root .melt i,
+  .root .free {
+    animation: none !important;
+    transition: none !important;
+  }
+}
