@@ -1,8 +1,8 @@
-# All 727 designs
+# All 729 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (152) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (174) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (197)
+[Phone apps](#phone-apps) (154) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (174) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (197)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -314,6 +314,10 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/ferry-pass"><img alt="Ferry ticket" src="assets/screens/ferry-pass.webp"></a><br><b>Ferry ticket</b><br><code>npx copy-any-ui add ferry-pass</code></td>
     <td width="50%" valign="top"><a href="screens/money-change"><img alt="Currency at a glance" src="assets/screens/money-change.webp"></a><br><b>Currency at a glance</b><br><code>npx copy-any-ui add money-change</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/tennis-match"><img alt="Score a tennis match" src="assets/screens/tennis-match.webp"></a><br><b>Score a tennis match</b><br><code>npx copy-any-ui add tennis-match</code></td>
+    <td width="50%" valign="top"><a href="screens/draw-along"><img alt="Learn to draw" src="assets/screens/draw-along.webp"></a><br><b>Learn to draw</b><br><code>npx copy-any-ui add draw-along</code></td>
   </tr>
 </table>
 
