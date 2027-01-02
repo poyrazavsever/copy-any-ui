@@ -1,0 +1,46 @@
+{
+  "name": "golf-round",
+  "title": "A round of golf",
+  "about": "Drag the aim over a golf hole from above, read the metres, pick a club, write the card and see where strokes were lost.",
+  "kind": "screens",
+  "component": "GolfRound",
+  "pages": [
+    "hole",
+    "card",
+    "round"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/instrument-sans",
+    "expo-font",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "aim.tsx",
+    "card.tsx",
+    "clubs.tsx",
+    "course.tsx",
+    "data.ts",
+    "hole.tsx",
+    "holes.ts",
+    "index.tsx",
+    "longest.tsx",
+    "pad.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "plans.ts",
+    "play.ts",
+    "putts.tsx",
+    "round.tsx",
+    "score.ts",
+    "shapes.ts",
+    "tag.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

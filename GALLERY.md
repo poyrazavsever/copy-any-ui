@@ -1,8 +1,8 @@
-# All 695 designs
+# All 697 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (136) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (168) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (62) · [Sections](#sections) (189)
+[Phone apps](#phone-apps) (138) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (168) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (62) · [Sections](#sections) (189)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -282,6 +282,10 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/day-weather"><img alt="Weather for the day" src="assets/screens/day-weather.webp"></a><br><b>Weather for the day</b><br><code>npx copy-any-ui add day-weather</code></td>
     <td width="50%" valign="top"><a href="screens/sleep-well"><img alt="Sleep better" src="assets/screens/sleep-well.webp"></a><br><b>Sleep better</b><br><code>npx copy-any-ui add sleep-well</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/golf-round"><img alt="A round of golf" src="assets/screens/golf-round.webp"></a><br><b>A round of golf</b><br><code>npx copy-any-ui add golf-round</code></td>
+    <td width="50%" valign="top"><a href="screens/wine-cellar"><img alt="My wine shelf" src="assets/screens/wine-cellar.webp"></a><br><b>My wine shelf</b><br><code>npx copy-any-ui add wine-cellar</code></td>
   </tr>
 </table>
 

@@ -934,5 +934,17 @@
     "title": "Sleep better",
     "about": "Turn a clock hand to your wake-up time and see when to lie down, then how the night went and which habits go with rest.",
     "kind": "screens"
+  },
+  {
+    "name": "golf-round",
+    "title": "A round of golf",
+    "about": "Drag the aim over a golf hole from above, read the metres, pick a club, write the card and see where strokes were lost.",
+    "kind": "screens"
+  },
+  {
+    "name": "wine-cellar",
+    "title": "My wine shelf",
+    "about": "Your own wine rack: tap a cap and the bottle slides out, see when to drink it, and find three that suit dinner.",
+    "kind": "screens"
   }
 ]
