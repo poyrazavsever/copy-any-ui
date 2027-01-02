@@ -1,8 +1,8 @@
-# All 735 designs
+# All 737 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (158) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (175) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (64) · [Sections](#sections) (198)
+[Phone apps](#phone-apps) (158) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (175) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (65) · [Sections](#sections) (199)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -1110,6 +1110,9 @@ One screen each, also for [Expo](README.md#phone-screens).
     <td width="50%"><a href="blocks/sailing-hero"><img alt="Sailing hero: Hero section" src="assets/blocks/sailing-hero.webp"></a><br><b>Sailing hero: Hero section</b><br><code>npx copy-any-ui add sailing-hero</code></td>
     <td width="50%"><a href="blocks/bank-hero"><img alt="Bank hero: Hero section" src="assets/blocks/bank-hero.webp"></a><br><b>Bank hero: Hero section</b><br><code>npx copy-any-ui add bank-hero</code></td>
   </tr>
+  <tr>
+    <td width="50%"><a href="blocks/building-hero"><img alt="Builder hero: Hero section" src="assets/blocks/building-hero.webp"></a><br><b>Builder hero: Hero section</b><br><code>npx copy-any-ui add building-hero</code></td>
+  </tr>
 </table>
 
 ## Sections
@@ -1510,6 +1513,9 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/tools-connect"><img alt="Works with: Integrations section section" src="assets/blocks/tools-connect.webp"></a><br><b>Works with: Integrations section section</b><br><code>npx copy-any-ui add tools-connect</code></td>
     <td width="50%"><a href="blocks/old-and-new"><img alt="Before and with us: Comparison section section" src="assets/blocks/old-and-new.webp"></a><br><b>Before and with us: Comparison section section</b><br><code>npx copy-any-ui add old-and-new</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/letter-signup"><img alt="Newsletter: Newsletter section section" src="assets/blocks/letter-signup.webp"></a><br><b>Newsletter: Newsletter section section</b><br><code>npx copy-any-ui add letter-signup</code></td>
   </tr>
 </table>
 

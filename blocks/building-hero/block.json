@@ -1,0 +1,23 @@
+{
+  "name": "building-hero",
+  "title": "Builder hero: Hero section",
+  "about": "A builder's first screen where a house front goes up brick by brick and the price of a job can be asked for.",
+  "kind": "heroes",
+  "component": "BuildingHero",
+  "reference": "https://dribbble.com/shots/27883350",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bond.ts",
+    "building-hero.module.css",
+    "hero.tsx",
+    "jobs.ts",
+    "index.tsx",
+    "parts.tsx",
+    "price-dialog.tsx",
+    "wall.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
