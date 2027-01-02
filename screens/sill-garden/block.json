@@ -1,0 +1,69 @@
+{
+  "name": "sill-garden",
+  "title": "Water the plants",
+  "about": "Six plants on a window sill: hold a thirsty one until its pot turns dark, read its care, and do or skip the week's jobs.",
+  "kind": "screens",
+  "component": "SillGarden",
+  "pages": [
+    "sill",
+    "plant",
+    "week"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/onest",
+    "expo-font",
+    "expo-image",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "button.tsx",
+    "data.ts",
+    "drops.tsx",
+    "index.tsx",
+    "job.tsx",
+    "pages.tsx",
+    "plant.tsx",
+    "potted.tsx",
+    "pour.ts",
+    "rhythm.tsx",
+    "sill.tsx",
+    "spot.tsx",
+    "tabs.tsx",
+    "theme.ts",
+    "week.tsx",
+    "window.tsx",
+    "pictures/aloe.webp",
+    "pictures/fern.webp",
+    "pictures/lily.webp",
+    "pictures/monstera.webp",
+    "pictures/palm.webp",
+    "pictures/pilea.webp",
+    "pictures/pot-dry.webp",
+    "pictures/pot-wet.webp"
+  ],
+  "pictures": [],
+  "credits": [
+    {
+      "what": "aloe, fern, lily, monstera, palm, pilea",
+      "source": "3D render made for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    },
+    {
+      "what": "pot-dry",
+      "source": "Drawn for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    },
+    {
+      "what": "pot-wet",
+      "source": "Drawn for copy-any-ui",
+      "licence": "Own work",
+      "author": "copy-any-ui"
+    }
+  ]
+}
