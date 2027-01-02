@@ -1,0 +1,322 @@
+/* Four photo strips that share one row. Every colour and font comes from the properties set on .root. */
+
+.root {
+  --edge: clamp(1.25rem, 4.5vw, 4rem);
+  --flow: 0.72s cubic-bezier(0.3, 0.9, 0.25, 1);
+  --band: clamp(21rem, 56svh, 40rem);
+
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.root,
+.root * {
+  box-sizing: border-box;
+}
+
+.root h2,
+.root h3,
+.root p,
+.root ul,
+.root fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.frame {
+  max-width: 110rem;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8svh, 6rem) var(--edge);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Heading and topics */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: last baseline;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-bottom: clamp(1.75rem, 4.5svh, 3rem);
+}
+
+.head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+}
+
+.filters button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sec-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.filters span {
+  display: inline-block;
+  padding-bottom: 0.25rem;
+  background: linear-gradient(var(--sec-accent), var(--sec-accent)) 0 100% / 0 3px no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+
+.filters button:hover,
+.filters button[aria-pressed="true"] {
+  color: var(--sec-fg);
+}
+
+.filters button[aria-pressed="true"] span {
+  background-size: 100% 3px;
+}
+
+.filters button:focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 4px;
+}
+
+/* The row: 3 + 1 + 1 + 1 parts, so a wide strip is half of it and a narrow one a sixth */
+
+.stage {
+  container-type: inline-size;
+}
+
+.row {
+  --wide: 50cqw;
+  --narrow: 16.6667cqw;
+
+  display: grid;
+  grid-template-columns: var(--columns);
+  transition: grid-template-columns var(--flow);
+}
+
+.strip {
+  position: relative;
+  min-width: 0;
+  overflow: clip;
+  scroll-margin-top: 12rem;
+  visibility: hidden;
+  transition: visibility 0s 0.72s;
+}
+
+.strip[data-shown="true"] {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.photo {
+  position: relative;
+  height: var(--band);
+  overflow: clip;
+  background: var(--sec-stone);
+}
+
+/* The photo always has the size of a wide strip. The strip is only a window that opens over it. */
+.photo img {
+  position: absolute;
+  top: 0;
+  left: calc((100% - var(--wide)) * var(--focus));
+  display: block;
+  width: var(--wide);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: calc(var(--focus) * 100%) 50%;
+}
+
+/* Text keeps its own width too, so no line breaks anew while the strips move */
+.text {
+  display: grid;
+  grid-template-columns: var(--narrow) minmax(0, 1fr);
+  width: var(--wide);
+  padding-top: 1.5rem;
+}
+
+.label {
+  padding-right: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.strip[data-shown="true"] .label {
+  opacity: 1;
+  transition: opacity 0.35s 0.3s;
+}
+
+.label h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.75vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.label a {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.label a::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+}
+
+.strip:has(a:focus-visible) .photo::after {
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0 0 4px var(--sec-accent),
+    inset 0 0 0 7px var(--sec-bg);
+  content: "";
+}
+
+.label time {
+  display: block;
+  margin-top: 0.625rem;
+  color: var(--sec-muted);
+  font-size: 1rem;
+}
+
+.opening {
+  max-width: 27rem;
+  padding-right: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+
+.strip[data-open="true"] .opening {
+  opacity: 1;
+  transition: opacity 0.4s 0.26s;
+}
+
+.opening p {
+  text-wrap: pretty;
+}
+
+.opening .more {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  color: var(--sec-accent);
+  font-weight: 600;
+}
+
+.more svg {
+  transition: transform 0.3s cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+
+.strip:hover .more svg {
+  transform: translateX(4px);
+}
+
+/* Small screens: the same strips, all open, in a row to swipe */
+
+@media (max-width: 899px) {
+  .root {
+    --band: clamp(20rem, 52svh, 30rem);
+  }
+
+  .head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stage {
+    margin: 0 calc(var(--edge) * -1);
+  }
+
+  .root .row {
+    --wide: min(78cqw, 24rem);
+
+    grid-template-columns: none;
+    grid-auto-columns: var(--wide);
+    grid-auto-flow: column;
+    padding: 0 var(--edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding: 0 var(--edge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    transition: none;
+  }
+
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .row:focus-visible {
+    outline: 3px solid var(--sec-accent);
+    outline-offset: -3px;
+  }
+
+  .strip {
+    scroll-snap-align: start;
+  }
+
+  .strip[data-shown="false"] {
+    display: none;
+  }
+
+  .text {
+    display: block;
+  }
+
+  .strip[data-shown="true"] .label {
+    transition: none;
+  }
+
+  .label h3 {
+    font-size: 1.5rem;
+  }
+
+  .opening,
+  .strip[data-open="true"] .opening {
+    margin-top: 0.875rem;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
