@@ -1,0 +1,22 @@
+{
+  "name": "treatment-cards",
+  "title": "Treatments: Services section section",
+  "about": "Five treatments as tall panels. The chosen one opens and says how long it takes, what it costs and how it feels.",
+  "kind": "sections",
+  "component": "TreatmentCardsSection",
+  "reference": "https://dribbble.com/shots/27863216",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "figure.tsx",
+    "figures.ts",
+    "index.tsx",
+    "panel.tsx",
+    "panels.tsx",
+    "treatment-cards.module.css",
+    "treatments.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

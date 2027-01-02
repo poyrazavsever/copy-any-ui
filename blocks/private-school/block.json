@@ -1,0 +1,69 @@
+{
+  "name": "private-school",
+  "title": "School landing page",
+  "about": "A town school that shows one real school day hour by hour, what it costs, and when you can come and look.",
+  "kind": "pages",
+  "component": "PrivateSchoolPage",
+  "reference": "https://dribbble.com/shots/27970799",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "age.tsx",
+    "clubs.tsx",
+    "data.ts",
+    "day.tsx",
+    "desk.tsx",
+    "fees.tsx",
+    "food.tsx",
+    "index.tsx",
+    "private-school.module.css",
+    "taught.tsx",
+    "things.tsx",
+    "visit.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "private-school",
+      "files": [
+        "caesar.webp",
+        "cod.webp",
+        "garden.webp",
+        "saffron.webp",
+        "salmon.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "salmon",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ella Olsson"
+    },
+    {
+      "what": "garden",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Md Shohan Ridoy"
+    },
+    {
+      "what": "cod",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "mk. s"
+    },
+    {
+      "what": "saffron",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ionut Vlad"
+    },
+    {
+      "what": "caesar",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Frames For Your Heart"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
-# All 709 designs
+# All 711 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (144) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (170) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (192)
+[Phone apps](#phone-apps) (144) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (171) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (193)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -680,6 +680,9 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/apartment-building"><img alt="Property development landing page" src="assets/blocks/apartment-building.webp"></a><br><b>Property development landing page</b><br><code>npx copy-any-ui add apartment-building</code></td>
     <td width="50%"><a href="blocks/eye-clinic"><img alt="Clinic landing page" src="assets/blocks/eye-clinic.webp"></a><br><b>Clinic landing page</b><br><code>npx copy-any-ui add eye-clinic</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/private-school"><img alt="School landing page" src="assets/blocks/private-school.webp"></a><br><b>School landing page</b><br><code>npx copy-any-ui add private-school</code></td>
   </tr>
 </table>
 
@@ -1458,6 +1461,9 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/app-banner"><img alt="App download banner: Call to action section" src="assets/blocks/app-banner.webp"></a><br><b>App download banner: Call to action section</b><br><code>npx copy-any-ui add app-banner</code></td>
     <td width="50%"><a href="blocks/feature-switch"><img alt="Feature with tabs: Feature section section" src="assets/blocks/feature-switch.webp"></a><br><b>Feature with tabs: Feature section section</b><br><code>npx copy-any-ui add feature-switch</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/treatment-cards"><img alt="Treatments: Services section section" src="assets/blocks/treatment-cards.webp"></a><br><b>Treatments: Services section section</b><br><code>npx copy-any-ui add treatment-cards</code></td>
   </tr>
 </table>
 
