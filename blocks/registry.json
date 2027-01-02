@@ -1038,6 +1038,12 @@
     "kind": "pages"
   },
   {
+    "name": "bowling-alley",
+    "title": "Bowling alley landing page",
+    "about": "Twelve lanes, a kitchen and shoes that fit. See which lane is free tonight and what it costs for all of you.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -3315,6 +3321,12 @@
     "name": "lets-talk",
     "title": "Write to us: Contact section section",
     "about": "A contact form you fill in like one sentence, with the address, the hours and who will answer.",
+    "kind": "sections"
+  },
+  {
+    "name": "tools-connect",
+    "title": "Works with: Integrations section section",
+    "about": "Pick the tools you already use and see what each of them will send across.",
     "kind": "sections"
   }
 ]

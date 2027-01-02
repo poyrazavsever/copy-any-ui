@@ -1,0 +1,25 @@
+{
+  "name": "tools-connect",
+  "title": "Works with: Integrations section section",
+  "about": "Pick the tools you already use and see what each of them will send across.",
+  "kind": "sections",
+  "component": "ToolsConnectPage",
+  "reference": "https://dribbble.com/shots/27611824",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "connect.tsx",
+    "data.ts",
+    "geometry.ts",
+    "lines.tsx",
+    "marks.tsx",
+    "index.tsx",
+    "panel.tsx",
+    "timing.ts",
+    "tools-connect.module.css",
+    "use-sending.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
