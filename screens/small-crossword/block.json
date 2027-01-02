@@ -1,0 +1,37 @@
+{
+  "name": "small-crossword",
+  "title": "A small crossword",
+  "about": "Solve a small daily crossword, check or reveal a letter, browse the clues and see your week's times stacked in squares.",
+  "kind": "screens",
+  "component": "SmallCrossword",
+  "pages": [
+    "puzzle",
+    "clues",
+    "week"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/instrument-sans",
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "clues.tsx",
+    "data.ts",
+    "grid.tsx",
+    "index.tsx",
+    "keys.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "puzzle.tsx",
+    "theme.ts",
+    "use-puzzle.ts",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

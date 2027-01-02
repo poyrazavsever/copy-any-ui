@@ -1,0 +1,38 @@
+{
+  "name": "label-check",
+  "title": "Allergy label reader",
+  "about": "Paste an ingredients list and see your allergens marked in the text, with every packet you checked sorted on a shelf.",
+  "kind": "screens",
+  "component": "LabelCheck",
+  "pages": [
+    "label",
+    "mine",
+    "shelf"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/inter",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "allergens.ts",
+    "check.ts",
+    "data.ts",
+    "index.tsx",
+    "label.tsx",
+    "mine.tsx",
+    "packet.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "paste.tsx",
+    "shelf.tsx",
+    "theme.ts",
+    "words.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
