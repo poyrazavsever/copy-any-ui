@@ -1020,6 +1020,12 @@
     "kind": "pages"
   },
   {
+    "name": "private-school",
+    "title": "School landing page",
+    "about": "A town school that shows one real school day hour by hour, what it costs, and when you can come and look.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -3267,6 +3273,12 @@
     "name": "feature-switch",
     "title": "Feature with tabs: Feature section section",
     "about": "Four things a phone system does, each with a small working picture that changes in place.",
+    "kind": "sections"
+  },
+  {
+    "name": "treatment-cards",
+    "title": "Treatments: Services section section",
+    "about": "Five treatments as tall panels. The chosen one opens and says how long it takes, what it costs and how it feels.",
     "kind": "sections"
   }
 ]
