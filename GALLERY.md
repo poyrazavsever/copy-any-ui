@@ -1,8 +1,8 @@
-# All 719 designs
+# All 721 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (148) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (173) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (195)
+[Phone apps](#phone-apps) (150) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (173) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (195)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -306,6 +306,10 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/tooth-time"><img alt="Tooth care at home" src="assets/screens/tooth-time.webp"></a><br><b>Tooth care at home</b><br><code>npx copy-any-ui add tooth-time</code></td>
     <td width="50%" valign="top"><a href="screens/my-scooter"><img alt="Your own scooter" src="assets/screens/my-scooter.webp"></a><br><b>Your own scooter</b><br><code>npx copy-any-ui add my-scooter</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/label-check"><img alt="Allergy label reader" src="assets/screens/label-check.webp"></a><br><b>Allergy label reader</b><br><code>npx copy-any-ui add label-check</code></td>
+    <td width="50%" valign="top"><a href="screens/small-crossword"><img alt="A small crossword" src="assets/screens/small-crossword.webp"></a><br><b>A small crossword</b><br><code>npx copy-any-ui add small-crossword</code></td>
   </tr>
 </table>
 

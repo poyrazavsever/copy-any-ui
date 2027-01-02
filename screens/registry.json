@@ -1006,5 +1006,17 @@
     "title": "Your own scooter",
     "about": "See how far your scooter still goes, slide to lock and watch it fold, and know when tyres, screws and brake are due.",
     "kind": "screens"
+  },
+  {
+    "name": "label-check",
+    "title": "Allergy label reader",
+    "about": "Paste an ingredients list and see your allergens marked in the text, with every packet you checked sorted on a shelf.",
+    "kind": "screens"
+  },
+  {
+    "name": "small-crossword",
+    "title": "A small crossword",
+    "about": "Solve a small daily crossword, check or reveal a letter, browse the clues and see your week's times stacked in squares.",
+    "kind": "screens"
   }
 ]
