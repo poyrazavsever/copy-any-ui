@@ -1,8 +1,8 @@
-# All 687 designs
+# All 689 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (132) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (167) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (61) · [Sections](#sections) (187)
+[Phone apps](#phone-apps) (134) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (167) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (61) · [Sections](#sections) (187)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -274,6 +274,10 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/sill-garden"><img alt="Water the plants" src="assets/screens/sill-garden.webp"></a><br><b>Water the plants</b><br><code>npx copy-any-ui add sill-garden</code></td>
     <td width="50%" valign="top"><a href="screens/hotel-stay"><img alt="Your hotel stay" src="assets/screens/hotel-stay.webp"></a><br><b>Your hotel stay</b><br><code>npx copy-any-ui add hotel-stay</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/home-energy"><img alt="Power at home" src="assets/screens/home-energy.webp"></a><br><b>Power at home</b><br><code>npx copy-any-ui add home-energy</code></td>
+    <td width="50%" valign="top"><a href="screens/speak-spanish"><img alt="Spanish for the trip" src="assets/screens/speak-spanish.webp"></a><br><b>Spanish for the trip</b><br><code>npx copy-any-ui add speak-spanish</code></td>
   </tr>
 </table>
 

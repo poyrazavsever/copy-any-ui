@@ -1,0 +1,40 @@
+{
+  "name": "speak-spanish",
+  "title": "Spanish for the trip",
+  "about": "Ten scenes for a trip to Spain: tap word tiles into a sentence, try it softer or formal, and keep the words.",
+  "kind": "screens",
+  "component": "SpeakSpanish",
+  "pages": [
+    "trip",
+    "scene",
+    "words"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/nunito-sans",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "build.ts",
+    "data.ts",
+    "index.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "pictures.tsx",
+    "scene.tsx",
+    "theme.ts",
+    "tiles.tsx",
+    "tones.tsx",
+    "trip.tsx",
+    "word-row.tsx",
+    "words-data.ts",
+    "words.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
