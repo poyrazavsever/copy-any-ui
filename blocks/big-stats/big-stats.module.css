@@ -1,0 +1,493 @@
+/* One number. Every colour and font comes from the custom properties set on .root. */
+
+.root {
+  --side: clamp(1rem, 4.45vw, 7.5rem);
+  --gap: clamp(1rem, 2.2vw, 3rem);
+  --roll: 950ms cubic-bezier(0.22, 0.9, 0.24, 1);
+  box-sizing: border-box;
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.root *,
+.root *::before {
+  box-sizing: border-box;
+}
+
+.root :where(h2, p, dl, dd) {
+  margin: 0;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the white top ---------- */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: start;
+  padding: clamp(2rem, 5.4svh, 4rem) var(--side) clamp(1.5rem, 3.6svh, 3rem);
+}
+
+.head h2,
+.whenYear {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.1vw, 4rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+}
+
+.head h2 {
+  grid-column: 1 / 3;
+  max-width: 13em;
+  text-wrap: balance;
+}
+
+.when {
+  grid-column: 3 / 5;
+}
+
+.whenYear {
+  position: relative;
+  display: block;
+  /* puts the year on the first baseline of the heading */
+  padding-top: 0.07em;
+  letter-spacing: 0;
+}
+
+.when p {
+  margin-top: 0.35rem;
+  color: var(--sec-accent);
+  font-size: clamp(1.125rem, 1.45vw, 1.6rem);
+}
+
+/* ---------- the field and the number on it ---------- */
+
+.ground {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 4.6svh, 4rem) var(--side) clamp(1.5rem, 4svh, 3rem);
+}
+
+/* Full height is the best year; every other year is drawn to the same scale. */
+.field {
+  position: absolute;
+  inset: 0;
+  background: var(--sec-field);
+  transform: scaleY(var(--grown));
+  transform-origin: 50% 100%;
+  transition: transform var(--roll);
+}
+
+.huge {
+  position: relative;
+  display: block;
+  /* trims the line box to the figures */
+  margin: -0.154em 0 -0.09em -0.016em;
+  font-family: var(--font-display);
+  font-size: min((100vw - 2 * var(--side)) / 2.5, max(8rem, 92svh - 24.5rem), 46rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ---------- rolling digits ---------- */
+
+.roller {
+  position: relative;
+  display: block;
+  width: calc(var(--wide) * 1em);
+  height: 1em;
+  line-height: 1;
+}
+
+.place {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(calc(var(--x, 0) * 1em));
+  transition:
+    transform var(--roll),
+    opacity 260ms ease;
+}
+
+.place[data-empty] {
+  opacity: 0;
+}
+
+.window {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent 6%, #000 15%, #000 91%, transparent);
+}
+
+.strip {
+  display: block;
+  white-space: pre;
+  transform: translateY(calc(var(--digit) * -1em));
+  transition: transform var(--roll);
+  transition-delay: calc((var(--late) - 1) * 35ms);
+}
+
+/* ---------- twelve years ---------- */
+
+.line {
+  position: relative;
+  display: flex;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  margin-top: clamp(1.5rem, 4svh, 3rem);
+}
+
+.play {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sec-fg);
+  color: var(--sec-bg);
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+
+.play:hover {
+  transform: scale(1.06);
+}
+
+.play:active {
+  transform: scale(0.96);
+}
+
+.years {
+  --thumb: 30px;
+  position: relative;
+  flex: 1;
+  height: 68px;
+}
+
+.years::before {
+  position: absolute;
+  top: 21px;
+  right: calc(var(--thumb) / 2);
+  left: calc(var(--thumb) / 2);
+  height: 2px;
+  background: var(--sec-fg);
+  content: "";
+}
+
+.scale {
+  position: absolute;
+  inset: 0 calc(var(--thumb) / 2);
+}
+
+.year {
+  position: absolute;
+  top: 43px;
+  left: calc(var(--at) * 100%);
+  font-size: 1rem;
+  line-height: 1.5;
+  transform: translateX(-50%);
+}
+
+.year::before {
+  position: absolute;
+  top: -26px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 10px;
+  background: var(--sec-fg);
+  content: "";
+}
+
+.year[data-on] {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.short {
+  display: none;
+}
+
+.years input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.years input:focus-visible {
+  outline: none;
+}
+
+.years input::-webkit-slider-runnable-track {
+  height: 68px;
+}
+
+.years input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: 7px;
+  appearance: none;
+  border: 4px solid var(--sec-bg);
+  border-radius: 50%;
+  background: var(--sec-accent);
+  box-shadow: 0 0 0 1.5px var(--sec-fg);
+  cursor: grab;
+}
+
+.years input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 4px solid var(--sec-bg);
+  border-radius: 50%;
+  background: var(--sec-accent);
+  box-shadow: 0 0 0 1.5px var(--sec-fg);
+  cursor: grab;
+  transform: translateY(-12px);
+}
+
+.years input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.years input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+.years input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--sec-fg);
+  outline-offset: 3px;
+}
+
+/* ---------- four smaller figures ---------- */
+
+.figures {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem var(--gap);
+  margin-top: clamp(1.25rem, 3svh, 2.5rem);
+}
+
+.figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.figures dd {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.figures dt {
+  margin-top: 0.35rem;
+  line-height: 1.3;
+}
+
+/* ---------- the table ---------- */
+
+.details {
+  padding: 0 var(--side);
+}
+
+.details summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  min-height: 72px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.details summary svg {
+  transition: transform 260ms ease;
+}
+
+.details[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.scroller {
+  overflow-x: auto;
+}
+
+.scroller table {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.scroller th,
+.scroller td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--sec-line);
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.scroller th:first-child {
+  text-align: left;
+}
+
+.scroller thead th {
+  color: var(--sec-muted);
+  font-size: 1rem;
+}
+
+.scroller tbody tr[data-on] > * {
+  background: var(--sec-field);
+  font-weight: 500;
+}
+
+.scroller tfoot > tr > * {
+  border-bottom: 0;
+  font-weight: 500;
+}
+
+.note {
+  max-width: 44rem;
+  padding: 1.25rem 0 4.5rem;
+  color: var(--sec-muted);
+  font-size: 1rem;
+}
+
+/* ---------- sizes ---------- */
+
+@media (min-width: 1000px) {
+  .stage {
+    min-height: clamp(36rem, calc(100svh - 72px), 80rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2rem;
+  }
+
+  .figures dd {
+    font-size: clamp(2rem, 6vw, 3.25rem);
+  }
+
+  .head h2,
+  .whenYear {
+    font-size: clamp(1.85rem, 5vw, 2.75rem);
+  }
+}
+
+@media (max-width: 620px) {
+  .head {
+    display: block;
+  }
+
+  .when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 0.9rem;
+  }
+
+  .when p {
+    margin: 0;
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .year {
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .years {
+    --thumb: 28px;
+  }
+
+  /* keeps the top edge of the lowest year above the figures */
+  .figures {
+    row-gap: 1.25rem;
+  }
+
+  .figures dt {
+    margin-top: 0.2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .year:nth-child(odd) .short {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field,
+  .place,
+  .strip,
+  .play,
+  .details summary svg {
+    animation: none !important;
+    transition: none !important;
+  }
+}

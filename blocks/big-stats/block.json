@@ -1,0 +1,22 @@
+{
+  "name": "big-stats",
+  "title": "One number: Numbers section section",
+  "about": "One big number and four small ones, with the years behind them to slide through.",
+  "kind": "sections",
+  "component": "BigStatsPage",
+  "reference": "https://dribbble.com/shots/25430686",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "big-stats.module.css",
+    "index.tsx",
+    "roller.tsx",
+    "stats.tsx",
+    "year-line.tsx",
+    "year-table.tsx",
+    "years.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

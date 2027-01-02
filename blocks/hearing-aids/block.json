@@ -1,0 +1,29 @@
+{
+  "name": "hearing-aids",
+  "title": "Product page landing page",
+  "about": "Small hearing aids explained without shame or jargon: how they sit, how long they last, what they cost for both ears.",
+  "kind": "pages",
+  "component": "HearingAidsPage",
+  "reference": "https://dribbble.com/shots/26851007",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "battery.tsx",
+    "choice.tsx",
+    "data.ts",
+    "device.tsx",
+    "dial.tsx",
+    "ear.tsx",
+    "fitting.tsx",
+    "hearing-aids.module.css",
+    "hero.tsx",
+    "index.tsx",
+    "price.tsx",
+    "sound.tsx",
+    "tone-picker.tsx",
+    "trial.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
