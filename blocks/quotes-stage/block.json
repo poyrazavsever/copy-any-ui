@@ -1,0 +1,22 @@
+{
+  "name": "quotes-stage",
+  "title": "Customer quotes: Testimonials section section",
+  "about": "One customer's words at a time in large type, with the name beside it and the next voices waiting in a quiet column.",
+  "kind": "sections",
+  "component": "QuotesStageSection",
+  "reference": "https://dribbble.com/shots/25483575",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "customers.ts",
+    "motion.ts",
+    "index.tsx",
+    "quote.tsx",
+    "quotes-stage.module.css",
+    "shape.tsx",
+    "stage.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}

@@ -1,8 +1,8 @@
-# All 683 designs
+# All 685 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (130) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (166) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (61) · [Sections](#sections) (186)
+[Phone apps](#phone-apps) (130) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (167) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (61) · [Sections](#sections) (187)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -644,6 +644,9 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/city-aquarium"><img alt="Aquarium landing page" src="assets/blocks/city-aquarium.webp"></a><br><b>Aquarium landing page</b><br><code>npx copy-any-ui add city-aquarium</code></td>
     <td width="50%"><a href="blocks/farm-box"><img alt="Farm shop landing page" src="assets/blocks/farm-box.webp"></a><br><b>Farm shop landing page</b><br><code>npx copy-any-ui add farm-box</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/ski-resort"><img alt="Ski resort landing page" src="assets/blocks/ski-resort.webp"></a><br><b>Ski resort landing page</b><br><code>npx copy-any-ui add ski-resort</code></td>
   </tr>
 </table>
 
@@ -1406,6 +1409,9 @@ One screen each, also for [Expo](README.md#phone-screens).
   <tr>
     <td width="50%"><a href="blocks/event-page"><img alt="One evening in May: Event page" src="assets/blocks/event-page.webp"></a><br><b>One evening in May: Event page</b><br><code>npx copy-any-ui add event-page</code></td>
     <td width="50%"><a href="blocks/services-rows"><img alt="Services in rows: Services section section" src="assets/blocks/services-rows.webp"></a><br><b>Services in rows: Services section section</b><br><code>npx copy-any-ui add services-rows</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="blocks/quotes-stage"><img alt="Customer quotes: Testimonials section section" src="assets/blocks/quotes-stage.webp"></a><br><b>Customer quotes: Testimonials section section</b><br><code>npx copy-any-ui add quotes-stage</code></td>
   </tr>
 </table>
 

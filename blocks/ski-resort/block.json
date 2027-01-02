@@ -1,0 +1,45 @@
+{
+  "name": "ski-resort",
+  "title": "Ski resort landing page",
+  "about": "A small ski area with today's snow, lifts and slopes on a drawn mountain, and passes that add up for a family.",
+  "kind": "pages",
+  "component": "SkiResortPage",
+  "reference": "https://dribbble.com/shots/27995059",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "data.ts",
+    "header.tsx",
+    "hire.tsx",
+    "mountain.tsx",
+    "index.tsx",
+    "passes.tsx",
+    "scenery.tsx",
+    "ski-resort.module.css"
+  ],
+  "pictures": [
+    {
+      "folder": "ski-resort",
+      "files": [
+        "lodge.webp",
+        "ridge.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "mountain ridge",
+      "source": "Wikimedia Commons",
+      "licence": "CC0",
+      "author": "DimiTalen",
+      "ref": "File:Looking down the ridge towards Pic de l'Herpie from Pic Blanc, Oz, 2026.jpg"
+    },
+    {
+      "what": "lodge-snow",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Ian Keefe"
+    }
+  ]
+}
