@@ -1368,6 +1368,12 @@
     "kind": "heroes"
   },
   {
+    "name": "inbox-hero",
+    "title": "Product hero with app: Hero section",
+    "about": "A bright product first screen whose app window really works: sort three letters and see the day get shorter.",
+    "kind": "heroes"
+  },
+  {
     "name": "mega-menu",
     "title": "Mega menu: Navigation section",
     "about": "A furniture shop mega menu with photo tiles and short lists. The panel slides between topics, and goes three levels deep on a phone.",
@@ -3207,6 +3213,12 @@
     "name": "quotes-stage",
     "title": "Customer quotes: Testimonials section section",
     "about": "One customer's words at a time in large type, with the name beside it and the next voices waiting in a quiet column.",
+    "kind": "sections"
+  },
+  {
+    "name": "footer-evening",
+    "title": "Footer with a skyline: Footer section",
+    "about": "A footer with everything people look for, over a small drawn town whose windows light up as evening comes.",
     "kind": "sections"
   }
 ]

@@ -1,8 +1,8 @@
-# All 689 designs
+# All 691 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (134) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (167) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (61) · [Sections](#sections) (187)
+[Phone apps](#phone-apps) (134) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (167) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (62) · [Sections](#sections) (188)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -1040,6 +1040,7 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/consulting-hero"><img alt="Consulting hero: Hero section" src="assets/blocks/consulting-hero.webp"></a><br><b>Consulting hero: Hero section</b><br><code>npx copy-any-ui add consulting-hero</code></td>
+    <td width="50%"><a href="blocks/inbox-hero"><img alt="Product hero with app: Hero section" src="assets/blocks/inbox-hero.webp"></a><br><b>Product hero with app: Hero section</b><br><code>npx copy-any-ui add inbox-hero</code></td>
   </tr>
 </table>
 
@@ -1420,6 +1421,7 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/quotes-stage"><img alt="Customer quotes: Testimonials section section" src="assets/blocks/quotes-stage.webp"></a><br><b>Customer quotes: Testimonials section section</b><br><code>npx copy-any-ui add quotes-stage</code></td>
+    <td width="50%"><a href="blocks/footer-evening"><img alt="Footer with a skyline: Footer section" src="assets/blocks/footer-evening.webp"></a><br><b>Footer with a skyline: Footer section</b><br><code>npx copy-any-ui add footer-evening</code></td>
   </tr>
 </table>
 

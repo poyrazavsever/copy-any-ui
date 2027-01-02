@@ -1,0 +1,22 @@
+{
+  "name": "inbox-hero",
+  "title": "Product hero with app: Hero section",
+  "about": "A bright product first screen whose app window really works: sort three letters and see the day get shorter.",
+  "kind": "heroes",
+  "component": "InboxHero",
+  "reference": "https://dribbble.com/shots/27243391",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "app-window.tsx",
+    "hero.tsx",
+    "inbox-hero.module.css",
+    "letter-card.tsx",
+    "letters.ts",
+    "index.tsx",
+    "use-glide.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}
