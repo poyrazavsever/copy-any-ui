@@ -1,0 +1,41 @@
+{
+  "name": "baby-wait",
+  "title": "Forty weeks",
+  "about": "See your week, compare the baby's length with a ukulele or a spoon, pack the bag and tap each movement you feel.",
+  "kind": "screens",
+  "component": "BabyWait",
+  "pages": [
+    "week",
+    "plan",
+    "count"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/figtree",
+    "@expo-google-fonts/newsreader",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "call.tsx",
+    "count.tsx",
+    "data.ts",
+    "index.tsx",
+    "line.tsx",
+    "measure.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "plan.tsx",
+    "sizes.ts",
+    "strip.tsx",
+    "theme.ts",
+    "things.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
