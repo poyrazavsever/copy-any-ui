@@ -1,0 +1,34 @@
+{
+  "name": "faq-split",
+  "title": "Questions and answers: FAQ section section",
+  "about": "Questions on the left, the answer large on the right, a search that finds words inside answers, and a person to call.",
+  "kind": "sections",
+  "component": "FaqSplitSection",
+  "reference": "https://dribbble.com/shots/26915406",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "answer.tsx",
+    "desk.tsx",
+    "faq-split.module.css",
+    "found.tsx",
+    "index.tsx",
+    "questions.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "faq-split",
+      "files": [
+        "phone.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "four portraits",
+      "source": "Generated for copy-any-ui",
+      "licence": "AI generated"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "wine-bar",
+  "title": "Wine bar landing page",
+  "about": "A neighbourhood wine bar and shop: tonight's open bottles, a helper that finds your glass, small plates and a table to book.",
+  "kind": "pages",
+  "component": "WineBarPage",
+  "reference": "https://dribbble.com/shots/27978732",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "book.tsx",
+    "bottle.tsx",
+    "finder.tsx",
+    "hero.tsx",
+    "home.tsx",
+    "index.tsx",
+    "plates.tsx",
+    "shapes.ts",
+    "shop.tsx",
+    "thursdays.tsx",
+    "wine-bar.module.css",
+    "wines.ts"
+  ],
+  "pictures": [
+    {
+      "folder": "wine-bar",
+      "files": [
+        "douro.jpg",
+        "loaf.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "douro",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Maksym Kaharlytskyi"
+    },
+    {
+      "what": "cut-loaf, ink-loaf, paper-loaf",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Sergio Arze",
+      "ref": "photo-1586444248902-2f64eddc13df"
+    }
+  ]
+}
