@@ -1,8 +1,8 @@
-# All 711 designs
+# All 713 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (144) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (171) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (193)
+[Phone apps](#phone-apps) (146) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (171) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (193)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -298,6 +298,10 @@ Several pages of one app in a single package, written in React Native, [ready to
   <tr>
     <td width="50%" valign="top"><a href="screens/window-air"><img alt="Air in the room" src="assets/screens/window-air.webp"></a><br><b>Air in the room</b><br><code>npx copy-any-ui add window-air</code></td>
     <td width="50%" valign="top"><a href="screens/house-move"><img alt="Moving house" src="assets/screens/house-move.webp"></a><br><b>Moving house</b><br><code>npx copy-any-ui add house-move</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screens/chess-play"><img alt="Chess with a friend" src="assets/screens/chess-play.webp"></a><br><b>Chess with a friend</b><br><code>npx copy-any-ui add chess-play</code></td>
+    <td width="50%" valign="top"><a href="screens/fish-log"><img alt="A day by the water" src="assets/screens/fish-log.webp"></a><br><b>A day by the water</b><br><code>npx copy-any-ui add fish-log</code></td>
   </tr>
 </table>
 

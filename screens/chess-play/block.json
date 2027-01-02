@@ -1,0 +1,44 @@
+{
+  "name": "chess-play",
+  "title": "Chess with a friend",
+  "about": "Play chess with a friend on one phone, slide back through the game move by move, and solve a small mate.",
+  "kind": "screens",
+  "component": "ChessPlay",
+  "pages": [
+    "board",
+    "moves",
+    "learn"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/big-shoulders",
+    "@expo-google-fonts/hanken-grotesk",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "board.tsx",
+    "chessboard.tsx",
+    "data.ts",
+    "game.ts",
+    "ground.tsx",
+    "index.tsx",
+    "learn.tsx",
+    "man.tsx",
+    "moves.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "piece.tsx",
+    "promotion.tsx",
+    "rules.ts",
+    "slider.tsx",
+    "theme.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

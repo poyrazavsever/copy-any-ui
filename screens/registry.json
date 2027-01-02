@@ -982,5 +982,17 @@
     "title": "Moving house",
     "about": "Number your moving boxes, watch them load into a lorry to see if they fit, and tick off jobs up to moving day.",
     "kind": "screens"
+  },
+  {
+    "name": "chess-play",
+    "title": "Chess with a friend",
+    "about": "Play chess with a friend on one phone, slide back through the game move by move, and solve a small mate.",
+    "kind": "screens"
+  },
+  {
+    "name": "fish-log",
+    "title": "A day by the water",
+    "about": "Tap a fish in a cut-open lake to see how deep it lives, measure your catch on a ruler, and count your year by the water.",
+    "kind": "screens"
   }
 ]
