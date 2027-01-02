@@ -1,0 +1,39 @@
+{
+  "name": "round-timer",
+  "title": "Interval timer",
+  "about": "An interval timer that fills the screen: colour drains with the seconds, tap to pause, swipe to skip, and see your week.",
+  "kind": "screens",
+  "component": "RoundTimer",
+  "pages": [
+    "timer",
+    "rounds",
+    "done"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/familjen-grotesk",
+    "expo-font",
+    "expo-haptics",
+    "lucide-react-native",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "clock.ts",
+    "data.ts",
+    "done.tsx",
+    "index.tsx",
+    "numerals.tsx",
+    "parts.tsx",
+    "plan.ts",
+    "rounds.tsx",
+    "theme.ts",
+    "timer.tsx",
+    "use-clock.ts",
+    "use-drain.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

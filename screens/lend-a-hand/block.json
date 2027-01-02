@@ -1,0 +1,36 @@
+{
+  "name": "lend-a-hand",
+  "title": "Neighbour help",
+  "about": "Tap a lit window to see which neighbour needs a hand, promise to help, or light your own window in three taps.",
+  "kind": "screens",
+  "component": "LendAHand",
+  "pages": [
+    "street",
+    "ask",
+    "mine"
+  ],
+  "dependencies": [
+    "@expo-google-fonts/figtree",
+    "@expo-google-fonts/fredoka",
+    "expo-font",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "files": [
+    "ask.tsx",
+    "data.ts",
+    "house.tsx",
+    "index.tsx",
+    "mine.tsx",
+    "pages.tsx",
+    "parts.tsx",
+    "street.tsx",
+    "theme.ts",
+    "things.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
