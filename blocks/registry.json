@@ -1026,6 +1026,12 @@
     "kind": "pages"
   },
   {
+    "name": "town-hostel",
+    "title": "Hostel landing page",
+    "about": "A hostel by the river where you pick your bunk, see who cooks tonight and learn what really costs extra.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -3279,6 +3285,12 @@
     "name": "treatment-cards",
     "title": "Treatments: Services section section",
     "about": "Five treatments as tall panels. The chosen one opens and says how long it takes, what it costs and how it feels.",
+    "kind": "sections"
+  },
+  {
+    "name": "first-call",
+    "title": "From call to keys: Steps section section",
+    "about": "How a house gets built in five steps, each with its weeks, and the house grows as you go through them.",
     "kind": "sections"
   }
 ]
