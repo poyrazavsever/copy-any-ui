@@ -1,0 +1,65 @@
+{
+  "name": "journal-row",
+  "title": "Journal row: Blog section section",
+  "about": "Four stories side by side; the one you point at opens wide and shows how it begins.",
+  "kind": "sections",
+  "component": "JournalRowSection",
+  "reference": "https://dribbble.com/shots/25393577",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "journal-row.module.css",
+    "journal.tsx",
+    "index.tsx",
+    "stories.ts",
+    "strip.tsx"
+  ],
+  "pictures": [
+    {
+      "folder": "journal-row",
+      "files": [
+        "boathouse.webp",
+        "fog.webp",
+        "lake.webp",
+        "lighthouse.webp",
+        "log-hut.webp",
+        "red-house.webp",
+        "shore.webp",
+        "snow-hut.webp"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "what": "four cabin photos",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1449158743715-0a90ebb6d2d8, photo-1482192505345-5655af888cc4, photo-1518780664697-55e3ad937233, photo-1510798831971-661eb04b3739"
+    },
+    {
+      "what": "light",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Paulius Dragunas"
+    },
+    {
+      "what": "fog",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Kyle Glenn"
+    },
+    {
+      "what": "shore",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "author": "Shifaaz Shamoon"
+    },
+    {
+      "what": "tarn",
+      "source": "Unsplash",
+      "licence": "Unsplash License",
+      "ref": "photo-1536522615366-2e2899b59348"
+    }
+  ]
+}

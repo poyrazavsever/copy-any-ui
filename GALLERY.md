@@ -1,8 +1,8 @@
-# All 697 designs
+# All 699 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (138) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (168) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (62) · [Sections](#sections) (189)
+[Phone apps](#phone-apps) (138) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (168) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (190)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -1051,6 +1051,9 @@ One screen each, also for [Expo](README.md#phone-screens).
     <td width="50%"><a href="blocks/consulting-hero"><img alt="Consulting hero: Hero section" src="assets/blocks/consulting-hero.webp"></a><br><b>Consulting hero: Hero section</b><br><code>npx copy-any-ui add consulting-hero</code></td>
     <td width="50%"><a href="blocks/inbox-hero"><img alt="Product hero with app: Hero section" src="assets/blocks/inbox-hero.webp"></a><br><b>Product hero with app: Hero section</b><br><code>npx copy-any-ui add inbox-hero</code></td>
   </tr>
+  <tr>
+    <td width="50%"><a href="blocks/sailing-hero"><img alt="Sailing hero: Hero section" src="assets/blocks/sailing-hero.webp"></a><br><b>Sailing hero: Hero section</b><br><code>npx copy-any-ui add sailing-hero</code></td>
+  </tr>
 </table>
 
 ## Sections
@@ -1434,6 +1437,7 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/faq-split"><img alt="Questions and answers: FAQ section section" src="assets/blocks/faq-split.webp"></a><br><b>Questions and answers: FAQ section section</b><br><code>npx copy-any-ui add faq-split</code></td>
+    <td width="50%"><a href="blocks/journal-row"><img alt="Journal row: Blog section section" src="assets/blocks/journal-row.webp"></a><br><b>Journal row: Blog section section</b><br><code>npx copy-any-ui add journal-row</code></td>
   </tr>
 </table>
 

@@ -1380,6 +1380,12 @@
     "kind": "heroes"
   },
   {
+    "name": "sailing-hero",
+    "title": "Sailing hero: Hero section",
+    "about": "A wide sea, one sentence and a small search for your week on a boat, with a sail that follows the wind.",
+    "kind": "heroes"
+  },
+  {
     "name": "mega-menu",
     "title": "Mega menu: Navigation section",
     "about": "A furniture shop mega menu with photo tiles and short lists. The panel slides between topics, and goes three levels deep on a phone.",
@@ -3231,6 +3237,12 @@
     "name": "faq-split",
     "title": "Questions and answers: FAQ section section",
     "about": "Questions on the left, the answer large on the right, a search that finds words inside answers, and a person to call.",
+    "kind": "sections"
+  },
+  {
+    "name": "journal-row",
+    "title": "Journal row: Blog section section",
+    "about": "Four stories side by side; the one you point at opens wide and shows how it begins.",
     "kind": "sections"
   }
 ]
