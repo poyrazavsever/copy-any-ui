@@ -1,8 +1,8 @@
-# All 713 designs
+# All 715 designs
 
 Pick one, copy its command and run it in your project. The code and the pictures come with it.
 
-[Phone apps](#phone-apps) (146) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (171) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (193)
+[Phone apps](#phone-apps) (146) · [Phone screens](#phone-screens) (20) · [Landing pages](#landing-pages) (172) · [Pricing pages](#pricing-pages) (18) · [Dashboards and app screens](#dashboards-and-app-screens) (71) · [Games](#games) (31) · [Heroes](#heroes) (63) · [Sections](#sections) (194)
 
 In a Next.js project a block is ready to use. In Vue, Svelte, Astro, plain HTML or anything else, [your coding agent rebuilds it](README.md#add-a-block).
 
@@ -687,6 +687,7 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/private-school"><img alt="School landing page" src="assets/blocks/private-school.webp"></a><br><b>School landing page</b><br><code>npx copy-any-ui add private-school</code></td>
+    <td width="50%"><a href="blocks/town-hostel"><img alt="Hostel landing page" src="assets/blocks/town-hostel.webp"></a><br><b>Hostel landing page</b><br><code>npx copy-any-ui add town-hostel</code></td>
   </tr>
 </table>
 
@@ -1468,6 +1469,7 @@ One screen each, also for [Expo](README.md#phone-screens).
   </tr>
   <tr>
     <td width="50%"><a href="blocks/treatment-cards"><img alt="Treatments: Services section section" src="assets/blocks/treatment-cards.webp"></a><br><b>Treatments: Services section section</b><br><code>npx copy-any-ui add treatment-cards</code></td>
+    <td width="50%"><a href="blocks/first-call"><img alt="From call to keys: Steps section section" src="assets/blocks/first-call.webp"></a><br><b>From call to keys: Steps section section</b><br><code>npx copy-any-ui add first-call</code></td>
   </tr>
 </table>
 

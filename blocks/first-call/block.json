@@ -1,0 +1,22 @@
+{
+  "name": "first-call",
+  "title": "From call to keys: Steps section section",
+  "about": "How a house gets built in five steps, each with its weeks, and the house grows as you go through them.",
+  "kind": "sections",
+  "component": "FirstCallSection",
+  "reference": "https://dribbble.com/shots/28000084",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "build.tsx",
+    "first-call.module.css",
+    "house-view.tsx",
+    "house.ts",
+    "index.tsx",
+    "plan.ts",
+    "use-build.ts"
+  ],
+  "pictures": [],
+  "credits": []
+}

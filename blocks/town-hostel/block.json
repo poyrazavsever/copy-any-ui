@@ -1,0 +1,29 @@
+{
+  "name": "town-hostel",
+  "title": "Hostel landing page",
+  "about": "A hostel by the river where you pick your bunk, see who cooks tonight and learn what really costs extra.",
+  "kind": "pages",
+  "component": "TownHostelPage",
+  "reference": "https://dribbble.com/shots/27757796",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "bunks.tsx",
+    "camera.ts",
+    "extras.tsx",
+    "hero.tsx",
+    "hobs.tsx",
+    "hostel.ts",
+    "house-art.tsx",
+    "nav.tsx",
+    "index.tsx",
+    "people.tsx",
+    "stay.tsx",
+    "town-hostel.module.css",
+    "way.tsx",
+    "week.tsx"
+  ],
+  "pictures": [],
+  "credits": []
+}
