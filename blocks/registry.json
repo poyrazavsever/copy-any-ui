@@ -996,6 +996,12 @@
     "kind": "pages"
   },
   {
+    "name": "ski-resort",
+    "title": "Ski resort landing page",
+    "about": "A small ski area with today's snow, lifts and slopes on a drawn mountain, and passes that add up for a family.",
+    "kind": "pages"
+  },
+  {
     "name": "creative-word",
     "title": "Creative word: Hero section",
     "about": "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring.",
@@ -3195,6 +3201,12 @@
     "name": "services-rows",
     "title": "Services in rows: Services section section",
     "about": "Five services as wide rows. The open one grows, shows what you get, how long it takes and where it starts in price.",
+    "kind": "sections"
+  },
+  {
+    "name": "quotes-stage",
+    "title": "Customer quotes: Testimonials section section",
+    "about": "One customer's words at a time in large type, with the name beside it and the next voices waiting in a quiet column.",
     "kind": "sections"
   }
 ]

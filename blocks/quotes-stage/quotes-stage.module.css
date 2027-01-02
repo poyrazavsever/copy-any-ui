@@ -1,0 +1,388 @@
+/* Customer quotes, one at a time. Every colour and font comes from the custom properties on .root. */
+
+.root {
+  --ease: cubic-bezier(0.3, 0, 0.1, 1);
+  --side: max(clamp(1.25rem, 5vw, 4.5rem), calc((100% - 84rem) / 2));
+  --column: clamp(18.5rem, 24vw, 21.5rem);
+  --gap: clamp(3rem, 7vw, 7rem);
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: clamp(2.5rem, 8svh, 5.5rem) var(--side);
+  overflow-x: clip;
+  background: var(--sec-bg);
+  color: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.root h2,
+.root p,
+.root blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--column);
+  align-items: last baseline;
+  gap: 0.5rem var(--gap);
+}
+
+.intro h2 {
+  font-family: var(--font-body);
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.intro p {
+  color: var(--sec-muted);
+  text-wrap: balance;
+}
+
+.stage {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) var(--column);
+  grid-template-rows: 1fr auto;
+  gap: 2rem var(--gap);
+  margin-top: clamp(2.5rem, 9svh, 6rem);
+}
+
+/* The quotes lie on top of each other, so the longest one sets a height that never changes. */
+
+.quotes {
+  display: grid;
+  grid-area: 1 / 1;
+  align-self: start;
+  border-radius: 0.25rem;
+  touch-action: pan-y;
+}
+
+.quote {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.quote[data-on] {
+  visibility: visible;
+}
+
+.text {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 0.9rem + 2.9vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.022em;
+  text-indent: -0.45em;
+  text-wrap: pretty;
+}
+
+.line {
+  display: block;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+  overflow-y: clip;
+  text-indent: 0;
+  white-space: nowrap;
+}
+
+.line:first-child {
+  text-indent: -0.45em;
+}
+
+.inner {
+  display: block;
+}
+
+.mark {
+  background: linear-gradient(var(--sec-accent), var(--sec-accent)) no-repeat 0 91% / 100% 0.09em;
+  color: inherit;
+}
+
+/* The five voices */
+
+.voices {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: start;
+}
+
+.voice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  padding: 1.1875rem 0;
+  border: 0;
+  border-top: 1px solid var(--sec-line);
+  background: none;
+  color: var(--sec-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.bar {
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 3px;
+  background: var(--sec-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.voice[aria-selected="true"] .bar:not([data-clock]) {
+  transform: none;
+  transition: transform 0.5s var(--ease);
+}
+
+.shape {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: visible;
+}
+
+.shape path {
+  fill: var(--sec-shape);
+  transform-origin: 50% 50%;
+  transition:
+    fill 0.3s,
+    transform 0.5s var(--ease);
+}
+
+.shape text {
+  fill: var(--sec-fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.who,
+.who b,
+.who > span {
+  display: block;
+}
+
+.who b,
+.speaker b {
+  color: var(--sec-fg);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.voice[aria-selected="true"] .shape path {
+  fill: var(--sec-accent);
+}
+
+.voice[aria-selected="true"] .shape text {
+  fill: var(--sec-accent-fg);
+}
+
+@media (hover: hover) {
+  .voice:hover {
+    color: var(--sec-fg);
+  }
+
+  .voice:hover .shape path {
+    transform: scale(1.07);
+  }
+}
+
+.speaker {
+  display: none;
+}
+
+/* Buttons */
+
+.controls {
+  display: flex;
+  grid-area: 2 / 1;
+  gap: 0.25rem;
+  margin-left: -0.75rem;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--sec-fg);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.controls svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke-width: 1.75;
+}
+
+.controls button:last-child svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentcolor;
+}
+
+@media (hover: hover) {
+  .controls button:hover {
+    background: var(--sec-shape);
+  }
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--sec-fg);
+  outline-offset: 4px;
+}
+
+.quotes:focus-visible {
+  outline-offset: 1.25rem;
+}
+
+.controls button:focus-visible {
+  outline-offset: -2px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Short laptops: everything stays on one screen. */
+
+@media (min-width: 60.001rem) and (max-height: 48rem) {
+  .text {
+    font-size: clamp(1.75rem, 0.9rem + 2.4vw, 3.125rem);
+  }
+
+  .voice {
+    padding-block: 0.875rem;
+  }
+}
+
+/* Tablets: the voices stand in a row under the quote. */
+
+@media (max-width: 60rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto;
+    gap: 2.5rem;
+  }
+
+  .text {
+    font-size: clamp(1.75rem, 0.95rem + 3.6vw, 3rem);
+  }
+
+  .voices {
+    flex-direction: row;
+    grid-area: 2 / 1;
+    align-self: auto;
+    gap: 1rem;
+  }
+
+  .voice {
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+    min-width: 0;
+    padding-bottom: 0;
+    font-size: 1rem;
+  }
+
+  .town {
+    display: block;
+  }
+
+  .who b {
+    font-size: 1.0625rem;
+  }
+
+  .controls {
+    grid-area: 3 / 1;
+  }
+}
+
+/* Phones: five shapes to tap, the name of the speaker under the quote. */
+
+@media (max-width: 43rem) {
+  .stage {
+    grid-template-rows: auto auto auto 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .speaker {
+    display: block;
+    grid-area: 2 / 1;
+    color: var(--sec-muted);
+  }
+
+  .speaker b,
+  .speaker span {
+    display: block;
+  }
+
+  .voices {
+    grid-area: 3 / 1;
+    gap: 0.5rem;
+  }
+
+  .voice {
+    align-items: center;
+    padding-top: 0.875rem;
+  }
+
+  .shape {
+    width: min(3.25rem, 100%);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .who {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .controls {
+    grid-area: 4 / 1;
+    align-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
